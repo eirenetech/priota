@@ -123,7 +123,7 @@ class _StaffCardState extends State<StaffCard> {
         for (final r in _rows)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: UserAvatar(avatar: r.user.avatar, name: r.user.name),
+            leading: UserAvatar(avatar: r.user.avatar, name: r.user.name ?? ''),
             title: Text(r.user.displayName),
             subtitle: r.isInherited && r.inheritedFrom != null
                 ? Text(r.inheritedFrom!.name)

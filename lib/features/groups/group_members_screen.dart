@@ -312,7 +312,7 @@ class MemberTile extends StatelessWidget {
     final until = row.suspendedUntil;
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: UserAvatar(avatar: u.avatar, name: u.name),
+      leading: UserAvatar(avatar: u.avatar, name: u.name ?? ''),
       title: Text(u.displayName),
       subtitle: Wrap(
         spacing: 6,
@@ -479,7 +479,7 @@ class _PendingRequestsSectionState extends State<PendingRequestsSection> {
             onTap: () => context.push('/profil/${r.user.id}'),
             child: Row(
               children: [
-                UserAvatar(avatar: r.user.avatar, name: r.user.name),
+                UserAvatar(avatar: r.user.avatar, name: r.user.name ?? ''),
                 const SizedBox(width: 10),
                 Expanded(child: Text(name, style: theme.textTheme.titleSmall)),
               ],

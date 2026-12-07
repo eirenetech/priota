@@ -610,7 +610,11 @@ class _GroupHeaderState extends State<GroupHeader> {
               padding: const EdgeInsets.only(right: 4),
               child: Tooltip(
                 message: u.displayName,
-                child: UserAvatar(avatar: u.avatar, name: u.name, size: 28),
+                child: UserAvatar(
+                  avatar: u.avatar,
+                  name: u.name ?? '',
+                  size: 28,
+                ),
               ),
             ),
           if (more > 0) ...[
