@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:priota/api/api_client.dart';
-import 'package:priota/api/models.dart';
-import 'package:priota/api/theta_api.dart';
-import 'package:priota/config.dart';
+import 'package:priota/core/api/api_client.dart';
+import 'package:priota/core/api/models.dart';
+import 'package:priota/core/api/theta_api.dart';
+import 'package:priota/core/config.dart';
 
 import 'fixtures.dart';
 

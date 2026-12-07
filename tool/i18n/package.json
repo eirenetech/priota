@@ -1,0 +1,8 @@
+{
+  "name": "priota-i18n-import",
+  "private": true,
+  "type": "module",
+  "description": "Imports Theta's UI texts (next-app/lib/i18n/messages) into Dart modules under lib/l10n/theta.",
+  "scripts": { "import": "node import.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

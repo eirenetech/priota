@@ -1,0 +1,31 @@
+Priota
+Copyright (C) 2026 Eirene Tech
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+Priota is an unofficial client for Theta and is not made by, or affiliated
+with, Os & Data FMBA.
+
+Based on Theta
+--------------
+Priota ports the user interface of Theta (https://github.com/osogdata/theta),
+Copyright (C) 2026 Os & Data FMBA, licensed under the GNU Affero General
+Public License v3 or later. In particular:
+
+  lib/l10n/theta/   the UI texts in Danish, English and Greenlandic, imported
+                    from next-app/lib/i18n/messages by tool/i18n/import.mjs
+                    (the *.fn.dart files are Dart ports of the same modules)
+  lib/l10n/l10n.dart  klCase, daGenitive and klNum, ported from
+                    next-app/lib/i18n/core.ts
+  lib/features/     screens and behaviour ported from next-app/app and
+                    next-app/components
+
+The Theta name, logo and wordmark belong to Os & Data FMBA and are not used
+by Priota (see TRADEMARKS.md in the Theta repository).

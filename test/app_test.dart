@@ -6,9 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:priota/api/api_client.dart';
-import 'package:priota/auth/auth_controller.dart';
+import 'package:priota/core/api/api_client.dart';
+import 'package:priota/core/auth/auth_controller.dart';
+import 'package:priota/core/locale_controller.dart';
 import 'package:priota/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fixtures.dart';
 
@@ -70,7 +72,17 @@ MockClient fakeTheta(List<http.Request> log) => MockClient((req) async {
 });
 
 void main() {
-  setUpAll(() => initializeDateFormatting('da'));
+  setUpAll(() async {
+    await initializeDateFormatting('da');
+    await initializeDateFormatting('en_GB');
+  });
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  Future<void> pumpApp(WidgetTester tester, AuthController auth) async {
+    final locale = LocaleController(auth);
+    await locale.load();
+    await tester.pumpWidget(PriotaApp(auth: auth, locale: locale));
+  }
 
   testWidgets(
     'wrong password shows an error; right password lands on the feed',
@@ -78,7 +90,7 @@ void main() {
       FlutterSecureStorage.setMockInitialValues({});
       final log = <http.Request>[];
       final auth = AuthController(api: ApiClient(httpClient: fakeTheta(log)));
-      await tester.pumpWidget(PriotaApp(auth: auth));
+      await pumpApp(tester, auth);
       await auth.bootstrap();
       await tester.pumpAndSettle();
 
@@ -133,7 +145,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final auth = AuthController(api: ApiClient(httpClient: fakeTheta([])));
-    await tester.pumpWidget(PriotaApp(auth: auth));
+    await pumpApp(tester, auth);
     await auth.bootstrap();
     await tester.pumpAndSettle();
 
@@ -158,7 +170,7 @@ void main() {
       api: ApiClient(httpClient: fakeTheta([])),
       storage: const _NoKeyring(),
     );
-    await tester.pumpWidget(PriotaApp(auth: auth));
+    await pumpApp(tester, auth);
     await auth.bootstrap();
     await tester.pumpAndSettle();
 

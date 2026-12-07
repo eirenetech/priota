@@ -47,3 +47,4 @@ app.*.map.json
 # Reference checkout of osogdata/theta (read-only, refreshed by tool/i18n/import)
 /.upstream/
 /tool/i18n/node_modules/
+/tool/i18n/.build/
