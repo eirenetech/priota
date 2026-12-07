@@ -14,6 +14,7 @@ import 'package:priota/features/group_admin/admin_frame.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/features/group_admin/settings_parts.dart';
+import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/app/group_admin.dart';
 import 'package:priota/l10n/theta/c_group_header.dart';
 import 'package:priota/l10n/theta/c_pin.dart';
@@ -776,7 +777,7 @@ class _DeleteGroupDialogState extends State<_DeleteGroupDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(t.deleteGroupWarning(widget.name)),
+          RichMessageText(t.deleteGroupWarning(widget.name)),
           const SizedBox(height: 12),
           TextField(
             controller: _typed,

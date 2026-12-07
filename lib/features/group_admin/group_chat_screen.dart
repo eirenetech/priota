@@ -249,7 +249,7 @@ class _DeleteChatDialogState extends State<_DeleteChatDialog> {
         children: [
           Text(
             full && widget.messages != null
-                ? t.groupChatDeleteFull(widget.messages)
+                ? t.groupChatDeleteFull(widget.messages!)
                 : t.groupChatDeleteEmpty,
           ),
           if (full) ...[

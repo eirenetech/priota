@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:priota/core/api/models.dart';
@@ -10,7 +9,6 @@ import 'package:priota/features/group_admin/admin_frame.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/groups_admin2.dart';
 import 'package:priota/ui/states.dart';
 

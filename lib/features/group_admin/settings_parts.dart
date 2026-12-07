@@ -602,7 +602,7 @@ class _PreviewLines extends StatelessWidget {
         if (p != null && parentName != null)
           Text(
             p.audience == 'members_only'
-                ? t.previewMembersOnly(parentName)
+                ? t.previewMembersOnly(parentName!)
                 : wasMembersOnly
                 ? t.previewBecomesOpen
                 : t.previewOpen,
