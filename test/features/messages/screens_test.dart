@@ -76,8 +76,8 @@ void main() {
       expect(find.text('Køb billigt guld'), findsNothing);
       // A group with a name, its count, and the system sentence (the
       // function messages may still be ⟨…⟩ stand-ins).
-      expect(find.text('Haveholdet'), findsOneWidget);
-      expect(find.text(' · 3'), findsOneWidget);
+      expect(find.textContaining('Haveholdet'), findsOneWidget);
+      expect(find.textContaining('Haveholdet · 3'), findsOneWidget);
       expect(find.textContaining('systemLeft'), findsOneWidget);
       // My own last line goes through "Du: …".
       expect(find.textContaining('mineExcerpt'), findsOneWidget);
@@ -260,6 +260,34 @@ void main() {
       expect(fake.bodyOf(sent.single), {'bodyMarkdown': 'Nyt svar'});
       expect(sent.single.headers['Idempotency-Key'], isNotEmpty);
       expect(find.text('Nyt svar'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('a phone-wide window draws without overflow', (tester) async {
+      final fake = FakeTheta({
+        ...threadRoutes(),
+        'GET /conversations': (_) => envelope([
+          conversationJson(
+            5,
+            isGroup: true,
+            name: 'Et meget langt navn på en gruppesamtale mellem naboer',
+            unreadCount: 12,
+            muted: true,
+            lastMessage: lastMessageJson('Noget langt ' * 10),
+          ),
+        ], page: page()),
+      });
+      final router = await pumpAt(
+        tester,
+        fake,
+        '/beskeder',
+        size: const Size(400, 800),
+      );
+      expect(tester.takeException(), isNull);
+      router.go('/beskeder/5');
+      await tester.pumpAndSettle();
+      expect(find.text('Hej Mia'), findsOneWidget);
+      expect(tester.takeException(), isNull);
       await unmount(tester);
     });
 

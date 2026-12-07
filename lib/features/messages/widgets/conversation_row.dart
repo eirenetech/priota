@@ -93,18 +93,27 @@ class ConversationRow extends StatelessWidget {
       leading: UserAvatar(avatar: c.avatar, name: title, size: 44),
       title: Row(
         children: [
-          Flexible(
-            child: Text(
-              title,
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: title,
+                    style: TextStyle(
+                      fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                  if (c.isGroup)
+                    TextSpan(
+                      text: ' · ${c.participantCount}',
+                      style: theme.textTheme.labelSmall,
+                    ),
+                ],
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-              ),
             ),
           ),
-          if (c.isGroup)
-            Text(' · ${c.participantCount}', style: theme.textTheme.labelSmall),
           if (muted)
             Padding(
               padding: const EdgeInsets.only(left: 4),

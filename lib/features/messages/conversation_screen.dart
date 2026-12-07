@@ -89,6 +89,7 @@ class _ConversationScreenState extends State<ConversationScreen>
   Message? _replyingTo;
   int? _editingId;
   int _lastMarked = 0;
+  int _lastReactionTotal = 0;
   UserMessaging? _otherMessaging;
   bool? _blocked;
   bool _foundShown = false;
@@ -212,7 +213,18 @@ class _ConversationScreenState extends State<ConversationScreen>
     final c = _c;
     final newest = _thread.newestId;
     if (c == null || newest == null || c.isRequest || _thread.away) return;
-    if (newest <= _lastMarked) return;
+    // A reaction to one of mine is "activity" too (hasUnseenActivity): seen
+    // here, it is read, as upstream marks it.
+    var reactions = 0;
+    for (final m in _thread.messages) {
+      if (!m.isMine) continue;
+      for (final r in m.reactions.counts) {
+        reactions += r.count;
+      }
+    }
+    final reacted = reactions > _lastReactionTotal;
+    _lastReactionTotal = reactions;
+    if (newest <= _lastMarked && !reacted) return;
     _lastMarked = newest;
     final auth = AppScope.read(context);
     _api.markRead(_id, newest).then((_) => auth.refreshMe()).catchError((_) {});

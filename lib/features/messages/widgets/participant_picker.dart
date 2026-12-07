@@ -221,7 +221,7 @@ class _ParticipantPickerState extends State<ParticipantPicker> {
                       child: Center(child: CircularProgressIndicator()),
                     )
                   else if (_failed != null)
-                    ListTile(title: Text(t.searchFailed(_failed)))
+                    ListTile(title: Text(t.searchFailed(_failed!)))
                   else if (visible.isEmpty)
                     ListTile(title: Text(t.noneFound))
                   else
