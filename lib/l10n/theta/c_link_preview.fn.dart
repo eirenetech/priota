@@ -10,4 +10,5 @@ typedef CLinkPreviewInvitedToFn = String Function(String group);
 // ---- cLinkPreview.invitedTo ----
 String _daInvitedTo(String group) => 'Du er inviteret til $group';
 String _enInvitedTo(String group) => "You're invited to $group";
-String _klInvitedTo(String group) => '${klCase(group, '-mut', '-imut')} qaaqquneqarputit';
+String _klInvitedTo(String group) =>
+    '${klCase(group, '-mut', '-imut')} qaaqquneqarputit';

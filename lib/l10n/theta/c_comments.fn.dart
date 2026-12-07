@@ -25,10 +25,13 @@ String _enGapReplies(num n) => 'Show replies ($n)';
 String _klGapReplies(num n) => 'Akissutit takukkit ($n)';
 
 // ---- cComments.gapEarlier ----
-String _daGapEarlier(num n) => 'Vis $n tidligere kommentar${n == 1 ? '' : 'er'}';
-String _enGapEarlier(num n) => 'Show $n earlier ${n == 1 ? 'comment' : 'comments'}';
-String _klGapEarlier(num n) =>
-    n == 1 ? 'Takutiguk siuliani oqaaseqaat 1' : 'Takutikkit siuliani oqaaseqaatit $n';
+String _daGapEarlier(num n) =>
+    'Vis $n tidligere kommentar${n == 1 ? '' : 'er'}';
+String _enGapEarlier(num n) =>
+    'Show $n earlier ${n == 1 ? 'comment' : 'comments'}';
+String _klGapEarlier(num n) => n == 1
+    ? 'Takutiguk siuliani oqaaseqaat 1'
+    : 'Takutikkit siuliani oqaaseqaatit $n';
 
 // ---- cComments.newSince ----
 String _daNewSince(num n) => '$n ${n == 1 ? 'ny' : 'nye'}';
@@ -36,9 +39,12 @@ String _enNewSince(num n) => '$n new';
 String _klNewSince(num n) => n == 1 ? 'nutaaq 1' : 'nutaat $n';
 
 // ---- cComments.newCommentsArrived ----
-String _daNewCommentsArrived(num n) => n == 1 ? '1 ny kommentar' : '$n nye kommentarer';
-String _enNewCommentsArrived(num n) => n == 1 ? '1 new comment' : '$n new comments';
-String _klNewCommentsArrived(num n) => n == 1 ? 'Oqaaseqaat nutaaq 1' : 'Oqaaseqaatit nutaat $n';
+String _daNewCommentsArrived(num n) =>
+    n == 1 ? '1 ny kommentar' : '$n nye kommentarer';
+String _enNewCommentsArrived(num n) =>
+    n == 1 ? '1 new comment' : '$n new comments';
+String _klNewCommentsArrived(num n) =>
+    n == 1 ? 'Oqaaseqaat nutaaq 1' : 'Oqaaseqaatit nutaat $n';
 
 // ---- cComments.commentsHeading ----
 String _daCommentsHeading(num n) => 'Kommentarer ($n)';

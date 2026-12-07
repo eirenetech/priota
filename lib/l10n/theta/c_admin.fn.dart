@@ -20,19 +20,26 @@ typedef CAdminApprovedAllFn = String Function(num count);
 typedef CAdminApproveAllFailedFn = String Function(num count);
 
 // ---- cAdmin.requested ----
-RichMsg _daRequested(RichSpan when) => RichMsg([const RichSpan.text('Anmodet '), when]);
-RichMsg _enRequested(RichSpan when) => RichMsg([const RichSpan.text('Requested '), when]);
-RichMsg _klRequested(RichSpan when) => RichMsg([when, const RichSpan.text(' qinnuigaa')]);
+RichMsg _daRequested(RichSpan when) =>
+    RichMsg([const RichSpan.text('Anmodet '), when]);
+RichMsg _enRequested(RichSpan when) =>
+    RichMsg([const RichSpan.text('Requested '), when]);
+RichMsg _klRequested(RichSpan when) =>
+    RichMsg([when, const RichSpan.text(' qinnuigaa')]);
 
 // ---- cAdmin.viaEventSignup ----
-RichMsg _daViaEventSignup(RichSpan event) => RichMsg([const RichSpan.text('via tilmelding til '), event]);
-RichMsg _enViaEventSignup(RichSpan event) => RichMsg([const RichSpan.text('by signing up for '), event]);
-RichMsg _klViaEventSignup(RichSpan event) => RichMsg([const RichSpan.text('nalunaarneq aqqutigalugu: '), event]);
+RichMsg _daViaEventSignup(RichSpan event) =>
+    RichMsg([const RichSpan.text('via tilmelding til '), event]);
+RichMsg _enViaEventSignup(RichSpan event) =>
+    RichMsg([const RichSpan.text('by signing up for '), event]);
+RichMsg _klViaEventSignup(RichSpan event) =>
+    RichMsg([const RichSpan.text('nalunaarneq aqqutigalugu: '), event]);
 
 // ---- cAdmin.requestsHeading ----
 String _daRequestsHeading(num count) => 'Anmodninger om medlemskab ($count)';
 String _enRequestsHeading(num count) => 'Membership requests ($count)';
-String _klRequestsHeading(num count) => 'Ilaasortanngornissamut qinnuteqaatit ($count)';
+String _klRequestsHeading(num count) =>
+    'Ilaasortanngornissamut qinnuteqaatit ($count)';
 
 // ---- cAdmin.approveName ----
 String _daApproveName(String name) => 'Godkend $name';
@@ -75,8 +82,10 @@ String _enApproveAllYes(num count) => 'Approve $count';
 String _klApproveAllYes(num count) => '$count akueriuk';
 
 // ---- cAdmin.approvedAll ----
-String _daApprovedAll(num count) => count == 1 ? '1 anmodning er godkendt' : '$count anmodninger er godkendt';
-String _enApprovedAll(num count) => count == 1 ? '1 request was approved' : '$count requests were approved';
+String _daApprovedAll(num count) =>
+    count == 1 ? '1 anmodning er godkendt' : '$count anmodninger er godkendt';
+String _enApprovedAll(num count) =>
+    count == 1 ? '1 request was approved' : '$count requests were approved';
 String _klApprovedAll(num count) => 'Qinnuteqaatit $count akuerineqarput';
 
 // ---- cAdmin.approveAllFailed ----
@@ -86,4 +95,5 @@ String _daApproveAllFailed(num count) => count == 1
 String _enApproveAllFailed(num count) => count == 1
     ? "1 request couldn't be approved. Please try again."
     : "$count requests couldn't be approved. Please try again.";
-String _klApproveAllFailed(num count) => 'Qinnuteqaatit $count akuerineqarsinnaanngillat. Misileeqqigit.';
+String _klApproveAllFailed(num count) =>
+    'Qinnuteqaatit $count akuerineqarsinnaanngillat. Misileeqqigit.';

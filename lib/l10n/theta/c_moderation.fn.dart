@@ -7,27 +7,34 @@ part of 'c_moderation.dart';
 
 typedef CModerationReportedByFn = String Function(String name);
 typedef CModerationRuleRefFn = String Function(num position, String title);
-typedef CModerationReviewedByFn = RichMsg Function(String status, RichSpan name);
+typedef CModerationReviewedByFn =
+    RichMsg Function(String status, RichSpan name);
 typedef CModerationCopyDeletedFn = String Function(bool isComment);
 typedef CModerationCopyEditedFn = String Function(bool isComment);
 typedef CModerationPictureDescriptionFn = String Function(num n);
 typedef CModerationVideoDescriptionFn = String Function(num n);
-typedef CModerationVerdictOnFn = String Function(String verb, bool isComment, String name);
+typedef CModerationVerdictOnFn =
+    String Function(String verb, bool isComment, String name);
 
 // ---- cModeration.reportedBy ----
 String _daReportedBy(String name) => 'Anmeldt af $name';
 String _enReportedBy(String name) => 'Reported by $name';
-String _klReportedBy(String name) => '${klCase(name, '-mit', '-imit')} nalunaarutigineqarpoq';
+String _klReportedBy(String name) =>
+    '${klCase(name, '-mit', '-imit')} nalunaarutigineqarpoq';
 
 // ---- cModeration.ruleRef ----
 String _daRuleRef(num position, String title) => '· regel $position: $title';
 String _enRuleRef(num position, String title) => '· rule $position: $title';
-String _klRuleRef(num position, String title) => '· malittarisassaq $position: $title';
+String _klRuleRef(num position, String title) =>
+    '· malittarisassaq $position: $title';
 
 // ---- cModeration.reviewedBy ----
-RichMsg _daReviewedBy(String status, RichSpan name) => RichMsg([RichSpan.text('$status af '), name]);
-RichMsg _enReviewedBy(String status, RichSpan name) => RichMsg([RichSpan.text('$status by '), name]);
-RichMsg _klReviewedBy(String status, RichSpan name) => RichMsg([RichSpan.text('$status — '), name]);
+RichMsg _daReviewedBy(String status, RichSpan name) =>
+    RichMsg([RichSpan.text('$status af '), name]);
+RichMsg _enReviewedBy(String status, RichSpan name) =>
+    RichMsg([RichSpan.text('$status by '), name]);
+RichMsg _klReviewedBy(String status, RichSpan name) =>
+    RichMsg([RichSpan.text('$status — '), name]);
 
 // ---- cModeration.copyDeleted ----
 String _daCopyDeleted(bool isComment) =>

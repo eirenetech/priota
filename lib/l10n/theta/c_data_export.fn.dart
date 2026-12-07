@@ -10,9 +10,12 @@ typedef CDataExportReadyFn = String Function(String size, String until);
 typedef CDataExportSizeMbFn = String Function(String mb);
 
 // ---- cDataExport.ready ----
-String _daReady(String size, String until) => 'Din eksport er klar$size. Den kan hentes indtil $until.';
-String _enReady(String size, String until) => 'Your export is ready$size. You can download it until $until.';
-String _klReady(String size, String until) => 'Zip-filit piareerpoq$size. $until tikillugu aaneqarsinnaavoq.';
+String _daReady(String size, String until) =>
+    'Din eksport er klar$size. Den kan hentes indtil $until.';
+String _enReady(String size, String until) =>
+    'Your export is ready$size. You can download it until $until.';
+String _klReady(String size, String until) =>
+    'Zip-filit piareerpoq$size. $until tikillugu aaneqarsinnaavoq.';
 
 // ---- cDataExport.sizeMb ----
 String _daSizeMb(String mb) => ' ($mb MB)';

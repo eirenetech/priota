@@ -53,47 +53,78 @@ String _enYourself(String name) => '$name (you)';
 String _klYourself(String name) => '$name (illit)';
 
 // ---- dms.newMessagesArrived ----
-String _daNewMessagesArrived(num n) => n == 1 ? '1 ny besked' : '$n nye beskeder';
-String _enNewMessagesArrived(num n) => n == 1 ? '1 new message' : '$n new messages';
-String _klNewMessagesArrived(num n) => n == 1 ? 'Oqariartuut nutaaq 1' : 'Oqariartuutit nutaat $n';
+String _daNewMessagesArrived(num n) =>
+    n == 1 ? '1 ny besked' : '$n nye beskeder';
+String _enNewMessagesArrived(num n) =>
+    n == 1 ? '1 new message' : '$n new messages';
+String _klNewMessagesArrived(num n) =>
+    n == 1 ? 'Oqariartuut nutaaq 1' : 'Oqariartuutit nutaat $n';
 
 // ---- dms.messageHits ----
 String _daMessageHits(num n, bool more) =>
     more ? 'Over $n beskeder' : (n == 1 ? '1 besked' : '$n beskeder');
 String _enMessageHits(num n, bool more) =>
     more ? 'More than $n messages' : (n == 1 ? '1 message' : '$n messages');
-String _klMessageHits(num n, bool more) =>
-    more ? 'Oqariartuutit $n sinnerlugit' : (n == 1 ? 'Oqariartuut 1' : 'Oqariartuutit $n');
+String _klMessageHits(num n, bool more) => more
+    ? 'Oqariartuutit $n sinnerlugit'
+    : (n == 1 ? 'Oqariartuut 1' : 'Oqariartuutit $n');
 
 // ---- dms.conversationCount ----
 String _daConversationCount(num n, bool more) =>
     more ? 'Over $n samtaler' : (n == 1 ? '1 samtale' : '$n samtaler');
-String _enConversationCount(num n, bool more) =>
-    more ? 'More than $n conversations' : (n == 1 ? '1 conversation' : '$n conversations');
-String _klConversationCount(num n, bool more) =>
-    more ? 'Oqaloqatigiinnerit $n sinnerlugit' : (n == 1 ? 'Oqaloqatigiinneq 1' : 'Oqaloqatigiinnerit $n');
+String _enConversationCount(num n, bool more) => more
+    ? 'More than $n conversations'
+    : (n == 1 ? '1 conversation' : '$n conversations');
+String _klConversationCount(num n, bool more) => more
+    ? 'Oqaloqatigiinnerit $n sinnerlugit'
+    : (n == 1 ? 'Oqaloqatigiinneq 1' : 'Oqaloqatigiinnerit $n');
 
 // ---- dms.mineExcerpt ----
-RichMsg _daMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('Du: '), excerpt]);
-RichMsg _enMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('You: '), excerpt]);
-RichMsg _klMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('Illit: '), excerpt]);
+RichMsg _daMineExcerpt(RichSpan excerpt) =>
+    RichMsg([const RichSpan.text('Du: '), excerpt]);
+RichMsg _enMineExcerpt(RichSpan excerpt) =>
+    RichMsg([const RichSpan.text('You: '), excerpt]);
+RichMsg _klMineExcerpt(RichSpan excerpt) =>
+    RichMsg([const RichSpan.text('Illit: '), excerpt]);
 
 // ---- dms.attachmentKind ----
 String _daAttachmentKind(String kind) =>
-    const {'image': 'Billede', 'video': 'Video', 'audio': 'Lyd', 'file': 'Fil'}[kind] ?? kind;
+    const {
+      'image': 'Billede',
+      'video': 'Video',
+      'audio': 'Lyd',
+      'file': 'Fil',
+    }[kind] ??
+    kind;
 String _enAttachmentKind(String kind) =>
-    const {'image': 'Image', 'video': 'Video', 'audio': 'Audio', 'file': 'File'}[kind] ?? kind;
+    const {
+      'image': 'Image',
+      'video': 'Video',
+      'audio': 'Audio',
+      'file': 'File',
+    }[kind] ??
+    kind;
 String _klAttachmentKind(String kind) =>
-    const {'image': 'Asseq', 'video': 'Video', 'audio': 'Nipi', 'file': 'Fili'}[kind] ?? kind;
+    const {
+      'image': 'Asseq',
+      'video': 'Video',
+      'audio': 'Nipi',
+      'file': 'Fili',
+    }[kind] ??
+    kind;
 
 // ---- dms.blockedPeople ----
-String _daBlockedPeople(num listed, bool more) => 'Blokerede personer ($listed${more ? '+' : ''})';
-String _enBlockedPeople(num listed, bool more) => 'Blocked people ($listed${more ? '+' : ''})';
-String _klBlockedPeople(num listed, bool more) => 'Inuit assersorneqarsimasut ($listed${more ? '+' : ''})';
+String _daBlockedPeople(num listed, bool more) =>
+    'Blokerede personer ($listed${more ? '+' : ''})';
+String _enBlockedPeople(num listed, bool more) =>
+    'Blocked people ($listed${more ? '+' : ''})';
+String _klBlockedPeople(num listed, bool more) =>
+    'Inuit assersorneqarsimasut ($listed${more ? '+' : ''})';
 
 // ---- dms.participantCount ----
 String _daParticipantCount(num n) => n == 1 ? '1 deltager' : '$n deltagere';
-String _enParticipantCount(num n) => n == 1 ? '1 participant' : '$n participants';
+String _enParticipantCount(num n) =>
+    n == 1 ? '1 participant' : '$n participants';
 String _klParticipantCount(num n) => n == 1 ? 'Peqataasoq 1' : 'Peqataasut $n';
 
 // ---- dms.groupChatFor ----
@@ -102,14 +133,18 @@ RichMsg _daGroupChatFor(RichSpan group, String name) =>
 RichMsg _enGroupChatFor(RichSpan group, String name) =>
     RichMsg([const RichSpan.text('Group chat for every member of '), group]);
 RichMsg _klGroupChatFor(RichSpan group, String name) => RichMsg([
-      const RichSpan.text('Eqimattatut oqaloqatigiinneq '),
-      group,
-      RichSpan.text('${klCase(name, '-p', '-ip').substring(name.length)} ilaasortaanut tamanut'),
-    ]);
+  const RichSpan.text('Eqimattatut oqaloqatigiinneq '),
+  group,
+  RichSpan.text(
+    '${klCase(name, '-p', '-ip').substring(name.length)} ilaasortaanut tamanut',
+  ),
+]);
 
 // ---- dms.andMoreMembers ----
-String _daAndMoreMembers(num n) => 'og $n ${n == 1 ? 'medlem' : 'medlemmer'} mere — se alle';
-String _enAndMoreMembers(num n) => 'and $n more ${n == 1 ? 'member' : 'members'} — see all';
+String _daAndMoreMembers(num n) =>
+    'og $n ${n == 1 ? 'medlem' : 'medlemmer'} mere — se alle';
+String _enAndMoreMembers(num n) =>
+    'and $n more ${n == 1 ? 'member' : 'members'} — see all';
 String _klAndMoreMembers(num n) =>
     'aammalu ${n == 1 ? 'ilaasortaq alla' : 'ilaasortat $n allat'} — tamaasa takukkit';
 
@@ -121,7 +156,8 @@ String _klParticipantsAndYou(String names) => 'Peqataasut: $names aamma illit';
 // ---- dms.tenureDays ----
 String _daTenureDays(num n) => 'Medlem i $n ${n == 1 ? 'dag' : 'dage'}';
 String _enTenureDays(num n) => 'Member for $n ${n == 1 ? 'day' : 'days'}';
-String _klTenureDays(num n) => n == 1 ? 'Ullormi ataatsimi ilaasortaavoq' : 'Ulluni $n-ni ilaasortaavoq';
+String _klTenureDays(num n) =>
+    n == 1 ? 'Ullormi ataatsimi ilaasortaavoq' : 'Ulluni $n-ni ilaasortaavoq';
 
 // ---- dms.tenureWeeks ----
 String _daTenureWeeks(num n) => 'Medlem i $n ${n == 1 ? 'uge' : 'uger'}';
@@ -142,7 +178,9 @@ String _daTenureYears(num years, num months) => months == 0
 
 String _enTenureYears(num years, num months) {
   final y = '$years ${years == 1 ? 'year' : 'years'}';
-  return months == 0 ? 'Member for $y' : 'Member for $y and $months ${months == 1 ? 'month' : 'months'}';
+  return months == 0
+      ? 'Member for $y'
+      : 'Member for $y and $months ${months == 1 ? 'month' : 'months'}';
 }
 
 String _klTenureYears(num years, num months) {
@@ -153,33 +191,46 @@ String _klTenureYears(num years, num months) {
 }
 
 // ---- dms.listSeparator ----
-String _daListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' og ' : ', ');
-String _enListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' and ' : ', ');
-String _klListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' aamma ' : ', ');
+String _daListSeparator(num i, num n) =>
+    i == 0 ? '' : (i == n - 1 ? ' og ' : ', ');
+String _enListSeparator(num i, num n) =>
+    i == 0 ? '' : (i == n - 1 ? ' and ' : ', ');
+String _klListSeparator(num i, num n) =>
+    i == 0 ? '' : (i == n - 1 ? ' aamma ' : ', ');
 
 // ---- dms.bothMembersOfGroup ----
 String _daBothMembersOfGroup(String group) => 'I er begge medlemmer af $group';
 String _enBothMembersOfGroup(String group) => "You're both members of $group";
-String _klBothMembersOfGroup(String group) => '$group: marluullusi ilaasortaavusi';
+String _klBothMembersOfGroup(String group) =>
+    '$group: marluullusi ilaasortaavusi';
 
 // ---- dms.requestFrom ----
 RichMsg _daRequestFrom(RichSpan name, bool isGroup) => RichMsg([
-      name,
-      RichSpan.text(' ${isGroup ? 'vil starte en gruppesamtale med dig' : 'har sendt dig en besked'}'),
-    ]);
+  name,
+  RichSpan.text(
+    ' ${isGroup ? 'vil starte en gruppesamtale med dig' : 'har sendt dig en besked'}',
+  ),
+]);
 RichMsg _enRequestFrom(RichSpan name, bool isGroup) => RichMsg([
-      name,
-      RichSpan.text(' ${isGroup ? 'wants to start a group conversation with you' : 'has sent you a message'}'),
-    ]);
+  name,
+  RichSpan.text(
+    ' ${isGroup ? 'wants to start a group conversation with you' : 'has sent you a message'}',
+  ),
+]);
 RichMsg _klRequestFrom(RichSpan name, bool isGroup) => RichMsg([
-      name,
-      RichSpan.text(' ${isGroup ? 'eqimattami oqaloqatiginiarpaatit' : 'oqariartuummik nassissimavaatit'}'),
-    ]);
+  name,
+  RichSpan.text(
+    ' ${isGroup ? 'eqimattami oqaloqatiginiarpaatit' : 'oqariartuummik nassissimavaatit'}',
+  ),
+]);
 
 // ---- dms.moreWaiting ----
-String _daMoreWaiting(num n) => '+$n ${n == 1 ? 'besked mere' : 'beskeder mere'} venter';
-String _enMoreWaiting(num n) => '+$n more ${n == 1 ? 'message' : 'messages'} waiting';
-String _klMoreWaiting(num n) => n == 1 ? '+1 oqariartuut utaqqivoq' : '+$n oqariartuutit utaqqipput';
+String _daMoreWaiting(num n) =>
+    '+$n ${n == 1 ? 'besked mere' : 'beskeder mere'} venter';
+String _enMoreWaiting(num n) =>
+    '+$n more ${n == 1 ? 'message' : 'messages'} waiting';
+String _klMoreWaiting(num n) =>
+    n == 1 ? '+1 oqariartuut utaqqivoq' : '+$n oqariartuutit utaqqipput';
 
 // ---- dms.requestNotTold ----
 String _daRequestNotTold(String firstName) =>

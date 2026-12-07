@@ -8,7 +8,9 @@ part of 'c_password.dart';
 typedef CPasswordCodeIntroFn = String Function(String email);
 
 // ---- cPassword.codeIntro ----
-String _daCodeIntro(String email) => 'Bekræft, at det er dig, med en kode, som vi sender til $email.';
-String _enCodeIntro(String email) => "Confirm that it's you with a code we send to $email.";
+String _daCodeIntro(String email) =>
+    'Bekræft, at det er dig, med en kode, som vi sender til $email.';
+String _enCodeIntro(String email) =>
+    "Confirm that it's you with a code we send to $email.";
 String _klCodeIntro(String email) =>
     'Kodi ${klCase(email, '-mut', '-imut')} nassiussarput atorlugu illiunerit uppernarsaruk.';

@@ -16,6 +16,7 @@ String _klCodeSent(String email) => 'Kodi $email-mut nassiupparput.';
 // ---- cEmailChange.proofIntro ----
 String _daProofIntro(String email) =>
     'Bekræft først, at det er dig, med en kode til din nuværende adresse, $email.';
-String _enProofIntro(String email) => "First confirm that it's you with a code to your current address, $email.";
+String _enProofIntro(String email) =>
+    "First confirm that it's you with a code to your current address, $email.";
 String _klProofIntro(String email) =>
     '${klCase(email, '-mi', '-imi')} nassiussiffissanniittoq kodi atorlugu kinaanerit uppernarsaqqaaruk.';

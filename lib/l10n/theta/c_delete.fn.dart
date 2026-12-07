@@ -6,7 +6,8 @@
 part of 'c_delete.dart';
 
 typedef CDeletePostsAndMessagesFn = String Function(num posts, num messages);
-typedef CDeleteDocumentsAndEventsFn = String Function(num documents, num events);
+typedef CDeleteDocumentsAndEventsFn =
+    String Function(num documents, num events);
 typedef CDeleteCodeIntroFn = String Function(String email);
 
 // ---- cDelete.postsAndMessages ----
@@ -28,6 +29,7 @@ String _klDocumentsAndEvents(num documents, num events) =>
 // ---- cDelete.codeIntro ----
 String _daCodeIntro(String email) =>
     'Du har ingen adgangskode, så du bekræfter med en kode, som vi sender til $email.';
-String _enCodeIntro(String email) => "You don't have a password, so you confirm with a code we send to $email.";
+String _enCodeIntro(String email) =>
+    "You don't have a password, so you confirm with a code we send to $email.";
 String _klCodeIntro(String email) =>
     'Isissutissaqanngilatit taamaammat kodi ${klCase(email, '-mi', '-imi')} nassiussarput uppernarsassavat.';

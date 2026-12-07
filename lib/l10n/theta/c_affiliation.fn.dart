@@ -11,7 +11,8 @@ typedef CAffiliationAdminOfFn = String Function(String group);
 // ---- cAffiliation.adminOfParent ----
 String _daAdminOfParent(String group) => 'Administrator i overgruppen $group';
 String _enAdminOfParent(String group) => 'Admin in the parent group $group';
-String _klAdminOfParent(String group) => 'Eqimattat pingaarnerit ${klCase(group, '-mi', '-imi')} aqutsisuat';
+String _klAdminOfParent(String group) =>
+    'Eqimattat pingaarnerit ${klCase(group, '-mi', '-imi')} aqutsisuat';
 
 // ---- cAffiliation.adminOf ----
 String _daAdminOf(String group) => 'Administrator i $group';

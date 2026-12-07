@@ -35,10 +35,12 @@ String _klMoveDown(num n) => 'Malittarisassaq $n ammut nuuguk';
 // ---- cGroupRules.newTitlePlaceholder ----
 String _daNewTitlePlaceholder(num n) => 'Regel $n, kort og konkret';
 String _enNewTitlePlaceholder(num n) => 'Rule $n, short and specific';
-String _klNewTitlePlaceholder(num n) => 'Malittarisassaq $n, naatsoq erseqqissorlu';
+String _klNewTitlePlaceholder(num n) =>
+    'Malittarisassaq $n, naatsoq erseqqissorlu';
 
 // ---- cGroupRules.deleteBody ----
-String _daDeleteBody(num position, String title) => '"$position. $title" slettes, og de øvrige regler rykker op.';
+String _daDeleteBody(num position, String title) =>
+    '"$position. $title" slettes, og de øvrige regler rykker op.';
 String _enDeleteBody(num position, String title) =>
     '"$position. $title" will be deleted, and the other rules will move up.';
 String _klDeleteBody(num position, String title) =>

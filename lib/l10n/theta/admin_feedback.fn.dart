@@ -5,7 +5,8 @@
 
 part of 'admin_feedback.dart';
 
-typedef AdminFeedbackSyncResultFn = String Function(num checked, num moved, num skipped);
+typedef AdminFeedbackSyncResultFn =
+    String Function(num checked, num moved, num skipped);
 typedef AdminFeedbackSummaryVoiceFn = String Function(String who);
 typedef AdminFeedbackSummaryImagesFn = String Function(String who, num n);
 typedef AdminFeedbackImagesFn = String Function(num n);
@@ -14,7 +15,8 @@ typedef AdminFeedbackMarkSolvedForFn = String Function(String name);
 typedef AdminFeedbackIgnoreForFn = String Function(String name);
 typedef AdminFeedbackReopenForFn = String Function(String name);
 typedef AdminFeedbackEmailToFn = String Function(String address);
-typedef AdminFeedbackReplySentFn = String Function(String date, String? by, String? subject);
+typedef AdminFeedbackReplySentFn =
+    String Function(String date, String? by, String? subject);
 typedef AdminFeedbackReplyToFn = String Function(String name, String? address);
 typedef AdminFeedbackFixedBannerFn = String Function(String date);
 typedef AdminFeedbackRepliesHeadingFn = String Function(num n);
@@ -33,12 +35,14 @@ String _enSyncResult(num checked, num moved, num skipped) =>
     '${moved > 0 ? ' — updated $moved.' : ' — no changes.'}'
     '${skipped > 0 ? ' $skipped ${_plural(skipped, 'item', 'items')} couldn\'t be read and ${_plural(skipped, 'was', 'were')} skipped.' : ''}';
 String _klSyncResult(num checked, num moved, num skipped) =>
-    (checked == 1 ? 'Linear-imi suliassaq 1 misissorneqarpoq' : 'Linear-imi suliassat $checked misissorneqarput') +
+    (checked == 1
+        ? 'Linear-imi suliassaq 1 misissorneqarpoq'
+        : 'Linear-imi suliassat $checked misissorneqarput') +
     (moved > 0 ? ' — $moved nutarterneqarput.' : ' — allannguuteqanngilaq.') +
     (skipped > 0
         ? (skipped == 1
-            ? ' Suliassaq 1 atuarneqarsinnaanngimmat qaangerneqarpoq.'
-            : ' Suliassat $skipped atuarneqarsinnaanngimmata qaangerneqarput.')
+              ? ' Suliassaq 1 atuarneqarsinnaanngimmat qaangerneqarpoq.'
+              : ' Suliassat $skipped atuarneqarsinnaanngimmata qaangerneqarput.')
         : '');
 
 // ---- adminFeedback.summaryVoice ----
@@ -47,9 +51,12 @@ String _enSummaryVoice(String who) => '$who: voice message';
 String _klSummaryVoice(String who) => '$who: nipikkut oqariartuut';
 
 // ---- adminFeedback.summaryImages ----
-String _daSummaryImages(String who, num n) => '$who: $n ${n == 1 ? 'billede' : 'billeder'}';
-String _enSummaryImages(String who, num n) => '$who: $n ${_plural(n, 'image', 'images')}';
-String _klSummaryImages(String who, num n) => '$who: ${n == 1 ? 'asseq 1' : 'assit $n'}';
+String _daSummaryImages(String who, num n) =>
+    '$who: $n ${n == 1 ? 'billede' : 'billeder'}';
+String _enSummaryImages(String who, num n) =>
+    '$who: $n ${_plural(n, 'image', 'images')}';
+String _klSummaryImages(String who, num n) =>
+    '$who: ${n == 1 ? 'asseq 1' : 'assit $n'}';
 
 // ---- adminFeedback.images ----
 String _daImages(num n) => n == 1 ? 'Billede' : 'Billeder';
@@ -62,7 +69,8 @@ String _enImageAlt(num i) => 'Image $i';
 String _klImageAlt(num i) => 'Asseq $i';
 
 // ---- adminFeedback.markSolvedFor ----
-String _daMarkSolvedFor(String name) => 'Markér ${daGenitive(name)} feedback som løst';
+String _daMarkSolvedFor(String name) =>
+    'Markér ${daGenitive(name)} feedback som løst';
 String _enMarkSolvedFor(String name) => "Mark $name's feedback as solved";
 String _klMarkSolvedFor(String name) => 'Naammassisutut nalunaaqutseruk: $name';
 
@@ -90,14 +98,20 @@ String _klReplySent(String date, String? by, String? subject) =>
     'Akissut nassiunneqarpoq $date${_set(by) ? ' — $by' : ''}${_set(subject) ? ' · $subject' : ''}';
 
 // ---- adminFeedback.replyTo ----
-String _daReplyTo(String name, String? address) => 'Til $name · ${address ?? 'ingen e-mailadresse'}';
-String _enReplyTo(String name, String? address) => 'To $name · ${address ?? 'no email address'}';
-String _klReplyTo(String name, String? address) => 'Uunga: $name · ${address ?? 'e-mailimik najugaqanngilaq'}';
+String _daReplyTo(String name, String? address) =>
+    'Til $name · ${address ?? 'ingen e-mailadresse'}';
+String _enReplyTo(String name, String? address) =>
+    'To $name · ${address ?? 'no email address'}';
+String _klReplyTo(String name, String? address) =>
+    'Uunga: $name · ${address ?? 'e-mailimik najugaqanngilaq'}';
 
 // ---- adminFeedback.fixedBanner ----
-String _daFixedBanner(String date) => 'Rettet i Linear $date — afsenderen har ikke fået svar endnu.';
-String _enFixedBanner(String date) => "Fixed in Linear $date — the sender hasn't been answered yet.";
-String _klFixedBanner(String date) => "Fixed in Linear $date — the sender hasn't been answered yet.";
+String _daFixedBanner(String date) =>
+    'Rettet i Linear $date — afsenderen har ikke fået svar endnu.';
+String _enFixedBanner(String date) =>
+    "Fixed in Linear $date — the sender hasn't been answered yet.";
+String _klFixedBanner(String date) =>
+    "Fixed in Linear $date — the sender hasn't been answered yet.";
 
 // ---- adminFeedback.repliesHeading ----
 String _daRepliesHeading(num n) => n == 1 ? '1 svar' : '$n svar';

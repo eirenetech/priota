@@ -9,7 +9,8 @@ part of 'c_perler.dart';
 typedef CPerlerColourFn = String Function(String key);
 
 /// [colour] is the bead's colour name (`colour(key)`), null for an empty peg.
-typedef CPerlerCellFn = String Function(num row, num col, String? colour, bool ironed);
+typedef CPerlerCellFn =
+    String Function(num row, num col, String? colour, bool ironed);
 
 // ---- cPerler.colour ----
 String _daColour(String key) =>

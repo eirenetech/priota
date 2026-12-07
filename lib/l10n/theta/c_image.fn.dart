@@ -15,9 +15,21 @@ typedef CImageCommentsFn = String Function(num n);
 
 // ---- cImage.fillName ----
 String _daFillName(String key) =>
-    const {'white': 'Hvid', 'black': 'Sort', 'indigo': 'Lilla', 'lightIndigo': 'Lyselilla'}[key] ?? key;
+    const {
+      'white': 'Hvid',
+      'black': 'Sort',
+      'indigo': 'Lilla',
+      'lightIndigo': 'Lyselilla',
+    }[key] ??
+    key;
 String _enFillName(String key) =>
-    const {'white': 'White', 'black': 'Black', 'indigo': 'Violet', 'lightIndigo': 'Light violet'}[key] ?? key;
+    const {
+      'white': 'White',
+      'black': 'Black',
+      'indigo': 'Violet',
+      'lightIndigo': 'Light violet',
+    }[key] ??
+    key;
 String _klFillName(String key) =>
     const {
       'white': 'Qaqortoq',

@@ -16,4 +16,5 @@ String _klRemove(String name) => '$name peeruk';
 // ---- cGroupPicker.maxReached ----
 String _daMaxReached(num max) => 'Du kan højst vælge $max grupper.';
 String _enMaxReached(num max) => 'You can choose at most $max groups.';
-String _klMaxReached(num max) => 'Eqimattat annerpaamik $max toqqarsinnaavatit.';
+String _klMaxReached(num max) =>
+    'Eqimattat annerpaamik $max toqqarsinnaavatit.';

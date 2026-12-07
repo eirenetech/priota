@@ -12,14 +12,62 @@ typedef CCalendarMoreFn = String Function(num n);
 typedef CCalendarDayAndMonthFn = String Function(num day, String month);
 
 // ---- cCalendar.dayNames ----
-List<String> _daDayNames() => const ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'];
-List<String> _enDayNames() => const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-List<String> _klDayNames() => const ['Ata', 'Mar', 'Pin', 'Sis', 'Tal', 'Arf', 'Sap'];
+List<String> _daDayNames() => const [
+  'Man',
+  'Tir',
+  'Ons',
+  'Tor',
+  'Fre',
+  'Lør',
+  'Søn',
+];
+List<String> _enDayNames() => const [
+  'Mon',
+  'Tue',
+  'Wed',
+  'Thu',
+  'Fri',
+  'Sat',
+  'Sun',
+];
+List<String> _klDayNames() => const [
+  'Ata',
+  'Mar',
+  'Pin',
+  'Sis',
+  'Tal',
+  'Arf',
+  'Sap',
+];
 
 // ---- cCalendar.dayNamesShort ----
-List<String> _daDayNamesShort() => const ['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø'];
-List<String> _enDayNamesShort() => const ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-List<String> _klDayNamesShort() => const ['At', 'Ma', 'Pi', 'Si', 'Ta', 'Ar', 'Sa'];
+List<String> _daDayNamesShort() => const [
+  'Ma',
+  'Ti',
+  'On',
+  'To',
+  'Fr',
+  'Lø',
+  'Sø',
+];
+List<String> _enDayNamesShort() => const [
+  'Mo',
+  'Tu',
+  'We',
+  'Th',
+  'Fr',
+  'Sa',
+  'Su',
+];
+List<String> _klDayNamesShort() => const [
+  'At',
+  'Ma',
+  'Pi',
+  'Si',
+  'Ta',
+  'Ar',
+  'Sa',
+];
 
 // ---- cCalendar.more ----
 String _daMore(num n) => '+$n mere';

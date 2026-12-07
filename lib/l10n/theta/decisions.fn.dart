@@ -23,8 +23,8 @@ String _daHeading(bool isComment, String? removal) {
   return removal == 'hidden'
       ? '$subject er skjult'
       : removal == 'deleted'
-          ? '$subject er slettet'
-          : '$subject blev fjernet af en moderator';
+      ? '$subject er slettet'
+      : '$subject blev fjernet af en moderator';
 }
 
 String _enHeading(bool isComment, String? removal) {
@@ -32,8 +32,8 @@ String _enHeading(bool isComment, String? removal) {
   return removal == 'hidden'
       ? '$subject has been hidden'
       : removal == 'deleted'
-          ? '$subject has been deleted'
-          : '$subject was removed by a moderator';
+      ? '$subject has been deleted'
+      : '$subject was removed by a moderator';
 }
 
 String _klHeading(bool isComment, String? removal) {
@@ -41,19 +41,23 @@ String _klHeading(bool isComment, String? removal) {
   return removal == 'hidden'
       ? '$subject isertorneqarpoq'
       : removal == 'deleted'
-          ? '$subject peerneqarpoq'
-          : '$subject nakkutilliisumit peerneqarpoq';
+      ? '$subject peerneqarpoq'
+      : '$subject nakkutilliisumit peerneqarpoq';
 }
 
 // ---- decisions.inGroup ----
-RichMsg _daInGroup(RichSpan group) => RichMsg([const RichSpan.text('I '), group]);
-RichMsg _enInGroup(RichSpan group) => RichMsg([const RichSpan.text('In '), group]);
-RichMsg _klInGroup(RichSpan group) => RichMsg([const RichSpan.text('Eqimattat: '), group]);
+RichMsg _daInGroup(RichSpan group) =>
+    RichMsg([const RichSpan.text('I '), group]);
+RichMsg _enInGroup(RichSpan group) =>
+    RichMsg([const RichSpan.text('In '), group]);
+RichMsg _klInGroup(RichSpan group) =>
+    RichMsg([const RichSpan.text('Eqimattat: '), group]);
 
 // ---- decisions.rule ----
 String _daRule(num position, String title) => 'Regel $position — $title';
 String _enRule(num position, String title) => 'Rule $position — $title';
-String _klRule(num position, String title) => 'Malittarisassaq $position — $title';
+String _klRule(num position, String title) =>
+    'Malittarisassaq $position — $title';
 
 // ---- decisions.moderatorNote ----
 String _daModeratorNote(String note) => 'Moderatorens bemærkning: $note';
@@ -72,9 +76,12 @@ String _klRephrase(bool isComment) => isComment
     : 'Allagarsiussat eqimattap malittarisassaanut naapertuuttumik allanngortissinnaagukkit allagarsiusseqqiinnassaatit.';
 
 // ---- decisions.seeInThread ----
-String _daSeeInThread(bool isComment) => 'Se ${isComment ? 'kommentaren' : 'opslaget'} i tråden';
-String _enSeeInThread(bool isComment) => 'See the ${isComment ? 'comment' : 'post'} in the thread';
-String _klSeeInThread(bool isComment) => '${isComment ? 'Oqaaseqaat' : 'Allagarsiussaq'} inissisimaffiani takuuk';
+String _daSeeInThread(bool isComment) =>
+    'Se ${isComment ? 'kommentaren' : 'opslaget'} i tråden';
+String _enSeeInThread(bool isComment) =>
+    'See the ${isComment ? 'comment' : 'post'} in the thread';
+String _klSeeInThread(bool isComment) =>
+    '${isComment ? 'Oqaaseqaat' : 'Allagarsiussaq'} inissisimaffiani takuuk';
 
 // ---- decisions.gone ----
 String _daGone(bool isComment, bool deleted) =>
@@ -89,11 +96,14 @@ String _daThetaHeading(bool isComment, bool deleted) =>
     'Theta har ${deleted ? 'slettet' : 'skjult'} ${isComment ? 'din kommentar' : 'dit opslag'}';
 String _enThetaHeading(bool isComment, bool deleted) =>
     'Theta has ${deleted ? 'deleted' : 'hidden'} ${isComment ? 'your comment' : 'your post'}';
-String _klThetaHeading(bool isComment, bool deleted) => _enThetaHeading(isComment, deleted);
+String _klThetaHeading(bool isComment, bool deleted) =>
+    _enThetaHeading(isComment, deleted);
 
 // ---- decisions.thetaReason ----
-String _daThetaReason(String category) => 'Anmeldt til Theta som ulovligt indhold: $category';
-String _enThetaReason(String category) => 'Reported to Theta as illegal content: $category';
+String _daThetaReason(String category) =>
+    'Anmeldt til Theta som ulovligt indhold: $category';
+String _enThetaReason(String category) =>
+    'Reported to Theta as illegal content: $category';
 String _klThetaReason(String category) => _enThetaReason(category);
 
 // ---- decisions.thetaNote ----

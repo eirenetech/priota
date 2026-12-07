@@ -18,12 +18,14 @@ String _klWantsTo(String app) => '$app kissaavoq:';
 // ---- connect.signedInAs ----
 String _daSignedInAs(String name) => 'Logget ind som $name';
 String _enSignedInAs(String name) => 'Signed in as $name';
-String _klSignedInAs(String name) => '${klCase(name, '-tut', '-itut')} iserfigisimavutit';
+String _klSignedInAs(String name) =>
+    '${klCase(name, '-tut', '-itut')} iserfigisimavutit';
 
 // ---- connect.returnAfter ----
 String _daReturnAfter(String app) => 'Bagefter sendes du tilbage til $app.';
 String _enReturnAfter(String app) => 'Afterwards you are sent back to $app.';
-String _klReturnAfter(String app) => 'Kingorna ${klCase(app, '-mut', '-imut')} uterteqqinneqassaatit.';
+String _klReturnAfter(String app) =>
+    'Kingorna ${klCase(app, '-mut', '-imut')} uterteqqinneqassaatit.';
 
 // ---- connect.whySignIn ----
 String _daWhySignIn(String app) =>

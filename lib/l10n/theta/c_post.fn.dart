@@ -34,8 +34,10 @@ String _enPostBy(String name) => 'Post by $name';
 String _klPostBy(String name) => '${klCase(name, '-p', '-ip')} allagarsiussaa';
 
 // ---- cPost.postByTitled ----
-String _daPostByTitled(String name, String? title) => _has(title) ? 'Opslag af $name: $title' : 'Opslag af $name';
-String _enPostByTitled(String name, String? title) => _has(title) ? 'Post by $name: $title' : 'Post by $name';
+String _daPostByTitled(String name, String? title) =>
+    _has(title) ? 'Opslag af $name: $title' : 'Opslag af $name';
+String _enPostByTitled(String name, String? title) =>
+    _has(title) ? 'Post by $name: $title' : 'Post by $name';
 String _klPostByTitled(String name, String? title) => _has(title)
     ? '${klCase(name, '-p', '-ip')} allagarsiussaa: $title'
     : '${klCase(name, '-p', '-ip')} allagarsiussaa';
@@ -53,17 +55,20 @@ String _klComments(num n) => n == 1 ? 'oqaaseqaat 1' : 'oqaaseqaatit $n';
 // ---- cPost.postActions ----
 String _daPostActions(String name) => 'Handlinger for opslag fra $name';
 String _enPostActions(String name) => 'Actions for the post from $name';
-String _klPostActions(String name) => '${klCase(name, '-mi', '-imi')} allagarsiussaq pillugu iliuutsit';
+String _klPostActions(String name) =>
+    '${klCase(name, '-mi', '-imi')} allagarsiussaq pillugu iliuutsit';
 
 // ---- cPost.sendToName ----
 String _daSendToName(String name) => 'Send til $name';
 String _enSendToName(String name) => 'Send to $name';
-String _klSendToName(String name) => '${klCase(name, '-mut', '-imut')} nassiuguk';
+String _klSendToName(String name) =>
+    '${klCase(name, '-mut', '-imut')} nassiuguk';
 
 // ---- cPost.sentTo ----
 String _daSentTo(String name) => 'Sendt til $name';
 String _enSentTo(String name) => 'Sent to $name';
-String _klSentTo(String name) => '${klCase(name, '-mut', '-imut')} nassiunneqarpoq';
+String _klSentTo(String name) =>
+    '${klCase(name, '-mut', '-imut')} nassiunneqarpoq';
 
 // ---- cPost.sentToMany ----
 String _daSentToMany(num n) => 'Sendt til $n personer';

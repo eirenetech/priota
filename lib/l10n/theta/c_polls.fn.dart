@@ -28,9 +28,12 @@ String _enRemoveOption(num n) => 'Remove option $n';
 String _klRemoveOption(num n) => 'Toqqagassaq $n peeruk';
 
 // ---- cPolls.resultsShownOnCloseAt ----
-String _daResultsShownOnCloseAt(String date) => 'Resultatet vises, når afstemningen lukker $date';
-String _enResultsShownOnCloseAt(String date) => 'The result will be shown when the poll closes $date';
-String _klResultsShownOnCloseAt(String date) => 'Taasineq $date matuppat inernera takutinneqassaaq';
+String _daResultsShownOnCloseAt(String date) =>
+    'Resultatet vises, når afstemningen lukker $date';
+String _enResultsShownOnCloseAt(String date) =>
+    'The result will be shown when the poll closes $date';
+String _klResultsShownOnCloseAt(String date) =>
+    'Taasineq $date matuppat inernera takutinneqassaaq';
 
 // ---- cPolls.votes ----
 String _daVotes(num n) => '$n ${n == 1 ? 'stemme' : 'stemmer'}';

@@ -23,9 +23,12 @@ String _enUploadingPercent(num pct) => 'Uploading… $pct%';
 String _klUploadingPercent(num pct) => 'Ilineqarpoq… $pct %';
 
 // ---- cAttachments.removeMedia ----
-String _daRemoveMedia(String kind, num n) => 'Fjern ${kind == 'video' ? 'video' : 'billede'} $n';
-String _enRemoveMedia(String kind, num n) => 'Remove ${kind == 'video' ? 'video' : 'image'} $n';
-String _klRemoveMedia(String kind, num n) => '${kind == 'video' ? 'Video' : 'Asseq'} $n peeruk';
+String _daRemoveMedia(String kind, num n) =>
+    'Fjern ${kind == 'video' ? 'video' : 'billede'} $n';
+String _enRemoveMedia(String kind, num n) =>
+    'Remove ${kind == 'video' ? 'video' : 'image'} $n';
+String _klRemoveMedia(String kind, num n) =>
+    '${kind == 'video' ? 'Video' : 'Asseq'} $n peeruk';
 
 // ---- cAttachments.removeFile ----
 String _daRemoveFile(String name) => 'Fjern $name';
@@ -64,8 +67,8 @@ String _enDescribeMedia(num images, num videos) {
 String _klDescribeMedia(num images, num videos) => images != 0 && videos != 0
     ? 'Assitit videoliatillu nassuiakkit'
     : videos != 0
-        ? (videos > 1 ? 'Videoliatit nassuiakkit' : 'Videoliat nassuiaruk')
-        : (images > 1 ? 'Assitit nassuiakkit' : 'Asseq nassuiaruk');
+    ? (videos > 1 ? 'Videoliatit nassuiakkit' : 'Videoliat nassuiaruk')
+    : (images > 1 ? 'Assitit nassuiakkit' : 'Asseq nassuiaruk');
 
 // ---- cAttachments.describeMissing ----
 String _daDescribeMissing(num n) => '$n mangler';

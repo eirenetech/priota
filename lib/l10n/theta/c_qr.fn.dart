@@ -9,6 +9,9 @@ part of 'c_qr.dart';
 typedef CQrAltFn = String Function(String name);
 
 // ---- cQr.alt ----
-String _daAlt(String name) => name.isNotEmpty ? 'QR-kode til $name' : 'QR-kode til invitationslinket';
-String _enAlt(String name) => name.isNotEmpty ? 'QR code for $name' : 'QR code for the invitation link';
-String _klAlt(String name) => name.isNotEmpty ? 'QR-kode: $name' : 'Qaaqqusissummut linkimut QR-kode';
+String _daAlt(String name) =>
+    name.isNotEmpty ? 'QR-kode til $name' : 'QR-kode til invitationslinket';
+String _enAlt(String name) =>
+    name.isNotEmpty ? 'QR code for $name' : 'QR code for the invitation link';
+String _klAlt(String name) =>
+    name.isNotEmpty ? 'QR-kode: $name' : 'Qaaqqusissummut linkimut QR-kode';

@@ -5,9 +5,13 @@
 
 part of 'c_group_notifications.dart';
 
-typedef CGroupNotificationsFromTheGroupWithSummaryFn = String Function(String summary);
+typedef CGroupNotificationsFromTheGroupWithSummaryFn =
+    String Function(String summary);
 
 // ---- cGroupNotifications.fromTheGroupWithSummary ----
-String _daFromTheGroupWithSummary(String summary) => 'Notifikationer fra gruppen: $summary';
-String _enFromTheGroupWithSummary(String summary) => 'Notifications from the group: $summary';
-String _klFromTheGroupWithSummary(String summary) => 'Eqimattanit nalunaarutit: $summary';
+String _daFromTheGroupWithSummary(String summary) =>
+    'Notifikationer fra gruppen: $summary';
+String _enFromTheGroupWithSummary(String summary) =>
+    'Notifications from the group: $summary';
+String _klFromTheGroupWithSummary(String summary) =>
+    'Eqimattanit nalunaarutit: $summary';

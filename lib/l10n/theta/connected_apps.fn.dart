@@ -47,7 +47,8 @@ String _klGrantedOn(String date) => 'Atassusiivoq $date';
 // ---- connectedApps.removeConfirmTitle ----
 String _daRemoveConfirmTitle(String app) => 'Fjern adgangen for $app?';
 String _enRemoveConfirmTitle(String app) => "Remove $app's access?";
-String _klRemoveConfirmTitle(String app) => '$app-ip akuersissutaa peerniarpiuk?';
+String _klRemoveConfirmTitle(String app) =>
+    '$app-ip akuersissutaa peerniarpiuk?';
 
 // ---- connectedApps.removeConfirmBody ----
 String _daRemoveConfirmBody(String app) =>

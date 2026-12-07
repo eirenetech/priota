@@ -16,4 +16,5 @@ String _klRemovePhoto(num n) => 'Asseq $n peeruk';
 // ---- cFeedback.sendClientInfo ----
 String _daSendClientInfo(String info) => 'Send teknisk info med: $info';
 String _enSendClientInfo(String info) => 'Send technical info along: $info';
-String _klSendClientInfo(String info) => 'Paasissutissat teknikkimut tunngasut ilanngullugit nassiukkit: $info';
+String _klSendClientInfo(String info) =>
+    'Paasissutissat teknikkimut tunngasut ilanngullugit nassiukkit: $info';

@@ -30,8 +30,10 @@ String _klStrangersRevokedHint(String name) =>
     'Ikkussigukku $name inunnut eqimattami peqatiminut kisimi oqaloqatigiilersinnaavoq.';
 
 // ---- admin.strangersRevokedToggle ----
-String _daStrangersRevokedToggle(bool on) => 'Må ikke skrive til fremmede: ${on ? 'Slå fra' : 'Slå til'}';
-String _enStrangersRevokedToggle(bool on) => 'May not write to strangers: ${on ? 'Turn off' : 'Turn on'}';
+String _daStrangersRevokedToggle(bool on) =>
+    'Må ikke skrive til fremmede: ${on ? 'Slå fra' : 'Slå til'}';
+String _enStrangersRevokedToggle(bool on) =>
+    'May not write to strangers: ${on ? 'Turn off' : 'Turn on'}';
 String _klStrangersRevokedToggle(bool on) =>
     'Ilisarisimanngisaminut allassanngilaq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
 
@@ -48,7 +50,8 @@ String _klMembers(num n) => n == 1 ? 'ilaasortaq 1' : 'ilaasortat $n';
 // ---- admin.groupPosts ----
 String _daGroupPosts(num n) => '$n opslag';
 String _enGroupPosts(num n) => n == 1 ? '1 post' : '$n posts';
-String _klGroupPosts(num n) => n == 1 ? 'allagarsiussaq 1' : 'allagarsiussat $n';
+String _klGroupPosts(num n) =>
+    n == 1 ? 'allagarsiussaq 1' : 'allagarsiussat $n';
 
 // ---- admin.invitedBy ----
 String _daInvitedBy(String name) => 'Inviteret af $name';
@@ -61,11 +64,17 @@ String _enInvitedCount(num n) => 'Has invited $n';
 String _klInvitedCount(num n) => 'Qaaqqusisimavoq: $n';
 
 // ---- admin.canInviteToggle ----
-String _daCanInviteToggle(bool on) => 'Kan invitere: ${on ? 'Slå fra' : 'Slå til'}';
-String _enCanInviteToggle(bool on) => 'Can invite: ${on ? 'Turn off' : 'Turn on'}';
-String _klCanInviteToggle(bool on) => 'Qaaqqusisinnaavoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
+String _daCanInviteToggle(bool on) =>
+    'Kan invitere: ${on ? 'Slå fra' : 'Slå til'}';
+String _enCanInviteToggle(bool on) =>
+    'Can invite: ${on ? 'Turn off' : 'Turn on'}';
+String _klCanInviteToggle(bool on) =>
+    'Qaaqqusisinnaavoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
 
 // ---- admin.reviewAccountToggle ----
-String _daReviewAccountToggle(bool on) => 'App-review-konto: ${on ? 'Slå fra' : 'Slå til'}';
-String _enReviewAccountToggle(bool on) => 'App review account: ${on ? 'Turn off' : 'Turn on'}';
-String _klReviewAccountToggle(bool on) => 'App-review-kontoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
+String _daReviewAccountToggle(bool on) =>
+    'App-review-konto: ${on ? 'Slå fra' : 'Slå til'}';
+String _enReviewAccountToggle(bool on) =>
+    'App review account: ${on ? 'Turn off' : 'Turn on'}';
+String _klReviewAccountToggle(bool on) =>
+    'App-review-kontoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';

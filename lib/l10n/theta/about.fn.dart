@@ -23,10 +23,10 @@ typedef AboutBuiltAtFn = String Function(String when);
 const _categories = ['tilfoejet', 'aendret', 'fikset'];
 
 num _count(AboutCategoryCounts c, String key) => switch (key) {
-      'tilfoejet' => c.tilfoejet,
-      'aendret' => c.aendret,
-      _ => c.fikset,
-    };
+  'tilfoejet' => c.tilfoejet,
+  'aendret' => c.aendret,
+  _ => c.fikset,
+};
 
 /// `joinList` (next-app/lib/joinList.ts).
 String _joinList(List<String> items, String and) {
@@ -54,22 +54,26 @@ String _klUpdated(String when) => '$when nutarterneqarpoq';
 
 // ---- about.helpBulb ----
 RichMsg _daHelpBulb(RichSpan bulb) => RichMsg([
-      const RichSpan.text('Er der noget, der ikke virker? Tryk på lampen '),
-      bulb,
-      const RichSpan.text(
-          ' øverst til højre, og skriv, hvad der gik galt. Så lander det direkte hos holdet, der bygger Theta.'),
-    ]);
+  const RichSpan.text('Er der noget, der ikke virker? Tryk på lampen '),
+  bulb,
+  const RichSpan.text(
+    ' øverst til højre, og skriv, hvad der gik galt. Så lander det direkte hos holdet, der bygger Theta.',
+  ),
+]);
 RichMsg _enHelpBulb(RichSpan bulb) => RichMsg([
-      const RichSpan.text('Is something not working? Tap the lamp '),
-      bulb,
-      const RichSpan.text(' in the top right and tell us what went wrong. It goes straight to the team building Theta.'),
-    ]);
+  const RichSpan.text('Is something not working? Tap the lamp '),
+  bulb,
+  const RichSpan.text(
+    ' in the top right and tell us what went wrong. It goes straight to the team building Theta.',
+  ),
+]);
 RichMsg _klHelpBulb(RichSpan bulb) => RichMsg([
-      const RichSpan.text('Suna sulinngilaa? Qulaani talerpiatungaani qullertaq '),
-      bulb,
-      const RichSpan.text(
-          ' tooruk, sulilu suna kukkunersoq allaguk. Taava Theta-mik sanaartortunut toqqaannartumik apuussaaq.'),
-    ]);
+  const RichSpan.text('Suna sulinngilaa? Qulaani talerpiatungaani qullertaq '),
+  bulb,
+  const RichSpan.text(
+    ' tooruk, sulilu suna kukkunersoq allaguk. Taava Theta-mik sanaartortunut toqqaannartumik apuussaaq.',
+  ),
+]);
 
 // ---- about.dayHeading ----
 String _daDayHeading(num day, String month, num year) => '$day. $month $year';
@@ -77,15 +81,32 @@ String _enDayHeading(num day, String month, num year) => '$day $month $year';
 String _klDayHeading(num day, String month, num year) => '$day. $month $year';
 
 // ---- about.category ----
-String _daCategory(String c) => const {'tilfoejet': 'Tilføjet', 'aendret': 'Ændret', 'fikset': 'Fikset'}[c] ?? c;
-String _enCategory(String c) => const {'tilfoejet': 'Added', 'aendret': 'Changed', 'fikset': 'Fixed'}[c] ?? c;
+String _daCategory(String c) =>
+    const {
+      'tilfoejet': 'Tilføjet',
+      'aendret': 'Ændret',
+      'fikset': 'Fikset',
+    }[c] ??
+    c;
+String _enCategory(String c) =>
+    const {'tilfoejet': 'Added', 'aendret': 'Changed', 'fikset': 'Fixed'}[c] ??
+    c;
 String _klCategory(String c) =>
-    const {'tilfoejet': 'Ilanngussat', 'aendret': 'Allanngortitat', 'fikset': 'Aaqqitat'}[c] ?? c;
+    const {
+      'tilfoejet': 'Ilanngussat',
+      'aendret': 'Allanngortitat',
+      'fikset': 'Aaqqitat',
+    }[c] ??
+    c;
 
 // ---- about.tally ----
 // da is `tallySentence` (next-app/lib/changelogCategories.ts).
 String _daTally(AboutCategoryCounts counts) {
-  const label = {'tilfoejet': 'tilføjet', 'aendret': 'ændret', 'fikset': 'fikset'};
+  const label = {
+    'tilfoejet': 'tilføjet',
+    'aendret': 'ændret',
+    'fikset': 'fikset',
+  };
   final parts = [
     for (final c in _categories)
       if (_count(counts, c) > 0) '${_count(counts, c)} ting ${label[c]}',
@@ -110,17 +131,22 @@ String _klTally(AboutCategoryCounts counts) {
   };
   final parts = [
     for (final c in _categories)
-      if (_count(counts, c) > 0) '${word[c]![_count(counts, c) == 1 ? 0 : 1]} ${_count(counts, c)}',
+      if (_count(counts, c) > 0)
+        '${word[c]![_count(counts, c) == 1 ? 0 : 1]} ${_count(counts, c)}',
   ];
   return _joinList(parts, 'aamma');
 }
 
 // ---- about.showOlder ----
-String _daShowOlder(num days) => 'Vis ældre ændringer ($days ${days == 1 ? 'dag' : 'dage'})';
-String _enShowOlder(num days) => 'Show older changes ($days ${days == 1 ? 'day' : 'days'})';
-String _klShowOlder(num days) => 'Allannguutit pisoqaanerusut takukkit (${days == 1 ? 'ulloq 1' : 'ullut $days'})';
+String _daShowOlder(num days) =>
+    'Vis ældre ændringer ($days ${days == 1 ? 'dag' : 'dage'})';
+String _enShowOlder(num days) =>
+    'Show older changes ($days ${days == 1 ? 'day' : 'days'})';
+String _klShowOlder(num days) =>
+    'Allannguutit pisoqaanerusut takukkit (${days == 1 ? 'ulloq 1' : 'ullut $days'})';
 
 // ---- about.builtAt ----
 String _daBuiltAt(String when) => 'Bygget $when';
 String _enBuiltAt(String when) => 'Built $when';
-String _klBuiltAt(String when) => when == _klUnknown ? 'Ilisimaneqanngitsumik sanaaq' : '$when sananeqarpoq';
+String _klBuiltAt(String when) =>
+    when == _klUnknown ? 'Ilisimaneqanngitsumik sanaaq' : '$when sananeqarpoq';

@@ -11,21 +11,26 @@ typedef DmInviteRemoveTitleFn = String Function(String name);
 typedef DmInviteRemoveBodyFn = String Function(String name);
 typedef DmInviteLinkStartsNewChatFn = String Function(String name);
 typedef DmInviteTheGroupChatFn = String Function(String name);
-typedef DmInviteInvitedToChatFn = String Function(String? inviter, String? chat);
+typedef DmInviteInvitedToChatFn =
+    String Function(String? inviter, String? chat);
 typedef DmInvitePeopleInFn = String Function(num n);
 typedef DmInviteWithdrawConversationFn = String Function(String chat);
 
 /// [chats] is the conversations' names joined for display; [n] how many.
-typedef DmInviteSignupKeptConversationsFn = String Function(String chats, num n);
+typedef DmInviteSignupKeptConversationsFn =
+    String Function(String chats, num n);
 
 bool _has(String? s) => s != null && s.isNotEmpty;
 
 // ---- dmInvite.joinCount ----
-String _daJoinCount(num n) => n == 1 ? '1 er kommet med via linket.' : '$n er kommet med via linket.';
-String _enJoinCount(num n) =>
-    n == 1 ? '1 person has joined through the link.' : '$n people have joined through the link.';
-String _klJoinCount(num n) =>
-    n == 1 ? 'Inuk 1 linki atorlugu peqataalerpoq.' : 'Inuit $n linki atorlugu peqataalerput.';
+String _daJoinCount(num n) =>
+    n == 1 ? '1 er kommet med via linket.' : '$n er kommet med via linket.';
+String _enJoinCount(num n) => n == 1
+    ? '1 person has joined through the link.'
+    : '$n people have joined through the link.';
+String _klJoinCount(num n) => n == 1
+    ? 'Inuk 1 linki atorlugu peqataalerpoq.'
+    : 'Inuit $n linki atorlugu peqataalerput.';
 
 // ---- dmInvite.removePerson ----
 String _daRemovePerson(String name) => 'Fjern fra samtalen: $name';
@@ -67,15 +72,20 @@ String _klInvitedToChat(String? inviter, String? chat) =>
     '${_has(inviter) ? '${klCase(inviter!, '-p', '-ip')} qaaqquaatit' : 'Qaaqquneqarputit'}: ${chat ?? 'eqimattatut oqaloqatigiinneq'}';
 
 // ---- dmInvite.peopleIn ----
-String _daPeopleIn(num n) => n == 1 ? '1 person er med i samtalen.' : '$n personer er med i samtalen.';
-String _enPeopleIn(num n) => n == 1 ? '1 person is in the conversation.' : '$n people are in the conversation.';
-String _klPeopleIn(num n) =>
-    n == 1 ? 'Inuk 1 oqaloqatigiinnermi peqataavoq.' : 'Inuit $n oqaloqatigiinnermi peqataapput.';
+String _daPeopleIn(num n) =>
+    n == 1 ? '1 person er med i samtalen.' : '$n personer er med i samtalen.';
+String _enPeopleIn(num n) => n == 1
+    ? '1 person is in the conversation.'
+    : '$n people are in the conversation.';
+String _klPeopleIn(num n) => n == 1
+    ? 'Inuk 1 oqaloqatigiinnermi peqataavoq.'
+    : 'Inuit $n oqaloqatigiinnermi peqataapput.';
 
 // ---- dmInvite.withdrawConversation ----
 String _daWithdrawConversation(String chat) => 'Fortryd, at du vil med i $chat';
 String _enWithdrawConversation(String chat) => 'Undo joining $chat';
-String _klWithdrawConversation(String chat) => 'Peqqissimigit: $chat, peqataarusunnerit';
+String _klWithdrawConversation(String chat) =>
+    'Peqqissimigit: $chat, peqataarusunnerit';
 
 // ---- dmInvite.signupKeptConversations ----
 String _daSignupKeptConversations(String chats, num n) =>

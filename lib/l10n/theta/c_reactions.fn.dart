@@ -12,10 +12,13 @@ typedef CReactionsReactionCountFn = String Function(num n);
 typedef CReactionsPillTipFn = String Function(bool touch);
 
 // ---- cReactions.showMoreReactions ----
-String _daShowMoreReactions(num n) => n == 1 ? 'Vis 1 reaktion mere' : 'Vis $n flere reaktioner';
-String _enShowMoreReactions(num n) => 'Show $n more ${n == 1 ? 'reaction' : 'reactions'}';
-String _klShowMoreReactions(num n) =>
-    n == 1 ? 'Qisuariarneq suli 1 takutiguk' : 'Qisuariarnerit suli $n takutikkit';
+String _daShowMoreReactions(num n) =>
+    n == 1 ? 'Vis 1 reaktion mere' : 'Vis $n flere reaktioner';
+String _enShowMoreReactions(num n) =>
+    'Show $n more ${n == 1 ? 'reaction' : 'reactions'}';
+String _klShowMoreReactions(num n) => n == 1
+    ? 'Qisuariarneq suli 1 takutiguk'
+    : 'Qisuariarnerit suli $n takutikkit';
 
 // ---- cReactions.reactionChip ----
 String _daReactionChip(String emoji, num n) => '$emoji $n';
@@ -30,7 +33,8 @@ String _klWhoReacted(String emoji) => '$emoji-mik atuilluni kina qisuariarpa?';
 // ---- cReactions.reactionCount ----
 String _daReactionCount(num n) => '$n ${n == 1 ? 'reaktion' : 'reaktioner'}';
 String _enReactionCount(num n) => '$n ${n == 1 ? 'reaction' : 'reactions'}';
-String _klReactionCount(num n) => n == 1 ? 'qisuariarneq 1' : 'qisuariarnerit $n';
+String _klReactionCount(num n) =>
+    n == 1 ? 'qisuariarneq 1' : 'qisuariarnerit $n';
 
 // ---- cReactions.pillTip ----
 String _daPillTip(bool touch) =>

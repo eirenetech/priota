@@ -18,14 +18,20 @@ typedef CDmsDismissReportByFn = String Function(String name);
 typedef CDmsUnreadConversationsFn = String Function(num n);
 
 // ---- cDms.reported ----
-String _daReported(String reporter, String reported) => '$reporter anmeldte $reported';
-String _enReported(String reporter, String reported) => '$reporter reported $reported';
-String _klReported(String reporter, String reported) => '${klCase(reporter, '-p', '-ip')} $reported nalunaarutigaa';
+String _daReported(String reporter, String reported) =>
+    '$reporter anmeldte $reported';
+String _enReported(String reporter, String reported) =>
+    '$reporter reported $reported';
+String _klReported(String reporter, String reported) =>
+    '${klCase(reporter, '-p', '-ip')} $reported nalunaarutigaa';
 
 // ---- cDms.reportedAt ----
-RichMsg _daReportedAt(RichSpan when) => RichMsg([const RichSpan.text('Anmeldt '), when]);
-RichMsg _enReportedAt(RichSpan when) => RichMsg([const RichSpan.text('Reported '), when]);
-RichMsg _klReportedAt(RichSpan when) => RichMsg([const RichSpan.text('Nalunaarutigineqarpoq '), when]);
+RichMsg _daReportedAt(RichSpan when) =>
+    RichMsg([const RichSpan.text('Anmeldt '), when]);
+RichMsg _enReportedAt(RichSpan when) =>
+    RichMsg([const RichSpan.text('Reported '), when]);
+RichMsg _klReportedAt(RichSpan when) =>
+    RichMsg([const RichSpan.text('Nalunaarutigineqarpoq '), when]);
 
 // ---- cDms.onlyTheirMessages ----
 String _daOnlyTheirMessages(String name) =>
@@ -36,15 +42,22 @@ String _klOnlyTheirMessages(String name) =>
     'Oqariartuutit ${klCase(name, '-p', '-ip')} nassiussai kisiisa takuatit. Oqaloqatigiinnerup sinnera allanut matoqqavoq.';
 
 // ---- cDms.handledBy ----
-RichMsg _handledBy(String lead, RichSpan? when) =>
-    RichMsg([RichSpan.text(lead), if (when != null) ...[const RichSpan.text(' '), when]]);
-RichMsg _daHandledBy(String name, RichSpan? when) => _handledBy('Behandlet af $name', when);
-RichMsg _enHandledBy(String name, RichSpan? when) => _handledBy('Handled by $name', when);
-RichMsg _klHandledBy(String name, RichSpan? when) => _handledBy('Sullissisoq: $name', when);
+RichMsg _handledBy(String lead, RichSpan? when) => RichMsg([
+  RichSpan.text(lead),
+  if (when != null) ...[const RichSpan.text(' '), when],
+]);
+RichMsg _daHandledBy(String name, RichSpan? when) =>
+    _handledBy('Behandlet af $name', when);
+RichMsg _enHandledBy(String name, RichSpan? when) =>
+    _handledBy('Handled by $name', when);
+RichMsg _klHandledBy(String name, RichSpan? when) =>
+    _handledBy('Sullissisoq: $name', when);
 
 // ---- cDms.markHandledOf ----
-String _daMarkHandledOf(String name) => 'Markér anmeldelsen af $name som behandlet';
-String _enMarkHandledOf(String name) => 'Mark the report about $name as handled';
+String _daMarkHandledOf(String name) =>
+    'Markér anmeldelsen af $name som behandlet';
+String _enMarkHandledOf(String name) =>
+    'Mark the report about $name as handled';
 String _klMarkHandledOf(String name) =>
     'Suliarineqareersutut nalunaaqutseruk: ${klCase(name, '-p', '-ip')} nalunaarutigineqarnera';
 
@@ -55,19 +68,23 @@ String _klDismissReportOf(String name) =>
     'Nalunaarutiginninneq itigartiguk: ${klCase(name, '-p', '-ip')} nalunaarutigineqarnera';
 
 // ---- cDms.markHandledBy ----
-String _daMarkHandledBy(String name) => 'Markér ${daGenitive(name)} anmeldelse som behandlet';
+String _daMarkHandledBy(String name) =>
+    'Markér ${daGenitive(name)} anmeldelse som behandlet';
 String _enMarkHandledBy(String name) => "Mark $name's report as handled";
 String _klMarkHandledBy(String name) =>
     'Suliarineqareersutut nalunaaqutseruk: ${klCase(name, '-p', '-ip')} nalunaarutiginninnera';
 
 // ---- cDms.dismissReportBy ----
-String _daDismissReportBy(String name) => 'Afvis ${daGenitive(name)} anmeldelse';
+String _daDismissReportBy(String name) =>
+    'Afvis ${daGenitive(name)} anmeldelse';
 String _enDismissReportBy(String name) => "Dismiss $name's report";
 String _klDismissReportBy(String name) =>
     'Nalunaarutiginninneq itigartiguk: ${klCase(name, '-p', '-ip')} nalunaarutiginninnera';
 
 // ---- cDms.unreadConversations ----
 String _daUnreadConversations(num n) => '$n ulæste samtaler';
-String _enUnreadConversations(num n) => n == 1 ? '1 unread conversation' : '$n unread conversations';
-String _klUnreadConversations(num n) =>
-    n == 1 ? 'Oqaloqatigiinneq 1 atuarneqanngitsoq' : 'Oqaloqatigiinnerit $n atuarneqanngitsut';
+String _enUnreadConversations(num n) =>
+    n == 1 ? '1 unread conversation' : '$n unread conversations';
+String _klUnreadConversations(num n) => n == 1
+    ? 'Oqaloqatigiinneq 1 atuarneqanngitsoq'
+    : 'Oqaloqatigiinnerit $n atuarneqanngitsut';

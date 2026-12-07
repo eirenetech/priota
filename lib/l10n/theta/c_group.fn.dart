@@ -24,7 +24,8 @@ typedef CGroupWelcomeToFn = String Function(String group);
 
 /// Makes the link to the group settings from its label.
 typedef CGroupSettingsLinkFn = RichSpan Function(String label);
-typedef CGroupNoDescriptionYetFn = RichMsg Function(CGroupSettingsLinkFn settingsLink);
+typedef CGroupNoDescriptionYetFn =
+    RichMsg Function(CGroupSettingsLinkFn settingsLink);
 typedef CGroupShowAllGroupsFn = String Function(num n);
 typedef CGroupCreatedFn = String Function(String monthYear);
 
@@ -33,9 +34,19 @@ String _toName(String name) => klCase(name, '-mut', '-imut');
 
 // ---- cGroup.privacy ----
 String _daPrivacy(String level) =>
-    const {'public_group': 'Offentlig', 'private_group': 'Privat', 'secret_group': 'Skjult'}[level] ?? level;
+    const {
+      'public_group': 'Offentlig',
+      'private_group': 'Privat',
+      'secret_group': 'Skjult',
+    }[level] ??
+    level;
 String _enPrivacy(String level) =>
-    const {'public_group': 'Public', 'private_group': 'Private', 'secret_group': 'Hidden'}[level] ?? level;
+    const {
+      'public_group': 'Public',
+      'private_group': 'Private',
+      'secret_group': 'Hidden',
+    }[level] ??
+    level;
 String _klPrivacy(String level) =>
     const {
       'public_group': 'Tamanut ammasoq',
@@ -60,9 +71,12 @@ String _enSortGroupsBy(String order) => 'Sort groups: $order';
 String _klSortGroupsBy(String order) => 'Eqimattat tulleriiaakkit: $order';
 
 // ---- cGroup.sortGroupsByPublic ----
-String _daSortGroupsByPublic(String order) => 'Sortér grupper: $order, kun offentlige';
-String _enSortGroupsByPublic(String order) => 'Sort groups: $order, public only';
-String _klSortGroupsByPublic(String order) => 'Eqimattat tulleriiaakkit: $order, tamanut ammasut kisiisa';
+String _daSortGroupsByPublic(String order) =>
+    'Sortér grupper: $order, kun offentlige';
+String _enSortGroupsByPublic(String order) =>
+    'Sort groups: $order, public only';
+String _klSortGroupsByPublic(String order) =>
+    'Eqimattat tulleriiaakkit: $order, tamanut ammasut kisiisa';
 
 // ---- cGroup.groupWord ----
 String _daGroupWord(num n) => n == 1 ? 'gruppe' : 'grupper';
@@ -76,8 +90,10 @@ String _klOpenGroup(String name) => klCase(name, '-mukarit', '-imukarit');
 
 // ---- cGroup.withoutLocation ----
 String _daWithoutLocation(num n, String count) => '$count har ingen placering';
-String _enWithoutLocation(num n, String count) => n == 1 ? '$count has no location' : '$count have no location';
-String _klWithoutLocation(num n, String count) => '${klCase(count, '-mut', '-imut')} inissiiffissaqanngilaq';
+String _enWithoutLocation(num n, String count) =>
+    n == 1 ? '$count has no location' : '$count have no location';
+String _klWithoutLocation(num n, String count) =>
+    '${klCase(count, '-mut', '-imut')} inissiiffissaqanngilaq';
 
 // ---- cGroup.subGroupWord ----
 String _daSubGroupWord(num n) => n == 1 ? 'undergruppe' : 'undergrupper';
@@ -87,8 +103,9 @@ String _klSubGroupWord(num n) => 'eqimattat ataaniittut';
 // ---- cGroup.subGroupsWithoutLocation ----
 String _daSubGroupsWithoutLocation(num n, String count) =>
     '$count ${n == 1 ? 'undergruppe' : 'undergrupper'} har ingen placering';
-String _enSubGroupsWithoutLocation(num n, String count) =>
-    n == 1 ? '$count subgroup has no location' : '$count subgroups have no location';
+String _enSubGroupsWithoutLocation(num n, String count) => n == 1
+    ? '$count subgroup has no location'
+    : '$count subgroups have no location';
 String _klSubGroupsWithoutLocation(num n, String count) => n == 1
     ? 'Eqimattap ataaniittoq $count inissiiffeqanngilaq'
     : 'Eqimattat ataaniittut $count inissiiffeqanngillat';
@@ -105,20 +122,20 @@ String _klWelcomeTo(String group) => '${_toName(group)} tikilluarit';
 
 // ---- cGroup.noDescriptionYet ----
 RichMsg _daNoDescriptionYet(CGroupSettingsLinkFn settingsLink) => RichMsg([
-      const RichSpan.text('Gruppen har ingen beskrivelse endnu. Skriv en under '),
-      settingsLink('Gruppeindstillinger'),
-      const RichSpan.text('.'),
-    ]);
+  const RichSpan.text('Gruppen har ingen beskrivelse endnu. Skriv en under '),
+  settingsLink('Gruppeindstillinger'),
+  const RichSpan.text('.'),
+]);
 RichMsg _enNoDescriptionYet(CGroupSettingsLinkFn settingsLink) => RichMsg([
-      const RichSpan.text('The group has no description yet. Write one under '),
-      settingsLink('Group settings'),
-      const RichSpan.text('.'),
-    ]);
+  const RichSpan.text('The group has no description yet. Write one under '),
+  settingsLink('Group settings'),
+  const RichSpan.text('.'),
+]);
 RichMsg _klNoDescriptionYet(CGroupSettingsLinkFn settingsLink) => RichMsg([
-      const RichSpan.text('Eqimattat suli nassuiaateqanngillat. '),
-      settingsLink('Eqimattat inissiiffii'),
-      const RichSpan.text(' ataani allagit.'),
-    ]);
+  const RichSpan.text('Eqimattat suli nassuiaateqanngillat. '),
+  settingsLink('Eqimattat inissiiffii'),
+  const RichSpan.text(' ataani allagit.'),
+]);
 
 // ---- cGroup.showAllGroups ----
 String _daShowAllGroups(num n) => 'Vis alle $n grupper';

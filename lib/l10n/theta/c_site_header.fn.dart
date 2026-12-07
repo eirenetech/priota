@@ -17,13 +17,16 @@ String _enUnreadInHeading(Object count) => '($count unread)';
 String _klUnreadInHeading(Object count) => '(atuarneqanngitsut $count)';
 
 // ---- cSiteHeader.notificationsUnread ----
-String _daNotificationsUnread(num n) => 'Notifikationer, $n ${n == 1 ? 'ulæst' : 'ulæste'}';
+String _daNotificationsUnread(num n) =>
+    'Notifikationer, $n ${n == 1 ? 'ulæst' : 'ulæste'}';
 String _enNotificationsUnread(num n) => 'Notifications, $n unread';
-String _klNotificationsUnread(num n) =>
-    n == 1 ? 'Nalunaarutit, atuarneqanngitsoq 1' : 'Nalunaarutit, atuarneqanngitsut $n';
+String _klNotificationsUnread(num n) => n == 1
+    ? 'Nalunaarutit, atuarneqanngitsoq 1'
+    : 'Nalunaarutit, atuarneqanngitsut $n';
 
 // ---- cSiteHeader.messagesUnread ----
-String _daMessagesUnread(num n) => 'Beskeder, $n ${n == 1 ? 'ulæst samtale' : 'ulæste samtaler'}';
+String _daMessagesUnread(num n) =>
+    'Beskeder, $n ${n == 1 ? 'ulæst samtale' : 'ulæste samtaler'}';
 String _enMessagesUnread(num n) =>
     'Messages, $n ${n == 1 ? 'unread conversation' : 'unread conversations'}';
 String _klMessagesUnread(num n) => n == 1

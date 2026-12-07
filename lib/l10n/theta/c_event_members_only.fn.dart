@@ -15,14 +15,17 @@ String _klTitleOne(String group) => '$group: ilaasortanuinnaq';
 
 // ---- cEventMembersOnly.bodyOne ----
 RichMsg _daBodyOne(RichSpan group) => RichMsg([
-      const RichSpan.text('For at se begivenheden skal du tilmelde dig gruppen '),
-      group,
-      const RichSpan.text('.'),
-    ]);
-RichMsg _enBodyOne(RichSpan group) =>
-    RichMsg([const RichSpan.text('To see the event, join the group '), group, const RichSpan.text('.')]);
+  const RichSpan.text('For at se begivenheden skal du tilmelde dig gruppen '),
+  group,
+  const RichSpan.text('.'),
+]);
+RichMsg _enBodyOne(RichSpan group) => RichMsg([
+  const RichSpan.text('To see the event, join the group '),
+  group,
+  const RichSpan.text('.'),
+]);
 RichMsg _klBodyOne(RichSpan group) => RichMsg([
-      const RichSpan.text('Pisussaq takuniarlugu eqimattanut '),
-      group,
-      const RichSpan.text(' ilaasortanngorit.'),
-    ]);
+  const RichSpan.text('Pisussaq takuniarlugu eqimattanut '),
+  group,
+  const RichSpan.text(' ilaasortanngorit.'),
+]);

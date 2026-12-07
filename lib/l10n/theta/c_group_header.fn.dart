@@ -16,38 +16,41 @@ typedef CGroupHeaderLeaveBodyFn = String Function(String group);
 
 // ---- cGroupHeader.privacy ----
 String? _daPrivacy(String level) => const {
-      'public': 'Offentlig',
-      'public_group': 'Offentlig',
-      'private': 'Privat',
-      'private_group': 'Privat',
-      'restricted': 'Begrænset',
-      'restricted_group': 'Begrænset',
-      'secret_group': 'Skjult',
-    }[level];
+  'public': 'Offentlig',
+  'public_group': 'Offentlig',
+  'private': 'Privat',
+  'private_group': 'Privat',
+  'restricted': 'Begrænset',
+  'restricted_group': 'Begrænset',
+  'secret_group': 'Skjult',
+}[level];
 String? _enPrivacy(String level) => const {
-      'public': 'Public',
-      'public_group': 'Public',
-      'private': 'Private',
-      'private_group': 'Private',
-      'restricted': 'Restricted',
-      'restricted_group': 'Restricted',
-      'secret_group': 'Hidden',
-    }[level];
+  'public': 'Public',
+  'public_group': 'Public',
+  'private': 'Private',
+  'private_group': 'Private',
+  'restricted': 'Restricted',
+  'restricted_group': 'Restricted',
+  'secret_group': 'Hidden',
+}[level];
 String? _klPrivacy(String level) => const {
-      'public': 'Tamanut ammasoq',
-      'public_group': 'Tamanut ammasoq',
-      'private': 'Matoqqasoq',
-      'private_group': 'Matoqqasoq',
-      'restricted': 'Killilik',
-      'restricted_group': 'Killilik',
-      'secret_group': 'Toqqortaq',
-    }[level];
+  'public': 'Tamanut ammasoq',
+  'public_group': 'Tamanut ammasoq',
+  'private': 'Matoqqasoq',
+  'private_group': 'Matoqqasoq',
+  'restricted': 'Killilik',
+  'restricted_group': 'Killilik',
+  'secret_group': 'Toqqortaq',
+}[level];
 
 // ---- cGroupHeader.groupChatUnread ----
-String _daGroupChatUnread(num n) => n == 1 ? '1 ulæst besked' : '$n ulæste beskeder';
-String _enGroupChatUnread(num n) => n == 1 ? '1 unread message' : '$n unread messages';
-String _klGroupChatUnread(num n) =>
-    n == 1 ? 'Oqariartuut atuarneqarsimanngitsoq 1' : 'Oqariartuutit atuarneqarsimanngitsut $n';
+String _daGroupChatUnread(num n) =>
+    n == 1 ? '1 ulæst besked' : '$n ulæste beskeder';
+String _enGroupChatUnread(num n) =>
+    n == 1 ? '1 unread message' : '$n unread messages';
+String _klGroupChatUnread(num n) => n == 1
+    ? 'Oqariartuut atuarneqarsimanngitsoq 1'
+    : 'Oqariartuutit atuarneqarsimanngitsut $n';
 
 // ---- cGroupHeader.seeAllMembers ----
 String _daSeeAllMembers(String more) => '$more — se alle medlemmer';

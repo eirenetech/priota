@@ -91,7 +91,8 @@ String _enCutIn(num n) => 'Cut photo $n';
 String _klCutIn(num n) => 'Asseq $n qiuguk';
 
 // ---- cKrea.piece ----
-String _daPiece(num n, bool glued) => 'Udklip $n${glued ? ', sidder fast' : ''}';
+String _daPiece(num n, bool glued) =>
+    'Udklip $n${glued ? ', sidder fast' : ''}';
 String _enPiece(num n, bool glued) => 'Cutout $n${glued ? ', stuck down' : ''}';
 String _klPiece(num n, bool glued) => 'Ilaa $n${glued ? ', nipititaq' : ''}';
 

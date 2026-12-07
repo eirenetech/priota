@@ -15,7 +15,8 @@ typedef CSideMenuMovedFn = String Function(String name, num place, num of);
 // ---- cSideMenu.invitationTo ----
 String _daInvitationTo(String name) => 'Invitation til $name';
 String _enInvitationTo(String name) => 'Invitation to $name';
-String _klInvitationTo(String name) => '${klCase(name, '-mut', '-imut')} qaaqqusissut';
+String _klInvitationTo(String name) =>
+    '${klCase(name, '-mut', '-imut')} qaaqqusissut';
 
 // ---- cSideMenu.manageGroup ----
 String _daManageGroup(String name) => 'Administrer $name';
@@ -23,7 +24,8 @@ String _enManageGroup(String name) => 'Manage $name';
 String _klManageGroup(String name) => 'Aqutsineq: $name';
 
 // ---- cSideMenu.manageGroupWaiting ----
-String _daManageGroupWaiting(String name, num n) => 'Administrer $name, $n venter';
+String _daManageGroupWaiting(String name, num n) =>
+    'Administrer $name, $n venter';
 String _enManageGroupWaiting(String name, num n) => 'Manage $name, $n waiting';
 String _klManageGroupWaiting(String name, num n) => 'Aqutsineq: $name ($n)';
 
@@ -38,6 +40,9 @@ String _enMoveGroup(String name) => 'Move $name';
 String _klMoveGroup(String name) => 'Nuuguk: $name';
 
 // ---- cSideMenu.moved ----
-String _daMoved(String name, num place, num of) => '$name er flyttet til plads $place af $of';
-String _enMoved(String name, num place, num of) => '$name moved to place $place of $of';
-String _klMoved(String name, num place, num of) => '$name nuunneqarpoq: $place/$of';
+String _daMoved(String name, num place, num of) =>
+    '$name er flyttet til plads $place af $of';
+String _enMoved(String name, num place, num of) =>
+    '$name moved to place $place of $of';
+String _klMoved(String name, num place, num of) =>
+    '$name nuunneqarpoq: $place/$of';
