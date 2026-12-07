@@ -1,26 +1,51 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/theta_api.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
-import 'package:priota/core/util/format.dart';
-import 'package:priota/ui/rich_content.dart';
-import 'package:priota/ui/net_image.dart';
-import 'package:priota/ui/post_card.dart';
-import 'package:priota/ui/post_parts.dart';
-import 'package:priota/app/nav.dart';
+import 'package:priota/features/posts/composer/comment_composer.dart';
+import 'package:priota/features/posts/post_actions.dart';
+import 'package:priota/features/posts/posts_api.dart';
+import 'package:priota/features/posts/text_utils.dart';
+import 'package:priota/features/posts/widgets/comment_thread.dart';
+import 'package:priota/features/posts/widgets/moderation_dialogs.dart';
+import 'package:priota/features/posts/widgets/post_view.dart';
+import 'package:priota/features/posts/widgets/reactions.dart';
+import 'package:priota/l10n/app/posts.dart';
+import 'package:priota/l10n/theta/c_anonymous_author.dart';
+import 'package:priota/l10n/theta/c_post.dart';
+import 'package:priota/l10n/theta/groups.dart';
+import 'package:priota/l10n/theta/lib.dart';
+import 'package:priota/ui/dialogs.dart';
+import 'package:priota/ui/rich_content.dart' show openLink;
+import 'package:priota/ui/states.dart';
 
-/// One post with its whole comment thread (depth-first, indented by depth),
-/// reactions, and a composer for comments and replies.
+/// `/opslag/:id` and `/grupper/:slug/opslag/:id`: one post with its comment
+/// thread (Theta's `SinglePostClient` with `PostCard variant="detail"`).
 class PostScreen extends StatefulWidget {
-  const PostScreen({super.key, required this.postId, this.initial});
+  const PostScreen({
+    super.key,
+    required this.postId,
+    this.slug,
+    this.initial,
+    this.focusComposer = false,
+    this.highlightIds = const {},
+  });
 
-  final int postId;
+  /// Null when the path's id is not a post id (`7e2`): "findes ikke".
+  final int? postId;
+  final String? slug;
   final PostCard? initial;
+
+  /// `?fokus=1`: the comment box gets focus.
+  final bool focusComposer;
+
+  /// `#kommentar-9,7`.
+  final Set<int> highlightIds;
 
   @override
   State<PostScreen> createState() => _PostScreenState();
@@ -28,19 +53,13 @@ class PostScreen extends StatefulWidget {
 
 class _PostScreenState extends State<PostScreen> {
   PostCard? _post;
-  final _comments = <Comment>[];
-  // Reaction summaries the server returned after a toggle, by comment id.
-  final _commentReactions = <int, ReactionSummary>{};
-  String? _cursor;
-  bool _hasMore = false;
-  bool _loading = true;
-  bool _loadingMore = false;
+  Group? _group;
   ApiException? _error;
-
-  Comment? _replyTo;
-  final _composer = TextEditingController();
-  final _focus = FocusNode();
-  bool _sending = false;
+  bool _loading = true;
+  final _threadKey = GlobalKey<CommentThreadState>();
+  final _composerFocus = FocusNode();
+  DateTime? _markedThrough;
+  bool _notificationsRead = false;
 
   ApiClient get _api => AppScope.api(context);
 
@@ -48,209 +67,307 @@ class _PostScreenState extends State<PostScreen> {
   void initState() {
     super.initState();
     _post = widget.initial;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _load();
-      _api.markPostRead(widget.postId).catchError((_) {});
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
   @override
   void dispose() {
-    _composer.dispose();
-    _focus.dispose();
+    _composerFocus.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
+    final id = widget.postId;
+    if (id == null) {
+      setState(() {
+        _loading = false;
+        _error = ApiException(404, 'notFound', '');
+      });
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      final results = await Future.wait([
-        _api.getPost(widget.postId),
-        _api.comments(widget.postId),
-      ]);
+      final groupFuture = widget.slug == null
+          ? null
+          : _api
+                .group(widget.slug!)
+                .then<Group?>((g) => g, onError: (_) => null);
+      final post = await _api.fetchPost(id);
+      final group =
+          await (groupFuture ??
+              _api
+                  .group(post.group.slug)
+                  .then<Group?>((g) => g, onError: (_) => null));
       if (!mounted) return;
-      final page = results[1] as Paged<Comment>;
       setState(() {
-        _post = results[0] as PostCard;
-        _comments
-          ..clear()
-          ..addAll(page.items);
-        _commentReactions.clear();
-        _cursor = page.nextCursor;
-        _hasMore = page.hasMore && page.nextCursor != null;
+        _post = post;
+        _group = group;
         _loading = false;
       });
+      _markRead([]);
+      if (widget.focusComposer) _composerFocus.requestFocus();
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
         _error = e;
         _loading = false;
+        if (e.code == 'notFound') _post = null;
       });
     }
   }
 
-  Future<void> _loadMore() async {
-    if (_loadingMore || !_hasMore) return;
-    setState(() => _loadingMore = true);
-    try {
-      final page = await _api.comments(widget.postId, cursor: _cursor);
-      if (!mounted) return;
-      setState(() {
-        _comments.addAll(page.items);
-        _cursor = page.nextCursor;
-        _hasMore = page.hasMore && page.nextCursor != null;
-        _loadingMore = false;
-      });
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() => _loadingMore = false);
-      _toast(e.message);
+  Future<void> _refresh() async {
+    await _load();
+    await _threadKey.currentState?.reload();
+  }
+
+  /// Marks the post read through the newest server time on screen, and its
+  /// notifications once.
+  void _markRead(List<Comment> comments) {
+    final post = _post;
+    if (post == null || AppScope.read(context).me == null) return;
+    var seen = post.created;
+    for (final c in comments) {
+      if (c.createdAt.isAfter(seen)) seen = c.createdAt;
+    }
+    if (_markedThrough == null || seen.isAfter(_markedThrough!)) {
+      _markedThrough = seen;
+      _api.markRead(post.id, seen).catchError((Object _) {});
+    }
+    if (!_notificationsRead) {
+      _notificationsRead = true;
+      _api.markPostNotificationsRead(post.id).catchError((Object _) {});
     }
   }
 
-  Future<void> _send() async {
-    final text = _composer.text.trim();
-    if (text.isEmpty || _sending) return;
-    setState(() => _sending = true);
-    try {
-      await _api.addComment(_replyTo?.id ?? widget.postId, text);
-      _composer.clear();
-      _replyTo = null;
-      _focus.unfocus();
-      await _load();
-    } on ApiException catch (e) {
-      _toast(e.message);
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
-  }
-
-  Future<void> _reactPost(String emoji, bool mine) async {
+  Future<void> _toggleReaction(String emoji, String? url) async {
     final post = _post;
     if (post == null) return;
+    final add = !isMine(post.reactions, emoji);
+    // The author of an anonymous post confirms the first named reaction.
+    if (add &&
+        post.isAnonymous &&
+        post.can['edit'] == true &&
+        !_namedReactionOk.contains(post.id)) {
+      final m = CAnonymousAuthorMessages.of(context);
+      final ok = await showConfirmDialog(
+        context,
+        title: m.reactTitle,
+        body: m.reactBody,
+        confirmLabel: m.reactConfirm,
+      );
+      if (!ok || !mounted) return;
+      _namedReactionOk.add(post.id);
+    }
+    final before = post.reactions;
+    setState(
+      () => _post = post.withReactions(
+        optimisticToggle(before, emoji, add: add, url: url),
+      ),
+    );
     try {
-      final r = await _api.toggleReaction(post.id, emoji, mine: mine);
-      if (mounted) setState(() => _post = post.withReactions(r));
+      final r = await _api.setReaction(post.id, emoji, add: add);
+      if (mounted) setState(() => _post = _post!.withReactions(r));
     } on ApiException catch (e) {
-      _toast(e.message);
+      if (!mounted) return;
+      setState(() => _post = _post!.withReactions(before));
+      showError(context, e);
     }
   }
 
-  Future<void> _reactComment(Comment c, String emoji, bool mine) async {
-    try {
-      final r = await _api.toggleReaction(c.id, emoji, mine: mine);
-      if (mounted) setState(() => _commentReactions[c.id] = r);
-    } on ApiException catch (e) {
-      _toast(e.message);
+  Future<void> _react() async {
+    final post = _post;
+    if (post == null) return;
+    final picked = await showEmojiPicker(context, groupRef: '${post.group.id}');
+    if (picked != null && mounted) _toggleReaction(picked.emoji, picked.url);
+  }
+
+  Future<void> _actions() async {
+    final post = _post;
+    if (post == null) return;
+    final changed = await showPostActions(
+      context,
+      post,
+      group: _group,
+      onPostPage: true,
+    );
+    if (changed == null || !mounted) return;
+    if (changed.wasRemoved) {
+      _leave(post);
+      return;
+    }
+    setState(() => _post = changed);
+    // Pin, make public and the like answer with `Post`; read the card again
+    // for the fields only `PostCard` has.
+    _load();
+  }
+
+  void _leave(PostCard post) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/grupper/${post.group.slug}');
     }
   }
 
-  void _toast(String msg) {
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  Future<void> _removeFailedVideo() async {
+    final post = _post;
+    if (post == null) return;
+    final attachments = post.allAttachments;
+    final empties =
+        attachments.every((a) => a.status == 'failed') &&
+        htmlToPlainText(post.bodyHtml ?? '').isEmpty &&
+        post.polls.isEmpty;
+    if (empties) {
+      final ok = await showRemoveContentDialog(
+        context,
+        kind: ContentKind.post,
+        delete: true,
+        moderating: false,
+        groupRef: '${post.group.id}',
+        remove: (ruleId) => _api.deletePost(post.id, ruleId: ruleId),
+      );
+      if (ok && mounted) _leave(post);
+      return;
+    }
+    try {
+      await _api.updatePost(
+        post.id,
+        attachments: [
+          for (final a in attachments)
+            if (a.status != 'failed') AttachmentInput(a.uploadId),
+        ],
+      );
+      if (mounted) _load();
+    } on ApiException {
+      if (mounted) {
+        showToast(context, LibMessages.of(context).removeVideoFailed);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final post = _post;
+    final app = PostsAppMessages.of(context);
+    final g = GroupsMessages.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(post?.group.name ?? 'Opslag'),
+        title: Text(post?.group.name ?? _group?.name ?? ''),
         actions: [
-          DesktopRefreshButton(onPressed: _load),
+          if (isDesktop)
+            IconButton(
+              tooltip: app.refresh,
+              icon: const Icon(Icons.refresh),
+              onPressed: _refresh,
+            ),
           if (post?.permalink != null)
             IconButton(
-              tooltip: 'Åbn i browseren',
+              tooltip: app.openInBrowser,
               icon: const Icon(Icons.open_in_browser),
               onPressed: () => openLink(post!.permalink!),
             ),
+          if (post != null)
+            IconButton(
+              tooltip: CPostMessages.of(context).postActions(
+                post.isAnonymous
+                    ? CPostMessages.of(context).anonymous
+                    : (post.author?.name ?? ''),
+              ),
+              icon: const Icon(Icons.more_vert),
+              onPressed: _actions,
+            ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(child: _body(post)),
-          if (post != null && post.canComment) _composerBar(),
-        ],
-      ),
+      body: _body(post, g),
+      bottomNavigationBar: post != null && _canWrite(post)
+          ? _composerBar(post)
+          : null,
     );
   }
 
-  Widget _body(PostCard? post) {
+  bool get _commentsLocked => _group?.can['readContent'] == false;
+
+  bool _canWrite(PostCard post) =>
+      post.canComment && !post.isPending && !_commentsLocked;
+
+  Widget _body(PostCard? post, GroupsMessages g) {
     if (post == null) {
-      if (_error != null) {
+      final err = _error;
+      if (err != null && err.code == 'notFound') {
         return Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                _error!.code == 'notFound'
-                    ? 'Opslaget findes ikke længere.'
-                    : _error!.message,
-              ),
-              TextButton(onPressed: _load, child: const Text('Prøv igen')),
+              Text(g.postNotFound),
+              if (widget.slug != null)
+                TextButton(
+                  onPressed: () => openGroup(context, widget.slug!),
+                  child: Text(_group?.name ?? g.backToDiscussion),
+                ),
             ],
           ),
         );
       }
-      return const Center(child: CircularProgressIndicator());
+      if (err != null) {
+        return Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(g.postLoadFailedHeading),
+              Text(g.checkConnection),
+              TextButton(onPressed: _load, child: Text(g.tryAgain)),
+            ],
+          ),
+        );
+      }
+      return const LoadingView();
     }
+    final me = AppScope.of(context).me;
+    final ownAnonymous =
+        post.isAnonymous &&
+        (post.can['edit'] == true || post.author?.id == me?.id);
     return RefreshIndicator(
-      onRefresh: _load,
+      onRefresh: _refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: readablePadding(MediaQuery.sizeOf(context).width),
         children: [
-          PostCardView(
+          if (_loading) const LinearProgressIndicator(minHeight: 2),
+          PostView(
             post: post,
-            full: true,
-            onReact: _reactPost,
-            onGroupTap: () =>
-                openGroup(context, post.group.slug, title: post.group.name),
+            onToggleReaction: _toggleReaction,
+            onReact: _react,
+            onComment: () => _composerFocus.requestFocus(),
+            onRemoveFailedVideo: _removeFailedVideo,
           ),
           const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: Text(
-              plural(post.replyCount, 'kommentar', 'kommentarer'),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          if (_loading && _comments.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
-            ),
-          if (_error != null && _comments.isEmpty)
+          if (post.isPending)
+            const SizedBox.shrink()
+          else if (_commentsLocked)
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(_error!.message),
-            ),
-          for (final c in _comments)
-            _CommentTile(
-              comment: c,
-              reactions: _commentReactions[c.id] ?? c.reactions,
-              onReply: c.canReply && post.canComment
-                  ? () {
-                      setState(() => _replyTo = c);
-                      _focus.requestFocus();
-                    }
-                  : null,
-              onReact: c.canReact
-                  ? (emoji, mine) => _reactComment(c, emoji, mine)
-                  : null,
-            ),
-          if (_hasMore)
-            Center(
-              child: TextButton(
-                onPressed: _loadingMore ? null : _loadMore,
-                child: Text(
-                  _loadingMore ? 'Indlæser…' : 'Vis flere kommentarer',
-                ),
+              child: Column(
+                children: [
+                  Text(CPostMessages.of(context).joinToReadComments),
+                  TextButton(
+                    onPressed: () => openGroup(context, post.group.slug),
+                    child: Text(CPostMessages.of(context).goToGroup),
+                  ),
+                ],
               ),
+            )
+          else
+            CommentThread(
+              key: _threadKey,
+              post: post,
+              allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
+              ownAnonymousPost: ownAnonymous,
+              highlightIds: widget.highlightIds,
+              onLoaded: _markRead,
             ),
           const SizedBox(height: 24),
         ],
@@ -258,75 +375,34 @@ class _PostScreenState extends State<PostScreen> {
     );
   }
 
-  Widget _composerBar() {
-    final theme = Theme.of(context);
+  Widget _composerBar(PostCard post) {
+    final me = AppScope.of(context).me;
+    final ownAnonymous =
+        post.isAnonymous &&
+        (post.can['edit'] == true || post.author?.id == me?.id);
     return Material(
       elevation: 3,
-      color: theme.colorScheme.surface,
+      color: Theme.of(context).colorScheme.surface,
       child: SafeArea(
         top: false,
         child: Center(
+          heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableWidth),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (_replyTo != null)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Svarer ${_replyTo!.authorName}',
-                            style: theme.textTheme.labelMedium,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Annullér svar',
-                          visualDensity: VisualDensity.compact,
-                          icon: const Icon(Icons.close, size: 18),
-                          onPressed: () => setState(() => _replyTo = null),
-                        ),
-                      ],
-                    ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: SubmitOnEnter(
-                          onSubmit: _send,
-                          child: TextField(
-                            controller: _composer,
-                            focusNode: _focus,
-                            minLines: 1,
-                            maxLines: 5,
-                            textCapitalization: TextCapitalization.sentences,
-                            decoration: InputDecoration(
-                              hintText: isDesktop
-                                  ? 'Skriv en kommentar… (Enter sender)'
-                                  : 'Skriv en kommentar…',
-                              border: const OutlineInputBorder(),
-                              isDense: true,
-                            ),
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: 'Send',
-                        onPressed: _sending ? null : _send,
-                        icon: _sending
-                            ? const SizedBox.square(
-                                dimension: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.send),
-                      ),
-                    ],
-                  ),
-                ],
+              padding: EdgeInsets.fromLTRB(
+                12,
+                8,
+                8,
+                8 + MediaQuery.viewInsetsOf(context).bottom,
+              ),
+              child: CommentComposer(
+                postId: post.id,
+                groupId: post.group.id,
+                focusNode: _composerFocus,
+                allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
+                ownAnonymousPost: ownAnonymous,
+                onSent: (c) => _threadKey.currentState?.added(c),
               ),
             ),
           ),
@@ -336,96 +412,5 @@ class _PostScreenState extends State<PostScreen> {
   }
 }
 
-class _CommentTile extends StatelessWidget {
-  const _CommentTile({
-    required this.comment,
-    required this.reactions,
-    this.onReply,
-    this.onReact,
-  });
-
-  final Comment comment;
-  final ReactionSummary reactions;
-  final VoidCallback? onReply;
-  final void Function(String emoji, bool mine)? onReact;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    final indent = 16.0 + 20.0 * math.min(comment.depth, 4);
-
-    if (comment.isRemoved || comment.isHidden) {
-      return Padding(
-        padding: EdgeInsets.fromLTRB(indent, 8, 16, 8),
-        child: Text(
-          comment.isRemoved
-              ? 'Kommentaren er fjernet.'
-              : 'Kommentaren er skjult.',
-          style: muted,
-        ),
-      );
-    }
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(indent, 10, 16, 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          UserAvatar(
-            avatar: comment.isAnonymous ? null : comment.author?.avatar,
-            name: comment.authorName,
-            size: 30,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: comment.authorName,
-                        style: theme.textTheme.labelLarge,
-                      ),
-                      TextSpan(
-                        text:
-                            '  ${relativeTime(comment.createdAt)}${comment.editedAt != null ? ' · redigeret' : ''}',
-                        style: muted,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 2),
-                BodyBlocksView(
-                  blocks: comment.bodyBlocks,
-                  fallbackText: stripHtml(comment.bodyHtml),
-                ),
-                if (comment.attachments.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  AttachmentsView(attachments: comment.attachments),
-                ],
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ReactionBar(
-                        reactions: reactions,
-                        onToggle: onReact,
-                      ),
-                    ),
-                    if (onReply != null)
-                      TextButton(onPressed: onReply, child: const Text('Svar')),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+/// Posts whose anonymous author confirmed a named reaction this session.
+final _namedReactionOk = <int>{};
