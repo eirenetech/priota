@@ -381,6 +381,7 @@ class _PostScreenState extends State<PostScreen> {
       child: SafeArea(
         top: false,
         child: Center(
+          heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kReadableWidth),
             child: Padding(

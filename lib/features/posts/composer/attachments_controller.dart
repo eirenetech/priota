@@ -56,6 +56,10 @@ class TooLarge implements Exception {
 /// Limits from `GET /meta`, read once per session.
 Future<UploadLimits?>? _limits;
 
+/// Forgets the limits read from `GET /meta` (tests; another instance).
+@visibleForTesting
+void resetUploadLimits() => _limits = null;
+
 /// The composer's attachments (Theta's `useAttachments`): picks files,
 /// uploads them one at a time (`POST /uploads`, or a TUS video ticket when
 /// `meta.uploads` says so), and gives the ordered `uploadId`s to send.
