@@ -30,6 +30,7 @@ class NotificationsMessages {
   final String loadFailed;
   final String loadingNotifications;
   final String loadingMore;
+
   /// notifications.quoted: a function message, ported by hand in notifications.fn.dart.
   final NotificationsQuotedFn quoted;
 
@@ -70,10 +71,11 @@ class NotificationsMessages {
   );
 
   static NotificationsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static NotificationsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static NotificationsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

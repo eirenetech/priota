@@ -34,7 +34,8 @@ class UnsavedChangesMessages {
     save: 'Gem',
     saving: 'Gemmer…',
     leaveTitle: 'Forlad siden uden at gemme?',
-    leaveBody: 'Dine ændringer er ikke gemt. Forlader du siden nu, mister du dem.',
+    leaveBody:
+        'Dine ændringer er ikke gemt. Forlader du siden nu, mister du dem.',
     leave: 'Forlad siden',
     stay: 'Fortsæt redigering',
   );
@@ -45,7 +46,8 @@ class UnsavedChangesMessages {
     save: 'Save',
     saving: 'Saving…',
     leaveTitle: 'Leave without saving?',
-    leaveBody: 'Your changes haven\'t been saved. If you leave now, you\'ll lose them.',
+    leaveBody:
+        'Your changes haven\'t been saved. If you leave now, you\'ll lose them.',
     leave: 'Leave page',
     stay: 'Keep editing',
   );
@@ -56,16 +58,18 @@ class UnsavedChangesMessages {
     save: 'Toqqoruk',
     saving: 'Toqqorneqarpoq…',
     leaveTitle: 'Toqqornagit qupperneq qimanniarpiuk?',
-    leaveBody: 'Allannguutissat suliatit toqqorsimanngillat. Quppernermiikkunnaaruit annaassavatit.',
+    leaveBody:
+        'Allannguutissat suliatit toqqorsimanngillat. Quppernermiikkunnaaruit annaassavatit.',
     leave: 'Qupperneq qimaguk',
     stay: 'Allatat nangiguk',
   );
 
   static UnsavedChangesMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static UnsavedChangesMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static UnsavedChangesMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

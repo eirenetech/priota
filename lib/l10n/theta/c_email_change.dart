@@ -32,6 +32,7 @@ class CEmailChangeMessages {
   final String newEmail;
   final String sendCode;
   final String sending;
+
   /// cEmailChange.codeSent: a function message, ported by hand in c_email_change.fn.dart.
   final CEmailChangeCodeSentFn codeSent;
   final String code;
@@ -40,13 +41,15 @@ class CEmailChangeMessages {
   final String changed;
   final String failed;
   final String password;
+
   /// cEmailChange.proofIntro: a function message, ported by hand in c_email_change.fn.dart.
   final CEmailChangeProofIntroFn proofIntro;
   final String sendProofCode;
 
   static const da = CEmailChangeMessages._(
     title: 'Skift e-mailadresse',
-    intro: 'Vi sender en kode til den nye adresse. Adressen skiftes først, når du skriver koden her.',
+    intro:
+        'Vi sender en kode til den nye adresse. Adressen skiftes først, når du skriver koden her.',
     newEmail: 'Ny e-mailadresse',
     sendCode: 'Send kode',
     sending: 'Sender...',
@@ -63,7 +66,8 @@ class CEmailChangeMessages {
 
   static const en = CEmailChangeMessages._(
     title: 'Change email address',
-    intro: 'We\'ll send a code to the new address. The address only changes once you enter the code here.',
+    intro:
+        'We\'ll send a code to the new address. The address only changes once you enter the code here.',
     newEmail: 'New email address',
     sendCode: 'Send code',
     sending: 'Sending...',
@@ -80,7 +84,8 @@ class CEmailChangeMessages {
 
   static const kl = CEmailChangeMessages._(
     title: 'Najukkanni e-mailit taarseruk',
-    intro: 'Kodimik najukkamut nutaamut nassiussivugut. Kodi maani allakkukku najugaq taarserneqassaaq.',
+    intro:
+        'Kodimik najukkamut nutaamut nassiussivugut. Kodi maani allakkukku najugaq taarserneqassaaq.',
     newEmail: 'Najukkami e-maili nutaaq',
     sendCode: 'Kodi nassiuguk',
     sending: 'Nassiunneqarpoq...',
@@ -96,10 +101,11 @@ class CEmailChangeMessages {
   );
 
   static CEmailChangeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CEmailChangeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CEmailChangeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

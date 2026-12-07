@@ -78,12 +78,15 @@ class InvitationsMessages {
   final String inviteUsed;
   final String inviteInvalid;
   final String welcome;
+
   /// invitations.nowMember: a function message, ported by hand in invitations.fn.dart.
   final InvitationsNowMemberFn nowMember;
   final String declinedHeading;
+
   /// invitations.declined: a function message, ported by hand in invitations.fn.dart.
   final InvitationsDeclinedFn declined;
   final String invitedHeading;
+
   /// invitations.invitedToGroup: a function message, ported by hand in invitations.fn.dart.
   final InvitationsInvitedToGroupFn invitedToGroup;
   final String accept;
@@ -96,37 +99,47 @@ class InvitationsMessages {
   final String noThanks;
   final String mitidRequiredTitle;
   final String mitidRequiredBody;
+
   /// invitations.invitedTo: a function message, ported by hand in invitations.fn.dart.
   final InvitationsInvitedToFn invitedTo;
   final String ogDescription;
+
   /// invitations.joinTitle: a function message, ported by hand in invitations.fn.dart.
   final InvitationsJoinTitleFn joinTitle;
+
   /// invitations.invitingYou: a function message, ported by hand in invitations.fn.dart.
   final InvitationsInvitingYouFn invitingYou;
   final String invalidLinkHeading;
   final String invalidLink;
   final String linkGone;
+
   /// invitations.emailSent: a function message, ported by hand in invitations.fn.dart.
   final InvitationsEmailSentFn emailSent;
   final String hadAccount;
+
   /// invitations.alreadyMember: a function message, ported by hand in invitations.fn.dart.
   final InvitationsAlreadyMemberFn alreadyMember;
   final String nothingMore;
   final String goToGroup;
+
   /// invitations.joinGroup: a function message, ported by hand in invitations.fn.dart.
   final InvitationsJoinGroupFn joinGroup;
+
   /// invitations.signedInAs: a function message, ported by hand in invitations.fn.dart.
   final InvitationsSignedInAsFn signedInAs;
   final String noAccess;
   final String createAccountToJoin;
   final String checkFields;
   final String passwordByEmail;
+
   /// invitations.invitedToTheta: a function message, ported by hand in invitations.fn.dart.
   final InvitationsInvitedToThetaFn invitedToTheta;
   final String personalOgDescription;
+
   /// invitations.recommends: a function message, ported by hand in invitations.fn.dart.
   final InvitationsRecommendsFn recommends;
   final String createAccountForTheta;
+
   /// invitations.emailSentTheta: a function message, ported by hand in invitations.fn.dart.
   final InvitationsEmailSentThetaFn emailSentTheta;
   final String hadAccountTheta;
@@ -138,12 +151,15 @@ class InvitationsMessages {
   final String googlePlay;
   final String join;
   final String apply;
+
   /// invitations.applyTo: a function message, ported by hand in invitations.fn.dart.
   final InvitationsApplyToFn applyTo;
   final String member;
   final String requestSent;
+
   /// invitations.joinedGroup: a function message, ported by hand in invitations.fn.dart.
   final InvitationsJoinedGroupFn joinedGroup;
+
   /// invitations.requestSentTo: a function message, ported by hand in invitations.fn.dart.
   final InvitationsRequestSentToFn requestSentTo;
   final String actionFailed;
@@ -175,10 +191,12 @@ class InvitationsMessages {
     joinTitle: _daJoinTitle,
     invitingYou: _daInvitingYou,
     invalidLinkHeading: 'Ugyldigt link',
-    invalidLink: 'Linket virker ikke længere. Spørg den, der sendte det til dig, om et nyt.',
+    invalidLink:
+        'Linket virker ikke længere. Spørg den, der sendte det til dig, om et nyt.',
     linkGone: 'Linket virker ikke længere.',
     emailSent: _daEmailSent,
-    hadAccount: 'Havde du allerede en konto, står der i stedet, hvordan du bliver medlem med den.',
+    hadAccount:
+        'Havde du allerede en konto, står der i stedet, hvordan du bliver medlem med den.',
     alreadyMember: _daAlreadyMember,
     nothingMore: 'Du behøver ikke gøre mere.',
     goToGroup: 'Gå til gruppen',
@@ -191,9 +209,11 @@ class InvitationsMessages {
     invitedToTheta: _daInvitedToTheta,
     personalOgDescription: 'Følg linket for at komme med på Theta.',
     recommends: _daRecommends,
-    createAccountForTheta: 'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
+    createAccountForTheta:
+        'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
     emailSentTheta: _daEmailSentTheta,
-    hadAccountTheta: 'Havde du allerede en konto, står der i stedet, hvordan du logger ind.',
+    hadAccountTheta:
+        'Havde du allerede en konto, står der i stedet, hvordan du logger ind.',
     alreadyOnTheta: 'Du er allerede med på Theta.',
     goToFeed: 'Gå til forsiden',
     getTheApp: 'Hent appen',
@@ -237,10 +257,12 @@ class InvitationsMessages {
     joinTitle: _enJoinTitle,
     invitingYou: _enInvitingYou,
     invalidLinkHeading: 'Invalid link',
-    invalidLink: 'This link no longer works. Ask the person who sent it to you for a new one.',
+    invalidLink:
+        'This link no longer works. Ask the person who sent it to you for a new one.',
     linkGone: 'This link no longer works.',
     emailSent: _enEmailSent,
-    hadAccount: 'If you already had an account, it tells you how to join with that instead.',
+    hadAccount:
+        'If you already had an account, it tells you how to join with that instead.',
     alreadyMember: _enAlreadyMember,
     nothingMore: 'There\'s nothing more you need to do.',
     goToGroup: 'Go to the group',
@@ -253,9 +275,11 @@ class InvitationsMessages {
     invitedToTheta: _enInvitedToTheta,
     personalOgDescription: 'Follow the link to join Theta.',
     recommends: _enRecommends,
-    createAccountForTheta: 'Create an account to join. You choose which groups you want to be in.',
+    createAccountForTheta:
+        'Create an account to join. You choose which groups you want to be in.',
     emailSentTheta: _enEmailSentTheta,
-    hadAccountTheta: 'If you already had an account, it tells you how to sign in instead.',
+    hadAccountTheta:
+        'If you already had an account, it tells you how to sign in instead.',
     alreadyOnTheta: 'You\'re already on Theta.',
     goToFeed: 'Go to the front page',
     getTheApp: 'Get the app',
@@ -302,7 +326,8 @@ class InvitationsMessages {
     invalidLink: 'Linki atorsinnaajunnaarpoq. Nassiussisoq nutaamik aperiuk.',
     linkGone: 'Linki atorsinnaajunnaarpoq.',
     emailSent: _klEmailSent,
-    hadAccount: 'Kontoqareersimaguit, taakkunani allassimavoq taanna atorlugu qanoq ilaasortanngussanersutit.',
+    hadAccount:
+        'Kontoqareersimaguit, taakkunani allassimavoq taanna atorlugu qanoq ilaasortanngussanersutit.',
     alreadyMember: _klAlreadyMember,
     nothingMore: 'Allatut iliortariaqanngilatit.',
     goToGroup: 'Eqimattamukarit',
@@ -311,17 +336,21 @@ class InvitationsMessages {
     noAccess: 'Eqimattamut uunga isersinnaatitaanngilatit.',
     createAccountToJoin: 'Ilaasortanngorniarlutit kontomik pilersitsigit.',
     checkFields: 'Immersugassat misissorlugit misileeqqigit.',
-    passwordByEmail: 'E-mailikkut nassiussissaagut, tassani isissutissamik toqqaassaatit.',
+    passwordByEmail:
+        'E-mailikkut nassiussissaagut, tassani isissutissamik toqqaassaatit.',
     invitedToTheta: _klInvitedToTheta,
     personalOgDescription: 'Theta-mut ilanngunniarlutit linki tooruk.',
     recommends: _klRecommends,
-    createAccountForTheta: 'Ilanngunniarlutit kontomik pilersitsigit. Eqimattat sorliit ilaaffigerusunnerlugit nammineq toqqassavatit.',
+    createAccountForTheta:
+        'Ilanngunniarlutit kontomik pilersitsigit. Eqimattat sorliit ilaaffigerusunnerlugit nammineq toqqassavatit.',
     emailSentTheta: _klEmailSentTheta,
-    hadAccountTheta: 'Kontoqareersimaguit, taakkunani allassimavoq qanoq isissanersutit.',
+    hadAccountTheta:
+        'Kontoqareersimaguit, taakkunani allassimavoq qanoq isissanersutit.',
     alreadyOnTheta: 'Theta-mut ilaareerputit.',
     goToFeed: 'Saqqaanukarit',
     getTheApp: 'App aajuk',
-    getTheAppIntro: 'Theta iPhonemi Android-imilu app-itut aamma pissarsiassaavoq.',
+    getTheAppIntro:
+        'Theta iPhonemi Android-imilu app-itut aamma pissarsiassaavoq.',
     appStore: 'App Store',
     googlePlay: 'Google Play',
     join: 'Ilaasortanngorit',
@@ -335,10 +364,11 @@ class InvitationsMessages {
   );
 
   static InvitationsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static InvitationsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static InvitationsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -48,28 +48,37 @@ class CDmsMessages {
   final String loadingDots;
   final String loadFailed;
   final String noReportsYet;
+
   /// cDms.reported: a function message, ported by hand in c_dms.fn.dart.
   final CDmsReportedFn reported;
+
   /// cDms.reportedAt: a function message, ported by hand in c_dms.fn.dart.
   final CDmsReportedAtFn reportedAt;
+
   /// cDms.onlyTheirMessages: a function message, ported by hand in c_dms.fn.dart.
   final CDmsOnlyTheirMessagesFn onlyTheirMessages;
+
   /// cDms.handledBy: a function message, ported by hand in c_dms.fn.dart.
   final CDmsHandledByFn handledBy;
   final String markHandled;
   final String dismissReport;
+
   /// cDms.markHandledOf: a function message, ported by hand in c_dms.fn.dart.
   final CDmsMarkHandledOfFn markHandledOf;
+
   /// cDms.dismissReportOf: a function message, ported by hand in c_dms.fn.dart.
   final CDmsDismissReportOfFn dismissReportOf;
+
   /// cDms.markHandledBy: a function message, ported by hand in c_dms.fn.dart.
   final CDmsMarkHandledByFn markHandledBy;
+
   /// cDms.dismissReportBy: a function message, ported by hand in c_dms.fn.dart.
   final CDmsDismissReportByFn dismissReportBy;
   final String seeMember;
   final String loading;
   final String loadMore;
   final String unreadMessages;
+
   /// cDms.unreadConversations: a function message, ported by hand in c_dms.fn.dart.
   final CDmsUnreadConversationsFn unreadConversations;
 
@@ -135,8 +144,10 @@ class CDmsMessages {
     statusDismissed: 'Itigartinneqarsimavoq',
     statusAll: 'Tamarmik',
     noteHandled: 'Kissaatigineqarpat iliuuseq pillugu allagaq.',
-    noteDismissed: 'Kissaatigineqarpat suna pillugu nalunaarutiginninnerup itigartitaaneranik allanneq.',
-    updateFailed: 'Nalunaarutiginninneq nutarterneqarsinnaanngilaq. Misileeqqigit.',
+    noteDismissed:
+        'Kissaatigineqarpat suna pillugu nalunaarutiginninnerup itigartitaaneranik allanneq.',
+    updateFailed:
+        'Nalunaarutiginninneq nutarterneqarsinnaanngilaq. Misileeqqigit.',
     loadingDots: 'Utaqqilaarit...',
     loadFailed: 'Nalunaarutiginninnerit aaneqarsinnaanngillat. Misileeqqigit.',
     noReportsYet: 'Spam pillugu suli nalunaarutiginnittoqanngilaq',
@@ -158,10 +169,11 @@ class CDmsMessages {
   );
 
   static CDmsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CDmsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CDmsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -13,7 +13,10 @@ typedef VerifyTakeoverBodyFn = String Function(String email);
 // da (upstream, compiled): (email) => `Dit MitID verificerer allerede en anden konto: ${email}.`
 // en (upstream, compiled): (email) => `Your MitID already verifies another account: ${email}.`
 // kl (upstream, compiled): (email) => `Dit MitID verificerer allerede en anden konto: ${email}.`
-String _daTakeoverBody(String email) => 'Dit MitID verificerer allerede en anden konto: $email.';
-String _enTakeoverBody(String email) => 'Your MitID already verifies another account: $email.';
+String _daTakeoverBody(String email) =>
+    'Dit MitID verificerer allerede en anden konto: $email.';
+String _enTakeoverBody(String email) =>
+    'Your MitID already verifies another account: $email.';
 // Upstream's kl draft is the English text (klPending).
-String _klTakeoverBody(String email) => 'Your MitID already verifies another account: $email.';
+String _klTakeoverBody(String email) =>
+    'Your MitID already verifies another account: $email.';

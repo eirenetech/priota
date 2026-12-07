@@ -24,4 +24,5 @@ String _klInvitedBy(String name) => '${klCase(name, '-p', '-ip')} qaaqquaatit';
 // kl (upstream, compiled): (name) => `${klCase(name, "-p", "-ip")} eqimattat makku inassutigai`
 String _daRecommends(String name) => '$name anbefaler disse grupper';
 String _enRecommends(String name) => '$name recommends these groups';
-String _klRecommends(String name) => '${klCase(name, '-p', '-ip')} eqimattat makku inassutigai';
+String _klRecommends(String name) =>
+    '${klCase(name, '-p', '-ip')} eqimattat makku inassutigai';

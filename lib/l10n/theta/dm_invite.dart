@@ -64,6 +64,7 @@ class DmInviteMessages {
   final String shareLinkIntro;
   final String addPeopleOnTheta;
   final String linkLabel;
+
   /// dmInvite.joinCount: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteJoinCountFn joinCount;
   final String newLink;
@@ -78,10 +79,13 @@ class DmInviteMessages {
   final String revoked;
   final String revokeFailed;
   final String removeFromConversation;
+
   /// dmInvite.removePerson: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteRemovePersonFn removePerson;
+
   /// dmInvite.removeTitle: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteRemoveTitleFn removeTitle;
+
   /// dmInvite.removeBody: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteRemoveBodyFn removeBody;
   final String remove;
@@ -90,6 +94,7 @@ class DmInviteMessages {
   final String newGroupTitle;
   final String newGroupBody;
   final String newGroupName;
+
   /// dmInvite.linkStartsNewChat: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteLinkStartsNewChatFn linkStartsNewChat;
   final String newGroupCreate;
@@ -97,10 +102,13 @@ class DmInviteMessages {
   final String newGroupFailed;
   final String pageTitle;
   final String aGroupChat;
+
   /// dmInvite.theGroupChat: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteTheGroupChatFn theGroupChat;
+
   /// dmInvite.invitedToChat: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteInvitedToChatFn invitedToChat;
+
   /// dmInvite.peopleIn: a function message, ported by hand in dm_invite.fn.dart.
   final DmInvitePeopleInFn peopleIn;
   final String join;
@@ -113,26 +121,31 @@ class DmInviteMessages {
   final String ogDescription;
   final String heldConversationsIntro;
   final String joinedConversations;
+
   /// dmInvite.withdrawConversation: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteWithdrawConversationFn withdrawConversation;
+
   /// dmInvite.signupKeptConversations: a function message, ported by hand in dm_invite.fn.dart.
   final DmInviteSignupKeptConversationsFn signupKeptConversations;
 
   static const da = DmInviteMessages._(
     shareLink: 'Del et link',
-    shareLinkIntro: 'Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Theta endnu.',
+    shareLinkIntro:
+        'Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Theta endnu.',
     addPeopleOnTheta: 'Tilføj personer på Theta',
     linkLabel: 'Link til samtalen',
     joinCount: _daJoinCount,
     newLink: 'Udskift invitationslinket',
     newLinkTitle: 'Vil du udskifte invitationslinket?',
     downloadQr: 'Hent QR-kode',
-    newLinkBody: 'Det gamle link og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
+    newLinkBody:
+        'Det gamle link og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
     newLinkMade: 'Der er lavet et nyt link. Det gamle virker ikke længere.',
     goToConversation: 'Gå til samtalen',
     revokeLink: 'Slå invitationslinket fra',
     revokeTitle: 'Vil du slå invitationslinket fra?',
-    revokeBody: 'Linket og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
+    revokeBody:
+        'Linket og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
     revoked: 'Invitationslinket er slået fra.',
     revokeFailed: 'Linket kunne ikke slås fra. Prøv igen.',
     removeFromConversation: 'Fjern fra samtalen',
@@ -143,7 +156,8 @@ class DmInviteMessages {
     removing: 'Fjerner…',
     removeFailed: 'Det lykkedes ikke at fjerne personen. Prøv igen.',
     newGroupTitle: 'Vil du skrive med nogen der ikke er på Theta endnu?',
-    newGroupBody: 'Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.',
+    newGroupBody:
+        'Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.',
     newGroupName: 'Samtalens navn (valgfrit)',
     linkStartsNewChat: _daLinkStartsNewChat,
     newGroupCreate: 'Opret og inviter',
@@ -157,12 +171,14 @@ class DmInviteMessages {
     join: 'Gå med i samtalen',
     opening: 'Åbner samtalen…',
     fullHeading: 'Samtalen er fuld',
-    fullBody: 'Du kan ikke komme med lige nu. Skriv til den, der inviterede dig.',
+    fullBody:
+        'Du kan ikke komme med lige nu. Skriv til den, der inviterede dig.',
     mitidRequiredTitle: 'Samtalen kræver, at du er verificeret',
     heldTitle: 'Din plads i samtalen er gemt',
     heldBody: 'Du kommer med i samtalen, så snart du er verificeret med MitID.',
     ogDescription: 'Følg linket for at komme med i samtalen på Theta.',
-    heldConversationsIntro: 'Du kommer med i disse samtaler, så snart du er verificeret:',
+    heldConversationsIntro:
+        'Du kommer med i disse samtaler, så snart du er verificeret:',
     joinedConversations: 'Du er nu med i:',
     withdrawConversation: _daWithdrawConversation,
     signupKeptConversations: _daSignupKeptConversations,
@@ -170,19 +186,22 @@ class DmInviteMessages {
 
   static const en = DmInviteMessages._(
     shareLink: 'Share a link',
-    shareLinkIntro: 'Anyone with the link can join the conversation and read what has been written. Also people who aren\'t on Theta yet.',
+    shareLinkIntro:
+        'Anyone with the link can join the conversation and read what has been written. Also people who aren\'t on Theta yet.',
     addPeopleOnTheta: 'Add people on Theta',
     linkLabel: 'Link to the conversation',
     joinCount: _enJoinCount,
     newLink: 'Replace the invite link',
     newLinkTitle: 'Replace the invite link?',
     downloadQr: 'Download QR code',
-    newLinkBody: 'The old link and its QR code stop working. Those who have already joined stay in the conversation.',
+    newLinkBody:
+        'The old link and its QR code stop working. Those who have already joined stay in the conversation.',
     newLinkMade: 'A new link has been made. The old one no longer works.',
     goToConversation: 'Go to the conversation',
     revokeLink: 'Turn off the invitation link',
     revokeTitle: 'Turn off the invitation link?',
-    revokeBody: 'The link and its QR code stop working. Those who have already joined stay in the conversation.',
+    revokeBody:
+        'The link and its QR code stop working. Those who have already joined stay in the conversation.',
     revoked: 'The invitation link is turned off.',
     revokeFailed: 'Couldn\'t turn off the link. Please try again.',
     removeFromConversation: 'Remove from the conversation',
@@ -193,7 +212,8 @@ class DmInviteMessages {
     removing: 'Removing…',
     removeFailed: 'Couldn\'t remove the person. Please try again.',
     newGroupTitle: 'Want to write with someone who isn\'t on Theta yet?',
-    newGroupBody: 'Start a conversation and invite them with a link or a QR code. If they already have a Theta account, they simply join with that. You can give the conversation a name if you like.',
+    newGroupBody:
+        'Start a conversation and invite them with a link or a QR code. If they already have a Theta account, they simply join with that. You can give the conversation a name if you like.',
     newGroupName: 'The conversation\'s name (optional)',
     linkStartsNewChat: _enLinkStartsNewChat,
     newGroupCreate: 'Create and invite',
@@ -210,9 +230,11 @@ class DmInviteMessages {
     fullBody: 'You can\'t join right now. Write to the person who invited you.',
     mitidRequiredTitle: 'The conversation requires you to be verified',
     heldTitle: 'Your place in the conversation is saved',
-    heldBody: 'You join the conversation as soon as you\'re verified with MitID.',
+    heldBody:
+        'You join the conversation as soon as you\'re verified with MitID.',
     ogDescription: 'Follow the link to join the conversation on Theta.',
-    heldConversationsIntro: 'You join these conversations as soon as you\'re verified:',
+    heldConversationsIntro:
+        'You join these conversations as soon as you\'re verified:',
     joinedConversations: 'You\'re now in:',
     withdrawConversation: _enWithdrawConversation,
     signupKeptConversations: _enSignupKeptConversations,
@@ -220,19 +242,22 @@ class DmInviteMessages {
 
   static const kl = DmInviteMessages._(
     shareLink: 'Del et link',
-    shareLinkIntro: 'Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Theta endnu.',
+    shareLinkIntro:
+        'Alle med linket kan komme med i samtalen og læse det, der er skrevet. Også dem, der ikke er på Theta endnu.',
     addPeopleOnTheta: 'Tilføj personer på Theta',
     linkLabel: 'Link til samtalen',
     joinCount: _daJoinCount,
     newLink: 'Udskift invitationslinket',
     newLinkTitle: 'Vil du udskifte invitationslinket?',
     downloadQr: 'Hent QR-kode',
-    newLinkBody: 'Det gamle link og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
+    newLinkBody:
+        'Det gamle link og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
     newLinkMade: 'Der er lavet et nyt link. Det gamle virker ikke længere.',
     goToConversation: 'Gå til samtalen',
     revokeLink: 'Slå invitationslinket fra',
     revokeTitle: 'Vil du slå invitationslinket fra?',
-    revokeBody: 'Linket og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
+    revokeBody:
+        'Linket og dets QR-kode holder op med at virke. Dem, der allerede er kommet med, bliver i samtalen.',
     revoked: 'Invitationslinket er slået fra.',
     revokeFailed: 'Linket kunne ikke slås fra. Prøv igen.',
     removeFromConversation: 'Fjern fra samtalen',
@@ -243,7 +268,8 @@ class DmInviteMessages {
     removing: 'Fjerner…',
     removeFailed: 'Det lykkedes ikke at fjerne personen. Prøv igen.',
     newGroupTitle: 'Vil du skrive med nogen der ikke er på Theta endnu?',
-    newGroupBody: 'Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.',
+    newGroupBody:
+        'Start en samtale, og inviter dem med et link eller en QR-kode. Hvis de allerede har en Theta-bruger, deltager de selvfølgelig bare med den. Du kan give samtalen et navn, hvis du vil.',
     newGroupName: 'Samtalens navn (valgfrit)',
     linkStartsNewChat: _daLinkStartsNewChat,
     newGroupCreate: 'Opret og inviter',
@@ -257,22 +283,25 @@ class DmInviteMessages {
     join: 'Gå med i samtalen',
     opening: 'Åbner samtalen…',
     fullHeading: 'Samtalen er fuld',
-    fullBody: 'Du kan ikke komme med lige nu. Skriv til den, der inviterede dig.',
+    fullBody:
+        'Du kan ikke komme med lige nu. Skriv til den, der inviterede dig.',
     mitidRequiredTitle: 'Samtalen kræver, at du er verificeret',
     heldTitle: 'Din plads i samtalen er gemt',
     heldBody: 'Du kommer med i samtalen, så snart du er verificeret med MitID.',
     ogDescription: 'Følg linket for at komme med i samtalen på Theta.',
-    heldConversationsIntro: 'Du kommer med i disse samtaler, så snart du er verificeret:',
+    heldConversationsIntro:
+        'Du kommer med i disse samtaler, så snart du er verificeret:',
     joinedConversations: 'Du er nu med i:',
     withdrawConversation: _daWithdrawConversation,
     signupKeptConversations: _daSignupKeptConversations,
   );
 
   static DmInviteMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static DmInviteMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static DmInviteMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

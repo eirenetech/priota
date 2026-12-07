@@ -37,34 +37,47 @@ class FormatMessages {
 
   /// format.month: a function message, ported by hand in format.fn.dart.
   final FormatMonthFn month;
+
   /// format.weekday: a function message, ported by hand in format.fn.dart.
   final FormatWeekdayFn weekday;
+
   /// format.fullDate: a function message, ported by hand in format.fn.dart.
   final FormatFullDateFn fullDate;
+
   /// format.dateAtTime: a function message, ported by hand in format.fn.dart.
   final FormatDateAtTimeFn dateAtTime;
+
   /// format.monthYear: a function message, ported by hand in format.fn.dart.
   final FormatMonthYearFn monthYear;
+
   /// format.count: a function message, ported by hand in format.fn.dart.
   final FormatCountFn count;
+
   /// format.member: a function message, ported by hand in format.fn.dart.
   final FormatMemberFn member;
+
   /// format.attendee: a function message, ported by hand in format.fn.dart.
   final FormatAttendeeFn attendee;
+
   /// format.interested: a function message, ported by hand in format.fn.dart.
   final FormatInterestedFn interested;
+
   /// format.subGroup: a function message, ported by hand in format.fn.dart.
   final FormatSubGroupFn subGroup;
+
   /// format.comment: a function message, ported by hand in format.fn.dart.
   final FormatCommentFn comment;
+
   /// format.reaction: a function message, ported by hand in format.fn.dart.
   final FormatReactionFn reaction;
   final String imageTooLarge;
   final String videoTooLarge;
   final String fileTooLarge;
+
   /// format.tooLarge: a function message, ported by hand in format.fn.dart.
   final FormatTooLargeFn tooLarge;
   final String wholeCountry;
+
   /// format.municipality: a function message, ported by hand in format.fn.dart.
   final FormatMunicipalityFn municipality;
   final String tierCountry;
@@ -148,10 +161,11 @@ class FormatMessages {
   );
 
   static FormatMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static FormatMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static FormatMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

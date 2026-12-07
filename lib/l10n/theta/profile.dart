@@ -90,13 +90,15 @@ class ProfileMessages {
   final String replyToRequest;
   final String sendMessage;
   final String sharedGroups;
+
   /// profile.moreGroups: a function message, ported by hand in profile.fn.dart.
   final ProfileMoreGroupsFn moreGroups;
 
   static const da = ProfileMessages._(
     mitidVerified: 'Din identitet er bekræftet med MitID.',
     cprTaken: 'Dette CPR-nummer er allerede knyttet til en anden konto.',
-    noCpr: 'MitID returnerede ikke et CPR-nummer. Tjek dine Idura-indstillinger.',
+    noCpr:
+        'MitID returnerede ikke et CPR-nummer. Tjek dine Idura-indstillinger.',
     mitidFailed: 'MitID-verificering fejlede. Prøv igen.',
     saved: 'Profilen er gemt.',
     saveFailed: 'Kunne ikke gemme profilen. Prøv igen.',
@@ -105,15 +107,18 @@ class ProfileMessages {
     avatarUpdated: 'Profilbillede er opdateret.',
     avatarFailed: 'Kunne ikke uploade profilbillede. Prøv igen.',
     notFound: 'Profilen findes ikke',
-    notFoundHint: 'Linket er måske forældet. Profiladresser er ændret fra brugernavn til id.',
+    notFoundHint:
+        'Linket er måske forældet. Profiladresser er ændret fra brugernavn til id.',
     signInToSeeWhat: 'profilen',
     rateLimited: 'Prøv igen om et øjeblik',
-    rateLimitedHint: 'Der er hentet for meget fra din konto på kort tid. Vent lidt, så virker siden igen.',
+    rateLimitedHint:
+        'Der er hentet for meget fra din konto på kort tid. Vent lidt, så virker siden igen.',
     loadFailed: 'Profilen kunne ikke indlæses',
     loadFailedHint: 'Tjek din internetforbindelse og prøv igen.',
     tryAgain: 'Prøv igen',
     welcome: 'Velkommen til Theta!',
-    welcomeIntro: 'Tilføj et profilbillede og en kort bio, så andre kan lære dig at kende.',
+    welcomeIntro:
+        'Tilføj et profilbillede og en kort bio, så andre kan lære dig at kende.',
     editProfile: 'Redigér profil',
     signOutConfirm: 'Log ud?',
     changeCover: 'Skift coverbillede',
@@ -147,15 +152,18 @@ class ProfileMessages {
     avatarUpdated: 'Profile picture updated.',
     avatarFailed: 'Couldn\'t upload the profile picture. Please try again.',
     notFound: 'This profile doesn\'t exist',
-    notFoundHint: 'The link may be out of date. Profile addresses have changed from usernames to ids.',
+    notFoundHint:
+        'The link may be out of date. Profile addresses have changed from usernames to ids.',
     signInToSeeWhat: 'the profile',
     rateLimited: 'Try again in a moment',
-    rateLimitedHint: 'Your account has loaded too much in a short time. Wait a little and the page will work again.',
+    rateLimitedHint:
+        'Your account has loaded too much in a short time. Wait a little and the page will work again.',
     loadFailed: 'The profile couldn\'t be loaded',
     loadFailedHint: 'Check your internet connection and try again.',
     tryAgain: 'Try again',
     welcome: 'Welcome to Theta!',
-    welcomeIntro: 'Add a profile picture and a short bio so others can get to know you.',
+    welcomeIntro:
+        'Add a profile picture and a short bio so others can get to know you.',
     editProfile: 'Edit profile',
     signOutConfirm: 'Sign out?',
     changeCover: 'Change cover photo',
@@ -180,7 +188,8 @@ class ProfileMessages {
   static const kl = ProfileMessages._(
     mitidVerified: 'Kinaassutsit MitID-ikkut uppernarsarneqarpoq.',
     cprTaken: 'CPR-normu una kontomut allamut atareerpoq.',
-    noCpr: 'MitID CPR-normumik tunniussinngilaq. Idura-mi inissiiffitit misissukkit.',
+    noCpr:
+        'MitID CPR-normumik tunniussinngilaq. Idura-mi inissiiffitit misissukkit.',
     mitidFailed: 'MitID-ikkut uppernarsaaneq ajutoorpoq. Misileeqqigit.',
     saved: 'Profili toqqorneqarpoq.',
     saveFailed: 'Profili toqqorneqarsinnaanngilaq. Misileeqqigit.',
@@ -189,15 +198,18 @@ class ProfileMessages {
     avatarUpdated: 'Profilip assitaa nutarterneqarpoq.',
     avatarFailed: 'Profilip assitaa ikkunneqarsinnaanngilaq. Misileeqqigit.',
     notFound: 'Profileqanngilaq',
-    notFoundHint: 'Linki pisoqalisimagunarpoq. Profilimi najukkat atuisup aqqa atorlugu id-mut allanngortinneqarput.',
+    notFoundHint:
+        'Linki pisoqalisimagunarpoq. Profilimi najukkat atuisup aqqa atorlugu id-mut allanngortinneqarput.',
     signInToSeeWhat: 'profili',
     rateLimited: 'Utaqqilaarlutit misileeqqigit',
-    rateLimitedHint: 'Piffissami sivikitsumi kontonnit amerlavallaanik aallertoqarpoq. Utaqqilaarit taava qupperneq atorsinnaaleqqissaaq.',
+    rateLimitedHint:
+        'Piffissami sivikitsumi kontonnit amerlavallaanik aallertoqarpoq. Utaqqilaarit taava qupperneq atorsinnaaleqqissaaq.',
     loadFailed: 'Profili aaneqarsinnaanngilaq',
     loadFailedHint: 'Internettimut attavit misissorlugu misileeqqigit.',
     tryAgain: 'Misileeqqigit',
     welcome: 'Theta-mut tikilluarit!',
-    welcomeIntro: 'Profilimut assimik imminullu ilisaritinnermik naatsumik ilanngussigit, taava allat ilisarisinnaalissavaatsit.',
+    welcomeIntro:
+        'Profilimut assimik imminullu ilisaritinnermik naatsumik ilanngussigit, taava allat ilisarisinnaalissavaatsit.',
     editProfile: 'Profili aaqqissoruk',
     signOutConfirm: 'Aniniarpit?',
     changeCover: 'Saqqaani asseq taarseruk',
@@ -220,10 +232,11 @@ class ProfileMessages {
   );
 
   static ProfileMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static ProfileMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static ProfileMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

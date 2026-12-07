@@ -19,8 +19,10 @@ class CRichContentMessages {
 
   final String showLess;
   final String showMore;
+
   /// cRichContent.showImage: a function message, ported by hand in c_rich_content.fn.dart.
   final CRichContentShowImageFn showImage;
+
   /// cRichContent.playVideo: a function message, ported by hand in c_rich_content.fn.dart.
   final CRichContentPlayVideoFn playVideo;
 
@@ -46,10 +48,11 @@ class CRichContentMessages {
   );
 
   static CRichContentMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CRichContentMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CRichContentMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

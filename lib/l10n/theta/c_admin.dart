@@ -41,27 +41,36 @@ class CAdminMessages {
 
   final String loadingDots;
   final String noPendingRequests;
+
   /// cAdmin.requested: a function message, ported by hand in c_admin.fn.dart.
   final CAdminRequestedFn requested;
+
   /// cAdmin.viaEventSignup: a function message, ported by hand in c_admin.fn.dart.
   final CAdminViaEventSignupFn viaEventSignup;
   final String approve;
   final String reject;
   final String ban;
   final String banReason;
+
   /// cAdmin.requestsHeading: a function message, ported by hand in c_admin.fn.dart.
   final CAdminRequestsHeadingFn requestsHeading;
   final String seeAllRequests;
+
   /// cAdmin.approveName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApproveNameFn approveName;
+
   /// cAdmin.rejectName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminRejectNameFn rejectName;
+
   /// cAdmin.banName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminBanNameFn banName;
+
   /// cAdmin.approvedName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApprovedNameFn approvedName;
+
   /// cAdmin.rejectedName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminRejectedNameFn rejectedName;
+
   /// cAdmin.bannedName: a function message, ported by hand in c_admin.fn.dart.
   final CAdminBannedNameFn bannedName;
   final String approveFailed;
@@ -69,13 +78,17 @@ class CAdminMessages {
   final String banFailed;
   final String alreadyAnswered;
   final String approveAll;
+
   /// cAdmin.approveAllAsk: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApproveAllAskFn approveAllAsk;
+
   /// cAdmin.approveAllYes: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApproveAllYesFn approveAllYes;
   final String approveAllNo;
+
   /// cAdmin.approvedAll: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApprovedAllFn approvedAll;
+
   /// cAdmin.approveAllFailed: a function message, ported by hand in c_admin.fn.dart.
   final CAdminApproveAllFailedFn approveAllFailed;
 
@@ -167,10 +180,11 @@ class CAdminMessages {
   );
 
   static CAdminMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CAdminMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAdminMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

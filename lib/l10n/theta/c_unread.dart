@@ -47,10 +47,11 @@ class CUnreadMessages {
   );
 
   static CUnreadMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CUnreadMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CUnreadMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

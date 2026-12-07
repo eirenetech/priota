@@ -27,12 +27,15 @@ class ConnectMessages {
   });
 
   final String title;
+
   /// connect.wantsTo: a function message, ported by hand in connect.fn.dart.
   final ConnectWantsToFn wantsTo;
   final String allow;
   final String deny;
+
   /// connect.signedInAs: a function message, ported by hand in connect.fn.dart.
   final ConnectSignedInAsFn signedInAs;
+
   /// connect.returnAfter: a function message, ported by hand in connect.fn.dart.
   final ConnectReturnAfterFn returnAfter;
   final String wait;
@@ -41,6 +44,7 @@ class ConnectMessages {
   final String failed;
   final String signInHeading;
   final String onTheWayTo;
+
   /// connect.whySignIn: a function message, ported by hand in connect.fn.dart.
   final ConnectWhySignInFn whySignIn;
 
@@ -93,10 +97,11 @@ class ConnectMessages {
   );
 
   static ConnectMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static ConnectMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static ConnectMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

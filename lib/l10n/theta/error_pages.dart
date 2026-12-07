@@ -29,23 +29,28 @@ class ErrorPagesMessages {
 
   static const en = ErrorPagesMessages._(
     notFoundTitle: 'Page not found',
-    notFoundBody: 'The address is wrong, or the page has been moved or deleted.',
-    errorBody: 'The page couldn\'t be shown. Try again, or go to the front page.',
+    notFoundBody:
+        'The address is wrong, or the page has been moved or deleted.',
+    errorBody:
+        'The page couldn\'t be shown. Try again, or go to the front page.',
     home: 'Go to the front page',
   );
 
   static const kl = ErrorPagesMessages._(
     notFoundTitle: 'Qupperneq nassaassaanngilaq',
-    notFoundBody: 'Sumunngartuunera kukkusumik allassimavoq imaluunniit qupperneq nuunneqarsimanngikkuni peerneqarsimavoq.',
-    errorBody: 'Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.',
+    notFoundBody:
+        'Sumunngartuunera kukkusumik allassimavoq imaluunniit qupperneq nuunneqarsimanngikkuni peerneqarsimavoq.',
+    errorBody:
+        'Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.',
     home: 'Saqqaanukarit',
   );
 
   static ErrorPagesMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static ErrorPagesMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static ErrorPagesMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

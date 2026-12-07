@@ -100,6 +100,7 @@ class CKreaMessages {
   final String noPicture;
   final String openHint;
   final String karton;
+
   /// cKrea.kartonName: a function message, ported by hand in c_krea.fn.dart.
   final CKreaKartonNameFn kartonName;
   final String photos;
@@ -116,8 +117,10 @@ class CKreaMessages {
   final String matHelp;
   final String dropPhotos;
   final String photosHelp;
+
   /// cKrea.removePhoto: a function message, ported by hand in c_krea.fn.dart.
   final CKreaRemovePhotoFn removePhoto;
+
   /// cKrea.cutIn: a function message, ported by hand in c_krea.fn.dart.
   final CKreaCutInFn cutIn;
   final String tools;
@@ -141,6 +144,7 @@ class CKreaMessages {
   final String board;
   final String boardHelp;
   final String mat;
+
   /// cKrea.piece: a function message, ported by hand in c_krea.fn.dart.
   final CKreaPieceFn piece;
   final String empty;
@@ -161,6 +165,7 @@ class CKreaMessages {
   final String making;
   final String cancel;
   final String looseTitle;
+
   /// cKrea.looseHelp: a function message, ported by hand in c_krea.fn.dart.
   final CKreaLooseHelpFn looseHelp;
   final String glueAll;
@@ -187,15 +192,20 @@ class CKreaMessages {
     photos: 'Billeder',
     addPhoto: 'Tilføj udklip',
     chooseTitle: 'Vælg et stykke karton',
-    chooseHelp: 'Kartonen er baggrunden på dit coverbillede. Du kan altid bytte den til en anden farve.',
+    chooseHelp:
+        'Kartonen er baggrunden på dit coverbillede. Du kan altid bytte den til en anden farve.',
     fromCover: 'Start fra nuværende coverbillede',
     guide: 'Sådan gør du',
-    handHelp: 'Flyt et udklip rundt på kartonen. Træk i prikken for at dreje det og gøre det større eller mindre.',
+    handHelp:
+        'Flyt et udklip rundt på kartonen. Træk i prikken for at dreje det og gøre det større eller mindre.',
     scissorsHelp: 'Klip et udklip ud af et af dine billeder.',
-    glueHelp: 'Stryg hen over et udklip for at lime det fast. Så bliver det liggende, når du flytter de andre.',
-    copierHelp: 'Lav en kopi af det udklip, du har valgt, i farver eller i sort-hvid.',
+    glueHelp:
+        'Stryg hen over et udklip for at lime det fast. Så bliver det liggende, når du flytter de andre.',
+    copierHelp:
+        'Lav en kopi af det udklip, du har valgt, i farver eller i sort-hvid.',
     matTitle: 'Klip et udklip ud',
-    matHelp: 'Tegn med fingeren eller musen hele vejen rundt om det, du vil have med. Når du slipper, klipper saksen udklippet ud og lægger det på kartonen.',
+    matHelp:
+        'Tegn med fingeren eller musen hele vejen rundt om det, du vil have med. Når du slipper, klipper saksen udklippet ud og lægger det på kartonen.',
     dropPhotos: 'Læg de billeder her, som du vil klippe udklip af.',
     photosHelp: 'Tryk på et billede for at klippe et udklip ud af det.',
     removePhoto: _daRemovePhoto,
@@ -205,10 +215,12 @@ class CKreaMessages {
     scissors: 'Saks',
     glue: 'Limstift',
     tape: 'Tape',
-    tapeHelp: 'Træk et stykke tape hen over et udklip for at sætte det fast. Tapen kan ses på billedet.',
+    tapeHelp:
+        'Træk et stykke tape hen over et udklip for at sætte det fast. Tapen kan ses på billedet.',
     tapeTool: 'Træk et stykke tape hen over de udklip, der skal sidde fast.',
     taped: 'Tapet fast.',
-    tapedNone: 'Tapen sidder på kartonen. Træk den hen over et udklip for at holde det fast.',
+    tapedNone:
+        'Tapen sidder på kartonen. Træk den hen over et udklip for at holde det fast.',
     tapePicked: 'Tryk Smid ud, hvis tapen skal af.',
     copier: 'Kopimaskine',
     copyColour: 'I farver',
@@ -219,14 +231,16 @@ class CKreaMessages {
     whole: 'Brug hele billedet',
     back: 'Tilbage til kartonen',
     board: 'Kartonen',
-    boardHelp: 'Punktum vælger næste udklip. Piletasterne flytter det, plus og minus gør det større og mindre, R drejer det. L limer det fast, P piller det af, K kopierer det, og Delete smider det ud.',
+    boardHelp:
+        'Punktum vælger næste udklip. Piletasterne flytter det, plus og minus gør det større og mindre, R drejer det. L limer det fast, P piller det af, K kopierer det, og Delete smider det ud.',
     mat: 'Skæreunderlaget',
     piece: _daPiece,
     empty: 'Tryk Tilføj udklip, og find et billede at klippe i.',
     pick: 'Tryk på et billede for at klippe et udklip ud af det.',
     cut: 'Klip med saksen hele vejen rundt om det, du vil have med.',
     tooSmall: 'Det blev et meget lille udklip. Prøv at klippe en større bid.',
-    placed: 'Flyt udklippet på plads. Træk i prikken for at dreje det og gøre det større. Lim det fast, når det sidder godt.',
+    placed:
+        'Flyt udklippet på plads. Træk i prikken for at dreje det og gøre det større. Lim det fast, når det sidder godt.',
     glueTool: 'Stryg limstiften hen over de udklip, der skal sidde fast.',
     glued: 'Limet fast. Limen er lilla, mens den tørrer.',
     alreadyGlued: 'Det udklip sidder allerede fast.',
@@ -244,7 +258,8 @@ class CKreaMessages {
     glueAll: 'Lim det hele fast',
     glueSelf: 'Jeg limer selv',
     leaveTitle: 'Vil du lukke krearummet?',
-    leaveHelp: 'Dit billede er ikke færdigt. Kartonen bliver gemt på denne enhed, så du kan klippe videre en anden gang.',
+    leaveHelp:
+        'Dit billede er ikke færdigt. Kartonen bliver gemt på denne enhed, så du kan klippe videre en anden gang.',
     leave: 'Luk krearummet',
     stay: 'Klip videre',
     failed: 'Billedet kunne ikke laves. Prøv igen.',
@@ -266,15 +281,20 @@ class CKreaMessages {
     photos: 'Photos',
     addPhoto: 'Add a cutout',
     chooseTitle: 'Pick a sheet of card',
-    chooseHelp: 'The card is the background of your cover photo. You can always swap it for another colour.',
+    chooseHelp:
+        'The card is the background of your cover photo. You can always swap it for another colour.',
     fromCover: 'Start from the current cover photo',
     guide: 'How it works',
-    handHelp: 'Move a cutout around on the card. Drag the dot to turn it and make it bigger or smaller.',
+    handHelp:
+        'Move a cutout around on the card. Drag the dot to turn it and make it bigger or smaller.',
     scissorsHelp: 'Cut a cutout from one of your photos.',
-    glueHelp: 'Run it over a cutout to glue it down. Then it stays put while you move the others.',
-    copierHelp: 'Make a copy of the cutout you have picked, in colour or in black and white.',
+    glueHelp:
+        'Run it over a cutout to glue it down. Then it stays put while you move the others.',
+    copierHelp:
+        'Make a copy of the cutout you have picked, in colour or in black and white.',
     matTitle: 'Cut out a cutout',
-    matHelp: 'Draw with your finger or the mouse all the way round what you want. When you let go, the scissors cut it out and lay it on the card.',
+    matHelp:
+        'Draw with your finger or the mouse all the way round what you want. When you let go, the scissors cut it out and lay it on the card.',
     dropPhotos: 'Put the pictures you want to cut cutouts from here.',
     photosHelp: 'Tap a photo to cut a cutout from it.',
     removePhoto: _enRemovePhoto,
@@ -284,10 +304,12 @@ class CKreaMessages {
     scissors: 'Scissors',
     glue: 'Glue stick',
     tape: 'Tape',
-    tapeHelp: 'Pull a strip of tape across a cutout to hold it down. The tape shows in the picture.',
+    tapeHelp:
+        'Pull a strip of tape across a cutout to hold it down. The tape shows in the picture.',
     tapeTool: 'Pull a strip of tape across the cutouts that should stay put.',
     taped: 'Taped down.',
-    tapedNone: 'The tape is on the card. Pull it across a cutout to hold it down.',
+    tapedNone:
+        'The tape is on the card. Pull it across a cutout to hold it down.',
     tapePicked: 'Press Throw away to take the tape off.',
     copier: 'Copier',
     copyColour: 'In colour',
@@ -298,14 +320,16 @@ class CKreaMessages {
     whole: 'Use the whole photo',
     back: 'Back to the card',
     board: 'The card',
-    boardHelp: 'Full stop picks the next cutout. Arrow keys move it, plus and minus make it bigger and smaller, R turns it. L glues it down, P peels it off, K copies it, and Delete throws it away.',
+    boardHelp:
+        'Full stop picks the next cutout. Arrow keys move it, plus and minus make it bigger and smaller, R turns it. L glues it down, P peels it off, K copies it, and Delete throws it away.',
     mat: 'The cutting mat',
     piece: _enPiece,
     empty: 'Press Add a cutout, and find a photo to cut.',
     pick: 'Tap a photo to cut a cutout from it.',
     cut: 'Cut with the scissors all the way round what you want.',
     tooSmall: 'That\'s a very small cutout. Try cutting a bigger bit.',
-    placed: 'Move the cutout into place. Drag the dot to turn it and make it bigger. Glue it down when it sits right.',
+    placed:
+        'Move the cutout into place. Drag the dot to turn it and make it bigger. Glue it down when it sits right.',
     glueTool: 'Run the glue stick over the cutouts that should stay put.',
     glued: 'Glued down. The glue is purple while it dries.',
     alreadyGlued: 'That cutout is already stuck down.',
@@ -323,7 +347,8 @@ class CKreaMessages {
     glueAll: 'Glue it all down',
     glueSelf: 'I\'ll glue them myself',
     leaveTitle: 'Close the craft room?',
-    leaveHelp: 'Your picture isn\'t finished. The card is kept on this device, so you can carry on another time.',
+    leaveHelp:
+        'Your picture isn\'t finished. The card is kept on this device, so you can carry on another time.',
     leave: 'Close the craft room',
     stay: 'Keep cutting',
     failed: 'Couldn\'t make the picture. Please try again.',
@@ -345,15 +370,20 @@ class CKreaMessages {
     photos: 'Assit',
     addPhoto: 'Tilføj udklip',
     chooseTitle: 'Vælg et stykke karton',
-    chooseHelp: 'Kartonen er baggrunden på dit coverbillede. Du kan altid bytte den til en anden farve.',
+    chooseHelp:
+        'Kartonen er baggrunden på dit coverbillede. Du kan altid bytte den til en anden farve.',
     fromCover: 'Start fra nuværende coverbillede',
     guide: 'Sådan gør du',
-    handHelp: 'Flyt et udklip rundt på kartonen. Træk i prikken for at dreje det og gøre det større eller mindre.',
+    handHelp:
+        'Flyt et udklip rundt på kartonen. Træk i prikken for at dreje det og gøre det større eller mindre.',
     scissorsHelp: 'Klip et udklip ud af et af dine billeder.',
-    glueHelp: 'Stryg hen over et udklip for at lime det fast. Så bliver det liggende, når du flytter de andre.',
-    copierHelp: 'Lav en kopi af det udklip, du har valgt, i farver eller i sort-hvid.',
+    glueHelp:
+        'Stryg hen over et udklip for at lime det fast. Så bliver det liggende, når du flytter de andre.',
+    copierHelp:
+        'Lav en kopi af det udklip, du har valgt, i farver eller i sort-hvid.',
     matTitle: 'Klip et udklip ud',
-    matHelp: 'Tegn med fingeren eller musen hele vejen rundt om det, du vil have med. Når du slipper, klipper saksen udklippet ud og lægger det på kartonen.',
+    matHelp:
+        'Tegn med fingeren eller musen hele vejen rundt om det, du vil have med. Når du slipper, klipper saksen udklippet ud og lægger det på kartonen.',
     dropPhotos: 'Læg de billeder her, som du vil klippe udklip af.',
     photosHelp: 'Tryk på et billede for at klippe et udklip ud af det.',
     removePhoto: _daRemovePhoto,
@@ -363,10 +393,12 @@ class CKreaMessages {
     scissors: 'Saks',
     glue: 'Limstift',
     tape: 'Tape',
-    tapeHelp: 'Træk et stykke tape hen over et udklip for at sætte det fast. Tapen kan ses på billedet.',
+    tapeHelp:
+        'Træk et stykke tape hen over et udklip for at sætte det fast. Tapen kan ses på billedet.',
     tapeTool: 'Træk et stykke tape hen over de udklip, der skal sidde fast.',
     taped: 'Tapet fast.',
-    tapedNone: 'Tapen sidder på kartonen. Træk den hen over et udklip for at holde det fast.',
+    tapedNone:
+        'Tapen sidder på kartonen. Træk den hen over et udklip for at holde det fast.',
     tapePicked: 'Tryk Smid ud, hvis tapen skal af.',
     copier: 'Kopimaskine',
     copyColour: 'I farver',
@@ -377,14 +409,16 @@ class CKreaMessages {
     whole: 'Brug hele billedet',
     back: 'Tilbage til kartonen',
     board: 'Kartonen',
-    boardHelp: 'Punktum vælger næste udklip. Piletasterne flytter det, plus og minus gør det større og mindre, R drejer det. L limer det fast, P piller det af, K kopierer det, og Delete smider det ud.',
+    boardHelp:
+        'Punktum vælger næste udklip. Piletasterne flytter det, plus og minus gør det større og mindre, R drejer det. L limer det fast, P piller det af, K kopierer det, og Delete smider det ud.',
     mat: 'Skæreunderlaget',
     piece: _daPiece,
     empty: 'Tryk Tilføj udklip, og find et billede at klippe i.',
     pick: 'Tryk på et billede for at klippe et udklip ud af det.',
     cut: 'Klip med saksen hele vejen rundt om det, du vil have med.',
     tooSmall: 'Det blev et meget lille udklip. Prøv at klippe en større bid.',
-    placed: 'Flyt udklippet på plads. Træk i prikken for at dreje det og gøre det større. Lim det fast, når det sidder godt.',
+    placed:
+        'Flyt udklippet på plads. Træk i prikken for at dreje det og gøre det større. Lim det fast, når det sidder godt.',
     glueTool: 'Stryg limstiften hen over de udklip, der skal sidde fast.',
     glued: 'Limet fast. Limen er lilla, mens den tørrer.',
     alreadyGlued: 'Det udklip sidder allerede fast.',
@@ -402,17 +436,19 @@ class CKreaMessages {
     glueAll: 'Lim det hele fast',
     glueSelf: 'Jeg limer selv',
     leaveTitle: 'Vil du lukke krearummet?',
-    leaveHelp: 'Dit billede er ikke færdigt. Kartonen bliver gemt på denne enhed, så du kan klippe videre en anden gang.',
+    leaveHelp:
+        'Dit billede er ikke færdigt. Kartonen bliver gemt på denne enhed, så du kan klippe videre en anden gang.',
     leave: 'Luk krearummet',
     stay: 'Klip videre',
     failed: 'Billedet kunne ikke laves. Prøv igen.',
   );
 
   static CKreaMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CKreaMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CKreaMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

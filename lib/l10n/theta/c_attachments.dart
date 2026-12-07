@@ -32,30 +32,39 @@ class CAttachmentsMessages {
   });
 
   final String uploading;
+
   /// cAttachments.uploadingPercent: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsUploadingPercentFn uploadingPercent;
   final String failed;
   final String processing;
+
   /// cAttachments.removeMedia: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsRemoveMediaFn removeMedia;
+
   /// cAttachments.removeFile: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsRemoveFileFn removeFile;
+
   /// cAttachments.moveLeft: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsMoveLeftFn moveLeft;
   final String moveLeftTitle;
+
   /// cAttachments.moveRight: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsMoveRightFn moveRight;
   final String moveRightTitle;
   final String addImage;
+
   /// cAttachments.describeMedia: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsDescribeMediaFn describeMedia;
+
   /// cAttachments.describeMissing: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsDescribeMissingFn describeMissing;
   final String describeDone;
   final String describeWhoImages;
   final String describeWhoVideos;
+
   /// cAttachments.imageNumber: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsImageNumberFn imageNumber;
+
   /// cAttachments.videoNumber: a function message, ported by hand in c_attachments.fn.dart.
   final CAttachmentsVideoNumberFn videoNumber;
 
@@ -74,8 +83,10 @@ class CAttachmentsMessages {
     describeMedia: _daDescribeMedia,
     describeMissing: _daDescribeMissing,
     describeDone: 'alle beskrevet',
-    describeWhoImages: 'Tilføj en beskrivelse til personer med synshandicap og alle med dårlig internetforbindelse.',
-    describeWhoVideos: 'Tilføj en beskrivelse til personer med synshandicap eller høretab, døve og alle med dårlig internetforbindelse.',
+    describeWhoImages:
+        'Tilføj en beskrivelse til personer med synshandicap og alle med dårlig internetforbindelse.',
+    describeWhoVideos:
+        'Tilføj en beskrivelse til personer med synshandicap eller høretab, døve og alle med dårlig internetforbindelse.',
     imageNumber: _daImageNumber,
     videoNumber: _daVideoNumber,
   );
@@ -95,8 +106,10 @@ class CAttachmentsMessages {
     describeMedia: _enDescribeMedia,
     describeMissing: _enDescribeMissing,
     describeDone: 'all described',
-    describeWhoImages: 'Add a description for visually impaired people and anyone with a bad internet connection.',
-    describeWhoVideos: 'Add a description for visually impaired people, deaf and hard of hearing people, and anyone with a bad internet connection.',
+    describeWhoImages:
+        'Add a description for visually impaired people and anyone with a bad internet connection.',
+    describeWhoVideos:
+        'Add a description for visually impaired people, deaf and hard of hearing people, and anyone with a bad internet connection.',
     imageNumber: _enImageNumber,
     videoNumber: _enVideoNumber,
   );
@@ -116,17 +129,20 @@ class CAttachmentsMessages {
     describeMedia: _daDescribeMedia,
     describeMissing: _klDescribeMissing,
     describeDone: 'tamarmik nassuiarneqarput',
-    describeWhoImages: 'Isigiarsuttunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
-    describeWhoVideos: 'Isigiarsuttunut imaluunniit tutsarluttunut, tusilartunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
+    describeWhoImages:
+        'Isigiarsuttunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
+    describeWhoVideos:
+        'Isigiarsuttunut imaluunniit tutsarluttunut, tusilartunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
     imageNumber: _klImageNumber,
     videoNumber: _klVideoNumber,
   );
 
   static CAttachmentsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CAttachmentsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAttachmentsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -55,6 +55,7 @@ class CFeedbackMessages {
   final String modeText;
   final String modeVoice;
   final String placeholder;
+
   /// cFeedback.removePhoto: a function message, ported by hand in c_feedback.fn.dart.
   final CFeedbackRemovePhotoFn removePhoto;
   final String addImage;
@@ -69,15 +70,18 @@ class CFeedbackMessages {
   final String discardBody;
   final String discard;
   final String keepWriting;
+
   /// cFeedback.sendClientInfo: a function message, ported by hand in c_feedback.fn.dart.
   final CFeedbackSendClientInfoFn sendClientInfo;
 
   static const da = CFeedbackMessages._(
     imageUploadFailed: 'Kunne ikke uploade billede. Prøv igen.',
-    microphoneDenied: 'Kunne ikke få adgang til mikrofonen. Tjek dine browserindstillinger.',
+    microphoneDenied:
+        'Kunne ikke få adgang til mikrofonen. Tjek dine browserindstillinger.',
     voiceUploadFailed: 'Upload af stemmebesked fejlede',
     bodyEmpty: 'Skriv en besked eller vedhæft noget, før du sender.',
-    attachmentNotOwned: 'En af vedhæftningerne kunne ikke bruges. Prøv at uploade den igen.',
+    attachmentNotOwned:
+        'En af vedhæftningerne kunne ikke bruges. Prøv at uploade den igen.',
     rateLimited: 'For mange indsendelser. Vent et øjeblik og prøv igen.',
     sendFailed: 'Kunne ikke sende feedback. Prøv igen.',
     giveFeedback: 'Giv feedback',
@@ -97,7 +101,8 @@ class CFeedbackMessages {
     uploading: 'Uploader…',
     sendFeedback: 'Send feedback',
     discardTitle: 'Kassér feedback?',
-    discardBody: 'Din feedback er ikke sendt endnu. Hvis du lukker nu, mister du den.',
+    discardBody:
+        'Din feedback er ikke sendt endnu. Hvis du lukker nu, mister du den.',
     discard: 'Kassér',
     keepWriting: 'Skriv videre',
     sendClientInfo: _daSendClientInfo,
@@ -105,10 +110,12 @@ class CFeedbackMessages {
 
   static const en = CFeedbackMessages._(
     imageUploadFailed: 'Couldn\'t upload the image. Please try again.',
-    microphoneDenied: 'Couldn\'t access the microphone. Check your browser settings.',
+    microphoneDenied:
+        'Couldn\'t access the microphone. Check your browser settings.',
     voiceUploadFailed: 'Uploading the voice message failed',
     bodyEmpty: 'Write a message or attach something before you send.',
-    attachmentNotOwned: 'One of the attachments couldn\'t be used. Try uploading it again.',
+    attachmentNotOwned:
+        'One of the attachments couldn\'t be used. Try uploading it again.',
     rateLimited: 'Too many submissions. Wait a moment and try again.',
     sendFailed: 'Couldn\'t send your feedback. Please try again.',
     giveFeedback: 'Give feedback',
@@ -128,7 +135,8 @@ class CFeedbackMessages {
     uploading: 'Uploading…',
     sendFeedback: 'Send feedback',
     discardTitle: 'Discard feedback?',
-    discardBody: 'Your feedback hasn\'t been sent yet. If you close now, you\'ll lose it.',
+    discardBody:
+        'Your feedback hasn\'t been sent yet. If you close now, you\'ll lose it.',
     discard: 'Discard',
     keepWriting: 'Keep writing',
     sendClientInfo: _enSendClientInfo,
@@ -136,14 +144,18 @@ class CFeedbackMessages {
 
   static const kl = CFeedbackMessages._(
     imageUploadFailed: 'Asseq ikkunneqarsinnaanngilaq. Misileeqqigit.',
-    microphoneDenied: 'Mikrofonimut isersinnaanngilaq. Browserimut inissiiffiit misissukkit.',
+    microphoneDenied:
+        'Mikrofonimut isersinnaanngilaq. Browserimut inissiiffiit misissukkit.',
     voiceUploadFailed: 'Nipilimmik oqariartuut ikkunneqarsinnaanngilaq',
-    bodyEmpty: 'Nassiussinnginninni oqariartuummik allagit imaluunniit arlaannik ilanngussigit.',
-    attachmentNotOwned: 'Kakkiussat ilaat atorneqarsinnaanngilaq. Ileqqinniaruk.',
+    bodyEmpty:
+        'Nassiussinnginninni oqariartuummik allagit imaluunniit arlaannik ilanngussigit.',
+    attachmentNotOwned:
+        'Kakkiussat ilaat atorneqarsinnaanngilaq. Ileqqinniaruk.',
     rateLimited: 'Nassiussuivallaarputit. Utaqqilaarit misileeqqillutillu.',
     sendFailed: 'Utertitsineq nassiunneqarsinnaanngilaq. Misileeqqigit.',
     giveFeedback: 'Utertitsiffiginninneq',
-    underDevelopment: 'Theta suli ineriartortinneqarpoq: isumat pingaaruteqarpoq',
+    underDevelopment:
+        'Theta suli ineriartortinneqarpoq: isumat pingaaruteqarpoq',
     thanks: 'Utertitsinerinnut qujanaq!',
     thanksBody: 'Theta pitsanngorsarniarlugu atussavarput.',
     modeText: 'Allagaq',
@@ -159,17 +171,19 @@ class CFeedbackMessages {
     uploading: 'Ilineqarpoq…',
     sendFeedback: 'Utertitsineq nassiuguk',
     discardTitle: 'Utertitsineq iginiarpiuk?',
-    discardBody: 'Utertitsinerit suli nassiunneqanngilaq. Maanna matukkukku, annaassavat.',
+    discardBody:
+        'Utertitsinerit suli nassiunneqanngilaq. Maanna matukkukku, annaassavat.',
     discard: 'Igiguk',
     keepWriting: 'Allannerit nangiguk',
     sendClientInfo: _klSendClientInfo,
   );
 
   static CFeedbackMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CFeedbackMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CFeedbackMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

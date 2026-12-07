@@ -20,12 +20,16 @@ class CTimeMessages {
   });
 
   final String now;
+
   /// cTime.minutes: a function message, ported by hand in c_time.fn.dart.
   final CTimeMinutesFn minutes;
+
   /// cTime.hours: a function message, ported by hand in c_time.fn.dart.
   final CTimeHoursFn hours;
+
   /// cTime.days: a function message, ported by hand in c_time.fn.dart.
   final CTimeDaysFn days;
+
   /// cTime.weeks: a function message, ported by hand in c_time.fn.dart.
   final CTimeWeeksFn weeks;
   final String edited;
@@ -58,10 +62,11 @@ class CTimeMessages {
   );
 
   static CTimeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CTimeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CTimeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

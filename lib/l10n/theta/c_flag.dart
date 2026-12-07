@@ -8,10 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class CFlagMessages {
-  const CFlagMessages._({
-    required this.placeholder,
-    required this.ariaLabel,
-  });
+  const CFlagMessages._({required this.placeholder, required this.ariaLabel});
 
   final String placeholder;
   final String ariaLabel;
@@ -32,10 +29,11 @@ class CFlagMessages {
   );
 
   static CFlagMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CFlagMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CFlagMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

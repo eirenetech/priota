@@ -101,29 +101,38 @@ class EventAttendanceAdminMessages {
   final String requestQuestionHelp;
   final String inviteListLabel;
   final String inviteListHelp;
+
   /// eventAttendanceAdmin.preview: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminPreviewFn preview;
   final String invalidEntries;
+
   /// eventAttendanceAdmin.lineN: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminLineNFn lineN;
+
   /// eventAttendanceAdmin.goToLine: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminGoToLineFn goToLine;
   final String duplicatesHeading;
+
   /// eventAttendanceAdmin.alsoOnLine: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminAlsoOnLineFn alsoOnLine;
+
   /// eventAttendanceAdmin.tooMany: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminTooManyFn tooMany;
   final String fixInvalid;
+
   /// eventAttendanceAdmin.diff: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDiffFn diff;
   final String diffLabel;
+
   /// eventAttendanceAdmin.addedList: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminAddedListFn addedList;
+
   /// eventAttendanceAdmin.removedList: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRemovedListFn removedList;
   final String noChanges;
   final String saveList;
   final String savingList;
+
   /// eventAttendanceAdmin.savedList: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminSavedListFn savedList;
   final String listFailed;
@@ -131,8 +140,10 @@ class EventAttendanceAdminMessages {
   final String loadingList;
   final String listUnreadable;
   final String statusHeading;
+
   /// eventAttendanceAdmin.attendingOf: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminAttendingOfFn attendingOf;
+
   /// eventAttendanceAdmin.restCounts: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRestCountsFn restCounts;
   final String statusAttending;
@@ -141,12 +152,15 @@ class EventAttendanceAdminMessages {
   final String filterInvitees;
   final String noInvitees;
   final String noMatches;
+
   /// eventAttendanceAdmin.showMoreInvitees: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminShowMoreInviteesFn showMoreInvitees;
   final String inviteOffTitle;
+
   /// eventAttendanceAdmin.inviteOffBody: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminInviteOffBodyFn inviteOffBody;
   final String inviteOffConfirm;
+
   /// eventAttendanceAdmin.requestsToJoinTab: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRequestsToJoinTabFn requestsToJoinTab;
   final String requestsView;
@@ -155,28 +169,38 @@ class EventAttendanceAdminMessages {
   final String approve;
   final String decline;
   final String approveAnyway;
+
   /// eventAttendanceAdmin.approveOne: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminApproveOneFn approveOne;
+
   /// eventAttendanceAdmin.declineOne: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDeclineOneFn declineOne;
+
   /// eventAttendanceAdmin.approveAnywayOne: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminApproveAnywayOneFn approveAnywayOne;
+
   /// eventAttendanceAdmin.select: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminSelectFn select;
   final String selectAll;
+
   /// eventAttendanceAdmin.approveSelected: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminApproveSelectedFn approveSelected;
+
   /// eventAttendanceAdmin.declineSelected: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDeclineSelectedFn declineSelected;
+
   /// eventAttendanceAdmin.requestedAt: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRequestedAtFn requestedAt;
+
   /// eventAttendanceAdmin.declinedAt: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDeclinedAtFn declinedAt;
   final String theirNote;
   final String yourAnswer;
   final String write;
+
   /// eventAttendanceAdmin.writeTo: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminWriteToFn writeTo;
+
   /// eventAttendanceAdmin.moreSharedGroups: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminMoreSharedGroupsFn moreSharedGroups;
   final String noPending;
@@ -186,19 +210,25 @@ class EventAttendanceAdminMessages {
   final String showMore;
   final String atCapacity;
   final String decisionFailed;
+
   /// eventAttendanceAdmin.approvedN: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminApprovedNFn approvedN;
+
   /// eventAttendanceAdmin.declinedN: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDeclinedNFn declinedN;
+
   /// eventAttendanceAdmin.declineTitle: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminDeclineTitleFn declineTitle;
   final String declineMessage;
   final String declineMessageHelp;
+
   /// eventAttendanceAdmin.charCount: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminCharCountFn charCount;
   final String declining;
+
   /// eventAttendanceAdmin.removeAttendee: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRemoveAttendeeFn removeAttendee;
+
   /// eventAttendanceAdmin.removeTitle: a function message, ported by hand in event_attendance_admin.fn.dart.
   final EventAttendanceAdminRemoveTitleFn removeTitle;
   final String removeBody;
@@ -208,11 +238,14 @@ class EventAttendanceAdminMessages {
     advanced: 'Avanceret',
     advancedIntro: 'Hvem kan se og tilmelde sig, og hvem arrangerer med',
     inviteOnly: 'Kun efter invitation',
-    inviteOnlyHelp: 'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
+    inviteOnlyHelp:
+        'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
     requestQuestionLabel: 'Spørgsmål til dem, der anmoder (valgfrit)',
-    requestQuestionHelp: 'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
+    requestQuestionHelp:
+        'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
     inviteListLabel: 'Inviterede e-mailadresser',
-    inviteListHelp: 'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
+    inviteListHelp:
+        'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
     preview: _daPreview,
     invalidEntries: 'Ugyldige:',
     lineN: _daLineN,
@@ -230,7 +263,8 @@ class EventAttendanceAdminMessages {
     savingList: 'Gemmer...',
     savedList: _daSavedList,
     listFailed: 'Listen kunne ikke gemmes. Prøv igen.',
-    listAfterCreateFailed: 'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
+    listAfterCreateFailed:
+        'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
     loadingList: 'Indlæser listen...',
     listUnreadable: 'Listen kunne ikke hentes.',
     statusHeading: 'Hvem har svaret',
@@ -283,7 +317,8 @@ class EventAttendanceAdminMessages {
     declining: 'Afviser...',
     removeAttendee: _daRemoveAttendee,
     removeTitle: _daRemoveTitle,
-    removeBody: 'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
+    removeBody:
+        'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
     remove: 'Fjern',
   );
 
@@ -291,11 +326,14 @@ class EventAttendanceAdminMessages {
     advanced: 'Advanced',
     advancedIntro: 'Who can see it and sign up, and who co-organizes',
     inviteOnly: 'By invitation only',
-    inviteOnlyHelp: 'Invited people get straight in; others can ask to attend, and you approve or decline.',
+    inviteOnlyHelp:
+        'Invited people get straight in; others can ask to attend, and you approve or decline.',
     requestQuestionLabel: 'Question for people who ask (optional)',
-    requestQuestionHelp: 'Shown above the message box when someone asks to attend. They don\'t have to answer.',
+    requestQuestionHelp:
+        'Shown above the message box when someone asks to attend. They don\'t have to answer.',
     inviteListLabel: 'Invited e-mail addresses',
-    inviteListHelp: 'Paste the addresses separated by commas, semicolons, spaces or line breaks. If the list is empty, everyone has to ask to attend.',
+    inviteListHelp:
+        'Paste the addresses separated by commas, semicolons, spaces or line breaks. If the list is empty, everyone has to ask to attend.',
     preview: _enPreview,
     invalidEntries: 'Invalid:',
     lineN: _enLineN,
@@ -313,7 +351,8 @@ class EventAttendanceAdminMessages {
     savingList: 'Saving...',
     savedList: _enSavedList,
     listFailed: 'The list could not be saved. Try again.',
-    listAfterCreateFailed: 'The event is saved, but the invitation list was not. Press again to save the list.',
+    listAfterCreateFailed:
+        'The event is saved, but the invitation list was not. Press again to save the list.',
     loadingList: 'Loading the list...',
     listUnreadable: 'The list could not be loaded.',
     statusHeading: 'Who has answered',
@@ -355,18 +394,21 @@ class EventAttendanceAdminMessages {
     requestsUnreadable: 'The requests could not be loaded.',
     loading: 'Loading...',
     showMore: 'Show more',
-    atCapacity: 'There are not enough places. Raise the number of places first.',
+    atCapacity:
+        'There are not enough places. Raise the number of places first.',
     decisionFailed: 'That didn\'t work. Try again.',
     approvedN: _enApprovedN,
     declinedN: _enDeclinedN,
     declineTitle: _enDeclineTitle,
     declineMessage: 'Message (optional)',
-    declineMessageHelp: 'The message is sent from “the organisers”, not from you.',
+    declineMessageHelp:
+        'The message is sent from “the organisers”, not from you.',
     charCount: _enCharCount,
     declining: 'Declining...',
     removeAttendee: _enRemoveAttendee,
     removeTitle: _enRemoveTitle,
-    removeBody: 'They will be declined and cannot sign up again themselves. You can approve them again under Requests.',
+    removeBody:
+        'They will be declined and cannot sign up again themselves. You can approve them again under Requests.',
     remove: 'Remove',
   );
 
@@ -374,11 +416,14 @@ class EventAttendanceAdminMessages {
     advanced: 'Avanceret',
     advancedIntro: 'Hvem kan se og tilmelde sig, og hvem arrangerer med',
     inviteOnly: 'Kun efter invitation',
-    inviteOnlyHelp: 'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
+    inviteOnlyHelp:
+        'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
     requestQuestionLabel: 'Spørgsmål til dem, der anmoder (valgfrit)',
-    requestQuestionHelp: 'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
+    requestQuestionHelp:
+        'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
     inviteListLabel: 'Inviterede e-mailadresser',
-    inviteListHelp: 'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
+    inviteListHelp:
+        'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
     preview: _daPreview,
     invalidEntries: 'Ugyldige:',
     lineN: _daLineN,
@@ -396,7 +441,8 @@ class EventAttendanceAdminMessages {
     savingList: 'Toqqorneqarpoq...',
     savedList: _daSavedList,
     listFailed: 'Listen kunne ikke gemmes. Prøv igen.',
-    listAfterCreateFailed: 'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
+    listAfterCreateFailed:
+        'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
     loadingList: 'Indlæser listen...',
     listUnreadable: 'Listen kunne ikke hentes.',
     statusHeading: 'Hvem har svaret',
@@ -449,15 +495,18 @@ class EventAttendanceAdminMessages {
     declining: 'Afviser...',
     removeAttendee: _daRemoveAttendee,
     removeTitle: _daRemoveTitle,
-    removeBody: 'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
+    removeBody:
+        'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
     remove: 'Peeruk',
   );
 
-  static EventAttendanceAdminMessages forLocale(AppLocale locale) => switch (locale) {
+  static EventAttendanceAdminMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static EventAttendanceAdminMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static EventAttendanceAdminMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

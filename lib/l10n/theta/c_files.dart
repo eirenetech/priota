@@ -60,10 +60,11 @@ class CFilesMessages {
   );
 
   static CFilesMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CFilesMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CFilesMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -61,11 +61,13 @@ class CSettingsSidebarMessages {
     experimental: 'Misiliutit',
   );
 
-  static CSettingsSidebarMessages forLocale(AppLocale locale) => switch (locale) {
+  static CSettingsSidebarMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static CSettingsSidebarMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSettingsSidebarMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

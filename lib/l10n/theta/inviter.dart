@@ -70,8 +70,10 @@ class InviterMessages {
   final String myLinks;
   final String couldNotLoad;
   final String noGroups;
+
   /// inviter.signups: a function message, ported by hand in inviter.fn.dart.
   final InviterSignupsFn signups;
+
   /// inviter.createdOn: a function message, ported by hand in inviter.fn.dart.
   final InviterCreatedOnFn createdOn;
   final String copyLink;
@@ -105,13 +107,17 @@ class InviterMessages {
   static const da = InviterMessages._(
     title: 'Inviter til Theta',
     heroTitle: 'Få dine naboer og venner med',
-    heroBody: 'Theta bliver bedre, jo flere fra dit område og dine fællesskaber der er med. Med dit eget invitationslink kan du invitere dem direkte — og vise dem de grupper, du selv er glad for.',
+    heroBody:
+        'Theta bliver bedre, jo flere fra dit område og dine fællesskaber der er med. Med dit eget invitationslink kan du invitere dem direkte — og vise dem de grupper, du selv er glad for.',
     step1Title: 'Lav et link',
-    step1Body: 'Giv det et navn, så du kan kende det igen, og vælg de grupper, du vil anbefale.',
+    step1Body:
+        'Giv det et navn, så du kan kende det igen, og vælg de grupper, du vil anbefale.',
     step2Title: 'Del det',
-    step2Body: 'Send linket på sms, mail eller der, hvor du ellers taler med folk.',
+    step2Body:
+        'Send linket på sms, mail eller der, hvor du ellers taler med folk.',
     step3Title: 'Se, hvem der kommer med',
-    step3Body: 'De opretter sig på et øjeblik, og du får besked, når nogen er kommet med.',
+    step3Body:
+        'De opretter sig på et øjeblik, og du får besked, når nogen er kommet med.',
     createLink: 'Lav et invitationslink',
     cannotInvite: 'Du kan ikke lave invitationslinks.',
     myLinks: 'Dine links',
@@ -128,14 +134,16 @@ class InviterMessages {
     deactivate: 'Deaktivér',
     deactivating: 'Deaktiverer …',
     deactivateTitle: 'Deaktivér linket?',
-    deactivateBody: 'Linket holder op med at virke. Dem, der allerede er kommet med, bliver på Theta.',
+    deactivateBody:
+        'Linket holder op med at virke. Dem, der allerede er kommet med, bliver på Theta.',
     couldNotDeactivate: 'Kunne ikke deaktivere linket.',
     couldNotCreate: 'Kunne ikke lave linket.',
     label: 'Navn på linket (valgfrit)',
     labelPlaceholder: 'Fx naboerne i opgangen',
     recommend: 'Anbefal grupper',
     membersOnly: 'Kun for medlemmer, kan ikke anbefales',
-    groupsFixed: 'Grupperne kan ikke ændres bagefter. Det er kun en anbefaling — de melder sig selv ind, og lukkede grupper skal stadig godkende dem.',
+    groupsFixed:
+        'Grupperne kan ikke ændres bagefter. Det er kun en anbefaling — de melder sig selv ind, og lukkede grupper skal stadig godkende dem.',
     groupsFailed: 'Dine grupper kunne ikke hentes.',
     create: 'Lav link',
     creating: 'Laver link …',
@@ -144,20 +152,25 @@ class InviterMessages {
     linkLabel: 'Dit invitationslink',
     withGroup: 'Inviter til Theta med denne gruppe',
     notifySignups: 'Giv besked ved tilmelding',
-    notifySignupsHint: 'Du får en notifikation, når nogen opretter sig via linket.',
+    notifySignupsHint:
+        'Du får en notifikation, når nogen opretter sig via linket.',
     couldNotSaveNotify: 'Kunne ikke gemme indstillingen.',
   );
 
   static const en = InviterMessages._(
     title: 'Invite to Theta',
     heroTitle: 'Bring your neighbours and friends along',
-    heroBody: 'Theta gets better the more people from your area and your communities are on it. With your own invitation link you can invite them directly — and show them the groups you like yourself.',
+    heroBody:
+        'Theta gets better the more people from your area and your communities are on it. With your own invitation link you can invite them directly — and show them the groups you like yourself.',
     step1Title: 'Make a link',
-    step1Body: 'Give it a name so you can recognise it, and choose the groups you want to recommend.',
+    step1Body:
+        'Give it a name so you can recognise it, and choose the groups you want to recommend.',
     step2Title: 'Share it',
-    step2Body: 'Send the link by text, email or wherever else you talk to people.',
+    step2Body:
+        'Send the link by text, email or wherever else you talk to people.',
     step3Title: 'See who joins',
-    step3Body: 'Signing up takes a moment, and you\'re told when someone has joined.',
+    step3Body:
+        'Signing up takes a moment, and you\'re told when someone has joined.',
     createLink: 'Make an invitation link',
     cannotInvite: 'You can\'t make invitation links.',
     myLinks: 'Your links',
@@ -174,32 +187,38 @@ class InviterMessages {
     deactivate: 'Deactivate',
     deactivating: 'Deactivating …',
     deactivateTitle: 'Deactivate the link?',
-    deactivateBody: 'The link stops working. People who already joined stay on Theta.',
+    deactivateBody:
+        'The link stops working. People who already joined stay on Theta.',
     couldNotDeactivate: 'Couldn\'t deactivate the link.',
     couldNotCreate: 'Couldn\'t make the link.',
     label: 'Name of the link (optional)',
     labelPlaceholder: 'E.g. the neighbours in our building',
     recommend: 'Recommend groups',
     membersOnly: 'Members only, can\'t be recommended',
-    groupsFixed: 'The groups can\'t be changed afterwards. It\'s only a recommendation — they join themselves, and closed groups still have to approve them.',
+    groupsFixed:
+        'The groups can\'t be changed afterwards. It\'s only a recommendation — they join themselves, and closed groups still have to approve them.',
     groupsFailed: 'Couldn\'t load your groups.',
     create: 'Make link',
     creating: 'Making link …',
-    made: 'The link has been made. Copy it and send it to the people you want to invite.',
+    made:
+        'The link has been made. Copy it and send it to the people you want to invite.',
     madeNoUrl: 'The link has been made — you can copy it from Invite to Theta.',
     linkLabel: 'Your invitation link',
     withGroup: 'Invite to Theta with this group',
     notifySignups: 'Notify me of signups',
-    notifySignupsHint: 'You get a notification when someone signs up through the link.',
+    notifySignupsHint:
+        'You get a notification when someone signs up through the link.',
     couldNotSaveNotify: 'Couldn\'t save the setting.',
   );
 
   static const kl = InviterMessages._(
     title: 'Theta-mut qaaqqusigit',
     heroTitle: 'Sanilitit ikinngutitillu ilanngutikkit',
-    heroBody: 'Inuit amerlanerusut peqataappata Theta pitsaanerulissaaq. Linki nammineq pigisat atorlugu inunnik Theta-mut qaaqqusisinnaavutit, eqimattallu nammineq ilaasortaaffigisatit inassutigisinnaavatit.',
+    heroBody:
+        'Inuit amerlanerusut peqataappata Theta pitsaanerulissaaq. Linki nammineq pigisat atorlugu inunnik Theta-mut qaaqqusisinnaavutit, eqimattallu nammineq ilaasortaaffigisatit inassutigisinnaavatit.',
     step1Title: 'Linki pilersiguk',
-    step1Body: 'Atseruk ilisarisarniassagakku eqimattallu inassutigerusutatit toqqarlugit.',
+    step1Body:
+        'Atseruk ilisarisarniassagakku eqimattallu inassutigerusutatit toqqarlugit.',
     step2Title: 'Siammaruk',
     step2Body: 'Linki sms-ikkut e-mailikkulluunniit nassiuguk.',
     step3Title: 'Isersimasut takukkit',
@@ -220,31 +239,36 @@ class InviterMessages {
     deactivate: 'Atorunnaarsiguk',
     deactivating: 'Atorunnaarsitsivoq …',
     deactivateTitle: 'Linki atorunnaarsissaviuk?',
-    deactivateBody: 'Linki atorneqarsinnaajunnaassaaq. Isereersimasut Theta-miiginnassapput.',
+    deactivateBody:
+        'Linki atorneqarsinnaajunnaassaaq. Isereersimasut Theta-miiginnassapput.',
     couldNotDeactivate: 'Linki atorunnaarsinneqarsinnaanngilaq.',
     couldNotCreate: 'Linki pilersinneqarsinnaanngilaq.',
     label: 'Linkip aqqa (piumagaanni)',
     labelPlaceholder: 'Ass. sanilikka',
     recommend: 'Eqimattanik inassuteqarit',
     membersOnly: 'Taamaallaat ilaasortanut, inassutigineqarsinnaanngilaq',
-    groupsFixed: 'Kingusinnerusukkut eqimattat allanngortinneqarsinnaanngillat. Inassutaannaavoq - namminneq ilaasortanngussapput. eqimattallu matoqqasut suli akuersisussaapput.',
+    groupsFixed:
+        'Kingusinnerusukkut eqimattat allanngortinneqarsinnaanngillat. Inassutaannaavoq - namminneq ilaasortanngussapput. eqimattallu matoqqasut suli akuersisussaapput.',
     groupsFailed: 'Eqimattatit aaneqarsinnaanngillat.',
     create: 'Linki pilersiguk',
     creating: 'Linkimik pilersitsivoq …',
     made: 'Linki pilersinneqarpoq. Assiliuk qaaqqorusutannullu nassiullugu.',
-    madeNoUrl: 'Linki pilersinneqarpoq - Thetamut qaaqqorusutannit assilisinnaavat.',
+    madeNoUrl:
+        'Linki pilersinneqarpoq - Thetamut qaaqqorusutannit assilisinnaavat.',
     linkLabel: 'Qaaqqusissummut linki',
     withGroup: 'Eqimattaq una aqqutigalugu Thetamut qaaqqusigit.',
     notifySignups: 'Kontomik pilersitsineq pillugu nalunaarut',
-    notifySignupsHint: 'Linki atorlugu kontomik pilersitsisoqarpat nalunaarfigineqassaatit.',
+    notifySignupsHint:
+        'Linki atorlugu kontomik pilersitsisoqarpat nalunaarfigineqassaatit.',
     couldNotSaveNotify: 'Inissiiffik toqqorneqarsinnaanngilaq.',
   );
 
   static InviterMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static InviterMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static InviterMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

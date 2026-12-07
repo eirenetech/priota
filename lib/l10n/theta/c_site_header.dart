@@ -46,10 +46,13 @@ class CSiteHeaderMessages {
   final String searchShowAll;
   final String messages;
   final String notifications;
+
   /// cSiteHeader.unreadInHeading: a function message, ported by hand in c_site_header.fn.dart.
   final CSiteHeaderUnreadInHeadingFn unreadInHeading;
+
   /// cSiteHeader.notificationsUnread: a function message, ported by hand in c_site_header.fn.dart.
   final CSiteHeaderNotificationsUnreadFn notificationsUnread;
+
   /// cSiteHeader.messagesUnread: a function message, ported by hand in c_site_header.fn.dart.
   final CSiteHeaderMessagesUnreadFn messagesUnread;
   final String markAllRead;
@@ -64,6 +67,7 @@ class CSiteHeaderMessages {
   final String myGroups;
   final String fetching;
   final String noGroups;
+
   /// cSiteHeader.showAllGroups: a function message, ported by hand in c_site_header.fn.dart.
   final CSiteHeaderShowAllGroupsFn showAllGroups;
   final String events;
@@ -131,7 +135,8 @@ class CSiteHeaderMessages {
   static const kl = CSiteHeaderMessages._(
     menu: 'Menu',
     closeMenu: 'Menu matujuk',
-    searchPlaceholder: 'Eqimattani, allagarsiussani, pisussani inunnilu ujarlerit',
+    searchPlaceholder:
+        'Eqimattani, allagarsiussani, pisussani inunnilu ujarlerit',
     searchSuggestions: 'Siunnersuutit',
     searchShowAll: 'Inernerit tamaasa takutikkit',
     messages: 'Oqariartuutit',
@@ -158,10 +163,11 @@ class CSiteHeaderMessages {
   );
 
   static CSiteHeaderMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSiteHeaderMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSiteHeaderMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

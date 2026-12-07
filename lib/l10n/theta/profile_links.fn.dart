@@ -16,9 +16,11 @@ typedef ProfileLinksRemoveFn = String Function(num n);
 // da (upstream, compiled): (n) => `Op til ${n} links til steder, hvor man ogs\xE5 kan finde dig.`
 // en (upstream, compiled): (n) => `Up to ${n} links to where else people can find you.`
 // kl (upstream, compiled): (n) => `Linkit ${n} tikillugit, sumi aamma nassaarineqarsinnaanerit.`
-String _daIntro(num n) => 'Op til $n links til steder, hvor man også kan finde dig.';
+String _daIntro(num n) =>
+    'Op til $n links til steder, hvor man også kan finde dig.';
 String _enIntro(num n) => 'Up to $n links to where else people can find you.';
-String _klIntro(num n) => 'Linkit $n tikillugit, sumi aamma nassaarineqarsinnaanerit.';
+String _klIntro(num n) =>
+    'Linkit $n tikillugit, sumi aamma nassaarineqarsinnaanerit.';
 
 // ---- profileLinks.urlOf ----
 // da (upstream, compiled): (n) => `Adresse p\xE5 link ${n}`

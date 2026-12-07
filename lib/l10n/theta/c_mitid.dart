@@ -8,29 +8,22 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class CMitidMessages {
-  const CMitidMessages._({
-    required this.verify,
-  });
+  const CMitidMessages._({required this.verify});
 
   final String verify;
 
-  static const da = CMitidMessages._(
-    verify: 'Verificér',
-  );
+  static const da = CMitidMessages._(verify: 'Verificér');
 
-  static const en = CMitidMessages._(
-    verify: 'Verify',
-  );
+  static const en = CMitidMessages._(verify: 'Verify');
 
-  static const kl = CMitidMessages._(
-    verify: 'Uppernarsaagit',
-  );
+  static const kl = CMitidMessages._(verify: 'Uppernarsaagit');
 
   static CMitidMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CMitidMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CMitidMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

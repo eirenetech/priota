@@ -19,6 +19,7 @@ class SuspensionMessages {
   /// suspension.suspendedUntil: a function message, ported by hand in suspension.fn.dart.
   final SuspensionSuspendedUntilFn suspendedUntil;
   final String canStillRead;
+
   /// suspension.suspendedUntilShort: a function message, ported by hand in suspension.fn.dart.
   final SuspensionSuspendedUntilShortFn suspendedUntilShort;
 
@@ -41,10 +42,11 @@ class SuspensionMessages {
   );
 
   static SuspensionMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static SuspensionMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static SuspensionMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

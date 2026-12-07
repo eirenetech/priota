@@ -18,7 +18,8 @@ typedef SearchRemoveScopeFn = String Function(String group);
 // kl (upstream, compiled): (query) => `\u201C${query}\u201D ujarlerfigalugu nassaartoqanngilaq`
 String _daNoResults(String query) => 'Ingen resultater for “$query”';
 String _enNoResults(String query) => 'No results for “$query”';
-String _klNoResults(String query) => '“$query” ujarlerfigalugu nassaartoqanngilaq';
+String _klNoResults(String query) =>
+    '“$query” ujarlerfigalugu nassaartoqanngilaq';
 
 // ---- search.resultCount ----
 // da (upstream, compiled): (n) => n === 1 ? "1 resultat" : `${n} resultater`
@@ -42,4 +43,5 @@ String _klScopedTo(String group) => '${klCase(group, '-mi', '-imi')} ujarlerit';
 // kl (upstream, compiled): (group) => `${klCase(group, "-mut", "-imut")} killilersuineq peeruk`
 String _daRemoveScope(String group) => 'Fjern afgrænsningen til $group';
 String _enRemoveScope(String group) => 'Stop searching only in $group';
-String _klRemoveScope(String group) => '${klCase(group, '-mut', '-imut')} killilersuineq peeruk';
+String _klRemoveScope(String group) =>
+    '${klCase(group, '-mut', '-imut')} killilersuineq peeruk';

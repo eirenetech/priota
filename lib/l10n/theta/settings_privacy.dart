@@ -19,6 +19,7 @@ class SettingsPrivacyMessages {
 
   final String title;
   final String heading;
+
   /// settingsPrivacy.intro: a function message, ported by hand in settings_privacy.fn.dart.
   final SettingsPrivacyIntroFn intro;
   final String dataHeading;
@@ -44,11 +45,13 @@ class SettingsPrivacyMessages {
     dataHeading: 'Paasissutissaatitit',
   );
 
-  static SettingsPrivacyMessages forLocale(AppLocale locale) => switch (locale) {
+  static SettingsPrivacyMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static SettingsPrivacyMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static SettingsPrivacyMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

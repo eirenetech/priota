@@ -44,20 +44,26 @@ class GroupSidebarCardsMessages {
 
   final String heading;
   final String intro;
+
   /// groupSidebarCards.questionOf: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsQuestionOfFn questionOf;
+
   /// groupSidebarCards.answerOf: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsAnswerOfFn answerOf;
   final String questionPlaceholder;
   final String answerPlaceholder;
   final String add;
+
   /// groupSidebarCards.moveUp: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsMoveUpFn moveUp;
+
   /// groupSidebarCards.moveDown: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsMoveDownFn moveDown;
+
   /// groupSidebarCards.remove: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsRemoveFn remove;
   final String cardGone;
+
   /// groupSidebarCards.editCard: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsEditCardFn editCard;
   final String newCard;
@@ -67,6 +73,7 @@ class GroupSidebarCardsMessages {
   final String save;
   final String saving;
   final String deleteCard;
+
   /// groupSidebarCards.confirmDelete: a function message, ported by hand in group_sidebar_cards.fn.dart.
   final GroupSidebarCardsConfirmDeleteFn confirmDelete;
   final String saveFailed;
@@ -81,7 +88,8 @@ class GroupSidebarCardsMessages {
 
   static const da = GroupSidebarCardsMessages._(
     heading: 'Infokort under Om',
-    intro: 'Fx nyttige links eller svar på det, folk plejer at spørge om. Hvert infokort vises for sig under Om.',
+    intro:
+        'Fx nyttige links eller svar på det, folk plejer at spørge om. Hvert infokort vises for sig under Om.',
     questionOf: _daQuestionOf,
     answerOf: _daAnswerOf,
     questionPlaceholder: 'Titel, fx Nyttige links',
@@ -105,7 +113,8 @@ class GroupSidebarCardsMessages {
     kindText: 'Tekst',
     kindSubgroups: 'Undergrupper',
     kindGroups: 'Anbefalede grupper',
-    subgroupsHelp: 'Infokortet viser gruppens undergrupper og følger selv med, når der kommer nye.',
+    subgroupsHelp:
+        'Infokortet viser gruppens undergrupper og følger selv med, når der kommer nye.',
     findGroup: 'Find en gruppe',
     groupsHelp: 'Hver læser ser kun de grupper, de selv kan finde.',
     emptyList: 'Ingen grupper at vise endnu.',
@@ -113,7 +122,8 @@ class GroupSidebarCardsMessages {
 
   static const en = GroupSidebarCardsMessages._(
     heading: 'Cards under About',
-    intro: 'For example useful links, or answers to what people usually ask. Each card is shown on its own under About.',
+    intro:
+        'For example useful links, or answers to what people usually ask. Each card is shown on its own under About.',
     questionOf: _enQuestionOf,
     answerOf: _enAnswerOf,
     questionPlaceholder: 'Title, e.g. Useful links',
@@ -137,7 +147,8 @@ class GroupSidebarCardsMessages {
     kindText: 'Text',
     kindSubgroups: 'Subgroups',
     kindGroups: 'Recommended groups',
-    subgroupsHelp: 'The card shows the group\'s subgroups and keeps up by itself when new ones come.',
+    subgroupsHelp:
+        'The card shows the group\'s subgroups and keeps up by itself when new ones come.',
     findGroup: 'Find a group',
     groupsHelp: 'Each reader only sees the groups they can find themselves.',
     emptyList: 'No groups to show yet.',
@@ -145,7 +156,8 @@ class GroupSidebarCardsMessages {
 
   static const kl = GroupSidebarCardsMessages._(
     heading: 'Infokort under Om',
-    intro: 'Fx nyttige links eller svar på det, folk plejer at spørge om. Hvert infokort vises for sig under Om.',
+    intro:
+        'Fx nyttige links eller svar på det, folk plejer at spørge om. Hvert infokort vises for sig under Om.',
     questionOf: _daQuestionOf,
     answerOf: _daAnswerOf,
     questionPlaceholder: 'Titel, fx Nyttige links',
@@ -169,17 +181,20 @@ class GroupSidebarCardsMessages {
     kindText: 'Tekst',
     kindSubgroups: 'Eqimattat ataaniittut',
     kindGroups: 'Anbefalede grupper',
-    subgroupsHelp: 'Infokortet viser gruppens undergrupper og følger selv med, når der kommer nye.',
+    subgroupsHelp:
+        'Infokortet viser gruppens undergrupper og følger selv med, når der kommer nye.',
     findGroup: 'Find en gruppe',
     groupsHelp: 'Hver læser ser kun de grupper, de selv kan finde.',
     emptyList: 'Ingen grupper at vise endnu.',
   );
 
-  static GroupSidebarCardsMessages forLocale(AppLocale locale) => switch (locale) {
+  static GroupSidebarCardsMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static GroupSidebarCardsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupSidebarCardsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

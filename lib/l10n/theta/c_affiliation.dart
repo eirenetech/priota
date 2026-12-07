@@ -17,6 +17,7 @@ class CAffiliationMessages {
 
   /// cAffiliation.adminOfParent: a function message, ported by hand in c_affiliation.fn.dart.
   final CAffiliationAdminOfParentFn adminOfParent;
+
   /// cAffiliation.adminOf: a function message, ported by hand in c_affiliation.fn.dart.
   final CAffiliationAdminOfFn adminOf;
 
@@ -36,10 +37,11 @@ class CAffiliationMessages {
   );
 
   static CAffiliationMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CAffiliationMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAffiliationMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

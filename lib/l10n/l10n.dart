@@ -27,17 +27,17 @@ enum AppLocale {
   /// For dates and numbers. Greenlandic formats as Danish, as Theta does
   /// (`INTL_TAG` in next-app/lib/i18n/core.ts).
   String get intlTag => switch (this) {
-        AppLocale.da => 'da',
-        AppLocale.en => 'en_GB',
-        AppLocale.kl => 'da',
-      };
+    AppLocale.da => 'da',
+    AppLocale.en => 'en_GB',
+    AppLocale.kl => 'da',
+  };
 
   /// The name in its own language, for the language picker.
   String get nativeName => switch (this) {
-        AppLocale.da => 'Dansk',
-        AppLocale.en => 'English',
-        AppLocale.kl => 'Kalaallisut',
-      };
+    AppLocale.da => 'Dansk',
+    AppLocale.en => 'English',
+    AppLocale.kl => 'Kalaallisut',
+  };
 
   static AppLocale? tryParse(String? code) {
     for (final l in AppLocale.values) {
@@ -50,7 +50,8 @@ enum AppLocale {
 const supportedLocales = [Locale('da'), Locale('en'), Locale('kl')];
 
 AppLocale appLocaleOf(BuildContext context) =>
-    AppLocale.tryParse(Localizations.maybeLocaleOf(context)?.languageCode) ?? AppLocale.da;
+    AppLocale.tryParse(Localizations.maybeLocaleOf(context)?.languageCode) ??
+    AppLocale.da;
 
 /// Flutter ships no Greenlandic for its own widgets (date pickers, "Copy",
 /// "Back"…). These delegates answer `kl` with the Danish ones.
@@ -105,7 +106,9 @@ String klCase(String name, String afterVowel, String afterConsonant) {
 
 /// Danish genitive: "Anders'" after s/x/z, else "Annas".
 String daGenitive(String name) =>
-    RegExp(r'[sxz]$', caseSensitive: false).hasMatch(name) ? "$name'" : '${name}s';
+    RegExp(r'[sxz]$', caseSensitive: false).hasMatch(name)
+    ? "$name'"
+    : '${name}s';
 
 /// A number with a Greenlandic ending chosen by how the number is read.
 String klNum(num n, String afterVowel, String afterConsonant) =>

@@ -108,17 +108,23 @@ class CPostMessages {
   final String anonymous;
   final String youAnonymous;
   final String onlyVisibleToYou;
+
   /// cPost.broadcastFrom: a function message, ported by hand in c_post.fn.dart.
   final CPostBroadcastFromFn broadcastFrom;
+
   /// cPost.fromGroup: a function message, ported by hand in c_post.fn.dart.
   final CPostFromGroupFn fromGroup;
+
   /// cPost.postBy: a function message, ported by hand in c_post.fn.dart.
   final CPostPostByFn postBy;
+
   /// cPost.postByTitled: a function message, ported by hand in c_post.fn.dart.
   final CPostPostByTitledFn postByTitled;
   final String newPostInGroup;
+
   /// cPost.sharedPostBy: a function message, ported by hand in c_post.fn.dart.
   final CPostSharedPostByFn sharedPostBy;
+
   /// cPost.comments: a function message, ported by hand in c_post.fn.dart.
   final CPostCommentsFn comments;
   final String commentSendFailed;
@@ -149,6 +155,7 @@ class CPostMessages {
   final String pendingVideo;
   final String videoFailedNothingElse;
   final String videoFailedRemoveIt;
+
   /// cPost.postActions: a function message, ported by hand in c_post.fn.dart.
   final CPostPostActionsFn postActions;
   final String whatIsTheProblem;
@@ -171,10 +178,13 @@ class CPostMessages {
   final String sendGroupAsMessage;
   final String sendMessageLabel;
   final String recentPeople;
+
   /// cPost.sendToName: a function message, ported by hand in c_post.fn.dart.
   final CPostSendToNameFn sendToName;
+
   /// cPost.sentTo: a function message, ported by hand in c_post.fn.dart.
   final CPostSentToFn sentTo;
+
   /// cPost.sentToMany: a function message, ported by hand in c_post.fn.dart.
   final CPostSentToManyFn sentToMany;
   final String yourself;
@@ -238,15 +248,18 @@ class CPostMessages {
     publicBadge: 'Offentligt',
     publicBadgeHint: 'Alle med linket kan se dette opslag',
     confirmPublicTitle: 'Gør opslaget offentligt?',
-    confirmPublicBody: 'Alle med linket kan så læse opslaget — også folk uden for gruppen, og uden at logge ind. Navne, billeder og personer, der er nævnt i opslaget, bliver synlige for alle. Kommentarerne er stadig kun for medlemmer.',
+    confirmPublicBody:
+        'Alle med linket kan så læse opslaget — også folk uden for gruppen, og uden at logge ind. Navne, billeder og personer, der er nævnt i opslaget, bliver synlige for alle. Kommentarerne er stadig kun for medlemmer.',
     makePublicFailed: 'Opslaget kunne ikke gøres offentligt. Prøv igen.',
     makePrivateFailed: 'Opslaget kunne ikke gøres privat. Prøv igen.',
     joinToReadComments: 'Bliv medlem for at læse kommentarerne',
     deletePost: 'Slet opslaget',
     removeVideo: 'Fjern video',
     pendingVideo: 'Udgives, når videoen er klar',
-    videoFailedNothingElse: 'Videoen kunne ikke behandles, og der er ikke andet i opslaget end den.',
-    videoFailedRemoveIt: 'Videoen kunne ikke behandles. Fjern den, så bliver opslaget slået op.',
+    videoFailedNothingElse:
+        'Videoen kunne ikke behandles, og der er ikke andet i opslaget end den.',
+    videoFailedRemoveIt:
+        'Videoen kunne ikke behandles. Fjern den, så bliver opslaget slået op.',
     postActions: _daPostActions,
     whatIsTheProblem: 'Hvad er problemet?',
     optionalReason: 'Valgfri begrundelse...',
@@ -280,12 +293,14 @@ class CPostMessages {
     nowAMember: 'Du er nu medlem',
     membersOnly: 'Kun medlemmer kan skrive',
     cantPostInGroup: 'Du kan ikke skrive i gruppen',
-    nowCanCommentAndReact: 'Du kan nu kommentere og reagere på opslag i gruppen.',
+    nowCanCommentAndReact:
+        'Du kan nu kommentere og reagere på opslag i gruppen.',
     nowCanComment: 'Du kan nu kommentere opslag i gruppen.',
     nowCanReact: 'Du kan nu reagere på opslag i gruppen.',
     nowAMemberOfGroup: 'Du er nu medlem af gruppen.',
     notAboutMembership: 'Det handler ikke om dit medlemskab.',
-    requestWillBeAnswered: 'Gruppens administratorer får din anmodning og svarer, når de har set den.',
+    requestWillBeAnswered:
+        'Gruppens administratorer får din anmodning og svarer, når de har set den.',
     cantJoinGroup: 'Du kan ikke blive medlem af den her gruppe.',
     sendingRequest: 'Sender anmodning...',
     joining: 'Tilmelder...',
@@ -327,21 +342,25 @@ class CPostMessages {
     shareInChat: 'Share in the group chat',
     sharedInChat: 'The post is shared in the group chat',
     alreadyInChat: 'The post is already in the group chat',
-    shareInChatFailed: 'Couldn\'t share the post in the group chat. Please try again.',
+    shareInChatFailed:
+        'Couldn\'t share the post in the group chat. Please try again.',
     makePublic: 'Make public',
     makePrivate: 'Make private again',
     publicBadge: 'Public',
     publicBadgeHint: 'Anyone with the link can see this post',
     confirmPublicTitle: 'Make the post public?',
-    confirmPublicBody: 'Anyone with the link can then read the post — including people outside the group, without signing in. Names, pictures and people mentioned in the post become visible to everyone. The comments stay members-only.',
+    confirmPublicBody:
+        'Anyone with the link can then read the post — including people outside the group, without signing in. Names, pictures and people mentioned in the post become visible to everyone. The comments stay members-only.',
     makePublicFailed: 'Couldn\'t make the post public. Please try again.',
     makePrivateFailed: 'Couldn\'t make the post private. Please try again.',
     joinToReadComments: 'Join to read the comments',
     deletePost: 'Delete post',
     removeVideo: 'Remove video',
     pendingVideo: 'Will be posted when the video is ready',
-    videoFailedNothingElse: 'The video couldn\'t be processed, and there\'s nothing else in the post.',
-    videoFailedRemoveIt: 'The video couldn\'t be processed. Remove it and the post will be published.',
+    videoFailedNothingElse:
+        'The video couldn\'t be processed, and there\'s nothing else in the post.',
+    videoFailedRemoveIt:
+        'The video couldn\'t be processed. Remove it and the post will be published.',
     postActions: _enPostActions,
     whatIsTheProblem: 'What\'s the problem?',
     optionalReason: 'Optional reason...',
@@ -375,12 +394,14 @@ class CPostMessages {
     nowAMember: 'You\'re now a member',
     membersOnly: 'Only members can post',
     cantPostInGroup: 'You can\'t post in this group',
-    nowCanCommentAndReact: 'You can now comment on and react to posts in the group.',
+    nowCanCommentAndReact:
+        'You can now comment on and react to posts in the group.',
     nowCanComment: 'You can now comment on posts in the group.',
     nowCanReact: 'You can now react to posts in the group.',
     nowAMemberOfGroup: 'You\'re now a member of the group.',
     notAboutMembership: 'It\'s not about your membership.',
-    requestWillBeAnswered: 'The group\'s admins will get your request and reply once they\'ve seen it.',
+    requestWillBeAnswered:
+        'The group\'s admins will get your request and reply once they\'ve seen it.',
     cantJoinGroup: 'You can\'t join this group.',
     sendingRequest: 'Sending request...',
     joining: 'Joining...',
@@ -420,23 +441,31 @@ class CPostMessages {
     pinFailed: 'Allagarsiussaq nipputinneqarsinnaanngilaq. Misileeqqigit.',
     unpinFailed: 'Allagarsiussaq kaanngartinneqarsinnaanngilaq. Misileeqqigit.',
     shareInChat: 'Eqimattami oqaloqatigiinnermi siammaruk',
-    sharedInChat: 'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarpoq',
+    sharedInChat:
+        'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarpoq',
     alreadyInChat: 'Allagarsiussaq eqimattat oqallittarfianeereerpoq',
-    shareInChatFailed: 'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarsinnaanngilaq. Misileeqqigit.',
+    shareInChatFailed:
+        'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarsinnaanngilaq. Misileeqqigit.',
     makePublic: 'Tamanut ammasunngortiguk',
     makePrivate: 'Matoqqasunngorteqqiguk',
     publicBadge: 'Tamanut ammasoq',
-    publicBadgeHint: 'Linkimik pigisaqartut tamarmik allagarsiussaq una takusinnaavaat',
+    publicBadgeHint:
+        'Linkimik pigisaqartut tamarmik allagarsiussaq una takusinnaavaat',
     confirmPublicTitle: 'Allagarsiussaq tamanut ammasunngortinniarpiuk?',
-    confirmPublicBody: 'Linkimik pigisaqartut tamarmik allagarsiussaq atuarsinnaalissavaat — aamma eqimattanut ilaasortaanngitsut. Allagarsiussami aqqit, assit inuillu taaneqartut tamanut takussaalissapput. Oqaaseqaatit ilaasortanut kisimik takussaapput.',
-    makePublicFailed: 'Allagarsiussaq tamanut ammasunngortinneqarsinnaanngilaq. Misileeqqigit.',
-    makePrivateFailed: 'Allagarsiussaq matoqqasunngortinneqarsinnaanngilaq. Misileeqqigit.',
+    confirmPublicBody:
+        'Linkimik pigisaqartut tamarmik allagarsiussaq atuarsinnaalissavaat — aamma eqimattanut ilaasortaanngitsut. Allagarsiussami aqqit, assit inuillu taaneqartut tamanut takussaalissapput. Oqaaseqaatit ilaasortanut kisimik takussaapput.',
+    makePublicFailed:
+        'Allagarsiussaq tamanut ammasunngortinneqarsinnaanngilaq. Misileeqqigit.',
+    makePrivateFailed:
+        'Allagarsiussaq matoqqasunngortinneqarsinnaanngilaq. Misileeqqigit.',
     joinToReadComments: 'Oqaaseqaatit atuarniarukkit ilaasortanngorit',
     deletePost: 'Allagarsiussaq peeruk',
     removeVideo: 'Video peeruk',
     pendingVideo: 'Video piareerpat saqqummiunneqassaaq',
-    videoFailedNothingElse: 'Video suliarineqarsinnaanngilaq allagarsiussarlu allamik imaqanngilaq.',
-    videoFailedRemoveIt: 'Video suliarineqarsinnaanngilaq. Peeruk, taava allagarsiussaq saqqummiunneqassaaq.',
+    videoFailedNothingElse:
+        'Video suliarineqarsinnaanngilaq allagarsiussarlu allamik imaqanngilaq.',
+    videoFailedRemoveIt:
+        'Video suliarineqarsinnaanngilaq. Peeruk, taava allagarsiussaq saqqummiunneqassaaq.',
     postActions: _klPostActions,
     whatIsTheProblem: 'Suna ajornartorsiutaava?',
     optionalReason: 'Pissutaa (piumagaanni)...',
@@ -447,7 +476,8 @@ class CPostMessages {
     reported: 'Nalunaarutigineqarpoq ✓',
     muteNotifications: 'Allagarsiussaq nalunaarutinit ilaajunnaarsiguk',
     unmuteNotifications: 'Allagarsiussaq pillugu nalunaarutit ikikkit',
-    notificationsFailed: 'Nalunaarutit allanngortinneqarsinnaanngillat. Misileeqqigit.',
+    notificationsFailed:
+        'Nalunaarutit allanngortinneqarsinnaanngillat. Misileeqqigit.',
     react: 'Qisuariarit',
     comment: 'Oqaaseqarit',
     sharePost: 'Allagarsiussaq siammaruk',
@@ -470,12 +500,16 @@ class CPostMessages {
     nowAMember: 'Maanna ilaasortaavutit',
     membersOnly: 'Ilaasortat kisimik allassinnaapput',
     cantPostInGroup: 'Eqimattami allassinnaanngilatit',
-    nowCanCommentAndReact: 'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit qisuariarfigalugillu.',
-    nowCanComment: 'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit.',
-    nowCanReact: 'Maanna eqimattami allagarsiussat qisuariarfigisinnaanngorpatit.',
+    nowCanCommentAndReact:
+        'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit qisuariarfigalugillu.',
+    nowCanComment:
+        'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit.',
+    nowCanReact:
+        'Maanna eqimattami allagarsiussat qisuariarfigisinnaanngorpatit.',
     nowAMemberOfGroup: 'Maanna eqimattamut ilaasortanngorputit.',
     notAboutMembership: 'Ilaasortaanerit pineqanngilaq',
-    requestWillBeAnswered: 'Eqimattap aqutsisuisa qinnuteqaatit tigussavaat takoreerunikkulu akillugu.',
+    requestWillBeAnswered:
+        'Eqimattap aqutsisuisa qinnuteqaatit tigussavaat takoreerunikkulu akillugu.',
     cantJoinGroup: 'Eqimattamut uunga ilaasortanngorsinnaanngilatit',
     sendingRequest: 'Qinnuteqaat nassiunneqarpoq...',
     joining: 'Ilanngunneqarpoq...',
@@ -494,10 +528,11 @@ class CPostMessages {
   );
 
   static CPostMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CPostMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CPostMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

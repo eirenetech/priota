@@ -18,7 +18,13 @@ import 'package:flutter/material.dart';
 import 'package:priota/app/links.dart';
 
 class RichSpan {
-  const RichSpan._(this.text, {this.bold = false, this.italic = false, this.href, this.children});
+  const RichSpan._(
+    this.text, {
+    this.bold = false,
+    this.italic = false,
+    this.href,
+    this.children,
+  });
 
   const RichSpan.text(String text) : this._(text);
   const RichSpan.bold(String text) : this._(text, bold: true);
@@ -29,7 +35,8 @@ class RichSpan {
   const RichSpan.link(String text, String href) : this._(text, href: href);
 
   /// Several spans as one argument (a JSX fragment passed in).
-  const RichSpan.group(List<RichSpan> children) : this._('', children: children);
+  const RichSpan.group(List<RichSpan> children)
+    : this._('', children: children);
 
   final String text;
   final bool bold;
@@ -37,7 +44,8 @@ class RichSpan {
   final String? href;
   final List<RichSpan>? children;
 
-  String get plain => children == null ? text : children!.map((c) => c.plain).join();
+  String get plain =>
+      children == null ? text : children!.map((c) => c.plain).join();
 }
 
 class RichMsg {
@@ -84,7 +92,9 @@ class _RichMessageTextState extends State<RichMessageText> {
 
   InlineSpan _span(RichSpan s, ColorScheme scheme) {
     if (s.children != null) {
-      return TextSpan(children: [for (final c in s.children!) _span(c, scheme)]);
+      return TextSpan(
+        children: [for (final c in s.children!) _span(c, scheme)],
+      );
     }
     TapGestureRecognizer? r;
     if (s.href != null) {
@@ -109,7 +119,10 @@ class _RichMessageTextState extends State<RichMessageText> {
     _clear();
     final scheme = Theme.of(context).colorScheme;
     return Text.rich(
-      TextSpan(style: widget.style, children: [for (final s in widget.message.spans) _span(s, scheme)]),
+      TextSpan(
+        style: widget.style,
+        children: [for (final s in widget.message.spans) _span(s, scheme)],
+      ),
       textAlign: widget.textAlign,
     );
   }

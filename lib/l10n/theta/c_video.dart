@@ -67,10 +67,11 @@ class CVideoMessages {
   );
 
   static CVideoMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CVideoMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CVideoMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

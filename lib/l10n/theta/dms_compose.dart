@@ -50,31 +50,39 @@ class DmsComposeMessages {
   final String goToConversation;
   final String returnToConversation;
   final String rejoinFailed;
+
   /// dmsCompose.cantWriteTo: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeCantWriteToFn cantWriteTo;
   final String noSharedGroup;
+
   /// dmsCompose.requestNotice: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeRequestNoticeFn requestNotice;
   final String attachLater;
+
   /// dmsCompose.groupRequestNotice: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeGroupRequestNoticeFn groupRequestNotice;
   final String searchPlaceholder;
+
   /// dmsCompose.removePerson: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeRemovePersonFn removePerson;
   final String addPeople;
   final String tooMany;
   final String suggestions;
   final String noneFound;
+
   /// dmsCompose.sharedGroups: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeSharedGroupsFn sharedGroups;
+
   /// dmsCompose.searchFailed: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeSearchFailedFn searchFailed;
   final String typeMore;
+
   /// dmsCompose.groupMembers: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposeGroupMembersFn groupMembers;
   final String selectAll;
   final String membersOnlyUnavailable;
   final String shareRefused;
+
   /// dmsCompose.postParticipants: a function message, ported by hand in dms_compose.fn.dart.
   final DmsComposePostParticipantsFn postParticipants;
 
@@ -89,9 +97,11 @@ class DmsComposeMessages {
     returnToConversation: 'Deltag igen i samtalen',
     rejoinFailed: 'Du kunne ikke komme tilbage til samtalen. Prøv igen.',
     cantWriteTo: _daCantWriteTo,
-    noSharedGroup: 'Beskeder går kun mellem folk, der deler mindst én gruppe, og det gør I ikke.',
+    noSharedGroup:
+        'Beskeder går kun mellem folk, der deler mindst én gruppe, og det gør I ikke.',
     requestNotice: _daRequestNotice,
-    attachLater: 'Billeder og filer kan du vedhæfte, når samtalen er accepteret.',
+    attachLater:
+        'Billeder og filer kan du vedhæfte, når samtalen er accepteret.',
     groupRequestNotice: _daGroupRequestNotice,
     searchPlaceholder: 'Søg efter en person…',
     removePerson: _daRemovePerson,
@@ -101,10 +111,12 @@ class DmsComposeMessages {
     noneFound: 'Ingen personer fundet',
     sharedGroups: _daSharedGroups,
     searchFailed: _daSearchFailed,
-    typeMore: 'Vi fandt alt for mange resultater. Skriv venligst lidt mere af navnet, så vi kan snævre resultaterne ind',
+    typeMore:
+        'Vi fandt alt for mange resultater. Skriv venligst lidt mere af navnet, så vi kan snævre resultaterne ind',
     groupMembers: _daGroupMembers,
     selectAll: 'Vælg alle',
-    membersOnlyUnavailable: 'Kun gruppens medlemmer kan se opslaget, og dem kan vi ikke finde lige nu. Prøv igen senere.',
+    membersOnlyUnavailable:
+        'Kun gruppens medlemmer kan se opslaget, og dem kan vi ikke finde lige nu. Prøv igen senere.',
     shareRefused: 'Linket kan ikke deles herfra.',
     postParticipants: _daPostParticipants,
   );
@@ -120,9 +132,11 @@ class DmsComposeMessages {
     returnToConversation: 'Re-enter the conversation',
     rejoinFailed: 'Couldn\'t return to the conversation. Please try again.',
     cantWriteTo: _enCantWriteTo,
-    noSharedGroup: 'Messages only go between people who share at least one group, and you don\'t.',
+    noSharedGroup:
+        'Messages only go between people who share at least one group, and you don\'t.',
     requestNotice: _enRequestNotice,
-    attachLater: 'You can attach images and files once the conversation is accepted.',
+    attachLater:
+        'You can attach images and files once the conversation is accepted.',
     groupRequestNotice: _enGroupRequestNotice,
     searchPlaceholder: 'Search for a person…',
     removePerson: _enRemovePerson,
@@ -132,10 +146,12 @@ class DmsComposeMessages {
     noneFound: 'No people found',
     sharedGroups: _enSharedGroups,
     searchFailed: _enSearchFailed,
-    typeMore: 'We found far too many results. Please type a little more of the name so we can narrow them down',
+    typeMore:
+        'We found far too many results. Please type a little more of the name so we can narrow them down',
     groupMembers: _enGroupMembers,
     selectAll: 'Select all',
-    membersOnlyUnavailable: 'Only the group\'s members can see this post, and we can\'t find them right now. Please try again later.',
+    membersOnlyUnavailable:
+        'Only the group\'s members can see this post, and we can\'t find them right now. Please try again later.',
     shareRefused: 'This link can\'t be shared from here.',
     postParticipants: _enPostParticipants,
   );
@@ -151,9 +167,11 @@ class DmsComposeMessages {
     returnToConversation: 'Oqaloqatigiinnermut uteqqigit',
     rejoinFailed: 'Oqaloqatigiinnermut uteqqissinnaanngilatit. Misileeqqigit.',
     cantWriteTo: _klCantWriteTo,
-    noSharedGroup: 'Oqariartuutit eqimattameeqatissi akornanni ikinnerpaamik ataatsimut ingerlasarput - taamaanngilasi.',
+    noSharedGroup:
+        'Oqariartuutit eqimattameeqatissi akornanni ikinnerpaamik ataatsimut ingerlasarput - taamaanngilasi.',
     requestNotice: _klRequestNotice,
-    attachLater: 'Assit filillu oqaloqatigiinneq akuerineqareerpat ilanngussinnaavatit.',
+    attachLater:
+        'Assit filillu oqaloqatigiinneq akuerineqareerpat ilanngussinnaavatit.',
     groupRequestNotice: _klGroupRequestNotice,
     searchPlaceholder: 'Inummik ujarlerit…',
     removePerson: _klRemovePerson,
@@ -163,19 +181,22 @@ class DmsComposeMessages {
     noneFound: 'Inuit nassaarineqanngillat',
     sharedGroups: _klSharedGroups,
     searchFailed: _klSearchFailed,
-    typeMore: 'Inernerit amerlavallaartut nassaaraagut. Atermi allannerulaarit, inernerit eqikkaamisinniassavagut.',
+    typeMore:
+        'Inernerit amerlavallaartut nassaaraagut. Atermi allannerulaarit, inernerit eqikkaamisinniassavagut.',
     groupMembers: _klGroupMembers,
     selectAll: 'Tamaasa toqqakkit',
-    membersOnlyUnavailable: 'Allagarsiussaq eqimattami ilaasortat kisimik takusinnaavaat taakkuli massakkut nassaarisinnaanngilagut. Kingusinnerusukkut misileeqqikkina.',
+    membersOnlyUnavailable:
+        'Allagarsiussaq eqimattami ilaasortat kisimik takusinnaavaat taakkuli massakkut nassaarisinnaanngilagut. Kingusinnerusukkut misileeqqikkina.',
     shareRefused: 'Linki maanngaanniit siammarneqarsinnaanngilaq.',
     postParticipants: _klPostParticipants,
   );
 
   static DmsComposeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static DmsComposeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static DmsComposeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

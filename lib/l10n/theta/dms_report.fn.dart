@@ -19,7 +19,8 @@ typedef DmsReportStaffSeeFn = String Function(String? name);
 // da (upstream, compiled): (name) => `Anmeldt \u2713. Du har allerede anmeldt ${name ?? "personen"} i denne samtale.`
 // en (upstream, compiled): (name) => `Reported \u2713. You've already reported ${name ?? "this person"} in this conversation.`
 // kl (upstream, compiled): (name) => `Nalunaarutigineqarpoq \u2713. ${name ?? "Inuk"} oqaloqatigiinnermi matumani nalunaarutigereerpat.`
-String _daAlreadyReported(String? name) => 'Anmeldt ✓. Du har allerede anmeldt ${name ?? 'personen'} i denne samtale.';
+String _daAlreadyReported(String? name) =>
+    'Anmeldt ✓. Du har allerede anmeldt ${name ?? 'personen'} i denne samtale.';
 String _enAlreadyReported(String? name) =>
     "Reported ✓. You've already reported ${name ?? 'this person'} in this conversation.";
 String _klAlreadyReported(String? name) =>
@@ -29,11 +30,18 @@ String _klAlreadyReported(String? name) =>
 // da (upstream, compiled): (name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Du er ved at anmelde ", name, "." ] })
 // en (upstream, compiled): (name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "You are about to report ", name, "." ] })
 // kl (upstream, compiled): (name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ name, " nalunaarutigilerpat." ] })
-RichMsg _daAboutToReport(RichSpan name) =>
-    RichMsg([const RichSpan.text('Du er ved at anmelde '), name, const RichSpan.text('.')]);
-RichMsg _enAboutToReport(RichSpan name) =>
-    RichMsg([const RichSpan.text('You are about to report '), name, const RichSpan.text('.')]);
-RichMsg _klAboutToReport(RichSpan name) => RichMsg([name, const RichSpan.text(' nalunaarutigilerpat.')]);
+RichMsg _daAboutToReport(RichSpan name) => RichMsg([
+  const RichSpan.text('Du er ved at anmelde '),
+  name,
+  const RichSpan.text('.'),
+]);
+RichMsg _enAboutToReport(RichSpan name) => RichMsg([
+  const RichSpan.text('You are about to report '),
+  name,
+  const RichSpan.text('.'),
+]);
+RichMsg _klAboutToReport(RichSpan name) =>
+    RichMsg([name, const RichSpan.text(' nalunaarutigilerpat.')]);
 
 // ---- dmsReport.adminsSee ----
 // da (upstream, compiled): (name) => `Gruppens administratorer ser kun de beskeder, ${name ?? "personen"} har sendt dig. Resten af samtalen er privat.`

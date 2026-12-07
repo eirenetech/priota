@@ -37,16 +37,20 @@ class NotificationMenuMessages {
   final String deleted;
   final String deleteFailed;
   final String futureOnly;
+
   /// notificationMenu.categoryEverywhere: a function message, ported by hand in notification_menu.fn.dart.
   final NotificationMenuCategoryEverywhereFn categoryEverywhere;
   final String turnOffFor;
   final String push;
   final String inApp;
   final String email;
+
   /// notificationMenu.thisPost: a function message, ported by hand in notification_menu.fn.dart.
   final NotificationMenuThisPostFn thisPost;
+
   /// notificationMenu.theEvent: a function message, ported by hand in notification_menu.fn.dart.
   final NotificationMenuTheEventFn theEvent;
+
   /// notificationMenu.theGroup: a function message, ported by hand in notification_menu.fn.dart.
   final NotificationMenuTheGroupFn theGroup;
   final String saved;
@@ -73,7 +77,8 @@ class NotificationMenuMessages {
     seeAllSettings: 'Se alle notifikationsindstillinger',
     saveFailed: 'Indstillingerne kunne ikke gemmes. Prøv igen.',
     loadFailed: 'Indstillingerne kunne ikke hentes.',
-    nothingOffered: 'Der er ikke længere noget at slå fra for denne notifikation.',
+    nothingOffered:
+        'Der er ikke længere noget at slå fra for denne notifikation.',
   );
 
   static const en = NotificationMenuMessages._(
@@ -94,7 +99,8 @@ class NotificationMenuMessages {
     seeAllSettings: 'See all notification settings',
     saveFailed: 'Couldn\'t save the settings. Please try again.',
     loadFailed: 'Couldn\'t load the settings.',
-    nothingOffered: 'There is no longer anything to turn off for this notification.',
+    nothingOffered:
+        'There is no longer anything to turn off for this notification.',
   );
 
   static const kl = NotificationMenuMessages._(
@@ -118,11 +124,13 @@ class NotificationMenuMessages {
     nothingOffered: 'Nalunaarut una pillugu qamitassaaruppoq.',
   );
 
-  static NotificationMenuMessages forLocale(AppLocale locale) => switch (locale) {
+  static NotificationMenuMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static NotificationMenuMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static NotificationMenuMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

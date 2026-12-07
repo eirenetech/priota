@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -11,31 +10,8 @@ import 'package:priota/core/auth/auth_controller.dart';
 /// launch-page confirm. [data] is the response's `data`, shaped as
 /// `POST /sessions` answers (`AuthenticatedSession`: `{token, user, …}`).
 ///
-/// WORKAROUND (docs/dev/requests/account.md): `AuthController` on this
-/// branch has no public "adopt this token". This does what its `login` does
-/// after `POST /sessions`, from outside: the token goes to the same secure
-/// storage key, then the public fields, then `refreshMe` (the one public
-/// method that notifies while signed in). Once `AuthController.adoptSession`
-/// (main, e6d1618) is merged, the body becomes `auth.adoptSession(data)`.
-Future<void> adoptSession(AuthController auth, Json data) async {
-  final token = data['token'];
-  final user = data['user'];
-  if (token is! String || token.isEmpty || user is! Json) {
-    throw ApiException(0, 'noToken', '');
-  }
-  try {
-    await _storage.write(key: _tokenKey, value: token);
-    auth.tokenNotSaved = false;
-  } catch (_) {
-    auth.tokenNotSaved = true;
-  }
-  auth.api.token = token;
-  auth.me = Me.fromJson(user);
-  auth.notice = null;
-  auth.status = AuthStatus.loggedIn;
-  // Re-reads /me and notifies: the router and the badges hear the session.
-  await auth.refreshMe();
-}
+Future<void> adoptSession(AuthController auth, Json data) =>
+    auth.adoptSession(data);
 
 /// Signs in with a bare token (`SessionCredentials`, as `POST /registrations`
 /// answers it): reads `GET /me` with it, then [adoptSession].
@@ -51,13 +27,6 @@ Future<void> adoptToken(AuthController auth, String token) async {
     rethrow;
   }
 }
-
-/// `AuthController._tokenKey` and its storage options, as
-/// lib/core/auth/auth_controller.dart writes them.
-const _tokenKey = 'theta_session_token';
-const _storage = FlutterSecureStorage(
-  mOptions: MacOsOptions(usesDataProtectionKeychain: false),
-);
 
 /// Only a path on this site may be where a sign-in lands; anything else is
 /// the feed (upstream `app/login/redirect.ts`, `safeRedirect`).

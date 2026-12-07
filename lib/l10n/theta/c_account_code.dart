@@ -21,6 +21,7 @@ class CAccountCodeMessages {
 
   final String sendCode;
   final String sending;
+
   /// cAccountCode.codeSent: a function message, ported by hand in c_account_code.fn.dart.
   final CAccountCodeCodeSentFn codeSent;
   final String code;
@@ -55,10 +56,11 @@ class CAccountCodeMessages {
   );
 
   static CAccountCodeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CAccountCodeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAccountCodeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

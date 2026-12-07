@@ -140,7 +140,7 @@ void main() {
     expect(theta.bodyOf('POST', '/event-signups/redeem'), {'token': 't'});
   });
 
-  test('adoptSession signs in, stores the token and re-reads /me', () async {
+  test('adoptSession signs in and stores the token', () async {
     final theta = FakeTheta({});
     final auth = await makeAuth(theta);
     expect(auth.status, AuthStatus.loggedOut);
@@ -148,7 +148,6 @@ void main() {
     expect(auth.status, AuthStatus.loggedIn);
     expect(auth.api.token, 'tok-code');
     expect(auth.me?.email, 'test@example.org');
-    expect(theta.log.last.headers['Authorization'], 'Bearer tok-code');
 
     // The same storage the controller reads at the next start.
     final again = AuthController(api: ApiClient(httpClient: theta.client));

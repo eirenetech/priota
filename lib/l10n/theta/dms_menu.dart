@@ -65,10 +65,13 @@ class DmsMenuMessages {
   final String whomToReport;
   final String unmute;
   final String mute;
+
   /// dmsMenu.unmuteUntil: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuUnmuteUntilFn unmuteUntil;
+
   /// dmsMenu.muteFor: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuMuteForFn muteFor;
+
   /// dmsMenu.rowActions: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuRowActionsFn rowActions;
   final String postCardPush;
@@ -84,16 +87,21 @@ class DmsMenuMessages {
   final String nameIntro;
   final String nameField;
   final String adding;
+
   /// dmsMenu.selectAllFrom: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuSelectAllFromFn selectAllFrom;
+
   /// dmsMenu.addSeesHistory: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuAddSeesHistoryFn addSeesHistory;
   final String addAnyway;
   final String newGroupChatInstead;
+
   /// dmsMenu.addAsRequest: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuAddAsRequestFn addAsRequest;
+
   /// dmsMenu.blockTitle: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuBlockTitleFn blockTitle;
+
   /// dmsMenu.blockBody: a function message, ported by hand in dms_menu.fn.dart.
   final DmsMenuBlockBodyFn blockBody;
   final String leaveTitle;
@@ -129,7 +137,8 @@ class DmsMenuMessages {
     reportSpam: 'Anmeld for spam',
     leaveConversation: 'Forlad samtalen',
     nameDialog: 'Navngiv samtalen',
-    nameIntro: 'Alle i samtalen ser navnet. Lad feltet stå tomt for at bruge deltagernes navne igen.',
+    nameIntro:
+        'Alle i samtalen ser navnet. Lad feltet stå tomt for at bruge deltagernes navne igen.',
     nameField: 'Samtalens navn',
     adding: 'Tilføjer…',
     selectAllFrom: _daSelectAllFrom,
@@ -140,8 +149,10 @@ class DmsMenuMessages {
     blockTitle: _daBlockTitle,
     blockBody: _daBlockBody,
     leaveTitle: 'Forlad samtalen?',
-    leaveBody: 'Samtalen forsvinder fra dine beskeder, og du får ingen notifikationer fra den. Vil du skrive til de samme personer på ny, vender du tilbage til samtalen.',
-    leaveBodyDirect: 'Samtalen forsvinder fra dine beskeder, og du får ingen notifikationer fra den. Vil du skrive til personen på ny, vender du tilbage til samtalen.',
+    leaveBody:
+        'Samtalen forsvinder fra dine beskeder, og du får ingen notifikationer fra den. Vil du skrive til de samme personer på ny, vender du tilbage til samtalen.',
+    leaveBodyDirect:
+        'Samtalen forsvinder fra dine beskeder, og du får ingen notifikationer fra den. Vil du skrive til personen på ny, vender du tilbage til samtalen.',
     block: 'Bloker',
     leave: 'Forlad',
     blocking: 'Blokerer…',
@@ -173,7 +184,8 @@ class DmsMenuMessages {
     reportSpam: 'Report as spam',
     leaveConversation: 'Leave the conversation',
     nameDialog: 'Name the conversation',
-    nameIntro: 'Everyone in the conversation sees the name. Leave it empty to use the participants\' names again.',
+    nameIntro:
+        'Everyone in the conversation sees the name. Leave it empty to use the participants\' names again.',
     nameField: 'Conversation name',
     adding: 'Adding…',
     selectAllFrom: _enSelectAllFrom,
@@ -184,8 +196,10 @@ class DmsMenuMessages {
     blockTitle: _enBlockTitle,
     blockBody: _enBlockBody,
     leaveTitle: 'Leave the conversation?',
-    leaveBody: 'The conversation disappears from your messages, and you get no notifications from it. If you want to write to the same people again, you return to the conversation.',
-    leaveBodyDirect: 'The conversation disappears from your messages, and you get no notifications from it. If you want to write to this person again, you return to the conversation.',
+    leaveBody:
+        'The conversation disappears from your messages, and you get no notifications from it. If you want to write to the same people again, you return to the conversation.',
+    leaveBodyDirect:
+        'The conversation disappears from your messages, and you get no notifications from it. If you want to write to this person again, you return to the conversation.',
     block: 'Block',
     leave: 'Leave',
     blocking: 'Blocking…',
@@ -217,19 +231,23 @@ class DmsMenuMessages {
     reportSpam: 'Spam pillugu nalunaarutigiuk',
     leaveConversation: 'Oqaloqatigiinneq qimaguk',
     nameDialog: 'Oqaloqatigiinneq atseruk',
-    nameIntro: 'Oqaloqatigiinnermi tamarmik ateq takusinnaavaat. Peqataasut atii atoqqinniarlugit immikkoortoq imaqartinnagu qimaguk.',
+    nameIntro:
+        'Oqaloqatigiinnermi tamarmik ateq takusinnaavaat. Peqataasut atii atoqqinniarlugit immikkoortoq imaqartinnagu qimaguk.',
     nameField: 'Oqaloqatigiinnerup aqqa',
     adding: 'Ilanngunneqarpoq…',
     selectAllFrom: _klSelectAllFrom,
     addSeesHistory: _klAddSeesHistory,
     addAnyway: 'Taamaattoq ilannguguk',
-    newGroupChatInstead: 'Taarsiullugu eqimattatut oqaloqatigiinnermik nutaamik pilersitsigit',
+    newGroupChatInstead:
+        'Taarsiullugu eqimattatut oqaloqatigiinnermik nutaamik pilersitsigit',
     addAsRequest: _klAddAsRequest,
     blockTitle: _klBlockTitle,
     blockBody: _klBlockBody,
     leaveTitle: 'Oqaloqatigiinneq qimanniarpiuk?',
-    leaveBody: 'Oqaloqatigiinneq oqariartuutinnit peerneqassaaq nalunaarutinillu tassanngaanit pissarsissanngilatit. Inuit taakku allaffigeqqikkukkit oqaloqatigiinneq uterfigeqqissavat.',
-    leaveBodyDirect: 'Oqaloqatigiinneq oqariartuutinnit peerneqassaaq nalunaarutinillu pissarsisarunnaassaatit. Inuk taanna allaffigeqqinniarukku oqaloqatigiinnermut uteqqissaatit.',
+    leaveBody:
+        'Oqaloqatigiinneq oqariartuutinnit peerneqassaaq nalunaarutinillu tassanngaanit pissarsissanngilatit. Inuit taakku allaffigeqqikkukkit oqaloqatigiinneq uterfigeqqissavat.',
+    leaveBodyDirect:
+        'Oqaloqatigiinneq oqariartuutinnit peerneqassaaq nalunaarutinillu pissarsisarunnaassaatit. Inuk taanna allaffigeqqinniarukku oqaloqatigiinnermut uteqqissaatit.',
     block: 'Assersoruk',
     leave: 'Qimaguk',
     blocking: 'Assersorneqarpoq…',
@@ -237,10 +255,11 @@ class DmsMenuMessages {
   );
 
   static DmsMenuMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static DmsMenuMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static DmsMenuMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

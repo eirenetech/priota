@@ -39,19 +39,22 @@ class CAnonymousAuthorMessages {
     reactTitle: 'Reagér med dit navn?',
     reactBody: 'Reaktioner er ikke anonyme. Andre kan se, at du har reageret.',
     reactConfirm: 'Reagér',
-    anonymousRefused: 'Gruppen tillader ikke længere anonyme kommentarer. Din kommentar vises med dit navn.',
+    anonymousRefused:
+        'Gruppen tillader ikke længere anonyme kommentarer. Din kommentar vises med dit navn.',
   );
 
   static const en = CAnonymousAuthorMessages._(
     postAuthor: 'Author of the post',
-    writingAnonymously: 'You are writing anonymously because the post is anonymous.',
+    writingAnonymously:
+        'You are writing anonymously because the post is anonymous.',
     nameTitle: 'Comment with your name?',
     nameBody: 'Then others can see that you wrote the post.',
     nameConfirm: 'Use my name',
     reactTitle: 'React with your name?',
     reactBody: 'Reactions are not anonymous. Others can see that you reacted.',
     reactConfirm: 'React',
-    anonymousRefused: 'The group no longer allows anonymous comments. Your comment will show your name.',
+    anonymousRefused:
+        'The group no longer allows anonymous comments. Your comment will show your name.',
   );
 
   static const kl = CAnonymousAuthorMessages._(
@@ -63,14 +66,17 @@ class CAnonymousAuthorMessages {
     reactTitle: 'Reagér med dit navn?',
     reactBody: 'Reaktioner er ikke anonyme. Andre kan se, at du har reageret.',
     reactConfirm: 'Reagér',
-    anonymousRefused: 'Gruppen tillader ikke længere anonyme kommentarer. Din kommentar vises med dit navn.',
+    anonymousRefused:
+        'Gruppen tillader ikke længere anonyme kommentarer. Din kommentar vises med dit navn.',
   );
 
-  static CAnonymousAuthorMessages forLocale(AppLocale locale) => switch (locale) {
+  static CAnonymousAuthorMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static CAnonymousAuthorMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAnonymousAuthorMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

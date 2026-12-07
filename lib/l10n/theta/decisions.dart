@@ -34,32 +34,42 @@ class DecisionsMessages {
   });
 
   final String title;
+
   /// decisions.heading: a function message, ported by hand in decisions.fn.dart.
   final DecisionsHeadingFn heading;
   final String notFound;
   final String notFoundHint;
   final String backToNotifications;
   final String loadingDecision;
+
   /// decisions.inGroup: a function message, ported by hand in decisions.fn.dart.
   final DecisionsInGroupFn inGroup;
   final String removedContent;
   final String reason;
+
   /// decisions.rule: a function message, ported by hand in decisions.fn.dart.
   final DecisionsRuleFn rule;
   final String noRule;
+
   /// decisions.moderatorNote: a function message, ported by hand in decisions.fn.dart.
   final DecisionsModeratorNoteFn moderatorNote;
   final String seeRules;
+
   /// decisions.rephrase: a function message, ported by hand in decisions.fn.dart.
   final DecisionsRephraseFn rephrase;
+
   /// decisions.seeInThread: a function message, ported by hand in decisions.fn.dart.
   final DecisionsSeeInThreadFn seeInThread;
+
   /// decisions.gone: a function message, ported by hand in decisions.fn.dart.
   final DecisionsGoneFn gone;
+
   /// decisions.thetaHeading: a function message, ported by hand in decisions.fn.dart.
   final DecisionsThetaHeadingFn thetaHeading;
+
   /// decisions.thetaReason: a function message, ported by hand in decisions.fn.dart.
   final DecisionsThetaReasonFn thetaReason;
+
   /// decisions.thetaNote: a function message, ported by hand in decisions.fn.dart.
   final DecisionsThetaNoteFn thetaNote;
   final String thetaWayForward;
@@ -84,7 +94,8 @@ class DecisionsMessages {
     thetaHeading: _daThetaHeading,
     thetaReason: _daThetaReason,
     thetaNote: _daThetaNote,
-    thetaWayForward: 'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
+    thetaWayForward:
+        'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
   );
 
   static const en = DecisionsMessages._(
@@ -107,21 +118,24 @@ class DecisionsMessages {
     thetaHeading: _enThetaHeading,
     thetaReason: _enThetaReason,
     thetaNote: _enThetaNote,
-    thetaWayForward: 'If this is a mistake, reply to the email Theta sent you. We never say who reported it.',
+    thetaWayForward:
+        'If this is a mistake, reply to the email Theta sent you. We never say who reported it.',
   );
 
   static const kl = DecisionsMessages._(
     title: 'Aalajangiineq',
     heading: _klHeading,
     notFound: 'Aalajangiineq nassaarineqanngilaq',
-    notFoundHint: 'Oqariartuut piujunnaarpoq imaluunniit ilinnut tunngasuunngilaq.',
+    notFoundHint:
+        'Oqariartuut piujunnaarpoq imaluunniit ilinnut tunngasuunngilaq.',
     backToNotifications: 'Nalunaarutit',
     loadingDecision: 'Aalajangiineq aaneqarpoq',
     inGroup: _klInGroup,
     removedContent: 'Peerneqartoq',
     reason: 'Peqqutaa',
     rule: _klRule,
-    noRule: 'Nakkutilliisoq malittarissassamut aalajangersimasumut innersuussinngilaq.',
+    noRule:
+        'Nakkutilliisoq malittarissassamut aalajangersimasumut innersuussinngilaq.',
     moderatorNote: _klModeratorNote,
     seeRules: 'Eqimattap malittarisassai takukkit',
     rephrase: _klRephrase,
@@ -130,14 +144,16 @@ class DecisionsMessages {
     thetaHeading: _daThetaHeading,
     thetaReason: _daThetaReason,
     thetaNote: _daThetaNote,
-    thetaWayForward: 'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
+    thetaWayForward:
+        'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
   );
 
   static DecisionsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static DecisionsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static DecisionsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

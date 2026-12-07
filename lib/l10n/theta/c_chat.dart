@@ -50,10 +50,11 @@ class CChatMessages {
   );
 
   static CChatMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CChatMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CChatMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

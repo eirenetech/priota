@@ -22,30 +22,37 @@ class MitidHandoffMessages {
 
   static const da = MitidHandoffMessages._(
     title: 'Tilbage til Theta',
-    body: 'Tryk på knappen for at vende tilbage til Theta-appen og gøre MitID-verificeringen færdig.',
+    body:
+        'Tryk på knappen for at vende tilbage til Theta-appen og gøre MitID-verificeringen færdig.',
     open: 'Åbn Theta',
-    stuck: 'Sker der ikke noget, når du trykker? Så kan du verificere dig på app.theta.dk i en anden browser, fx Chrome eller Firefox.',
+    stuck:
+        'Sker der ikke noget, når du trykker? Så kan du verificere dig på app.theta.dk i en anden browser, fx Chrome eller Firefox.',
   );
 
   static const en = MitidHandoffMessages._(
     title: 'Back to Theta',
-    body: 'Tap the button to go back to the Theta app and finish verifying with MitID.',
+    body:
+        'Tap the button to go back to the Theta app and finish verifying with MitID.',
     open: 'Open Theta',
-    stuck: 'Nothing happens when you tap? Then verify on app.theta.dk in another browser, such as Chrome or Firefox.',
+    stuck:
+        'Nothing happens when you tap? Then verify on app.theta.dk in another browser, such as Chrome or Firefox.',
   );
 
   static const kl = MitidHandoffMessages._(
     title: 'Tilbage til Theta',
-    body: 'Tryk på knappen for at vende tilbage til Theta-appen og gøre MitID-verificeringen færdig.',
+    body:
+        'Tryk på knappen for at vende tilbage til Theta-appen og gøre MitID-verificeringen færdig.',
     open: 'Åbn Theta',
-    stuck: 'Sker der ikke noget, når du trykker? Så kan du verificere dig på app.theta.dk i en anden browser, fx Chrome eller Firefox.',
+    stuck:
+        'Sker der ikke noget, når du trykker? Så kan du verificere dig på app.theta.dk i en anden browser, fx Chrome eller Firefox.',
   );
 
   static MitidHandoffMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static MitidHandoffMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static MitidHandoffMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -110,18 +110,21 @@ class DmsMessages {
 
   final String inboxTitle;
   final String conversationTitle;
+
   /// dms.conversationWith: a function message, ported by hand in dms.fn.dart.
   final DmsConversationWithFn conversationWith;
   final String unknownPerson;
   final String noParticipants;
   final String deletedPerson;
   final String newGroupChat;
+
   /// dms.yourself: a function message, ported by hand in dms.fn.dart.
   final DmsYourselfFn yourself;
   final String heading;
   final String newMessage;
   final String inboxFailed;
   final String noMessagesYet;
+
   /// dms.newMessagesArrived: a function message, ported by hand in dms.fn.dart.
   final DmsNewMessagesArrivedFn newMessagesArrived;
   final String searchLabel;
@@ -131,12 +134,14 @@ class DmsMessages {
   final String searchFurther;
   final String searchingMessages;
   final String searchFailed;
+
   /// dms.messageHits: a function message, ported by hand in dms.fn.dart.
   final DmsMessageHitsFn messageHits;
   final String messageGone;
   final String showLabel;
   final String noMatches;
   final String noUnread;
+
   /// dms.conversationCount: a function message, ported by hand in dms.fn.dart.
   final DmsConversationCountFn conversationCount;
   final String loading;
@@ -144,12 +149,15 @@ class DmsMessages {
   final String aboutConversation;
   final String closeAboutConversation;
   final String requestExcerpt;
+
   /// dms.mineExcerpt: a function message, ported by hand in dms.fn.dart.
   final DmsMineExcerptFn mineExcerpt;
+
   /// dms.attachmentKind: a function message, ported by hand in dms.fn.dart.
   final DmsAttachmentKindFn attachmentKind;
   final String noMessages;
   final String muted;
+
   /// dms.blockedPeople: a function message, ported by hand in dms.fn.dart.
   final DmsBlockedPeopleFn blockedPeople;
   final String unblock;
@@ -157,39 +165,52 @@ class DmsMessages {
   final String fetching;
   final String backToInbox;
   final String loadingConversation;
+
   /// dms.participantCount: a function message, ported by hand in dms.fn.dart.
   final DmsParticipantCountFn participantCount;
+
   /// dms.groupChatFor: a function message, ported by hand in dms.fn.dart.
   final DmsGroupChatForFn groupChatFor;
   final String youParticipant;
+
   /// dms.andMoreMembers: a function message, ported by hand in dms.fn.dart.
   final DmsAndMoreMembersFn andMoreMembers;
+
   /// dms.participantsAndYou: a function message, ported by hand in dms.fn.dart.
   final DmsParticipantsAndYouFn participantsAndYou;
   final String allLeft;
   final String tenureMember;
   final String tenureToday;
+
   /// dms.tenureDays: a function message, ported by hand in dms.fn.dart.
   final DmsTenureDaysFn tenureDays;
+
   /// dms.tenureWeeks: a function message, ported by hand in dms.fn.dart.
   final DmsTenureWeeksFn tenureWeeks;
+
   /// dms.tenureMonths: a function message, ported by hand in dms.fn.dart.
   final DmsTenureMonthsFn tenureMonths;
+
   /// dms.tenureYears: a function message, ported by hand in dms.fn.dart.
   final DmsTenureYearsFn tenureYears;
   final String bothMembersOf;
   final String allMembersOf;
+
   /// dms.listSeparator: a function message, ported by hand in dms.fn.dart.
   final DmsListSeparatorFn listSeparator;
   final String participantsHeading;
   final String noSharedGroupsWithYou;
+
   /// dms.bothMembersOfGroup: a function message, ported by hand in dms.fn.dart.
   final DmsBothMembersOfGroupFn bothMembersOfGroup;
   final String noSharedGroups;
+
   /// dms.requestFrom: a function message, ported by hand in dms.fn.dart.
   final DmsRequestFromFn requestFrom;
+
   /// dms.moreWaiting: a function message, ported by hand in dms.fn.dart.
   final DmsMoreWaitingFn moreWaiting;
+
   /// dms.requestNotTold: a function message, ported by hand in dms.fn.dart.
   final DmsRequestNotToldFn requestNotTold;
   final String accept;
@@ -205,26 +226,34 @@ class DmsMessages {
   final String threadFailed;
   final String loadOlder;
   final String loadNewer;
+
   /// dms.replyingTo: a function message, ported by hand in dms.fn.dart.
   final DmsReplyingToFn replyingTo;
   final String replyingToSelf;
   final String cancelReply;
   final String quoteGone;
   final String quoteNoWords;
+
   /// dms.repliedYouTo: a function message, ported by hand in dms.fn.dart.
   final DmsRepliedYouToFn repliedYouTo;
+
   /// dms.repliedToYou: a function message, ported by hand in dms.fn.dart.
   final DmsRepliedToYouFn repliedToYou;
+
   /// dms.repliedTo: a function message, ported by hand in dms.fn.dart.
   final DmsRepliedToFn repliedTo;
   final String repliedYouSelf;
+
   /// dms.repliedSelf: a function message, ported by hand in dms.fn.dart.
   final DmsRepliedSelfFn repliedSelf;
   final String repliedGoneYou;
+
   /// dms.repliedGone: a function message, ported by hand in dms.fn.dart.
   final DmsRepliedGoneFn repliedGone;
+
   /// dms.quoteLabel: a function message, ported by hand in dms.fn.dart.
   final DmsQuoteLabelFn quoteLabel;
+
   /// dms.quoteLabelYou: a function message, ported by hand in dms.fn.dart.
   final DmsQuoteLabelYouFn quoteLabelYou;
   final String composerPlaceholder;
@@ -487,7 +516,8 @@ class DmsMessages {
     allMembersOf: 'Tamassi ilaasortaaffigaasi: ',
     listSeparator: _klListSeparator,
     participantsHeading: 'Peqataasut',
-    noSharedGroupsWithYou: 'Ilinnut eqimattanik ataatsimoorfiusunik peqanngilaq.',
+    noSharedGroupsWithYou:
+        'Ilinnut eqimattanik ataatsimoorfiusunik peqanngilaq.',
     bothMembersOfGroup: _klBothMembersOfGroup,
     noSharedGroups: 'Eqimattanik ataatsimoorfiusunik peqanngilasi',
     requestFrom: _klRequestFrom,
@@ -501,7 +531,8 @@ class DmsMessages {
     declineConfirm: 'Qinnuteqaat itigartinniarpiuk? Takoqqissinnaanngilat.',
     declineFailed: 'Qinnuteqaat itigartinneqarsinnaanngilaq. Misileeqqigit.',
     report: 'Nalunaarutigiuk',
-    olderFailed: 'Oqariartuutit pisoqaanerusut aaneqarsinnaanngillat. Misileeqqigit.',
+    olderFailed:
+        'Oqariartuutit pisoqaanerusut aaneqarsinnaanngillat. Misileeqqigit.',
     notFound: 'Oqaloqatigiinneq pinngilaq',
     threadFailed: 'Oqaloqatigiinneq aaneqarsinnaanngilaq. Misileeqqigit.',
     loadOlder: 'Oqariartuutit pisoqaanerusut aakkit',
@@ -528,10 +559,11 @@ class DmsMessages {
   );
 
   static DmsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static DmsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static DmsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -50,15 +50,20 @@ class CCommentsMessages {
 
   /// cComments.gapComments: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsGapCommentsFn gapComments;
+
   /// cComments.gapReplies: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsGapRepliesFn gapReplies;
+
   /// cComments.gapEarlier: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsGapEarlierFn gapEarlier;
+
   /// cComments.newSince: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsNewSinceFn newSince;
+
   /// cComments.newCommentsArrived: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsNewCommentsArrivedFn newCommentsArrived;
   final String loadingComments;
+
   /// cComments.commentsHeading: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsCommentsHeadingFn commentsHeading;
   final String anonymous;
@@ -79,6 +84,7 @@ class CCommentsMessages {
   final String commentDeleted;
   final String deleteComment;
   final String removeVideo;
+
   /// cComments.actionsFor: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsActionsForFn actionsFor;
   final String showAgain;
@@ -89,6 +95,7 @@ class CCommentsMessages {
   final String reply;
   final String report;
   final String reported;
+
   /// cComments.replies: a function message, ported by hand in c_comments.fn.dart.
   final CCommentsRepliesFn replies;
 
@@ -108,7 +115,8 @@ class CCommentsMessages {
     replyNotSent: 'Svaret kunne ikke sendes. Prøv igen.',
     addImageToReply: 'Tilføj billede til svar',
     commentNotSaved: 'Kommentaren kunne ikke gemmes. Prøv igen.',
-    heldAfterEdit: 'Din kommentar er skjult, indtil en moderator har set på ændringen.',
+    heldAfterEdit:
+        'Din kommentar er skjult, indtil en moderator har set på ændringen.',
     editComment: 'Redigér kommentaren',
     saveChanges: 'Gem ændringer',
     savingDots: 'Gemmer...',
@@ -122,7 +130,8 @@ class CCommentsMessages {
     showAgain: 'Vis igen',
     publishedWhenVideoReady: 'Udgives, når videoen er klar',
     videoFailedOnly: 'Videoen kunne ikke behandles, og kommentaren er kun den.',
-    videoFailedRemove: 'Videoen kunne ikke behandles. Fjern den, så bliver kommentaren slået op.',
+    videoFailedRemove:
+        'Videoen kunne ikke behandles. Fjern den, så bliver kommentaren slået op.',
     react: 'Reagér',
     reply: 'Svar',
     report: 'Anmeld',
@@ -146,7 +155,8 @@ class CCommentsMessages {
     replyNotSent: 'Couldn\'t send your reply. Please try again.',
     addImageToReply: 'Add image to reply',
     commentNotSaved: 'Couldn\'t save the comment. Please try again.',
-    heldAfterEdit: 'Your comment is hidden until a moderator has looked at the change.',
+    heldAfterEdit:
+        'Your comment is hidden until a moderator has looked at the change.',
     editComment: 'Edit the comment',
     saveChanges: 'Save changes',
     savingDots: 'Saving...',
@@ -159,8 +169,10 @@ class CCommentsMessages {
     actionsFor: _enActionsFor,
     showAgain: 'Show again',
     publishedWhenVideoReady: 'Will be published when the video is ready',
-    videoFailedOnly: 'The video couldn\'t be processed, and it\'s all the comment contains.',
-    videoFailedRemove: 'The video couldn\'t be processed. Remove it and the comment will be posted.',
+    videoFailedOnly:
+        'The video couldn\'t be processed, and it\'s all the comment contains.',
+    videoFailedRemove:
+        'The video couldn\'t be processed. Remove it and the comment will be posted.',
     react: 'React',
     reply: 'Reply',
     report: 'Report',
@@ -184,7 +196,8 @@ class CCommentsMessages {
     replyNotSent: 'Akissut nassiunneqarsinnaanngilaq. Misileeqqigit.',
     addImageToReply: 'Akissummut asseq ilanngukkiuk',
     commentNotSaved: 'Oqaaseqaat toqqorneqarsinnaanngilaq. Misileeqqigit.',
-    heldAfterEdit: 'Oqaaseqaatit allanit takuneqarsinnaanngikkallarpoq allannguut nakkutilliisumit takuneqareernissaata tungaanut.',
+    heldAfterEdit:
+        'Oqaaseqaatit allanit takuneqarsinnaanngikkallarpoq allannguut nakkutilliisumit takuneqareernissaata tungaanut.',
     editComment: 'Oqaaseqaat aaqqissoruk',
     saveChanges: 'Allannguutit toqqukkit',
     savingDots: 'Toqqorneqarpoq...',
@@ -197,8 +210,10 @@ class CCommentsMessages {
     actionsFor: _klActionsFor,
     showAgain: 'Takuteqqiguk',
     publishedWhenVideoReady: 'Video piareerpat saqqummiunneqassaaq',
-    videoFailedOnly: 'Video suliarineqarsinnaanngilaq, oqaaseqaallu taannaannarmik imaqarpoq.',
-    videoFailedRemove: 'Video suliarineqarsinnaanngilaq. Peeruk, taava oqaaseqaat saqqummiunneqassaaq.',
+    videoFailedOnly:
+        'Video suliarineqarsinnaanngilaq, oqaaseqaallu taannaannarmik imaqarpoq.',
+    videoFailedRemove:
+        'Video suliarineqarsinnaanngilaq. Peeruk, taava oqaaseqaat saqqummiunneqassaaq.',
     react: 'Qisuariarit',
     reply: 'Akiguk',
     report: 'Nalunaarutigiuk',
@@ -207,10 +222,11 @@ class CCommentsMessages {
   );
 
   static CCommentsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CCommentsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CCommentsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

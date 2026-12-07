@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/core/locale_controller.dart';
 import 'package:priota/features/auth/session.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/auth.dart';
 import 'package:priota/l10n/theta/common.dart';
 

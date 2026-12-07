@@ -21,6 +21,7 @@ class CGroupPickerMessages {
   final CGroupPickerRemoveFn remove;
   final String suggestions;
   final String noneFound;
+
   /// cGroupPicker.maxReached: a function message, ported by hand in c_group_picker.fn.dart.
   final CGroupPickerMaxReachedFn maxReached;
 
@@ -46,10 +47,11 @@ class CGroupPickerMessages {
   );
 
   static CGroupPickerMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupPickerMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupPickerMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

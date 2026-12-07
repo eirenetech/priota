@@ -77,20 +77,23 @@ class CSubGroupsMessages {
     descriptionOptional: 'Nassuiaat (piumagaanni)',
     visibility: 'Takussaaneq',
     creating: 'Pilersinneqarpoq...',
-    createFailed: 'Eqimattat ataaniittut pilersinneqarsinnaanngillat. Misileeqqigit.',
+    createFailed:
+        'Eqimattat ataaniittut pilersinneqarsinnaanngillat. Misileeqqigit.',
     public: 'Tamanut ammasoq',
     private: 'Allanut matoqqasoq.',
     secret: 'Toqqortaq',
     addSubGroup: '+ Opret undergruppe',
     loadingDots: 'Utaqqilaarit...',
-    noneYet: 'Suli eqimattat ataaniittunik peqanngilaq. Eqimattaq aaqqissuunniarlugu pilersitsigit.',
+    noneYet:
+        'Suli eqimattat ataaniittunik peqanngilaq. Eqimattaq aaqqissuunniarlugu pilersitsigit.',
   );
 
   static CSubGroupsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSubGroupsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSubGroupsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

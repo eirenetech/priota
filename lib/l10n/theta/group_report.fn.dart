@@ -52,6 +52,9 @@ String _klReason(String reason) => _reasonKl[reason] ?? reason;
 // da (upstream, compiled): (reporter, group) => `${reporter} anmeldte ${group}`
 // en (upstream, compiled): (reporter, group) => `${reporter} reported ${group}`
 // kl (upstream, compiled): (reporter, group) => `${reporter}: ${group} nalunaarutigaa`
-String _daReported(String reporter, String group) => '$reporter anmeldte $group';
-String _enReported(String reporter, String group) => '$reporter reported $group';
-String _klReported(String reporter, String group) => '$reporter: $group nalunaarutigaa';
+String _daReported(String reporter, String group) =>
+    '$reporter anmeldte $group';
+String _enReported(String reporter, String group) =>
+    '$reporter reported $group';
+String _klReported(String reporter, String group) =>
+    '$reporter: $group nalunaarutigaa';

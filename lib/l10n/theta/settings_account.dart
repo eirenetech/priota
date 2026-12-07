@@ -39,6 +39,7 @@ class SettingsAccountMessages {
   final String userId;
   final String userIdHint;
   final String name;
+
   /// settingsAccount.nameHint: a function message, ported by hand in settings_account.fn.dart.
   final SettingsAccountNameHintFn nameHint;
   final String email;
@@ -70,12 +71,14 @@ class SettingsAccountMessages {
     securityHeading: 'Sikkerhed',
     password: 'Adgangskode',
     passwordHint: 'Skift din adgangskode',
-    noPasswordHint: 'Du logger ind med et link på mail. Du kan vælge en adgangskode.',
+    noPasswordHint:
+        'Du logger ind med et link på mail. Du kan vælge en adgangskode.',
     choose: 'Vælg',
     change: 'Skift',
     dangerZone: 'Slet din konto',
     deleteAccount: 'Slet konto',
-    deleteAccountHint: 'Sletter din konto med det samme. Det kan ikke fortrydes.',
+    deleteAccountHint:
+        'Sletter din konto med det samme. Det kan ikke fortrydes.',
   );
 
   static const en = SettingsAccountMessages._(
@@ -93,12 +96,14 @@ class SettingsAccountMessages {
     securityHeading: 'Security',
     password: 'Password',
     passwordHint: 'Change your password',
-    noPasswordHint: 'You sign in with a link by email. You can choose a password.',
+    noPasswordHint:
+        'You sign in with a link by email. You can choose a password.',
     choose: 'Choose',
     change: 'Change',
     dangerZone: 'Delete your account',
     deleteAccount: 'Delete account',
-    deleteAccountHint: 'Deletes your account straight away. This can\'t be undone.',
+    deleteAccountHint:
+        'Deletes your account straight away. This can\'t be undone.',
   );
 
   static const kl = SettingsAccountMessages._(
@@ -116,19 +121,23 @@ class SettingsAccountMessages {
     securityHeading: 'Isumannaallisaaneq',
     password: 'Isissutissaq',
     passwordHint: 'Isissutissat taarseruk',
-    noPasswordHint: 'Mailinni linki atorlugu isissaatit. Isissutissamik toqqaasinnaavutit.',
+    noPasswordHint:
+        'Mailinni linki atorlugu isissaatit. Isissutissamik toqqaasinnaavutit.',
     choose: 'Toqqaruk',
     change: 'Taarseruk',
     dangerZone: 'Kontot peeruk',
     deleteAccount: 'Konto peeruk',
-    deleteAccountHint: 'Kontot erniinnaq peerneqassaaq. Utertinneqarsinnaanngilaq.',
+    deleteAccountHint:
+        'Kontot erniinnaq peerneqassaaq. Utertinneqarsinnaanngilaq.',
   );
 
-  static SettingsAccountMessages forLocale(AppLocale locale) => switch (locale) {
+  static SettingsAccountMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static SettingsAccountMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static SettingsAccountMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

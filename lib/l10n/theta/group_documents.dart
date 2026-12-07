@@ -125,16 +125,21 @@ class GroupDocumentsMessages {
   final String renameFolderIntro;
   final String folderName;
   final String folderNamePlaceholder;
+
   /// groupDocuments.folderTaken: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderTakenFn folderTaken;
+
   /// groupDocuments.folderTakenRename: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderTakenRenameFn folderTakenRename;
   final String createFolder;
+
   /// groupDocuments.fileCount: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFileCountFn fileCount;
+
   /// groupDocuments.folderActions: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderActionsFn folderActions;
   final String deleteFolder;
+
   /// groupDocuments.deleteFolderTitle: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDeleteFolderTitleFn deleteFolderTitle;
   final String folderIsEmpty;
@@ -147,15 +152,20 @@ class GroupDocumentsMessages {
   final String replaceFile;
   final String move;
   final String deleteDocument;
+
   /// groupDocuments.documentActions: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDocumentActionsFn documentActions;
+
   /// groupDocuments.replaceFileBehind: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsReplaceFileBehindFn replaceFileBehind;
   final String deleteDocumentTitle;
+
   /// groupDocuments.deleteDocumentDescription: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDeleteDocumentDescriptionFn deleteDocumentDescription;
+
   /// groupDocuments.documentsTitle: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDocumentsTitleFn documentsTitle;
+
   /// groupDocuments.dropInFolder: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDropInFolderFn dropInFolder;
   final String dropHere;
@@ -164,17 +174,22 @@ class GroupDocumentsMessages {
   final String searchLabel;
   final String newFolderLabel;
   final String uploading;
+
   /// groupDocuments.uploadTo: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsUploadToFn uploadTo;
   final String uploadDocument;
   final String uploadFailed;
   final String uploadFolder;
+
   /// groupDocuments.uploadingProgress: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsUploadingProgressFn uploadingProgress;
+
   /// groupDocuments.folderUploaded: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderUploadedFn folderUploaded;
+
   /// groupDocuments.folderSkipped: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderSkippedFn folderSkipped;
+
   /// groupDocuments.folderTooBig: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsFolderTooBigFn folderTooBig;
   final String folderEmpty;
@@ -186,15 +201,18 @@ class GroupDocumentsMessages {
   final String uploadFirst;
   final String fetching;
   final String showMoreDocuments;
+
   /// groupDocuments.documentCount: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsDocumentCountFn documentCount;
   final String documentNotFound;
   final String documentNotFoundHelp;
   final String openFile;
+
   /// groupDocuments.allDocumentsIn: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsAllDocumentsInFn allDocumentsIn;
   final String addToDocumentsTitle;
   final String addToDocumentsAction;
+
   /// groupDocuments.pickFolderFor: a function message, ported by hand in group_documents.fn.dart.
   final GroupDocumentsPickFolderForFn pickFolderFor;
   final String pickAnotherFile;
@@ -223,12 +241,15 @@ class GroupDocumentsMessages {
     currentLocation: '(ligger her)',
     newFolderPlaceholder: 'Ny mappe…',
     renameDocument: 'Omdøb dokument',
-    renameIntro: 'Navnet er det, der står på hylden. Selve filen beholder sit filnavn.',
+    renameIntro:
+        'Navnet er det, der står på hylden. Selve filen beholder sit filnavn.',
     documentName: 'Dokumentets navn',
     newFolder: 'Ny mappe',
     renameFolder: 'Omdøb mappe',
-    newFolderIntro: 'Mappen bliver tom. Du kan flytte filer ind i den bagefter.',
-    renameFolderIntro: 'Filerne i mappen bliver, hvor de er — de står bare under det nye navn.',
+    newFolderIntro:
+        'Mappen bliver tom. Du kan flytte filer ind i den bagefter.',
+    renameFolderIntro:
+        'Filerne i mappen bliver, hvor de er — de står bare under det nye navn.',
     folderName: 'Mappens navn',
     folderNamePlaceholder: 'Fx Referater',
     folderTaken: _daFolderTaken,
@@ -239,7 +260,8 @@ class GroupDocumentsMessages {
     deleteFolder: 'Slet mappe',
     deleteFolderTitle: _daDeleteFolderTitle,
     folderIsEmpty: 'Mappen er tom.',
-    deleteFolderWarning: 'Filerne slettes for alle i gruppen. Det kan ikke fortrydes. Vil du beholde dem, så flyt dem ud af mappen først.',
+    deleteFolderWarning:
+        'Filerne slettes for alle i gruppen. Det kan ikke fortrydes. Vil du beholde dem, så flyt dem ud af mappen først.',
     deleteFolderAndFiles: 'Slet mappe og filer',
     copyPermanentLink: 'Kopiér et permanent link til dokumentet',
     replaceTitle: 'Udskift filen — dokumentet beholder sit navn og sin mappe',
@@ -262,7 +284,8 @@ class GroupDocumentsMessages {
     uploading: 'Uploader...',
     uploadTo: _daUploadTo,
     uploadDocument: 'Upload dokument',
-    uploadFailed: 'Filen kunne ikke lægges op. Tjek at filtypen er tilladt, og prøv igen.',
+    uploadFailed:
+        'Filen kunne ikke lægges op. Tjek at filtypen er tilladt, og prøv igen.',
     uploadFolder: 'Upload mappe',
     uploadingProgress: _daUploadingProgress,
     folderUploaded: _daFolderUploaded,
@@ -279,7 +302,8 @@ class GroupDocumentsMessages {
     showMoreDocuments: 'Vis flere dokumenter',
     documentCount: _daDocumentCount,
     documentNotFound: 'Dokumentet findes ikke.',
-    documentNotFoundHelp: 'Det kan være fjernet, eller ligge i en gruppe du ikke er med i.',
+    documentNotFoundHelp:
+        'Det kan være fjernet, eller ligge i en gruppe du ikke er med i.',
     openFile: 'Åbn filen',
     allDocumentsIn: _daAllDocumentsIn,
     addToDocumentsTitle: 'Tilføj til gruppens dokumenter',
@@ -312,12 +336,15 @@ class GroupDocumentsMessages {
     currentLocation: '(it\'s here)',
     newFolderPlaceholder: 'New folder…',
     renameDocument: 'Rename document',
-    renameIntro: 'The name is what\'s shown on the shelf. The file itself keeps its filename.',
+    renameIntro:
+        'The name is what\'s shown on the shelf. The file itself keeps its filename.',
     documentName: 'Document name',
     newFolder: 'New folder',
     renameFolder: 'Rename folder',
-    newFolderIntro: 'The folder starts empty. You can move files into it afterwards.',
-    renameFolderIntro: 'The files in the folder stay where they are, just under the new name.',
+    newFolderIntro:
+        'The folder starts empty. You can move files into it afterwards.',
+    renameFolderIntro:
+        'The files in the folder stay where they are, just under the new name.',
     folderName: 'Folder name',
     folderNamePlaceholder: 'E.g. Minutes',
     folderTaken: _enFolderTaken,
@@ -328,7 +355,8 @@ class GroupDocumentsMessages {
     deleteFolder: 'Delete folder',
     deleteFolderTitle: _enDeleteFolderTitle,
     folderIsEmpty: 'The folder is empty.',
-    deleteFolderWarning: 'The files are deleted for everyone in the group. This can\'t be undone. To keep them, move them out of the folder first.',
+    deleteFolderWarning:
+        'The files are deleted for everyone in the group. This can\'t be undone. To keep them, move them out of the folder first.',
     deleteFolderAndFiles: 'Delete folder and files',
     copyPermanentLink: 'Copy a permanent link to the document',
     replaceTitle: 'Replace the file. The document keeps its name and folder',
@@ -351,7 +379,8 @@ class GroupDocumentsMessages {
     uploading: 'Uploading...',
     uploadTo: _enUploadTo,
     uploadDocument: 'Upload document',
-    uploadFailed: 'Couldn\'t upload the file. Check that the file type is allowed and try again.',
+    uploadFailed:
+        'Couldn\'t upload the file. Check that the file type is allowed and try again.',
     uploadFolder: 'Upload folder',
     uploadingProgress: _enUploadingProgress,
     folderUploaded: _enFolderUploaded,
@@ -368,7 +397,8 @@ class GroupDocumentsMessages {
     showMoreDocuments: 'Show more documents',
     documentCount: _enDocumentCount,
     documentNotFound: 'This document doesn\'t exist.',
-    documentNotFoundHelp: 'It may have been removed, or be in a group you\'re not in.',
+    documentNotFoundHelp:
+        'It may have been removed, or be in a group you\'re not in.',
     openFile: 'Open the file',
     allDocumentsIn: _enAllDocumentsIn,
     addToDocumentsTitle: 'Add to the group\'s documents',
@@ -396,17 +426,20 @@ class GroupDocumentsMessages {
     tryAgain: 'Misileeqqigit',
     copyLink: 'Linki assiliguk',
     moveToFolder: 'Mappimut nuuguk',
-    moveIntro: 'Mappimik toqqaagit, imaluunniit fili mappit avataanniitiinnaruk.',
+    moveIntro:
+        'Mappimik toqqaagit, imaluunniit fili mappit avataanniitiinnaruk.',
     noFolder: 'Direkte i Dokumenter',
     currentLocation: '(maaniippoq)',
     newFolderPlaceholder: 'Mappi nutaaq…',
     renameDocument: 'Allakkiaq atseqqiguk',
-    renameIntro: 'Ateq tassa allattorsimaffimmi takutinneqartoq. Filip nammineq atia allanngortinneqassanngilaq.',
+    renameIntro:
+        'Ateq tassa allattorsimaffimmi takutinneqartoq. Filip nammineq atia allanngortinneqassanngilaq.',
     documentName: 'Allakkiap atia',
     newFolder: 'Mappi nutaaq',
     renameFolder: 'Mappi atseqqiguk',
     newFolderIntro: 'Mappi imaqassanngilaq. Kingorna filit nuussinnaavatit.',
-    renameFolderIntro: 'Filit mappimiiginnassapput - atitaavanni nassaarineqarsinnaapput.',
+    renameFolderIntro:
+        'Filit mappimiiginnassapput - atitaavanni nassaarineqarsinnaapput.',
     folderName: 'Mappip atia',
     folderNamePlaceholder: 'Ass. Imaqarniliat',
     folderTaken: _klFolderTaken,
@@ -417,7 +450,8 @@ class GroupDocumentsMessages {
     deleteFolder: 'Mappi peeruk',
     deleteFolderTitle: _klDeleteFolderTitle,
     folderIsEmpty: 'Mappi imaqanngilaq.',
-    deleteFolderWarning: 'Filit mappiniittut tamarmik piissapput. Utertinneqarsinnaanngillat. Pigiinnarusukkukkit mappimit nuukkit.',
+    deleteFolderWarning:
+        'Filit mappiniittut tamarmik piissapput. Utertinneqarsinnaanngillat. Pigiinnarusukkukkit mappimit nuukkit.',
     deleteFolderAndFiles: 'Mappi filillu piikkit',
     copyPermanentLink: 'Allakkiamut linki piujuartussaq assiliuk',
     replaceTitle: 'Fili taarseruk - allakkiap atini mappinilu pigiinnassavai.',
@@ -440,7 +474,8 @@ class GroupDocumentsMessages {
     uploading: 'Ilineqarpoq...',
     uploadTo: _klUploadTo,
     uploadDocument: 'Allagaat iliguk',
-    uploadFailed: 'Fili ikkunneqarsinnaanngilaq. Filip suussusaa akuerisaanersoq misissoruk, taava misileeqqigit.',
+    uploadFailed:
+        'Fili ikkunneqarsinnaanngilaq. Filip suussusaa akuerisaanersoq misissoruk, taava misileeqqigit.',
     uploadFolder: 'Upload mappe',
     uploadingProgress: _daUploadingProgress,
     folderUploaded: _daFolderUploaded,
@@ -457,7 +492,8 @@ class GroupDocumentsMessages {
     showMoreDocuments: 'Allakkiat allat takukkit.',
     documentCount: _klDocumentCount,
     documentNotFound: 'Allakkiaq piunngilaq.',
-    documentNotFoundHelp: 'Peerneqarsimasinnaavoq, imaluunniit eqimattani ilaasortaaffiginngisanni inissisimasinnaavoq.',
+    documentNotFoundHelp:
+        'Peerneqarsimasinnaavoq, imaluunniit eqimattani ilaasortaaffiginngisanni inissisimasinnaavoq.',
     openFile: 'Fili ammaruk',
     allDocumentsIn: _klAllDocumentsIn,
     addToDocumentsTitle: 'Tilføj til gruppens dokumenter',
@@ -472,10 +508,11 @@ class GroupDocumentsMessages {
   );
 
   static GroupDocumentsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupDocumentsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupDocumentsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

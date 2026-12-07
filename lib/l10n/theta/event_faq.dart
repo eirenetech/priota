@@ -27,17 +27,22 @@ class EventFaqMessages {
   final String heading;
   final String editorHeading;
   final String intro;
+
   /// eventFaq.questionOf: a function message, ported by hand in event_faq.fn.dart.
   final EventFaqQuestionOfFn questionOf;
+
   /// eventFaq.answerOf: a function message, ported by hand in event_faq.fn.dart.
   final EventFaqAnswerOfFn answerOf;
   final String questionPlaceholder;
   final String answerPlaceholder;
   final String add;
+
   /// eventFaq.moveUp: a function message, ported by hand in event_faq.fn.dart.
   final EventFaqMoveUpFn moveUp;
+
   /// eventFaq.moveDown: a function message, ported by hand in event_faq.fn.dart.
   final EventFaqMoveDownFn moveDown;
+
   /// eventFaq.remove: a function message, ported by hand in event_faq.fn.dart.
   final EventFaqRemoveFn remove;
 
@@ -84,10 +89,11 @@ class EventFaqMessages {
   );
 
   static EventFaqMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static EventFaqMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static EventFaqMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

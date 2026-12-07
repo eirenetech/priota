@@ -33,11 +33,15 @@ String _klCategoryEverywhere(String type) => '$type (sumi tamaani)';
 // da (upstream, compiled): (excerpt) => excerpt ? `Dette opslag: \u201C${excerpt}\u201D` : "Dette opslag"
 // en (upstream, compiled): (excerpt) => excerpt ? `This post: \u201C${excerpt}\u201D` : "This post"
 // kl (upstream, compiled): (excerpt) => excerpt ? `Allagarsiussaq una: \u201C${excerpt}\u201D` : "Allagarsiussaq una"
-String _daThisPost(String? excerpt) =>
-    excerpt != null && excerpt.isNotEmpty ? 'Dette opslag: “$excerpt”' : 'Dette opslag';
-String _enThisPost(String? excerpt) => excerpt != null && excerpt.isNotEmpty ? 'This post: “$excerpt”' : 'This post';
-String _klThisPost(String? excerpt) =>
-    excerpt != null && excerpt.isNotEmpty ? 'Allagarsiussaq una: “$excerpt”' : 'Allagarsiussaq una';
+String _daThisPost(String? excerpt) => excerpt != null && excerpt.isNotEmpty
+    ? 'Dette opslag: “$excerpt”'
+    : 'Dette opslag';
+String _enThisPost(String? excerpt) => excerpt != null && excerpt.isNotEmpty
+    ? 'This post: “$excerpt”'
+    : 'This post';
+String _klThisPost(String? excerpt) => excerpt != null && excerpt.isNotEmpty
+    ? 'Allagarsiussaq una: “$excerpt”'
+    : 'Allagarsiussaq una';
 
 // ---- notificationMenu.theEvent ----
 // da (upstream, compiled): (title) => `Begivenheden: ${title}`

@@ -41,6 +41,7 @@ class VerifyMessages {
   final String continue_;
   final String cprAlreadyBound;
   final String takeoverTitle;
+
   /// verify.takeoverBody: a function message, ported by hand in verify.fn.dart.
   final VerifyTakeoverBodyFn takeoverBody;
   final String takeoverConsequence;
@@ -64,19 +65,24 @@ class VerifyMessages {
     verified: 'Identitet verificeret',
     verifiedIntro: 'Din identitet er nu bekræftet med MitID.',
     continue_: 'Fortsæt',
-    cprAlreadyBound: 'Denne MitID-identitet er allerede brugt til at verificere en anden konto.',
+    cprAlreadyBound:
+        'Denne MitID-identitet er allerede brugt til at verificere en anden konto.',
     takeoverTitle: 'Dit MitID er allerede brugt',
     takeoverBody: _daTakeoverBody,
-    takeoverConsequence: 'Du kan flytte verificeringen til den konto, du er logget ind på nu. Den anden konto er så ikke længere verificeret, og vi sender den en mail om det.',
-    takeoverOtherAccount: 'Er den anden konto din, og vil du hellere bruge den? Log ud, og log ind med dens e-mailadresse, så sender vi dig en kode. Den konto er allerede verificeret.',
-    takeoverOtherEmail: 'Skal den have denne kontos e-mailadresse, så slet først denne konto under Indstillinger → Konto. Det kan ikke fortrydes. Log derefter ind på den anden konto, og skift e-mailadresse samme sted.',
+    takeoverConsequence:
+        'Du kan flytte verificeringen til den konto, du er logget ind på nu. Den anden konto er så ikke længere verificeret, og vi sender den en mail om det.',
+    takeoverOtherAccount:
+        'Er den anden konto din, og vil du hellere bruge den? Log ud, og log ind med dens e-mailadresse, så sender vi dig en kode. Den konto er allerede verificeret.',
+    takeoverOtherEmail:
+        'Skal den have denne kontos e-mailadresse, så slet først denne konto under Indstillinger → Konto. Det kan ikke fortrydes. Log derefter ind på den anden konto, og skift e-mailadresse samme sted.',
     takeoverConfirm: 'Flyt verificeringen hertil',
     takeoverMoving: 'Flytter…',
     notConfirmed: 'MitID-svaret kunne ikke bekræftes. Prøv igen.',
     signInFirst: 'Du skal være logget ind for at verificere din identitet.',
     rateLimited: 'For mange forsøg. Vent et øjeblik og prøv igen.',
     aborted: 'Du afbrød verificeringen.',
-    mitidUnavailable: 'MitID kunne ikke indlæses. Vent et øjeblik og prøv igen.',
+    mitidUnavailable:
+        'MitID kunne ikke indlæses. Vent et øjeblik og prøv igen.',
     unexpected: 'Der opstod en uventet fejl. Prøv igen eller kontakt support.',
     failed: 'Verificering mislykkedes',
     tryAgain: 'Prøv igen',
@@ -89,15 +95,20 @@ class VerifyMessages {
     verified: 'Identity verified',
     verifiedIntro: 'Your identity is now confirmed with MitID.',
     continue_: 'Continue',
-    cprAlreadyBound: 'This MitID identity has already been used to verify another account.',
+    cprAlreadyBound:
+        'This MitID identity has already been used to verify another account.',
     takeoverTitle: 'Your MitID is already in use',
     takeoverBody: _enTakeoverBody,
-    takeoverConsequence: 'You can move the verification to the account you are signed in to now. The other account is then no longer verified, and we email it about that.',
-    takeoverOtherAccount: 'Is the other account yours, and would you rather use it? Sign out, then sign in with its email address and we\'ll send you a code. That account is already verified.',
-    takeoverOtherEmail: 'To give it this account\'s email address, first delete this account under Settings → Account. This can\'t be undone. Then sign in to the other account and change its email address in the same place.',
+    takeoverConsequence:
+        'You can move the verification to the account you are signed in to now. The other account is then no longer verified, and we email it about that.',
+    takeoverOtherAccount:
+        'Is the other account yours, and would you rather use it? Sign out, then sign in with its email address and we\'ll send you a code. That account is already verified.',
+    takeoverOtherEmail:
+        'To give it this account\'s email address, first delete this account under Settings → Account. This can\'t be undone. Then sign in to the other account and change its email address in the same place.',
     takeoverConfirm: 'Move the verification here',
     takeoverMoving: 'Moving…',
-    notConfirmed: 'The answer from MitID couldn\'t be confirmed. Please try again.',
+    notConfirmed:
+        'The answer from MitID couldn\'t be confirmed. Please try again.',
     signInFirst: 'You need to sign in to verify your identity.',
     rateLimited: 'Too many attempts. Wait a moment and try again.',
     aborted: 'You cancelled the verification.',
@@ -114,20 +125,28 @@ class VerifyMessages {
     verified: 'Kinaassuseq uppernarsarneqarpoq',
     verifiedIntro: 'Kinaassutsit maanna MitID atorlugu uppernarsarneqarpoq.',
     continue_: 'Nangiguk',
-    cprAlreadyBound: 'MitID-kinaassuseq una konto alla uppernarsarniarlugu atorneqareerpoq.',
+    cprAlreadyBound:
+        'MitID-kinaassuseq una konto alla uppernarsarniarlugu atorneqareerpoq.',
     takeoverTitle: 'Dit MitID er allerede brugt',
     takeoverBody: _daTakeoverBody,
-    takeoverConsequence: 'Du kan flytte verificeringen til den konto, du er logget ind på nu. Den anden konto er så ikke længere verificeret, og vi sender den en mail om det.',
-    takeoverOtherAccount: 'Er den anden konto din, og vil du hellere bruge den? Log ud, og log ind med dens e-mailadresse, så sender vi dig en kode. Den konto er allerede verificeret.',
-    takeoverOtherEmail: 'Skal den have denne kontos e-mailadresse, så slet først denne konto under Indstillinger → Konto. Det kan ikke fortrydes. Log derefter ind på den anden konto, og skift e-mailadresse samme sted.',
+    takeoverConsequence:
+        'Du kan flytte verificeringen til den konto, du er logget ind på nu. Den anden konto er så ikke længere verificeret, og vi sender den en mail om det.',
+    takeoverOtherAccount:
+        'Er den anden konto din, og vil du hellere bruge den? Log ud, og log ind med dens e-mailadresse, så sender vi dig en kode. Den konto er allerede verificeret.',
+    takeoverOtherEmail:
+        'Skal den have denne kontos e-mailadresse, så slet først denne konto under Indstillinger → Konto. Det kan ikke fortrydes. Log derefter ind på den anden konto, og skift e-mailadresse samme sted.',
     takeoverConfirm: 'Flyt verificeringen hertil',
     takeoverMoving: 'Flytter…',
-    notConfirmed: 'MitID-imit akissut uppernarsarneqarsinnaanngilaq. Misileeqqigit.',
+    notConfirmed:
+        'MitID-imit akissut uppernarsarneqarsinnaanngilaq. Misileeqqigit.',
     signInFirst: 'Kinaassutsit uppernarsarniarlugu isersimassaatit.',
-    rateLimited: 'Misileraanerit amerlavallaarput. Sivikitsumik utaqqigit misileeqqillutillu.',
+    rateLimited:
+        'Misileraanerit amerlavallaarput. Sivikitsumik utaqqigit misileeqqillutillu.',
     aborted: 'Uppernarsaaneq unitsippat.',
-    mitidUnavailable: 'MitID ammarneqarsinnaanngilaq. Sivikitsumik utaqqigit misileeqqillutillu.',
-    unexpected: 'Kukkuneq ilimaginngisaq pivoq. Misileeqqigit imaluunniit ikiuummut saaffiginnigit.',
+    mitidUnavailable:
+        'MitID ammarneqarsinnaanngilaq. Sivikitsumik utaqqigit misileeqqillutillu.',
+    unexpected:
+        'Kukkuneq ilimaginngisaq pivoq. Misileeqqigit imaluunniit ikiuummut saaffiginnigit.',
     failed: 'Uppernarsaaneq iluatsinngilaq',
     tryAgain: 'Misileeqqigit',
     abort: 'Unitsiguk',
@@ -135,10 +154,11 @@ class VerifyMessages {
   );
 
   static VerifyMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static VerifyMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static VerifyMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

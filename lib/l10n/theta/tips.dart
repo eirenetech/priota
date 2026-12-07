@@ -10,30 +10,23 @@ import '../l10n.dart';
 part 'tips.fn.dart';
 
 class TipsMessages {
-  const TipsMessages._({
-    required this.tips,
-  });
+  const TipsMessages._({required this.tips});
 
   /// tips.tips: a function message, ported by hand in tips.fn.dart.
   final TipsTipsFn tips;
 
-  static const da = TipsMessages._(
-    tips: _daTips,
-  );
+  static const da = TipsMessages._(tips: _daTips);
 
-  static const en = TipsMessages._(
-    tips: _enTips,
-  );
+  static const en = TipsMessages._(tips: _enTips);
 
-  static const kl = TipsMessages._(
-    tips: _daTips,
-  );
+  static const kl = TipsMessages._(tips: _daTips);
 
   static TipsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static TipsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static TipsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

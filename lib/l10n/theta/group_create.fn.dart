@@ -23,8 +23,10 @@ typedef GroupCreateWizardChangeLabelFn = String Function(String label);
 typedef GroupCreateRemoveSubGroupFn = String Function(num n);
 typedef GroupCreateSubGroupPlaceholderFn = String Function(num n);
 typedef GroupCreateRulesSummaryFn = String Function(num rules, num? questions);
-typedef GroupCreateTabsSummaryFn = String Function(String? documents, List<String> hidden, String? emojis);
-typedef GroupCreatePostsSummaryFn = String Function(bool anonymous, bool? publicPosts);
+typedef GroupCreateTabsSummaryFn =
+    String Function(String? documents, List<String> hidden, String? emojis);
+typedef GroupCreatePostsSummaryFn =
+    String Function(bool anonymous, bool? publicPosts);
 typedef GroupCreateProposalOneSubGroupFn = String Function(String name);
 typedef GroupCreateProposalSubGroupsFn = String Function(List<String> names);
 typedef GroupCreateInviteCreatedFn = String Function(String name);
@@ -51,7 +53,8 @@ String _klRuleTitle(num n) => 'Malittarisassaq $n';
 // kl (upstream, compiled): (n) => `Uddybning af regel ${n}`
 String _daRuleBody(num n) => 'Uddybning af regel $n';
 String _enRuleBody(num n) => 'More about rule $n';
-String _klRuleBody(num n) => 'Malittarisassap ${klNum(n, '-p', '-ip')} nassuiarnera';
+String _klRuleBody(num n) =>
+    'Malittarisassap ${klNum(n, '-p', '-ip')} nassuiarnera';
 
 // ---- groupCreate.removeRule ----
 // da (upstream, compiled): (n) => `Fjern regel ${n}`
@@ -91,7 +94,8 @@ String _klWizardStepOf(num n, num total) => 'Alloriarneq $n / $total';
 // kl (upstream, compiled): (label) => `\xC6ndr ${label.toLocaleLowerCase("da")}`
 String _daWizardChangeLabel(String label) => 'Ændr ${label.toLowerCase()}';
 String _enWizardChangeLabel(String label) => 'Change ${label.toLowerCase()}';
-String _klWizardChangeLabel(String label) => 'Allanngortiguk: ${label.toLowerCase()}';
+String _klWizardChangeLabel(String label) =>
+    'Allanngortiguk: ${label.toLowerCase()}';
 
 // ---- groupCreate.removeSubGroup ----
 // da (upstream, compiled): (n) => `Fjern undergruppe ${n}`
@@ -166,7 +170,9 @@ String _daTabsSummary(String? documents, List<String> hidden, String? emojis) =>
         : emojis == 'members'
         ? 'Alle tilføjer emojis. '
         : 'Kun gruppeadministrator tilføjer emojis. ') +
-    (hidden.isNotEmpty ? 'Skjuler ${_list(hidden, 'og')}.' : 'Alle faner vises.');
+    (hidden.isNotEmpty
+        ? 'Skjuler ${_list(hidden, 'og')}.'
+        : 'Alle faner vises.');
 String _enTabsSummary(String? documents, List<String> hidden, String? emojis) =>
     (documents == null
         ? ''
@@ -178,7 +184,9 @@ String _enTabsSummary(String? documents, List<String> hidden, String? emojis) =>
         : emojis == 'members'
         ? 'Everyone adds emojis. '
         : 'Only the group admin adds emojis. ') +
-    (hidden.isNotEmpty ? 'Hides ${_list(hidden, 'and')}.' : 'All tabs are shown.');
+    (hidden.isNotEmpty
+        ? 'Hides ${_list(hidden, 'and')}.'
+        : 'All tabs are shown.');
 String _klTabsSummary(String? documents, List<String> hidden, String? emojis) =>
     (documents == null
         ? ''
@@ -190,7 +198,9 @@ String _klTabsSummary(String? documents, List<String> hidden, String? emojis) =>
         : emojis == 'members'
         ? 'Tamarmik emojinik ilanngussisinnaapput. '
         : 'Eqimattap aqutsisua kisimi emojinik ilanngussisarpoq. ') +
-    (hidden.isNotEmpty ? 'Isertorneqartut: ${_list(hidden, 'aamma')}.' : 'Fanet tamarmik takutinneqarput.');
+    (hidden.isNotEmpty
+        ? 'Isertorneqartut: ${_list(hidden, 'aamma')}.'
+        : 'Fanet tamarmik takutinneqarput.');
 
 // ---- groupCreate.postsSummary ----
 // da (upstream, compiled): (anonymous, publicPosts) => (anonymous ? "Anonyme opslag tilladt" : "Ingen anonyme opslag") + (publicPosts === null ? "" : publicPosts ? ", offentlige opslag tilladt" : ", ingen offentlige opslag")
@@ -211,7 +221,9 @@ String _enPostsSummary(bool anonymous, bool? publicPosts) =>
         ? ', public posts allowed'
         : ', no public posts');
 String _klPostsSummary(bool anonymous, bool? publicPosts) =>
-    (anonymous ? 'Allagarsiussat ateqanngitsut akuerineqarput' : 'Allagarsiussat ateqanngitsut akuerineqanngillat') +
+    (anonymous
+        ? 'Allagarsiussat ateqanngitsut akuerineqarput'
+        : 'Allagarsiussat ateqanngitsut akuerineqanngillat') +
     (publicPosts == null
         ? ''
         : publicPosts
@@ -230,9 +242,12 @@ String _klProposalOneSubGroup(String name) => 'Eqimattaq ataaniittoq: $name';
 // da (upstream, compiled): (names) => `Undergrupperne ${list(names, "og")}`
 // en (upstream, compiled): (names) => `The subgroups ${list(names, "and")}`
 // kl (upstream, compiled): (names) => `Undergrupperne ${list(names, "og")}`
-String _daProposalSubGroups(List<String> names) => 'Undergrupperne ${_list(names, 'og')}';
-String _enProposalSubGroups(List<String> names) => 'The subgroups ${_list(names, 'and')}';
-String _klProposalSubGroups(List<String> names) => 'Eqimattat ataaniittut: ${_list(names, 'aamma')}';
+String _daProposalSubGroups(List<String> names) =>
+    'Undergrupperne ${_list(names, 'og')}';
+String _enProposalSubGroups(List<String> names) =>
+    'The subgroups ${_list(names, 'and')}';
+String _klProposalSubGroups(List<String> names) =>
+    'Eqimattat ataaniittut: ${_list(names, 'aamma')}';
 
 // ---- groupCreate.inviteCreated ----
 // da (upstream, compiled): (name) => `${name} er oprettet`

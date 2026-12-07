@@ -8,10 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class CShareMessages {
-  const CShareMessages._({
-    required this.linkCopied,
-    required this.copyFailed,
-  });
+  const CShareMessages._({required this.linkCopied, required this.copyFailed});
 
   final String linkCopied;
   final String copyFailed;
@@ -32,10 +29,11 @@ class CShareMessages {
   );
 
   static CShareMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CShareMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CShareMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

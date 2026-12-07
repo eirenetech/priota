@@ -68,7 +68,8 @@ String _klRemovePerson(String name) => '$name peeruk';
 // kl (upstream, compiled): (names) => `Ataatsimoorfigisat: ${names.join(", ")}`
 String _daSharedGroups(List<String> names) => 'Fælles: ${names.join(', ')}';
 String _enSharedGroups(List<String> names) => 'In common: ${names.join(', ')}';
-String _klSharedGroups(List<String> names) => 'Ataatsimoorfigisat: ${names.join(', ')}';
+String _klSharedGroups(List<String> names) =>
+    'Ataatsimoorfigisat: ${names.join(', ')}';
 
 // ---- dmsCompose.searchFailed ----
 // da (upstream, compiled): (why) => ({ offline: "Ingen internetforbindelse", theta: "Der er en fejl p\xE5 Theta, beklager. Pr\xF8v venligst igen senere.", noAccess: "Du har ikke l\xE6ngere adgang til gruppen.", signedOut: "Du er logget ud af Theta" })[why]
@@ -90,7 +91,8 @@ String _enSearchFailed(String why) => switch (why) {
 };
 String _klSearchFailed(String why) => switch (why) {
   'offline' => 'Internettimut attaveqanngilaq',
-  'theta' => 'Kukkuneq Thetameersuuvoq ajuusaarutigaarpullu. Kingusinnerusukkut misileeqqikkina.',
+  'theta' =>
+    'Kukkuneq Thetameersuuvoq ajuusaarutigaarpullu. Kingusinnerusukkut misileeqqikkina.',
   'noAccess' => 'Eqimattamut isersinnaajunnaarputit.',
   'signedOut' => 'Theta-mit anivutit',
   _ => why,

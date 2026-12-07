@@ -10,30 +10,23 @@ import '../l10n.dart';
 part 'c_sign_in.fn.dart';
 
 class CSignInMessages {
-  const CSignInMessages._({
-    required this.toSee,
-  });
+  const CSignInMessages._({required this.toSee});
 
   /// cSignIn.toSee: a function message, ported by hand in c_sign_in.fn.dart.
   final CSignInToSeeFn toSee;
 
-  static const da = CSignInMessages._(
-    toSee: _daToSee,
-  );
+  static const da = CSignInMessages._(toSee: _daToSee);
 
-  static const en = CSignInMessages._(
-    toSee: _enToSee,
-  );
+  static const en = CSignInMessages._(toSee: _enToSee);
 
-  static const kl = CSignInMessages._(
-    toSee: _klToSee,
-  );
+  static const kl = CSignInMessages._(toSee: _klToSee);
 
   static CSignInMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSignInMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSignInMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

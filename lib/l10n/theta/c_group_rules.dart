@@ -33,31 +33,38 @@ class CGroupRulesMessages {
   final String saveFailed;
   final String rules;
   final String intro;
+
   /// cGroupRules.titleOf: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesTitleOfFn titleOf;
+
   /// cGroupRules.bodyOf: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesBodyOfFn bodyOf;
   final String bodyPlaceholder;
   final String cancel;
+
   /// cGroupRules.moveUp: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesMoveUpFn moveUp;
+
   /// cGroupRules.moveDown: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesMoveDownFn moveDown;
   final String edit;
   final String noRulesYet;
+
   /// cGroupRules.newTitlePlaceholder: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesNewTitlePlaceholderFn newTitlePlaceholder;
   final String newTitleLabel;
   final String newBodyLabel;
   final String addRule;
   final String deleteTitle;
+
   /// cGroupRules.deleteBody: a function message, ported by hand in c_group_rules.fn.dart.
   final CGroupRulesDeleteBodyFn deleteBody;
 
   static const da = CGroupRulesMessages._(
     saveFailed: 'Ændringen kunne ikke gemmes. Prøv igen.',
     rules: 'Regler',
-    intro: 'Nummererede enkeltregler, som moderatorer kan henvise til når indhold skjules eller slettes.',
+    intro:
+        'Nummererede enkeltregler, som moderatorer kan henvise til når indhold skjules eller slettes.',
     titleOf: _daTitleOf,
     bodyOf: _daBodyOf,
     bodyPlaceholder: 'Uddybning (valgfrit)',
@@ -77,7 +84,8 @@ class CGroupRulesMessages {
   static const en = CGroupRulesMessages._(
     saveFailed: 'Couldn\'t save the change. Please try again.',
     rules: 'Rules',
-    intro: 'Numbered, single rules that moderators can refer to when content is hidden or deleted.',
+    intro:
+        'Numbered, single rules that moderators can refer to when content is hidden or deleted.',
     titleOf: _enTitleOf,
     bodyOf: _enBodyOf,
     bodyPlaceholder: 'Details (optional)',
@@ -97,7 +105,8 @@ class CGroupRulesMessages {
   static const kl = CGroupRulesMessages._(
     saveFailed: 'Allannguut toqqorneqarsinnaanngilaq. Misileeqqigit.',
     rules: 'Malittarisassat',
-    intro: 'Malittarisassat normulikkat ataasiakkaat, imarisaq isertorneqaraangat peerneqaraangalluunniit nakkutilliisut innersuussutigisinnaasaat.',
+    intro:
+        'Malittarisassat normulikkat ataasiakkaat, imarisaq isertorneqaraangat peerneqaraangalluunniit nakkutilliisut innersuussutigisinnaasaat.',
     titleOf: _klTitleOf,
     bodyOf: _klBodyOf,
     bodyPlaceholder: 'Itisiliineq (piumagaanni)',
@@ -115,10 +124,11 @@ class CGroupRulesMessages {
   );
 
   static CGroupRulesMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupRulesMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupRulesMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

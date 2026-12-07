@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
+import 'package:priota/l10n/theta/auth.dart';
 import 'package:priota/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -106,7 +107,7 @@ void main() {
       );
       await tester.tap(find.widgetWithText(FilledButton, 'Log ind'));
       await tester.pumpAndSettle();
-      expect(find.text('Forkert e-mail eller adgangskode.'), findsOneWidget);
+      expect(find.text(AuthMessages.da.invalidCredentials), findsOneWidget);
 
       await tester.enterText(
         find.widgetWithText(TextField, 'Adgangskode'),

@@ -28,13 +28,17 @@ class CCalendarMessages {
   final String previousMonth;
   final String nextMonth;
   final String today;
+
   /// cCalendar.dayNames: a function message, ported by hand in c_calendar.fn.dart.
   final CCalendarDayNamesFn dayNames;
+
   /// cCalendar.dayNamesShort: a function message, ported by hand in c_calendar.fn.dart.
   final CCalendarDayNamesShortFn dayNamesShort;
+
   /// cCalendar.more: a function message, ported by hand in c_calendar.fn.dart.
   final CCalendarMoreFn more;
   final String loadingEvents;
+
   /// cCalendar.dayAndMonth: a function message, ported by hand in c_calendar.fn.dart.
   final CCalendarDayAndMonthFn dayAndMonth;
   final String noEventsThisDay;
@@ -83,10 +87,11 @@ class CCalendarMessages {
   );
 
   static CCalendarMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CCalendarMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CCalendarMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -25,14 +25,16 @@ const _weightsDa = <String, String>{
   'activePeopleWeight': 'Vægt for folk, der har skrevet',
   'joinsWeight': 'Vægt for nye medlemmer',
   'windowDays': 'Dage, der tælles med for aktivitet og nye medlemmer',
-  'dormantDays': 'Dage uden opslag og kommentarer, før en gruppe regnes for stille',
+  'dormantDays':
+      'Dage uden opslag og kommentarer, før en gruppe regnes for stille',
   'dormantMultiplier': 'Gange med for en stille gruppe',
   'subgroupMultiplier': 'Gange med for en undergruppe',
   'nearPostnummer': 'Tillæg for samme postnummer',
   'nearKommune': 'Tillæg for samme kommune',
   'nearRegion': 'Tillæg for samme region',
   'peopleYouKnowWeight': 'Vægt for folk, du kender',
-  'knownGroupMaxMembers': 'Største gruppe, hvor man regnes for at kende hinanden',
+  'knownGroupMaxMembers':
+      'Største gruppe, hvor man regnes for at kende hinanden',
 };
 
 const _weightsEn = <String, String>{
@@ -40,14 +42,16 @@ const _weightsEn = <String, String>{
   'activePeopleWeight': 'Weight for people who have posted',
   'joinsWeight': 'Weight for new members',
   'windowDays': 'Days counted for activity and new members',
-  'dormantDays': 'Days without posts or comments before a group counts as quiet',
+  'dormantDays':
+      'Days without posts or comments before a group counts as quiet',
   'dormantMultiplier': 'Multiplier for a quiet group',
   'subgroupMultiplier': 'Multiplier for a subgroup',
   'nearPostnummer': 'Bonus for the same postcode',
   'nearKommune': 'Bonus for the same municipality',
   'nearRegion': 'Bonus for the same region',
   'peopleYouKnowWeight': 'Weight for people you know',
-  'knownGroupMaxMembers': 'Largest group where people count as knowing each other',
+  'knownGroupMaxMembers':
+      'Largest group where people count as knowing each other',
 };
 
 // Unreviewed Greenlandic upstream (OSO-1430).
@@ -56,14 +60,16 @@ const _weightsKl = <String, String>{
   'activePeopleWeight': 'Allattut oqimaassusaat',
   'joinsWeight': 'Ilaasortat nutaat oqimaassusaat',
   'windowDays': 'Ullut peqataaneq ilaasortallu nutaat naatsorsorneqartut',
-  'dormantDays': 'Ullut allaffiunngitsut, eqimattat nipaallisutut naatsorsorneqalersinnagit',
+  'dormantDays':
+      'Ullut allaffiunngitsut, eqimattat nipaallisutut naatsorsorneqalersinnagit',
   'dormantMultiplier': 'Eqimattat nipaallisut amerleqqutaat',
   'subgroupMultiplier': 'Eqimattat ataaniittut amerleqqutaat',
   'nearPostnummer': 'Postnormu assigiik ilassutaa',
   'nearKommune': 'Kommuuni assigiik ilassutaa',
   'nearRegion': 'Nunap immikkoortua assigiik ilassutaa',
   'peopleYouKnowWeight': 'Ilisarisimasatit oqimaassusaat',
-  'knownGroupMaxMembers': 'Eqimattat annerpaat, ilaasortaasa imminnut ilisimasutut naatsorsorneqarfiat',
+  'knownGroupMaxMembers':
+      'Eqimattat annerpaat, ilaasortaasa imminnut ilisimasutut naatsorsorneqarfiat',
 };
 
 // ---- recommended.liftActive ----
@@ -81,9 +87,12 @@ String _klLiftActive(String days) =>
 // da (upstream, compiled): (days) => `Den har f\xE5et nye medlemmer de seneste ${days} dage.`
 // en (upstream, compiled): (days) => `It has gained new members in the last ${days} days.`
 // kl (upstream, compiled): (days) => `Ullut ${days} kingulliit ilaasortanik nutaanik pissarsivoq.`
-String _daLiftJoins(String days) => 'Den har fået nye medlemmer de seneste $days dage.';
-String _enLiftJoins(String days) => 'It has gained new members in the last $days days.';
-String _klLiftJoins(String days) => 'Ullut $days kingulliit ilaasortanik nutaanik pissarsivoq.';
+String _daLiftJoins(String days) =>
+    'Den har fået nye medlemmer de seneste $days dage.';
+String _enLiftJoins(String days) =>
+    'It has gained new members in the last $days days.';
+String _klLiftJoins(String days) =>
+    'Ullut $days kingulliit ilaasortanik nutaanik pissarsivoq.';
 
 // ---- recommended.liftKnown ----
 // da (upstream, compiled): (max) => `Folk, du kender, er med i den. Det er folk, du deler en gruppe med, som har under ${max} medlemmer. Det t\xE6ller kun i offentlige grupper, s\xE5 ingen kan regne ud, hvem der er med i en privat gruppe.`
@@ -100,8 +109,10 @@ String _klLiftKnown(String max) =>
 // da (upstream, compiled): (days) => `Ingen har skrevet et opslag eller en kommentar i den i ${days} dage.`
 // en (upstream, compiled): (days) => `Nobody has written a post or a comment in it for ${days} days.`
 // kl (upstream, compiled): (days) => `Ulluni ${klCase(days, "-ni", "-ini")} allagarsiussaqarnanilu oqaaseqaateqanngilaq.`
-String _daLowerDormant(String days) => 'Ingen har skrevet et opslag eller en kommentar i den i $days dage.';
-String _enLowerDormant(String days) => 'Nobody has written a post or a comment in it for $days days.';
+String _daLowerDormant(String days) =>
+    'Ingen har skrevet et opslag eller en kommentar i den i $days dage.';
+String _enLowerDormant(String days) =>
+    'Nobody has written a post or a comment in it for $days days.';
 String _klLowerDormant(String days) =>
     'Ulluni ${klCase(days, '-ni', '-ini')} allagarsiussaqarnanilu oqaaseqaateqanngilaq.';
 
@@ -111,7 +122,8 @@ String _klLowerDormant(String days) =>
 // kl (upstream, compiled): (days) => `ullut ${days} kingulliit allagarsiussanik oqaaseqaatinilluunniit allattut amerlassusaat`
 String _daLegendA(String days) =>
     'antal forskellige folk, der har skrevet et opslag eller en kommentar de seneste $days dage';
-String _enLegendA(String days) => 'number of different people who wrote a post or a comment in the last $days days';
+String _enLegendA(String days) =>
+    'number of different people who wrote a post or a comment in the last $days days';
 String _klLegendA(String days) =>
     'ullut $days kingulliit allagarsiussanik oqaaseqaatinilluunniit allattut amerlassusaat';
 
@@ -120,8 +132,10 @@ String _klLegendA(String days) =>
 // en (upstream, compiled): (days) => `number of new members in the last ${days} days`
 // kl (upstream, compiled): (days) => `ullut ${days} kingulliit ilaasortat nutaat amerlassusaat`
 String _daLegendJ(String days) => 'antal nye medlemmer de seneste $days dage';
-String _enLegendJ(String days) => 'number of new members in the last $days days';
-String _klLegendJ(String days) => 'ullut $days kingulliit ilaasortat nutaat amerlassusaat';
+String _enLegendJ(String days) =>
+    'number of new members in the last $days days';
+String _klLegendJ(String days) =>
+    'ullut $days kingulliit ilaasortat nutaat amerlassusaat';
 
 // ---- recommended.legendK ----
 // da (upstream, compiled): (max) => `antal folk, du kender, i gruppen: folk, du deler en gruppe under ${max} medlemmer med. Altid 0 i en privat gruppe`
@@ -140,7 +154,8 @@ String _klLegendK(String max) =>
 // kl (upstream, compiled): (days) => `\xBBNipaatsoq\xAB isumaqarpoq ulluni ${days} ilanngussamik oqaaseqaammilluunniit allattoqarsimannginnera.`
 String _daLegendDormant(String days) =>
     '»Stille« betyder, at ingen har skrevet et opslag eller en kommentar i $days dage.';
-String _enLegendDormant(String days) => '"Quiet" means nobody has written a post or a comment for $days days.';
+String _enLegendDormant(String days) =>
+    '"Quiet" means nobody has written a post or a comment for $days days.';
 String _klLegendDormant(String days) =>
     '»Nipaatsoq« isumaqarpoq ulluni $days ilanngussamik oqaaseqaammilluunniit allattoqarsimannginnera.';
 

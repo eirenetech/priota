@@ -30,6 +30,7 @@ class CLinkPreviewMessages {
   final String secretGroup;
   final String group;
   final String invitation;
+
   /// cLinkPreview.invitedTo: a function message, ported by hand in c_link_preview.fn.dart.
   final CLinkPreviewInvitedToFn invitedTo;
   final String document;
@@ -85,10 +86,11 @@ class CLinkPreviewMessages {
   );
 
   static CLinkPreviewMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CLinkPreviewMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CLinkPreviewMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -29,13 +29,15 @@ String _klSeats(num going, num capacity) => "inissat $going / $capacity";
 // kl (upstream, compiled): (group) => `Aamma ${klCase(group, "-mut", "-imut")} ilaasortanngorit`
 String _daAlsoJoinGroup(String group) => "Bliv også medlem af $group";
 String _enAlsoJoinGroup(String group) => "Also join $group";
-String _klAlsoJoinGroup(String group) => "Aamma ${klCase(group, "-mut", "-imut")} ilaasortanngorit";
+String _klAlsoJoinGroup(String group) =>
+    "Aamma ${klCase(group, "-mut", "-imut")} ilaasortanngorit";
 
 // ---- events.alsoAskToJoinGroup ----
 // da (upstream, compiled): (group) => `Anmod ogs\xE5 om at blive medlem af ${group}`
 // en (upstream, compiled): (group) => `Also ask to join ${group}`
 // kl (upstream, compiled): (group) => `Aamma ${klCase(group, "-mut", "-imut")} ilaasortanngornissamut qinnuteqarit`
-String _daAlsoAskToJoinGroup(String group) => "Anmod også om at blive medlem af $group";
+String _daAlsoAskToJoinGroup(String group) =>
+    "Anmod også om at blive medlem af $group";
 String _enAlsoAskToJoinGroup(String group) => "Also ask to join $group";
 String _klAlsoAskToJoinGroup(String group) =>
     "Aamma ${klCase(group, "-mut", "-imut")} ilaasortanngornissamut qinnuteqarit";
@@ -61,8 +63,10 @@ String _klInterestedTab(num n) => "Soqutiginnittut ($n)";
 // en (upstream, compiled): (count) => `\xB7 ${count} ${count === "1" ? "post" : "posts"}`
 // kl (upstream, compiled): (count) => `\xB7 ${count === "1" ? "allagarsiussaq" : "allagarsiussat"} ${count}`
 String _daDiscussionPosts(String count) => "· $count opslag";
-String _enDiscussionPosts(String count) => "· $count ${count == "1" ? "post" : "posts"}";
-String _klDiscussionPosts(String count) => "· ${count == "1" ? "allagarsiussaq" : "allagarsiussat"} $count";
+String _enDiscussionPosts(String count) =>
+    "· $count ${count == "1" ? "post" : "posts"}";
+String _klDiscussionPosts(String count) =>
+    "· ${count == "1" ? "allagarsiussaq" : "allagarsiussat"} $count";
 
 // ---- events.discussionTitle ----
 // da (upstream, compiled): (event) => `Diskussion \u2014 ${event}`

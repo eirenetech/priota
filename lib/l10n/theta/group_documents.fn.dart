@@ -14,11 +14,13 @@ typedef GroupDocumentsFolderActionsFn = String Function(String name);
 typedef GroupDocumentsDeleteFolderTitleFn = String Function(String name, num n);
 typedef GroupDocumentsDocumentActionsFn = String Function(String title);
 typedef GroupDocumentsReplaceFileBehindFn = String Function(String title);
-typedef GroupDocumentsDeleteDocumentDescriptionFn = String Function(String title);
+typedef GroupDocumentsDeleteDocumentDescriptionFn =
+    String Function(String title);
 typedef GroupDocumentsDocumentsTitleFn = String Function(String group);
 typedef GroupDocumentsDropInFolderFn = String Function(String folder);
 typedef GroupDocumentsUploadToFn = String Function(String folder);
-typedef GroupDocumentsUploadingProgressFn = String Function(num done, num total);
+typedef GroupDocumentsUploadingProgressFn =
+    String Function(num done, num total);
 typedef GroupDocumentsFolderUploadedFn = String Function(num n, String? folder);
 typedef GroupDocumentsFolderSkippedFn = String Function(List<String> names);
 typedef GroupDocumentsFolderTooBigFn = String Function(num max);
@@ -30,8 +32,10 @@ typedef GroupDocumentsPickFolderForFn = String Function(String name);
 // da (upstream, compiled): (name) => `Gruppen har allerede en mappe, der hedder ${name}.`
 // en (upstream, compiled): (name) => `The group already has a folder called ${name}.`
 // kl (upstream, compiled): (name) => `Mappi ${name} eqimattani pigineqareerpoq.`
-String _daFolderTaken(String name) => 'Gruppen har allerede en mappe, der hedder $name.';
-String _enFolderTaken(String name) => 'The group already has a folder called $name.';
+String _daFolderTaken(String name) =>
+    'Gruppen har allerede en mappe, der hedder $name.';
+String _enFolderTaken(String name) =>
+    'The group already has a folder called $name.';
 String _klFolderTaken(String name) => 'Mappi $name eqimattani pigineqareerpoq.';
 
 // ---- groupDocuments.folderTakenRename ----
@@ -114,7 +118,8 @@ String _klDeleteDocumentDescription(String title) =>
 // kl (upstream, compiled): (group) => `Allagaatit \u2014 ${klCase(group, "-mi", "-imi")}`
 String _daDocumentsTitle(String group) => 'Dokumenter — $group';
 String _enDocumentsTitle(String group) => 'Documents — $group';
-String _klDocumentsTitle(String group) => 'Allagaatit — ${klCase(group, '-mi', '-imi')}';
+String _klDocumentsTitle(String group) =>
+    'Allagaatit — ${klCase(group, '-mi', '-imi')}';
 
 // ---- groupDocuments.dropInFolder ----
 // da (upstream, compiled): (folder) => `Slip filerne i ${folder}`
@@ -136,9 +141,12 @@ String _klUploadTo(String folder) => 'Uunga ilisigit: $folder';
 // da (upstream, compiled): (done, total) => `Uploader ${done} af ${total} filer\u2026`
 // en (upstream, compiled): (done, total) => `Uploading ${done} of ${total} files\u2026`
 // kl (upstream, compiled): (done, total) => `Uploader ${done} af ${total} filer\u2026`
-String _daUploadingProgress(num done, num total) => 'Uploader $done af $total filer…';
-String _enUploadingProgress(num done, num total) => 'Uploading $done of $total files…';
-String _klUploadingProgress(num done, num total) => 'Ilineqarpoq: $done/$total…';
+String _daUploadingProgress(num done, num total) =>
+    'Uploader $done af $total filer…';
+String _enUploadingProgress(num done, num total) =>
+    'Uploading $done of $total files…';
+String _klUploadingProgress(num done, num total) =>
+    'Ilineqarpoq: $done/$total…';
 
 // ---- groupDocuments.folderUploaded ----
 // da (upstream, compiled): (n, folder) => `${n === 1 ? "1 fil" : `${n} filer`} lagt op${folder ? ` i ${folder}` : ""}.`

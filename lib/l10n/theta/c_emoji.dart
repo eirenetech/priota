@@ -150,10 +150,11 @@ class CEmojiMessages {
   );
 
   static CEmojiMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CEmojiMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CEmojiMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

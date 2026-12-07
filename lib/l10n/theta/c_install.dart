@@ -32,15 +32,17 @@ class CInstallMessages {
 
   static const kl = CInstallMessages._(
     title: 'Theta ikkussoruk',
-    addToHomeScreen: 'Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.',
+    addToHomeScreen:
+        'Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.',
     install: 'Ikkussoruk',
   );
 
   static CInstallMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CInstallMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CInstallMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

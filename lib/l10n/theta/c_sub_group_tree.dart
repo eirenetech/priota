@@ -79,9 +79,11 @@ class CSubGroupTreeMessages {
   });
 
   final String whoLegend;
+
   /// cSubGroupTree.whoMembers: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeWhoMembersFn whoMembers;
   final String whoMembersHelp;
+
   /// cSubGroupTree.whoMembersApproval: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeWhoMembersApprovalFn whoMembersApproval;
   final String whoMembersApprovalHelp;
@@ -91,46 +93,65 @@ class CSubGroupTreeMessages {
   final String whoEveryoneApprovalHelp;
   final String whoInvited;
   final String whoInvitedHelp;
+
   /// cSubGroupTree.whoSaved: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeWhoSavedFn whoSaved;
   final String theParentGroup;
   final String audienceChangeFailed;
+
   /// cSubGroupTree.privacyWarningPublicMembersOnly: a function message, ported by hand in c_sub_group_tree.fn.dart.
-  final CSubGroupTreePrivacyWarningPublicMembersOnlyFn privacyWarningPublicMembersOnly;
+  final CSubGroupTreePrivacyWarningPublicMembersOnlyFn
+  privacyWarningPublicMembersOnly;
+
   /// cSubGroupTree.flipTitle: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipTitleFn flipTitle;
+
   /// cSubGroupTree.flipBody: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipBodyFn flipBody;
+
   /// cSubGroupTree.flipMore: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipMoreFn flipMore;
+
   /// cSubGroupTree.flipWithdrawn: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipWithdrawnFn flipWithdrawn;
+
   /// cSubGroupTree.flipDescendants: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipDescendantsFn flipDescendants;
+
   /// cSubGroupTree.flipActorRemoved: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipActorRemovedFn flipActorRemoved;
+
   /// cSubGroupTree.flipConfirm: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeFlipConfirmFn flipConfirm;
   final String flipChecking;
   final String switching;
+
   /// cSubGroupTree.alsoLeaves: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeAlsoLeavesFn alsoLeaves;
   final String alsoLeavesUnknown;
+
   /// cSubGroupTree.removalAlso: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeRemovalAlsoFn removalAlso;
+
   /// cSubGroupTree.removalUnknown: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeRemovalUnknownFn removalUnknown;
+
   /// cSubGroupTree.alsoJoins: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeAlsoJoinsFn alsoJoins;
+
   /// cSubGroupTree.nowMemberOfAll: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeNowMemberOfAllFn nowMemberOfAll;
+
   /// cSubGroupTree.goTo: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeGoToFn goTo;
+
   /// cSubGroupTree.inviteeAlsoJoins: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeInviteeAlsoJoinsFn inviteeAlsoJoins;
+
   /// cSubGroupTree.linkAlsoJoins: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeLinkAlsoJoinsFn linkAlsoJoins;
   final String moveTitle;
+
   /// cSubGroupTree.placedUnder: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreePlacedUnderFn placedUnder;
   final String placedUnderHidden;
@@ -146,18 +167,22 @@ class CSubGroupTreeMessages {
   final String attachSearch;
   final String attachAdminOnly;
   final String attachNone;
+
   /// cSubGroupTree.attachPick: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeAttachPickFn attachPick;
+
   /// cSubGroupTree.attachTitle: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeAttachTitleFn attachTitle;
   final String attachConfirm;
   final String attachBack;
   final String unavailableTooDeep;
   final String unavailable;
+
   /// cSubGroupTree.previewMembersOnly: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreePreviewMembersOnlyFn previewMembersOnly;
   final String previewOpen;
   final String previewBecomesOpen;
+
   /// cSubGroupTree.previewRemoved: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreePreviewRemovedFn previewRemoved;
   final String previewActorRemoved;
@@ -165,6 +190,7 @@ class CSubGroupTreeMessages {
   final String moveFailed;
   final String moving;
   final String moved;
+
   /// cSubGroupTree.membersOnlyMarker: a function message, ported by hand in c_sub_group_tree.fn.dart.
   final CSubGroupTreeMembersOnlyMarkerFn membersOnlyMarker;
   final String wizardMembersOnly;
@@ -174,11 +200,14 @@ class CSubGroupTreeMessages {
     whoMembers: _daWhoMembers,
     whoMembersHelp: 'De kan finde gruppen, læse med og blive medlem.',
     whoMembersApproval: _daWhoMembersApproval,
-    whoMembersApprovalHelp: 'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoMembersApprovalHelp:
+        'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoEveryone: 'Alle på Theta',
-    whoEveryoneHelp: 'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
+    whoEveryoneHelp:
+        'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
     whoEveryoneApproval: 'Alle på Theta, efter godkendelse',
-    whoEveryoneApprovalHelp: 'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoEveryoneApprovalHelp:
+        'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoInvited: 'Kun inviterede',
     whoInvitedHelp: 'Gruppen er skjult. Man kommer kun ind med en invitation.',
     whoSaved: _daWhoSaved,
@@ -222,7 +251,8 @@ class CSubGroupTreeMessages {
     attachTitle: _daAttachTitle,
     attachConfirm: 'Flyt',
     attachBack: 'Vælg en anden gruppe',
-    unavailableTooDeep: 'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
+    unavailableTooDeep:
+        'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
     unavailable: 'Kan ikke vælges',
     previewMembersOnly: _daPreviewMembersOnly,
     previewOpen: 'Gruppen forbliver åben for alle.',
@@ -234,7 +264,8 @@ class CSubGroupTreeMessages {
     moving: 'Flytter...',
     moved: 'Gruppen er flyttet.',
     membersOnlyMarker: _daMembersOnlyMarker,
-    wizardMembersOnly: 'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
+    wizardMembersOnly:
+        'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
   );
 
   static const en = CSubGroupTreeMessages._(
@@ -242,16 +273,21 @@ class CSubGroupTreeMessages {
     whoMembers: _enWhoMembers,
     whoMembersHelp: 'They can find the group, read along and join.',
     whoMembersApproval: _enWhoMembersApproval,
-    whoMembersApprovalHelp: 'They can find the group and ask to join. Only members can read along.',
+    whoMembersApprovalHelp:
+        'They can find the group and ask to join. Only members can read along.',
     whoEveryone: 'Everyone on Theta',
-    whoEveryoneHelp: 'Anyone can find the group in Explore, read along and join.',
+    whoEveryoneHelp:
+        'Anyone can find the group in Explore, read along and join.',
     whoEveryoneApproval: 'Everyone on Theta, after approval',
-    whoEveryoneApprovalHelp: 'Anyone can find the group and ask to join. Only members can read along.',
+    whoEveryoneApprovalHelp:
+        'Anyone can find the group and ask to join. Only members can read along.',
     whoInvited: 'Invited only',
-    whoInvitedHelp: 'The group is hidden. People only get in with an invitation.',
+    whoInvitedHelp:
+        'The group is hidden. People only get in with an invitation.',
     whoSaved: _enWhoSaved,
     theParentGroup: 'the parent group',
-    audienceChangeFailed: 'Couldn\'t change who the group is for. Please try again.',
+    audienceChangeFailed:
+        'Couldn\'t change who the group is for. Please try again.',
     privacyWarningPublicMembersOnly: _enPrivacyWarningPublicMembersOnly,
     flipTitle: _enFlipTitle,
     flipBody: _enFlipBody,
@@ -290,7 +326,8 @@ class CSubGroupTreeMessages {
     attachTitle: _enAttachTitle,
     attachConfirm: 'Move',
     attachBack: 'Choose another group',
-    unavailableTooDeep: 'Groups that are already sub-groups of sub-groups cannot have sub-groups (max three levels)',
+    unavailableTooDeep:
+        'Groups that are already sub-groups of sub-groups cannot have sub-groups (max three levels)',
     unavailable: 'Cannot be chosen',
     previewMembersOnly: _enPreviewMembersOnly,
     previewOpen: 'The group stays open to everyone.',
@@ -302,7 +339,8 @@ class CSubGroupTreeMessages {
     moving: 'Moving...',
     moved: 'The group has been moved.',
     membersOnlyMarker: _enMembersOnlyMarker,
-    wizardMembersOnly: 'The subgroups are only for the group\'s members. You can change that in the subgroup\'s settings.',
+    wizardMembersOnly:
+        'The subgroups are only for the group\'s members. You can change that in the subgroup\'s settings.',
   );
 
   static const kl = CSubGroupTreeMessages._(
@@ -310,11 +348,14 @@ class CSubGroupTreeMessages {
     whoMembers: _daWhoMembers,
     whoMembersHelp: 'De kan finde gruppen, læse med og blive medlem.',
     whoMembersApproval: _daWhoMembersApproval,
-    whoMembersApprovalHelp: 'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoMembersApprovalHelp:
+        'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoEveryone: 'Alle på Theta',
-    whoEveryoneHelp: 'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
+    whoEveryoneHelp:
+        'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
     whoEveryoneApproval: 'Alle på Theta, efter godkendelse',
-    whoEveryoneApprovalHelp: 'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoEveryoneApprovalHelp:
+        'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoInvited: 'Kun inviterede',
     whoInvitedHelp: 'Gruppen er skjult. Man kommer kun ind med en invitation.',
     whoSaved: _daWhoSaved,
@@ -358,7 +399,8 @@ class CSubGroupTreeMessages {
     attachTitle: _daAttachTitle,
     attachConfirm: 'Nuuguk',
     attachBack: 'Vælg en anden gruppe',
-    unavailableTooDeep: 'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
+    unavailableTooDeep:
+        'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
     unavailable: 'Kan ikke vælges',
     previewMembersOnly: _daPreviewMembersOnly,
     previewOpen: 'Gruppen forbliver åben for alle.',
@@ -370,14 +412,16 @@ class CSubGroupTreeMessages {
     moving: 'Flytter...',
     moved: 'Gruppen er flyttet.',
     membersOnlyMarker: _daMembersOnlyMarker,
-    wizardMembersOnly: 'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
+    wizardMembersOnly:
+        'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
   );
 
   static CSubGroupTreeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSubGroupTreeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSubGroupTreeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

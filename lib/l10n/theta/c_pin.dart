@@ -45,9 +45,12 @@ class CPinMessages {
   static const da = CPinMessages._(
     placeLabel: 'Placering',
     placePlaceholder: 'Søg region, kommune, postnummer eller adresse',
-    placeHelp: 'Vælg et område eller en adresse, eller klik på kortet for at sætte en nål. Vises på gruppens side og på kortet over grupper.',
-    placeUnavailable: 'Adresser kan ikke søges lige nu. Klik på kortet for at sætte en nål.',
-    placeMapLabel: 'Kort. Klik eller tryk på kortet for at sætte en nål, eller træk i den. Brug feltet Placering med tastaturet.',
+    placeHelp:
+        'Vælg et område eller en adresse, eller klik på kortet for at sætte en nål. Vises på gruppens side og på kortet over grupper.',
+    placeUnavailable:
+        'Adresser kan ikke søges lige nu. Klik på kortet for at sætte en nål.',
+    placeMapLabel:
+        'Kort. Klik eller tryk på kortet for at sætte en nål, eller træk i den. Brug feltet Placering med tastaturet.',
     noPlaces: 'Ingen steder fundet',
     removePlace: 'Fjern',
     searchPlaceholder: 'Søg efter en adresse',
@@ -56,16 +59,20 @@ class CPinMessages {
     pinSet: 'Nålen er sat',
     unavailable: 'Adressesøgningen virker ikke lige nu',
     noHits: 'Ingen adresser fundet',
-    mapLabel: 'Kort. Klik eller tryk på kortet for at sætte nålen, eller træk i den. Brug adressefeltet med tastaturet.',
+    mapLabel:
+        'Kort. Klik eller tryk på kortet for at sætte nålen, eller træk i den. Brug adressefeltet med tastaturet.',
     dragHint: 'Træk nålen for at flytte den',
   );
 
   static const en = CPinMessages._(
     placeLabel: 'Location',
     placePlaceholder: 'Search for a region, municipality, postcode or address',
-    placeHelp: 'Choose an area or an address, or click the map to place a pin. Shown on the group\'s page and on the group map.',
-    placeUnavailable: 'Addresses can\'t be searched right now. Click the map to place a pin.',
-    placeMapLabel: 'Map. Click or tap the map to place a pin, or drag it. With a keyboard, use the Location field.',
+    placeHelp:
+        'Choose an area or an address, or click the map to place a pin. Shown on the group\'s page and on the group map.',
+    placeUnavailable:
+        'Addresses can\'t be searched right now. Click the map to place a pin.',
+    placeMapLabel:
+        'Map. Click or tap the map to place a pin, or drag it. With a keyboard, use the Location field.',
     noPlaces: 'No places found',
     removePlace: 'Remove',
     searchPlaceholder: 'Search for an address',
@@ -74,16 +81,20 @@ class CPinMessages {
     pinSet: 'The pin is set',
     unavailable: 'Address search is not working right now',
     noHits: 'No addresses found',
-    mapLabel: 'Map. Click or tap the map to place the pin, or drag it. With a keyboard, use the address field.',
+    mapLabel:
+        'Map. Click or tap the map to place the pin, or drag it. With a keyboard, use the address field.',
     dragHint: 'Drag the pin to move it',
   );
 
   static const kl = CPinMessages._(
     placeLabel: 'Inissiiffik',
     placePlaceholder: 'Søg region, kommune, postnummer eller adresse',
-    placeHelp: 'Vælg et område eller en adresse, eller klik på kortet for at sætte en nål. Vises på gruppens side og på kortet over grupper.',
-    placeUnavailable: 'Adresser kan ikke søges lige nu. Klik på kortet for at sætte en nål.',
-    placeMapLabel: 'Kort. Klik eller tryk på kortet for at sætte en nål, eller træk i den. Brug feltet Placering med tastaturet.',
+    placeHelp:
+        'Vælg et område eller en adresse, eller klik på kortet for at sætte en nål. Vises på gruppens side og på kortet over grupper.',
+    placeUnavailable:
+        'Adresser kan ikke søges lige nu. Klik på kortet for at sætte en nål.',
+    placeMapLabel:
+        'Kort. Klik eller tryk på kortet for at sætte en nål, eller træk i den. Brug feltet Placering med tastaturet.',
     noPlaces: 'Ingen steder fundet',
     removePlace: 'Peeruk',
     searchPlaceholder: 'Søg efter en adresse',
@@ -92,15 +103,17 @@ class CPinMessages {
     pinSet: 'Nålen er sat',
     unavailable: 'Adressesøgningen virker ikke lige nu',
     noHits: 'Ingen adresser fundet',
-    mapLabel: 'Kort. Klik eller tryk på kortet for at sætte nålen, eller træk i den. Brug adressefeltet med tastaturet.',
+    mapLabel:
+        'Kort. Klik eller tryk på kortet for at sætte nålen, eller træk i den. Brug adressefeltet med tastaturet.',
     dragHint: 'Træk nålen for at flytte den',
   );
 
   static CPinMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CPinMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CPinMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

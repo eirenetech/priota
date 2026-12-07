@@ -26,12 +26,16 @@ class CSearchMessages {
   });
 
   final String private;
+
   /// cSearch.inGroup: a function message, ported by hand in c_search.fn.dart.
   final CSearchInGroupFn inGroup;
+
   /// cSearch.postInGroup: a function message, ported by hand in c_search.fn.dart.
   final CSearchPostInGroupFn postInGroup;
+
   /// cSearch.commentInGroup: a function message, ported by hand in c_search.fn.dart.
   final CSearchCommentInGroupFn commentInGroup;
+
   /// cSearch.commentOn: a function message, ported by hand in c_search.fn.dart.
   final CSearchCommentOnFn commentOn;
   final String group;
@@ -39,6 +43,7 @@ class CSearchMessages {
   final String anonymous;
   final String people;
   final String person;
+
   /// cSearch.sharedGroups: a function message, ported by hand in c_search.fn.dart.
   final CSearchSharedGroupsFn sharedGroups;
   final String peopleMinLength;
@@ -85,14 +90,16 @@ class CSearchMessages {
     people: 'Inuit',
     person: 'Inuk',
     sharedGroups: _klSharedGroups,
-    peopleMinLength: 'Inunnik nassaarniarlutit naqinnerit minnerpaamik marluk allakkit',
+    peopleMinLength:
+        'Inunnik nassaarniarlutit naqinnerit minnerpaamik marluk allakkit',
   );
 
   static CSearchMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSearchMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSearchMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

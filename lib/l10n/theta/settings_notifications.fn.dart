@@ -11,7 +11,8 @@ typedef SettingsNotificationsInAppForFn = String Function(String category);
 typedef SettingsNotificationsHourOptionFn = String Function(String hh);
 typedef SettingsNotificationsPushIsFn = String Function(String state);
 typedef SettingsNotificationsEmailIsFn = String Function(String state);
-typedef SettingsNotificationsRemoveOverrideForFn = String Function(String? group);
+typedef SettingsNotificationsRemoveOverrideForFn =
+    String Function(String? group);
 
 // ---- settingsNotifications.inAppFor ----
 // da (upstream, compiled): (category) => `I appen: ${category}`
@@ -49,6 +50,9 @@ String _klEmailIs(String state) => 'E-mail: $state';
 // da (upstream, compiled): (group) => `Fjern indstilling for ${group ?? "gruppe"}`
 // en (upstream, compiled): (group) => `Remove setting for ${group ?? "group"}`
 // kl (upstream, compiled): (group) => `${group ?? "Eqimattat"}: inissiiffik peeruk`
-String _daRemoveOverrideFor(String? group) => 'Fjern indstilling for ${group ?? 'gruppe'}';
-String _enRemoveOverrideFor(String? group) => 'Remove setting for ${group ?? 'group'}';
-String _klRemoveOverrideFor(String? group) => '${group ?? 'Eqimattat'}: inissiiffik peeruk';
+String _daRemoveOverrideFor(String? group) =>
+    'Fjern indstilling for ${group ?? 'gruppe'}';
+String _enRemoveOverrideFor(String? group) =>
+    'Remove setting for ${group ?? 'group'}';
+String _klRemoveOverrideFor(String? group) =>
+    '${group ?? 'Eqimattat'}: inissiiffik peeruk';

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/app/home_shell.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/auth/routes.dart';
+import 'package:priota/features/auth/session.dart' show safeRedirect;
 import 'package:priota/features/events/routes.dart';
 import 'package:priota/features/feed/feed_screen.dart';
 import 'package:priota/features/feed/routes.dart';
@@ -54,8 +55,8 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
       ).toString();
     }
     if (path == '/' || path == '/login' || path == '/login/log-ind') {
-      final next = state.uri.queryParameters['next'];
-      return next != null && next.startsWith('/') ? next : '/feed';
+      final q = state.uri.queryParameters;
+      return safeRedirect(q['next'] ?? q['redirect']);
     }
     return null;
   },

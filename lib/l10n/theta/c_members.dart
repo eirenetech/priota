@@ -25,6 +25,7 @@ class CMembersMessages {
   final String roleModerator;
   final String roleMember;
   final String theGroupsMembers;
+
   /// cMembers.inTotal: a function message, ported by hand in c_members.fn.dart.
   final CMembersInTotalFn inTotal;
   final String searchMembers;
@@ -65,10 +66,11 @@ class CMembersMessages {
   );
 
   static CMembersMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CMembersMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CMembersMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

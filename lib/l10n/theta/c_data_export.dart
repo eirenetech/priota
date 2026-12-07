@@ -48,30 +48,36 @@ class CDataExportMessages {
   final String requestNew;
   final String requestExport;
   final String pending;
+
   /// cDataExport.ready: a function message, ported by hand in c_data_export.fn.dart.
   final CDataExportReadyFn ready;
   final String sizeUnder1;
+
   /// cDataExport.sizeMb: a function message, ported by hand in c_data_export.fn.dart.
   final CDataExportSizeMbFn sizeMb;
   final String download;
   final String failed;
 
   static const da = CDataExportMessages._(
-    conflict: 'Du har allerede bestilt en eksport. Du får en mail, når den er klar.',
+    conflict:
+        'Du har allerede bestilt en eksport. Du får en mail, når den er klar.',
     requestFailed: 'Eksporten kunne ikke bestilles. Prøv igen om lidt.',
     heading: 'Download dine data',
-    intro: 'En zip-fil med dine opslag, kommentarer, beskeder, grupper og de andre oplysninger, vi har om dig, og de filer du vælger herunder. Vi samler den i baggrunden og sender dig en mail, når den er klar.',
+    intro:
+        'En zip-fil med dine opslag, kommentarer, beskeder, grupper og de andre oplysninger, vi har om dig, og de filer du vælger herunder. Vi samler den i baggrunden og sender dig en mail, når den er klar.',
     filesLegend: 'Filer i eksporten',
     images: 'Billeder',
     videos: 'Videoer',
     videoOriginals: 'Originale videoer i fuld kvalitet',
-    videoOriginalsHint: 'Kan fylde flere GB og tage lang tid at hente. Ellers får du videoerne, som de afspilles på Theta.',
+    videoOriginalsHint:
+        'Kan fylde flere GB og tage lang tid at hente. Ellers får du videoerne, som de afspilles på Theta.',
     otherFiles: 'Andre filer',
     otherFilesHint: 'PDF\'er, dokumenter, lydfiler og lignende.',
     requesting: 'Bestiller…',
     requestNew: 'Bestil ny',
     requestExport: 'Bestil eksport',
-    pending: 'Vi samler dine data. Du får en mail, når de er klar. Det tager som regel et par minutter.',
+    pending:
+        'Vi samler dine data. Du får en mail, når de er klar. Det tager som regel et par minutter.',
     ready: _daReady,
     sizeUnder1: ' (under 1 MB)',
     sizeMb: _daSizeMb,
@@ -80,21 +86,25 @@ class CDataExportMessages {
   );
 
   static const en = CDataExportMessages._(
-    conflict: 'You\'ve already requested an export. We\'ll email you when it\'s ready.',
+    conflict:
+        'You\'ve already requested an export. We\'ll email you when it\'s ready.',
     requestFailed: 'Couldn\'t request the export. Please try again shortly.',
     heading: 'Download your data',
-    intro: 'A zip file with your posts, comments, messages, groups and the other information we hold about you, plus the files you choose below. We put it together in the background and email you when it\'s ready.',
+    intro:
+        'A zip file with your posts, comments, messages, groups and the other information we hold about you, plus the files you choose below. We put it together in the background and email you when it\'s ready.',
     filesLegend: 'Files in the export',
     images: 'Images',
     videos: 'Videos',
     videoOriginals: 'Original videos in full quality',
-    videoOriginalsHint: 'Can take up several GB and a long time to download. Otherwise you get the videos as they play on Theta.',
+    videoOriginalsHint:
+        'Can take up several GB and a long time to download. Otherwise you get the videos as they play on Theta.',
     otherFiles: 'Other files',
     otherFilesHint: 'PDFs, documents, audio files and the like.',
     requesting: 'Requesting…',
     requestNew: 'Request a new one',
     requestExport: 'Request export',
-    pending: 'We\'re putting your data together. We\'ll email you when it\'s ready. It usually takes a few minutes.',
+    pending:
+        'We\'re putting your data together. We\'ll email you when it\'s ready. It usually takes a few minutes.',
     ready: _enReady,
     sizeUnder1: ' (under 1 MB)',
     sizeMb: _enSizeMb,
@@ -103,21 +113,26 @@ class CDataExportMessages {
   );
 
   static const kl = CDataExportMessages._(
-    conflict: 'Zip-filimik qinnuteqareerputit. Piareerpat e-mailimik nassitissaatit.',
-    requestFailed: 'Zip-fili inniminnerneqarsinnaanngilaq. Erniinnaq misileeqqikkina.',
+    conflict:
+        'Zip-filimik qinnuteqareerputit. Piareerpat e-mailimik nassitissaatit.',
+    requestFailed:
+        'Zip-fili inniminnerneqarsinnaanngilaq. Erniinnaq misileeqqikkina.',
     heading: 'Paasissutissat ilinnut tunngasut aajukkit',
-    intro: 'Zip-fili tassaavoq allagarsiussanik, oqaaseqaatinik, oqariartuutinik, eqimattanik paasissutissanillu allanik illit pigisannik imalik, ataaniittullu tassaapput filit toqqagassatit. Tunuaniittoq katersuiffigaarput piareerpallu e-mailimik nassitsissaagut.',
+    intro:
+        'Zip-fili tassaavoq allagarsiussanik, oqaaseqaatinik, oqariartuutinik, eqimattanik paasissutissanillu allanik illit pigisannik imalik, ataaniittullu tassaapput filit toqqagassatit. Tunuaniittoq katersuiffigaarput piareerpallu e-mailimik nassitsissaagut.',
     filesLegend: 'Zip-filimi filit',
     images: 'Assit',
     videos: 'Videot',
     videoOriginals: 'Videot piviusut tamakkiisumik pitsaassusillit',
-    videoOriginalsHint: 'GB-t arlalinnik imaqarsinnaapput aanissaallu sivisusinnaalluni. Allatut piniaruit videot Thetap takutitai pisinnaavatit.',
+    videoOriginalsHint:
+        'GB-t arlalinnik imaqarsinnaapput aanissaallu sivisusinnaalluni. Allatut piniaruit videot Thetap takutitai pisinnaavatit.',
     otherFiles: 'Filit allat',
     otherFilesHint: 'PDF-it, allakkiat, nipinik filit assingusullu.',
     requesting: 'Piniarneqarpoq…',
     requestNew: 'Nutaamik piniarit',
     requestExport: 'Zip-fili piniaruk',
-    pending: 'Paasissutissat ilinneersut katersorpagut. Piareerpata e-mailimik nassitissaatit. Minuttinik marlussuinnarnik sivisussuseqarpoq.',
+    pending:
+        'Paasissutissat ilinneersut katersorpagut. Piareerpata e-mailimik nassitissaatit. Minuttinik marlussuinnarnik sivisussuseqarpoq.',
     ready: _klReady,
     sizeUnder1: ' (1 MB inorlugu)',
     sizeMb: _klSizeMb,
@@ -126,10 +141,11 @@ class CDataExportMessages {
   );
 
   static CDataExportMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CDataExportMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CDataExportMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

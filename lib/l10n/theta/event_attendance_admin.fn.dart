@@ -7,7 +7,8 @@
 
 part of 'event_attendance_admin.dart';
 
-typedef EventAttendanceAdminPreviewFn = String Function(num valid, num invalid, num duplicates);
+typedef EventAttendanceAdminPreviewFn =
+    String Function(num valid, num invalid, num duplicates);
 typedef EventAttendanceAdminLineNFn = String Function(num n);
 typedef EventAttendanceAdminGoToLineFn = String Function(num n);
 typedef EventAttendanceAdminAlsoOnLineFn = String Function(num n);
@@ -15,9 +16,12 @@ typedef EventAttendanceAdminTooManyFn = String Function(String max);
 typedef EventAttendanceAdminDiffFn = String Function(num added, num removed);
 typedef EventAttendanceAdminAddedListFn = String Function(num n);
 typedef EventAttendanceAdminRemovedListFn = String Function(num n);
-typedef EventAttendanceAdminSavedListFn = String Function(num added, num removed, num autoApproved);
-typedef EventAttendanceAdminAttendingOfFn = String Function(String attending, String total);
-typedef EventAttendanceAdminRestCountsFn = String Function(String declined, String notResponded);
+typedef EventAttendanceAdminSavedListFn =
+    String Function(num added, num removed, num autoApproved);
+typedef EventAttendanceAdminAttendingOfFn =
+    String Function(String attending, String total);
+typedef EventAttendanceAdminRestCountsFn =
+    String Function(String declined, String notResponded);
 typedef EventAttendanceAdminShowMoreInviteesFn = String Function(String n);
 typedef EventAttendanceAdminInviteOffBodyFn = String Function(num n);
 typedef EventAttendanceAdminRequestsToJoinTabFn = String Function(num n);
@@ -79,7 +83,8 @@ String _klAlsoOnLine(num n) => "aamma titarnermi $n-mi";
 // kl (upstream, compiled): (max) => `Listen kan h\xF8jst have ${max} adresser.`
 String _daTooMany(String max) => "Listen kan højst have $max adresser.";
 String _enTooMany(String max) => "The list can hold at most $max addresses.";
-String _klTooMany(String max) => "Allattorsimaffimmi e-mailit $max sinnerlugit allanneqarsinnaanngillat.";
+String _klTooMany(String max) =>
+    "Allattorsimaffimmi e-mailit $max sinnerlugit allanneqarsinnaanngillat.";
 
 // ---- eventAttendanceAdmin.diff ----
 // da (upstream, compiled): (added, removed) => `+${added} / \u2212${removed}`
@@ -123,16 +128,21 @@ String _klSavedList(num added, num removed, num autoApproved) =>
 // da (upstream, compiled): (attending, total) => `${attending} af ${total} inviterede deltager`
 // en (upstream, compiled): (attending, total) => `${attending} of ${total} invited are attending`
 // kl (upstream, compiled): (attending, total) => `${attending} af ${total} inviterede deltager`
-String _daAttendingOf(String attending, String total) => "$attending af $total inviterede deltager";
-String _enAttendingOf(String attending, String total) => "$attending of $total invited are attending";
-String _klAttendingOf(String attending, String total) => "Qaaqqusat $total-niit $attending peqataapput";
+String _daAttendingOf(String attending, String total) =>
+    "$attending af $total inviterede deltager";
+String _enAttendingOf(String attending, String total) =>
+    "$attending of $total invited are attending";
+String _klAttendingOf(String attending, String total) =>
+    "Qaaqqusat $total-niit $attending peqataapput";
 
 // ---- eventAttendanceAdmin.restCounts ----
 // da (upstream, compiled): (declined, notResponded) => `${declined} afvist \xB7 ${notResponded} har ikke svaret`
 // en (upstream, compiled): (declined, notResponded) => `${declined} declined \xB7 ${notResponded} not responded`
 // kl (upstream, compiled): (declined, notResponded) => `${declined} afvist \xB7 ${notResponded} har ikke svaret`
-String _daRestCounts(String declined, String notResponded) => "$declined afvist · $notResponded har ikke svaret";
-String _enRestCounts(String declined, String notResponded) => "$declined declined · $notResponded not responded";
+String _daRestCounts(String declined, String notResponded) =>
+    "$declined afvist · $notResponded har ikke svaret";
+String _enRestCounts(String declined, String notResponded) =>
+    "$declined declined · $notResponded not responded";
 String _klRestCounts(String declined, String notResponded) =>
     "$declined itigartinneqarsimapput · $notResponded akinngillat";
 
@@ -263,9 +273,12 @@ String _klDeclinedN(num n) => "$n itigartinneqarput.";
 // da (upstream, compiled): (n) => n === 1 ? "Afvis anmodningen" : `Afvis ${n} anmodninger`
 // en (upstream, compiled): (n) => n === 1 ? "Decline the request" : `Decline ${n} requests`
 // kl (upstream, compiled): (n) => n === 1 ? "Afvis anmodningen" : `Afvis ${n} anmodninger`
-String _daDeclineTitle(num n) => n == 1 ? "Afvis anmodningen" : "Afvis $n anmodninger";
-String _enDeclineTitle(num n) => n == 1 ? "Decline the request" : "Decline $n requests";
-String _klDeclineTitle(num n) => n == 1 ? "Qinnuteqaat itigartiguk" : "Qinnuteqaatit $n itigartikkit";
+String _daDeclineTitle(num n) =>
+    n == 1 ? "Afvis anmodningen" : "Afvis $n anmodninger";
+String _enDeclineTitle(num n) =>
+    n == 1 ? "Decline the request" : "Decline $n requests";
+String _klDeclineTitle(num n) =>
+    n == 1 ? "Qinnuteqaat itigartiguk" : "Qinnuteqaatit $n itigartikkit";
 
 // ---- eventAttendanceAdmin.charCount ----
 // da (upstream, compiled): (n, max) => `${n}/${max} tegn`

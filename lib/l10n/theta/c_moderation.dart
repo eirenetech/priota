@@ -83,15 +83,20 @@ class CModerationMessages {
   final String noResults;
   final String automatic;
   final String reportedByDeletedUser;
+
   /// cModeration.reportedBy: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationReportedByFn reportedBy;
+
   /// cModeration.ruleRef: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationRuleRefFn ruleRef;
+
   /// cModeration.reviewedBy: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationReviewedByFn reviewedBy;
   final String aModerator;
+
   /// cModeration.copyDeleted: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationCopyDeletedFn copyDeleted;
+
   /// cModeration.copyEdited: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationCopyEditedFn copyEdited;
   final String copyUnavailable;
@@ -102,8 +107,10 @@ class CModerationMessages {
   final String deletedComment;
   final String deletedPost;
   final String removedGone;
+
   /// cModeration.pictureDescription: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationPictureDescriptionFn pictureDescription;
+
   /// cModeration.videoDescription: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationVideoDescriptionFn videoDescription;
   final String anonymous;
@@ -113,6 +120,7 @@ class CModerationMessages {
   final String noteOptional;
   final String noteLabel;
   final String keep;
+
   /// cModeration.verdictOn: a function message, ported by hand in c_moderation.fn.dart.
   final CModerationVerdictOnFn verdictOn;
   final String addNote;
@@ -154,7 +162,8 @@ class CModerationMessages {
     aModerator: 'en moderator',
     copyDeleted: _daCopyDeleted,
     copyEdited: _daCopyEdited,
-    copyUnavailable: 'Det anmeldte kan ikke længere vises. Du ser en kopi, der blev gemt, da det blev anmeldt.',
+    copyUnavailable:
+        'Det anmeldte kan ikke længere vises. Du ser en kopi, der blev gemt, da det blev anmeldt.',
     copyTextOnly: 'Kopien er kun teksten — billeder og filer er ikke med.',
     reportedContent: 'Anmeldt indhold',
     post: 'Opslag',
@@ -176,11 +185,13 @@ class CModerationMessages {
     deletePostTitle: 'Slet opslag?',
     deletePostBody: 'Er du sikker på, at du vil slette dette opslag?',
     hidePostTitle: 'Skjul opslag?',
-    hidePostBody: 'Opslaget skjules for alle andre end forfatteren og gruppens moderatorer.',
+    hidePostBody:
+        'Opslaget skjules for alle andre end forfatteren og gruppens moderatorer.',
     deleteCommentTitle: 'Slet kommentar?',
     deleteCommentBody: 'Er du sikker på, at du vil slette denne kommentar?',
     hideCommentTitle: 'Skjul kommentar?',
-    hideCommentBody: 'Kommentaren skjules for alle andre end forfatteren og gruppens moderatorer.',
+    hideCommentBody:
+        'Kommentaren skjules for alle andre end forfatteren og gruppens moderatorer.',
     deleting: 'Sletter…',
     hiding: 'Skjuler…',
     authorIsNotified: 'Forfatteren får besked om afgørelsen.',
@@ -212,8 +223,10 @@ class CModerationMessages {
     aModerator: 'a moderator',
     copyDeleted: _enCopyDeleted,
     copyEdited: _enCopyEdited,
-    copyUnavailable: 'The reported content can no longer be shown. You\'re seeing a copy that was saved when it was reported.',
-    copyTextOnly: 'The copy is only the text — images and files aren\'t included.',
+    copyUnavailable:
+        'The reported content can no longer be shown. You\'re seeing a copy that was saved when it was reported.',
+    copyTextOnly:
+        'The copy is only the text — images and files aren\'t included.',
     reportedContent: 'Reported content',
     post: 'Post',
     comment: 'Comment',
@@ -234,11 +247,13 @@ class CModerationMessages {
     deletePostTitle: 'Delete post?',
     deletePostBody: 'Are you sure you want to delete this post?',
     hidePostTitle: 'Hide post?',
-    hidePostBody: 'The post will be hidden from everyone except the author and the group\'s moderators.',
+    hidePostBody:
+        'The post will be hidden from everyone except the author and the group\'s moderators.',
     deleteCommentTitle: 'Delete comment?',
     deleteCommentBody: 'Are you sure you want to delete this comment?',
     hideCommentTitle: 'Hide comment?',
-    hideCommentBody: 'The comment will be hidden from everyone except the author and the group\'s moderators.',
+    hideCommentBody:
+        'The comment will be hidden from everyone except the author and the group\'s moderators.',
     deleting: 'Deleting…',
     hiding: 'Hiding…',
     authorIsNotified: 'The author will be told about the decision.',
@@ -257,7 +272,8 @@ class CModerationMessages {
     loadingDots: 'Utaqqilaarit...',
     backToModeration: 'Imarisaq & nakkutilliineq',
     loadingMore: 'Utaqqilaarit…',
-    alreadyHandled: 'Nalunaarutiginninneq nakkutilliisumit allamit suliarineqareerpoq.',
+    alreadyHandled:
+        'Nalunaarutiginninneq nakkutilliisumit allamit suliarineqareerpoq.',
     actionFailed: 'Iliuuseq naammassineqarsinnaanngilaq. Misileeqqigit.',
     queueLoadFailed: 'Suliassat aaneqarsinnaanngillat.',
     nothingPending: 'Misissugassaqanngilaq',
@@ -270,7 +286,8 @@ class CModerationMessages {
     aModerator: 'nakkutilliisoq',
     copyDeleted: _klCopyDeleted,
     copyEdited: _klCopyEdited,
-    copyUnavailable: 'Nalunaarutigineqartoq takuneqarsinnaajunnaarpoq. Nalunaarutigineqarnerani assilinera toqqortaq takuat.',
+    copyUnavailable:
+        'Nalunaarutigineqartoq takuneqarsinnaajunnaarpoq. Nalunaarutigineqarnerani assilinera toqqortaq takuat.',
     copyTextOnly: 'Assinga allagaannaavoq - assit filillu ilaanngillat.',
     reportedContent: 'Nalunaarutigineqartoq',
     post: 'Allagarsiussaq',
@@ -283,7 +300,8 @@ class CModerationMessages {
     anonymous: 'Ateqanngitsoq',
     showInContext: 'Ataqatigiinnerani takuuk',
     citeRuleOptional: 'Malittarisassamut innersuussigit (piumagaanni)',
-    citeRuleOnHideOrDelete: 'Isertorneqarpat peerneqarpalluunniit malittarisassamut innersuussigit',
+    citeRuleOnHideOrDelete:
+        'Isertorneqarpat peerneqarpalluunniit malittarisassamut innersuussigit',
     noteOptional: 'Nalunaarsugaq (piumagaanni)',
     noteLabel: 'Note',
     keep: 'Tigummiinnaruk',
@@ -292,25 +310,29 @@ class CModerationMessages {
     deletePostTitle: 'Ilanngussaq peerniarpiuk?',
     deletePostBody: 'Ilumut ilanngussaq peerniarpiuk?',
     hidePostTitle: 'Allagarsiussaq isertorniarpiuk?',
-    hidePostBody: 'Allagarsiussaq allattumut eqimattallu nakkutilliisuinut kisimi takussaassaaq.',
+    hidePostBody:
+        'Allagarsiussaq allattumut eqimattallu nakkutilliisuinut kisimi takussaassaaq.',
     deleteCommentTitle: 'Oqaaseqaat peerniarpiuk?',
     deleteCommentBody: 'Oqaaseqaat una peerniarluinnarpiuk?',
     hideCommentTitle: 'Oqaaseqaat isertorniarpiuk?',
-    hideCommentBody: 'Oqaaseqaat allattup eqimattallu nakkutilliisuinit taamaallaat takuneqassaaq.',
+    hideCommentBody:
+        'Oqaaseqaat allattup eqimattallu nakkutilliisuinit taamaallaat takuneqassaaq.',
     deleting: 'Peerneqarpoq…',
     hiding: 'Isertorneqarpoq…',
     authorIsNotified: 'Allattoq aalajangiineq pillugu nalunaarfigineqassaaq.',
-    youCanCiteRule: ' Malittarisassaq unioqqutinneqartoq innersuussutigisinnaavat.',
+    youCanCiteRule:
+        ' Malittarisassaq unioqqutinneqartoq innersuussutigisinnaavat.',
     loadingRules: 'Eqimattap malittarisassai aaneqarput...',
     citeARuleOptional: 'Malittarisassamut innersuussigit (piumagaanni)',
     whichRuleBroken: 'Malittarisassaq sorleq unioqqutinneqarpa?',
   );
 
   static CModerationMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CModerationMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CModerationMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

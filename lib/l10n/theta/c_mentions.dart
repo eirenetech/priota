@@ -8,9 +8,7 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class CMentionsMessages {
-  const CMentionsMessages._({
-    required this.notifyEveryone,
-  });
+  const CMentionsMessages._({required this.notifyEveryone});
 
   final String notifyEveryone;
 
@@ -27,10 +25,11 @@ class CMentionsMessages {
   );
 
   static CMentionsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CMentionsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CMentionsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

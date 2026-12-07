@@ -86,12 +86,15 @@ class EventsMessages {
   final String loadingDiscussion;
   final String loadingEvent;
   final String public;
+
   /// events.seats: a function message, ported by hand in events.fn.dart.
   final EventsSeatsFn seats;
   final String signInToRsvp;
   final String joinToRsvp;
+
   /// events.alsoJoinGroup: a function message, ported by hand in events.fn.dart.
   final EventsAlsoJoinGroupFn alsoJoinGroup;
+
   /// events.alsoAskToJoinGroup: a function message, ported by hand in events.fn.dart.
   final EventsAlsoAskToJoinGroupFn alsoAskToJoinGroup;
   final String attendeesForParticipants;
@@ -106,8 +109,10 @@ class EventsMessages {
   final String details;
   final String groups;
   final String attendees;
+
   /// events.goingTab: a function message, ported by hand in events.fn.dart.
   final EventsGoingTabFn goingTab;
+
   /// events.interestedTab: a function message, ported by hand in events.fn.dart.
   final EventsInterestedTabFn interestedTab;
   final String signInToSeeGoing;
@@ -116,15 +121,18 @@ class EventsMessages {
   final String noInterested;
   final String showMore;
   final String discussion;
+
   /// events.discussionPosts: a function message, ported by hand in events.fn.dart.
   final EventsDiscussionPostsFn discussionPosts;
+
   /// events.discussionTitle: a function message, ported by hand in events.fn.dart.
   final EventsDiscussionTitleFn discussionTitle;
 
   static const da = EventsMessages._(
     title: 'Begivenheder',
     heading: 'Udforsk begivenheder',
-    intro: 'Kommende begivenheder i dine grupper og åbne begivenheder fra hele Theta.',
+    intro:
+        'Kommende begivenheder i dine grupper og åbne begivenheder fra hele Theta.',
     listView: 'Listevisning',
     calendarView: 'Kalendervisning',
     viewAs: 'Visning',
@@ -150,7 +158,8 @@ class EventsMessages {
     joinToRsvp: 'Bliv medlem for at tilmelde dig',
     alsoJoinGroup: _daAlsoJoinGroup,
     alsoAskToJoinGroup: _daAlsoAskToJoinGroup,
-    attendeesForParticipants: 'Kun gruppens medlemmer og dem, der deltager, kan se, hvem der kommer.',
+    attendeesForParticipants:
+        'Kun gruppens medlemmer og dem, der deltager, kan se, hvem der kommer.',
     membersOnlyLink: 'Kun medlemmer af gruppen kan åbne linket.',
     share: 'Del begivenhed',
     editEvent: 'Redigér begivenhed',
@@ -203,7 +212,8 @@ class EventsMessages {
     joinToRsvp: 'Join the group to attend',
     alsoJoinGroup: _enAlsoJoinGroup,
     alsoAskToJoinGroup: _enAlsoAskToJoinGroup,
-    attendeesForParticipants: 'Only the group\'s members and the people attending can see who\'s coming.',
+    attendeesForParticipants:
+        'Only the group\'s members and the people attending can see who\'s coming.',
     membersOnlyLink: 'Only members of the group can open the link.',
     share: 'Share event',
     editEvent: 'Edit event',
@@ -230,7 +240,8 @@ class EventsMessages {
   static const kl = EventsMessages._(
     title: 'Pisussat',
     heading: 'Pisussat misissukkit',
-    intro: 'Eqimattani peqataaffigisanni pisussat aamma Theta tamakkerlugu pisussat tamanut ammasut.',
+    intro:
+        'Eqimattani peqataaffigisanni pisussat aamma Theta tamakkerlugu pisussat tamanut ammasut.',
     listView: 'Allattorsiffiittut',
     calendarView: 'Ullorsiutiniittut',
     viewAs: 'Takutitsineq',
@@ -243,7 +254,8 @@ class EventsMessages {
     noPastHeading: 'Pisussanik pereersoqanngilaq',
     noUpcomingHeading: 'Pisussaqanngilaq',
     noPast: 'Pisussanik pereersoqanngilaq.',
-    noUpcoming: 'Eqimattat peqataaffigisappit arlaani pisussaq siulleq pilersiguk!',
+    noUpcoming:
+        'Eqimattat peqataaffigisappit arlaani pisussaq siulleq pilersiguk!',
     eventTitle: 'Pisussaq',
     notFound: 'Pisussaq nassaarineqanngilaq.',
     back: 'Pisussat',
@@ -256,7 +268,8 @@ class EventsMessages {
     joinToRsvp: 'Nalunaarniaruit ilaasortanngorit',
     alsoJoinGroup: _klAlsoJoinGroup,
     alsoAskToJoinGroup: _klAlsoAskToJoinGroup,
-    attendeesForParticipants: 'Eqimattap ilaasortaasa peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
+    attendeesForParticipants:
+        'Eqimattap ilaasortaasa peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
     membersOnlyLink: 'Eqimattani ilaasortat kisimik linki ammarsinnaavaat.',
     share: 'Pisussaq siammaruk',
     editEvent: 'Pisussaq aaqqissoruk',
@@ -281,10 +294,11 @@ class EventsMessages {
   );
 
   static EventsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static EventsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static EventsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

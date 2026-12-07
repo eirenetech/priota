@@ -34,12 +34,16 @@ class LibMessages {
   final String uploadVideoFailed;
   final String videoProcessingFailed;
   final String removeVideoFailed;
+
   /// lib.editLoadFailed: a function message, ported by hand in lib.fn.dart.
   final LibEditLoadFailedFn editLoadFailed;
+
   /// lib.deleteFailed: a function message, ported by hand in lib.fn.dart.
   final LibDeleteFailedFn deleteFailed;
+
   /// lib.hideFailed: a function message, ported by hand in lib.fn.dart.
   final LibHideFailedFn hideFailed;
+
   /// lib.unhideFailed: a function message, ported by hand in lib.fn.dart.
   final LibUnhideFailedFn unhideFailed;
   final String reportFailed;
@@ -47,6 +51,7 @@ class LibMessages {
   final String openConversationFailed;
   final String emojiNotImage;
   final String emojiTooLarge;
+
   /// lib.icsSeeEvent: a function message, ported by hand in lib.fn.dart.
   final LibIcsSeeEventFn icsSeeEvent;
   final String icsFallbackName;
@@ -55,14 +60,16 @@ class LibMessages {
     uploadFileFailed: 'Filen kunne ikke uploades. Prøv igen.',
     uploadImageFailed: 'Billedet kunne ikke uploades. Prøv igen.',
     uploadVideoFailed: 'Videoen kunne ikke uploades. Prøv igen.',
-    videoProcessingFailed: 'Videoen kunne ikke behandles og kan ikke vedhæftes.',
+    videoProcessingFailed:
+        'Videoen kunne ikke behandles og kan ikke vedhæftes.',
     removeVideoFailed: 'Videoen kunne ikke fjernes. Prøv igen.',
     editLoadFailed: _daEditLoadFailed,
     deleteFailed: _daDeleteFailed,
     hideFailed: _daHideFailed,
     unhideFailed: _daUnhideFailed,
     reportFailed: 'Anmeldelsen kunne ikke sendes. Prøv igen.',
-    dmSharedGroupOnly: 'Du kan kun sende beskeder til personer, du deler en gruppe med',
+    dmSharedGroupOnly:
+        'Du kan kun sende beskeder til personer, du deler en gruppe med',
     openConversationFailed: 'Samtalen kunne ikke åbnes. Prøv igen.',
     emojiNotImage: 'Kun billedfiler er tilladt (PNG, JPG, GIF, WebP).',
     emojiTooLarge: 'Billedet er for stort. Maks 2 MB.',
@@ -74,7 +81,8 @@ class LibMessages {
     uploadFileFailed: 'Couldn\'t upload the file. Please try again.',
     uploadImageFailed: 'Couldn\'t upload the image. Please try again.',
     uploadVideoFailed: 'Couldn\'t upload the video. Please try again.',
-    videoProcessingFailed: 'The video couldn\'t be processed and can\'t be attached.',
+    videoProcessingFailed:
+        'The video couldn\'t be processed and can\'t be attached.',
     removeVideoFailed: 'Couldn\'t remove the video. Please try again.',
     editLoadFailed: _enEditLoadFailed,
     deleteFailed: _enDeleteFailed,
@@ -82,7 +90,8 @@ class LibMessages {
     unhideFailed: _enUnhideFailed,
     reportFailed: 'Couldn\'t send the report. Please try again.',
     dmSharedGroupOnly: 'You can only message people you share a group with',
-    openConversationFailed: 'Couldn\'t open the conversation. Please try again.',
+    openConversationFailed:
+        'Couldn\'t open the conversation. Please try again.',
     emojiNotImage: 'Only image files are allowed (PNG, JPG, GIF, WebP).',
     emojiTooLarge: 'The image is too large. Max 2 MB.',
     icsSeeEvent: _enIcsSeeEvent,
@@ -93,15 +102,19 @@ class LibMessages {
     uploadFileFailed: 'Fili ikkunneqarsinnaanngilaq. Misileeqqigit.',
     uploadImageFailed: 'Asseq ikkunneqarsinnaanngilaq. Misileeqqigit.',
     uploadVideoFailed: 'Video ikkunneqarsinnaanngilaq. Misileeqqigit.',
-    videoProcessingFailed: 'Video suliarineqarsinnaanngilaq ilanngunneqarsinnaanngilarlu.',
+    videoProcessingFailed:
+        'Video suliarineqarsinnaanngilaq ilanngunneqarsinnaanngilarlu.',
     removeVideoFailed: 'Video peerneqarsinnaanngilaq. Misileeqqigit.',
     editLoadFailed: _klEditLoadFailed,
     deleteFailed: _klDeleteFailed,
     hideFailed: _klHideFailed,
     unhideFailed: _klUnhideFailed,
-    reportFailed: 'Nalunaarutiginninneq nassiunneqarsinnaanngilaq. Misileeqqigit.',
-    dmSharedGroupOnly: 'Inuit eqimattameeqatigisatit taamaallaat oqariartuummik nassissinnaavatit.',
-    openConversationFailed: 'Oqaloqatigiinneq ammarneqarsinnaanngilaq. Misileeqqigit.',
+    reportFailed:
+        'Nalunaarutiginninneq nassiunneqarsinnaanngilaq. Misileeqqigit.',
+    dmSharedGroupOnly:
+        'Inuit eqimattameeqatigisatit taamaallaat oqariartuummik nassissinnaavatit.',
+    openConversationFailed:
+        'Oqaloqatigiinneq ammarneqarsinnaanngilaq. Misileeqqigit.',
     emojiNotImage: 'Assit filii kisimik akuerineqarput (PNG,JPG, IF, WebP).',
     emojiTooLarge: 'Asseq angivallaarpoq. Killissaa 2 MB.',
     icsSeeEvent: _klIcsSeeEvent,
@@ -109,10 +122,11 @@ class LibMessages {
   );
 
   static LibMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static LibMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static LibMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

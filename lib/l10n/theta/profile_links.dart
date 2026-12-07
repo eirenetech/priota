@@ -27,10 +27,13 @@ class ProfileLinksMessages {
   });
 
   final String heading;
+
   /// profileLinks.intro: a function message, ported by hand in profile_links.fn.dart.
   final ProfileLinksIntroFn intro;
+
   /// profileLinks.urlOf: a function message, ported by hand in profile_links.fn.dart.
   final ProfileLinksUrlOfFn urlOf;
+
   /// profileLinks.labelOf: a function message, ported by hand in profile_links.fn.dart.
   final ProfileLinksLabelOfFn labelOf;
   final String urlPlaceholder;
@@ -38,6 +41,7 @@ class ProfileLinksMessages {
   final String labelColumn;
   final String urlColumn;
   final String add;
+
   /// profileLinks.remove: a function message, ported by hand in profile_links.fn.dart.
   final ProfileLinksRemoveFn remove;
   final String invalid;
@@ -93,10 +97,11 @@ class ProfileLinksMessages {
   );
 
   static ProfileLinksMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static ProfileLinksMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static ProfileLinksMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

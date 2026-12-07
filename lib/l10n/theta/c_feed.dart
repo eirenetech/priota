@@ -35,7 +35,8 @@ class CFeedMessages {
     nextTip: 'Næste tip',
     seeAllChanges: 'Se alle ændringer',
     feedbackHeading: 'Hvad synes du om Theta?',
-    feedbackBody: 'Noget der driller, eller noget du savner? Vi læser det hele, og en del af det, der er lavet om for nylig, kom præcis den vej.',
+    feedbackBody:
+        'Noget der driller, eller noget du savner? Vi læser det hele, og en del af det, der er lavet om for nylig, kom præcis den vej.',
     sendFeedback: 'Send feedback',
   );
 
@@ -46,7 +47,8 @@ class CFeedMessages {
     nextTip: 'Next tip',
     seeAllChanges: 'See all changes',
     feedbackHeading: 'What do you think of Theta?',
-    feedbackBody: 'Something bugging you, or something you miss? We read all of it, and some of what changed recently came from exactly there.',
+    feedbackBody:
+        'Something bugging you, or something you miss? We read all of it, and some of what changed recently came from exactly there.',
     sendFeedback: 'Send feedback',
   );
 
@@ -57,15 +59,17 @@ class CFeedMessages {
     nextTip: 'Siunnersuutip tullia',
     seeAllChanges: 'Allannguutit tamaasa takukkit',
     feedbackHeading: 'Theta qanoq isumaqarfigaajuk?',
-    feedbackBody: 'Iluatsinngitsoqarpa imaluunniit maqaasisaqarpit? Tamaasa atuartarpagut - allannguutillu kingulliit ilaat taamatut pinngorput.',
+    feedbackBody:
+        'Iluatsinngitsoqarpa imaluunniit maqaasisaqarpit? Tamaasa atuartarpagut - allannguutillu kingulliit ilaat taamatut pinngorput.',
     sendFeedback: 'Utertitsineq nassiuguk',
   );
 
   static CFeedMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CFeedMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CFeedMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

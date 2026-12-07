@@ -257,6 +257,7 @@ class GroupCreateMessages {
   final String createSubGroup;
   final String createGroup;
   final String createNewGroup;
+
   /// groupCreate.subGroupOf: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateSubGroupOfFn subGroupOf;
   final String privacyPublic;
@@ -313,18 +314,23 @@ class GroupCreateMessages {
   final String groupChat;
   final String groupChatHelp;
   final String rules;
+
   /// groupCreate.ruleTitle: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRuleTitleFn ruleTitle;
+
   /// groupCreate.ruleBody: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRuleBodyFn ruleBody;
+
   /// groupCreate.removeRule: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRemoveRuleFn removeRule;
   final String addRule;
   final String rulesHelp;
   final String rulesChangeLater;
   final String questions;
+
   /// groupCreate.question: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateQuestionFn question;
+
   /// groupCreate.removeQuestion: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRemoveQuestionFn removeQuestion;
   final String addQuestion;
@@ -373,6 +379,7 @@ class GroupCreateMessages {
   final String rulesHelpModeration;
   final String questionsLockedOpen;
   final String optional;
+
   /// groupCreate.wizardStepOf: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateWizardStepOfFn wizardStepOf;
   final String wizardProgress;
@@ -381,6 +388,7 @@ class GroupCreateMessages {
   final String wizardNext;
   final String wizardBackToSummary;
   final String wizardChange;
+
   /// groupCreate.wizardChangeLabel: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateWizardChangeLabelFn wizardChangeLabel;
   final String goToGroup;
@@ -409,8 +417,10 @@ class GroupCreateMessages {
   final String stepSubGroup;
   final String subGroupsHelp;
   final String addSubGroup;
+
   /// groupCreate.removeSubGroup: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRemoveSubGroupFn removeSubGroup;
+
   /// groupCreate.subGroupPlaceholder: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateSubGroupPlaceholderFn subGroupPlaceholder;
   final String stepSubGroupQuestion;
@@ -440,18 +450,24 @@ class GroupCreateMessages {
   final String subGroupNone;
   final String privacyPublicApproval;
   final String privacyPublicOpen;
+
   /// groupCreate.rulesSummary: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateRulesSummaryFn rulesSummary;
+
   /// groupCreate.tabsSummary: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateTabsSummaryFn tabsSummary;
+
   /// groupCreate.postsSummary: a function message, ported by hand in group_create.fn.dart.
   final GroupCreatePostsSummaryFn postsSummary;
   final String proposalNoChat;
+
   /// groupCreate.proposalOneSubGroup: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateProposalOneSubGroupFn proposalOneSubGroup;
+
   /// groupCreate.proposalSubGroups: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateProposalSubGroupsFn proposalSubGroups;
   final String proposalNoSubGroup;
+
   /// groupCreate.inviteCreated: a function message, ported by hand in group_create.fn.dart.
   final GroupCreateInviteCreatedFn inviteCreated;
   final String inviteIntro;
@@ -518,11 +534,14 @@ class GroupCreateMessages {
     createNewGroup: 'Opret ny gruppe',
     subGroupOf: _daSubGroupOf,
     privacyPublic: 'Offentlig',
-    privacyPublicDescription: 'Alle kan se gruppens indhold, men kun medlemmer kan deltage',
+    privacyPublicDescription:
+        'Alle kan se gruppens indhold, men kun medlemmer kan deltage',
     privacyPrivate: 'Privat',
-    privacyPrivateDescription: 'Synlig i søgning, men kun medlemmer kan se indhold',
+    privacyPrivateDescription:
+        'Synlig i søgning, men kun medlemmer kan se indhold',
     privacySecret: 'Skjult',
-    privacySecretDescription: 'Vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
+    privacySecretDescription:
+        'Vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
     groupName: 'Gruppenavn',
     groupNamePlaceholder: 'Giv din gruppe et navn',
     groupNameMissing: 'Giv gruppen et navn.',
@@ -537,7 +556,8 @@ class GroupCreateMessages {
     coverDrop: 'Træk et billede hertil, eller klik for at vælge',
     privacy: 'Synlighed',
     requiresApproval: 'Kræver godkendelse',
-    requiresApprovalHelp: 'En administrator eller moderator skal godkende nye medlemmer.',
+    requiresApprovalHelp:
+        'En administrator eller moderator skal godkende nye medlemmer.',
     creating: 'Opretter...',
     kindVenner: 'Venner eller familie',
     kindVennerExamples: 'fx som en gruppechat',
@@ -546,19 +566,25 @@ class GroupCreateMessages {
     kindForening: 'En forening',
     kindForeningExamples: 'fx boligforening, idrætsforening',
     kindForeningName: 'fx Boligforeningen Lærkehaven',
-    kindForeningAbout: 'fx Nyt fra bestyrelsen, referater og arrangementer for beboerne i Lærkehaven',
+    kindForeningAbout:
+        'fx Nyt fra bestyrelsen, referater og arrangementer for beboerne i Lærkehaven',
     kindInteresse: 'Et interessefællesskab',
-    kindInteresseExamples: 'fx Alle os med Grand Danois, Harley Davidson fans DK',
+    kindInteresseExamples:
+        'fx Alle os med Grand Danois, Harley Davidson fans DK',
     kindInteresseName: 'fx Harley Davidson fans DK',
-    kindInteresseAbout: 'fx For alle, der elsker Harley Davidson. Vi deler ture, træf og gode råd',
+    kindInteresseAbout:
+        'fx For alle, der elsker Harley Davidson. Vi deler ture, træf og gode råd',
     kindBegivenhed: 'En begivenhed eller fest',
-    kindBegivenhedExamples: 'fx Vejfest Søllerødkvarteret 2026, Universitetsfestivalen',
+    kindBegivenhedExamples:
+        'fx Vejfest Søllerødkvarteret 2026, Universitetsfestivalen',
     kindBegivenhedName: 'fx Vejfest Søllerødkvarteret 2026',
-    kindBegivenhedAbout: 'fx Alt om vejfesten: program, praktisk info og billeder bagefter',
+    kindBegivenhedAbout:
+        'fx Alt om vejfesten: program, praktisk info og billeder bagefter',
     kindLokal: 'Et lokalfællesskab',
     kindLokalExamples: 'fx 9000 Aalborg, Komponistkvarteret',
     kindLokalName: 'fx Komponistkvarteret',
-    kindLokalAbout: 'fx For naboerne i Komponistkvarteret: nyt, arrangementer og ting at låne ud',
+    kindLokalAbout:
+        'fx For naboerne i Komponistkvarteret: nyt, arrangementer og ting at låne ud',
     proposalChat: 'Gruppechat',
     subBoard: 'Bestyrelsen',
     subOrganisers: 'Arrangører',
@@ -581,40 +607,51 @@ class GroupCreateMessages {
     question: _daQuestion,
     removeQuestion: _daRemoveQuestion,
     addQuestion: 'Tilføj spørgsmål',
-    questionsHelp: 'Opstil spørgsmål, som skal besvares, når der ansøges om medlemskab. Du kan bruge ansøgernes svar til at beslutte, om medlemskabet skal godkendes. Du kan altid ændre spørgsmålene, efter gruppen er oprettet.',
+    questionsHelp:
+        'Opstil spørgsmål, som skal besvares, når der ansøges om medlemskab. Du kan bruge ansøgernes svar til at beslutte, om medlemskabet skal godkendes. Du kan altid ændre spørgsmålene, efter gruppen er oprettet.',
     questionsLocked: 'Kun for grupper, hvor nye medlemmer skal godkendes.',
     createGroupFailed: 'Kunne ikke oprette gruppen. Prøv igen.',
     nameMissingTitle: 'Gruppen mangler et navn',
     nameMissingText: 'Du skal give gruppen et navn, før du kan oprette den.',
     nameMissingGo: 'Giv gruppen et navn',
     notCreatedTitle: 'Gruppen er ikke oprettet endnu',
-    notCreatedText: 'Når du har oprettet gruppen, kan du dele linket og invitere folk herfra.',
+    notCreatedText:
+        'Når du har oprettet gruppen, kan du dele linket og invitere folk herfra.',
     startQuestion: 'Hvordan vil du starte?',
-    startHelp: 'Du kan altid skifte undervejs uden at miste det, du har skrevet.',
+    startHelp:
+        'Du kan altid skifte undervejs uden at miste det, du har skrevet.',
     startExplore: 'Leder du efter en gruppe, der allerede findes?',
     startExploreLink: 'Udforsk grupper',
     startQuick: 'Hurtig oprettelse',
     startQuickTime: 'ca. 1 minut',
-    startQuickDescription: 'Det vigtigste samlet på én side. Udfyld det du vil, resten kan vente.',
+    startQuickDescription:
+        'Det vigtigste samlet på én side. Udfyld det du vil, resten kan vente.',
     startGuided: 'Trin for trin',
     startGuidedTime: 'ca. 5 minutter',
-    startGuidedDescription: 'Vi forklarer hver indstilling og foreslår det, der passer til din gruppe.',
+    startGuidedDescription:
+        'Vi forklarer hver indstilling og foreslår det, der passer til din gruppe.',
     startShowChoices: 'Vis valgene igen',
     startHideChoices: 'Skjul valgene',
     startOver: 'Ryd alt og start forfra',
     startOverShort: 'Ryd alt',
     startOverTitle: 'Ryd alt og start forfra?',
-    startOverText: 'Alt, du har skrevet og valgt, bliver slettet, både i Hurtig oprettelse og Trin for trin.',
+    startOverText:
+        'Alt, du har skrevet og valgt, bliver slettet, både i Hurtig oprettelse og Trin for trin.',
     startOverConfirm: 'Ryd og start forfra',
-    approvalHelp: 'Gruppeadministratoren eller en ordstyrer skal godkende nye medlemmer.',
-    approvalAlways: 'I en privat eller skjult gruppe skal nye medlemmer altid godkendes.',
-    subGroupHelp: 'En gruppe i gruppen, for eksempel en bestyrelse i en forening eller værterne til en fest.',
+    approvalHelp:
+        'Gruppeadministratoren eller en ordstyrer skal godkende nye medlemmer.',
+    approvalAlways:
+        'I en privat eller skjult gruppe skal nye medlemmer altid godkendes.',
+    subGroupHelp:
+        'En gruppe i gruppen, for eksempel en bestyrelse i en forening eller værterne til en fest.',
     tabs: 'Faner',
-    tabsQuestion: 'Hvilke faner skal være tilgængelige for gruppens medlemmer? Det kan gøre det mere overskueligt, kun at inkludere dét, der er relevant for gruppen.',
+    tabsQuestion:
+        'Hvilke faner skal være tilgængelige for gruppens medlemmer? Det kan gøre det mere overskueligt, kun at inkludere dét, der er relevant for gruppen.',
     tabPosts: 'Opslag',
     tabAlwaysShown: 'Vises altid',
     documentsQuestion: 'Hvem må lægge dokumenter op?',
-    documentsHelp: 'Gruppeadministratoren er dig, der opretter gruppen. Ordstyrere er dem, du giver lov til at hjælpe med at styre den.',
+    documentsHelp:
+        'Gruppeadministratoren er dig, der opretter gruppen. Ordstyrere er dem, du giver lov til at hjælpe med at styre den.',
     documentsAll: 'Alle medlemmer',
     documentsModerators: 'Kun gruppeadministrator og ordstyrere',
     emojisQuestion: 'Hvem må tilføje emojis?',
@@ -622,9 +659,12 @@ class GroupCreateMessages {
     allowAnonymous: 'Tillad anonyme opslag',
     allowAnonymousHelp: 'Medlemmer kan vælge at skjule deres navn på opslag',
     allowPublicPosts: 'Tillad offentlige opslag og begivenheder',
-    allowPublicPostsHelp: 'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere.',
-    rulesHelpModeration: 'Medlemmerne kan læse reglerne, og når du modererer gruppens indhold, kan du bruge reglerne til at understøtte din beslutning.',
-    questionsLockedOpen: 'Kun for grupper, hvor nye medlemmer skal godkendes. Din gruppe er offentlig uden godkendelse.',
+    allowPublicPostsHelp:
+        'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere.',
+    rulesHelpModeration:
+        'Medlemmerne kan læse reglerne, og når du modererer gruppens indhold, kan du bruge reglerne til at understøtte din beslutning.',
+    questionsLockedOpen:
+        'Kun for grupper, hvor nye medlemmer skal godkendes. Din gruppe er offentlig uden godkendelse.',
     optional: 'valgfrit',
     wizardStepOf: _daWizardStepOf,
     wizardProgress: 'Fremskridt',
@@ -641,41 +681,52 @@ class GroupCreateMessages {
     useProposal: 'Brug forslaget',
     stepType: 'Gruppetype',
     stepTypeQuestion: 'Hvad beskriver bedst den gruppe, du vil oprette?',
-    stepTypeWhat: 'Dit svar bruges til at foreslå indstillinger og til at forklare dem med eksempler, der passer til din gruppe. Du kan ændre det hele undervejs.',
+    stepTypeWhat:
+        'Dit svar bruges til at foreslå indstillinger og til at forklare dem med eksempler, der passer til din gruppe. Du kan ændre det hele undervejs.',
     stepName: 'Navn og billede',
     stepNameQuestion: 'Hvad skal gruppen hedde?',
     nameHelp: 'Navnet er det første, folk ser, når de bliver inviteret.',
-    aboutHelp: 'Beskrivelsen fortæller, hvorfor gruppen er oprettet, og hvem den er til.',
+    aboutHelp:
+        'Beskrivelsen fortæller, hvorfor gruppen er oprettet, og hvem den er til.',
     coverHelp: 'Coverbilledet gør det let at genkende gruppen.',
     stepPrivacy: 'Synlighed',
     stepPrivacyQuestion: 'Hvem skal kunne finde og læse gruppen?',
-    privacyHelp: 'Synligheden bestemmer, hvem der kan finde gruppen, når de søger, og hvem der kan læse det, I skriver.',
+    privacyHelp:
+        'Synligheden bestemmer, hvem der kan finde gruppen, når de søger, og hvem der kan læse det, I skriver.',
     stepLocation: 'Placering',
     stepLocationQuestion: 'Hvor hører gruppen til?',
-    locationHelp: 'Sæt gruppens placering. Så putter vi gruppen på [landkortet] under [Udforsk grupper], som kan hjælpe nye medlemmer til at finde gruppen.',
-    exploreHelp: 'Under Udforsk grupper finder man grupper at blive medlem af, som en liste og på et landkort. Med en placering står gruppen som en nål på kortet, så nye i området kan finde den.',
+    locationHelp:
+        'Sæt gruppens placering. Så putter vi gruppen på [landkortet] under [Udforsk grupper], som kan hjælpe nye medlemmer til at finde gruppen.',
+    exploreHelp:
+        'Under Udforsk grupper finder man grupper at blive medlem af, som en liste og på et landkort. Med en placering står gruppen som en nål på kortet, så nye i området kan finde den.',
     stepChat: 'Gruppechat',
     stepChatQuestion: 'Skal gruppen have en chat?',
-    stepChatWhat: 'Gruppechatten er en samtale for alle medlemmer, ved siden af opslagene. Opslag er til det, der skal kunne findes igen. Chatten er til det hurtige, som "Jeg er på vej" eller "Hvem tager kage med?".',
+    stepChatWhat:
+        'Gruppechatten er en samtale for alle medlemmer, ved siden af opslagene. Opslag er til det, der skal kunne findes igen. Chatten er til det hurtige, som "Jeg er på vej" eller "Hvem tager kage med?".',
     stepSubGroup: 'Undergrupper',
-    subGroupsHelp: 'En undergruppe er en fraktion af medlemmer fra gruppen, der samles om et emne, der ikke er relevant for hele gruppen. Det kan for eksempel være festudvalget på arbejdet eller bestyrelsen i en andelsforening. En undergruppe administreres både af egne og gruppens administratorer.',
+    subGroupsHelp:
+        'En undergruppe er en fraktion af medlemmer fra gruppen, der samles om et emne, der ikke er relevant for hele gruppen. Det kan for eksempel være festudvalget på arbejdet eller bestyrelsen i en andelsforening. En undergruppe administreres både af egne og gruppens administratorer.',
     addSubGroup: 'Tilføj undergruppe',
     removeSubGroup: _daRemoveSubGroup,
     subGroupPlaceholder: _daSubGroupPlaceholder,
     stepSubGroupQuestion: 'Skal nogle have deres eget lukkede rum?',
-    stepSubGroupWhat: 'En undergruppe er en mindre gruppe inde i gruppen, med sine egne opslag. Den er privat, så kun dens medlemmer kan se, hvad der bliver skrevet. Du bliver administrator af den og kan give andre lov bagefter.',
+    stepSubGroupWhat:
+        'En undergruppe er en mindre gruppe inde i gruppen, med sine egne opslag. Den er privat, så kun dens medlemmer kan se, hvad der bliver skrevet. Du bliver administrator af den og kan give andre lov bagefter.',
     stepTabs: 'Faner',
     stepTabsQuestion: 'Hvad skal I bruge gruppen til?',
-    stepTabsWhat: 'Fanerne er menuen øverst i gruppen. Opslag er der altid. Fjern de faner, I ikke skal bruge, så er gruppen nemmere at finde rundt i. Dokumenter er filer som referater, vedtægter eller en pakkeliste.',
+    stepTabsWhat:
+        'Fanerne er menuen øverst i gruppen. Opslag er der altid. Fjern de faner, I ikke skal bruge, så er gruppen nemmere at finde rundt i. Dokumenter er filer som referater, vedtægter eller en pakkeliste.',
     stepFeatures: 'Funktioner',
     stepFeaturesQuestion: 'Hvad skal gruppen have ud over opslag?',
     moreSettings: 'Flere indstillinger',
-    createdChangeLater: 'Du kan ændre gruppens indstillinger i [administrationen].',
+    createdChangeLater:
+        'Du kan ændre gruppens indstillinger i [administrationen].',
     stepRules: 'Regler og optagelse',
     stepRulesQuestion: 'Hvordan skal I omgås hinanden?',
     stepReview: 'Opret gruppen',
     stepReviewQuestion: 'Klar til at oprette gruppen?',
-    stepReviewWhat: 'Her er det hele samlet. Ret det, du vil, eller opret gruppen. Alt kan ændres bagefter i gruppeindstillingerne.',
+    stepReviewWhat:
+        'Her er det hele samlet. Ret det, du vil, eller opret gruppen. Alt kan ændres bagefter i gruppeindstillingerne.',
     stepInvite: 'Inviter folk',
     stepInviteQuestion: 'Sådan inviterer du folk til gruppen',
     summaryName: 'Navn',
@@ -697,63 +748,104 @@ class GroupCreateMessages {
     proposalSubGroups: _daProposalSubGroups,
     proposalNoSubGroup: 'Ingen undergruppe',
     inviteCreated: _daInviteCreated,
-    inviteIntro: 'En gruppe bliver først levende, når der kommer folk i den. Sådan får du dem med:',
+    inviteIntro:
+        'En gruppe bliver først levende, når der kommer folk i den. Sådan får du dem med:',
     inviteShareTitle: 'Del linket til gruppen',
-    inviteShareApproval: 'Alle med linket kan finde gruppen og bede om at blive medlem, og du godkender dem. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
-    inviteShareOpen: 'Alle med linket kan melde sig ind med det samme. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
+    inviteShareApproval:
+        'Alle med linket kan finde gruppen og bede om at blive medlem, og du godkender dem. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
+    inviteShareOpen:
+        'Alle med linket kan melde sig ind med det samme. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
     inviteLinkLabel: 'Link til gruppen',
     inviteCopy: 'Kopiér',
     inviteCopied: 'Kopieret',
     inviteCopyFailed: 'Kunne ikke kopiere linket.',
     inviteMembersTitle: 'Inviter folk, du kender på Theta',
-    inviteMembersText: '[Klik her] for at sende invitationer til din gruppe afsted til brugere på Theta, eller til en email-adresse.',
+    inviteMembersText:
+        '[Klik her] for at sende invitationer til din gruppe afsted til brugere på Theta, eller til en email-adresse.',
     inviteFirstPostTitle: 'Skriv et første opslag',
-    inviteFirstPostText: 'Byd velkommen og fortæl, hvad gruppen skal bruges til. Så er der noget at se, når de første medlemmer ankommer. [Gå til gruppens opslag.]',
+    inviteFirstPostText:
+        'Byd velkommen og fortæl, hvad gruppen skal bruges til. Så er der noget at se, når de første medlemmer ankommer. [Gå til gruppens opslag.]',
     kindAndet: 'Noget andet',
     kindAndetExamples: 'Hvis ingen af dem passer',
     kindAndetHead: 'Godt at vide',
-    kindAndetTipPrivacy: 'Er du i tvivl, så vælg Privat. Du kan altid ændre det senere.',
+    kindAndetTipPrivacy:
+        'Er du i tvivl, så vælg Privat. Du kan altid ændre det senere.',
     kindAndetTipInvite: 'Send linket til dem, du vil have med.',
     kindVennerHead: 'Til venner og familie',
-    kindVennerTipPrivacy: 'De fleste familie- og vennegrupper er skjulte. Gruppen dukker ikke op, når folk søger, og kun dem, du sender linket til, kan finde den.',
-    kindVennerTipLocation: 'Familie- og vennegrupper skal sjældent findes af fremmede. Du kan trygt springe over.',
-    kindVennerTipChat: 'Hos venner og familie er det tit chatten, der bliver brugt mest. Den er god til de små beskeder i hverdagen.',
-    kindVennerTipSubGroup: 'Familie- og vennegrupper har sjældent brug for en. Men den er smart, hvis I skal planlægge en overraskelse.',
-    kindVennerTipTabs: 'Familie- og vennegrupper bruger sjældent dokumenter og undergrupper, så de faner kan godt skjules.',
-    kindVennerTipRules: 'Familie- og vennegrupper har sjældent brug for regler eller spørgsmål. Du kan trygt springe over.',
-    kindVennerTipInvite: 'Send linket i den chat, I allerede har sammen, eller på SMS.',
+    kindVennerTipPrivacy:
+        'De fleste familie- og vennegrupper er skjulte. Gruppen dukker ikke op, når folk søger, og kun dem, du sender linket til, kan finde den.',
+    kindVennerTipLocation:
+        'Familie- og vennegrupper skal sjældent findes af fremmede. Du kan trygt springe over.',
+    kindVennerTipChat:
+        'Hos venner og familie er det tit chatten, der bliver brugt mest. Den er god til de små beskeder i hverdagen.',
+    kindVennerTipSubGroup:
+        'Familie- og vennegrupper har sjældent brug for en. Men den er smart, hvis I skal planlægge en overraskelse.',
+    kindVennerTipTabs:
+        'Familie- og vennegrupper bruger sjældent dokumenter og undergrupper, så de faner kan godt skjules.',
+    kindVennerTipRules:
+        'Familie- og vennegrupper har sjældent brug for regler eller spørgsmål. Du kan trygt springe over.',
+    kindVennerTipInvite:
+        'Send linket i den chat, I allerede har sammen, eller på SMS.',
     kindForeningHead: 'Til en forening',
-    kindForeningTipPrivacy: 'Privat passer til de fleste foreninger. Nye medlemmer kan finde gruppen og søge om at komme med, men kun medlemmer kan læse med.',
-    kindForeningTipLocation: 'Med en placering kan nye i området finde foreningen på kortet. Det anbefaler vi.',
-    kindForeningTipChat: 'I en forening kan en fælles chat hurtigt blive til mange beskeder. De fleste holder sig til opslag, så det vigtige ikke drukner.',
-    kindForeningTipSubGroup: 'Mange foreninger laver en undergruppe til bestyrelsen, så den kan forberede møder for sig selv.',
-    kindForeningTipTabs: 'I en forening er det tit kun bestyrelsen, der lægger referater og vedtægter op. Galleriet bliver sjældent brugt.',
-    kindForeningTipRules: 'Et godt sted at starte: "Vi taler pænt til hinanden, også når vi er uenige". Og som spørgsmål: "Hvilket nummer bor du i?"',
-    kindForeningTipInvite: 'Sæt linket i nyhedsbrevet, eller hæng en seddel op i opgangen eller klubhuset.',
+    kindForeningTipPrivacy:
+        'Privat passer til de fleste foreninger. Nye medlemmer kan finde gruppen og søge om at komme med, men kun medlemmer kan læse med.',
+    kindForeningTipLocation:
+        'Med en placering kan nye i området finde foreningen på kortet. Det anbefaler vi.',
+    kindForeningTipChat:
+        'I en forening kan en fælles chat hurtigt blive til mange beskeder. De fleste holder sig til opslag, så det vigtige ikke drukner.',
+    kindForeningTipSubGroup:
+        'Mange foreninger laver en undergruppe til bestyrelsen, så den kan forberede møder for sig selv.',
+    kindForeningTipTabs:
+        'I en forening er det tit kun bestyrelsen, der lægger referater og vedtægter op. Galleriet bliver sjældent brugt.',
+    kindForeningTipRules:
+        'Et godt sted at starte: "Vi taler pænt til hinanden, også når vi er uenige". Og som spørgsmål: "Hvilket nummer bor du i?"',
+    kindForeningTipInvite:
+        'Sæt linket i nyhedsbrevet, eller hæng en seddel op i opgangen eller klubhuset.',
     kindInteresseHead: 'Til et interessefællesskab',
-    kindInteresseTipPrivacy: 'Offentlig gør det let for andre med samme interesse at finde jer, læse med og melde sig ind.',
-    kindInteresseTipLocation: 'Hører I til et bestemt sted, så skriv det. Er I fra hele landet, kan du springe over.',
-    kindInteresseTipChat: 'Chatten er god til at snakke løst om det, I har til fælles, mellem opslagene.',
-    kindInteresseTipSubGroup: 'Kan bruges, hvis nogle af jer står for noget særligt, fx et træf.',
-    kindInteresseTipTabs: 'Interessefællesskaber bruger tit galleriet til billeder, men sjældent dokumenter og undergrupper.',
-    kindInteresseTipRules: 'Et godt sted at starte: "Hold dig til emnet" og "Ingen salg uden aftale".',
-    kindInteresseTipInvite: 'Del linket der, hvor I plejer at mødes, fx et forum eller en anden gruppe.',
+    kindInteresseTipPrivacy:
+        'Offentlig gør det let for andre med samme interesse at finde jer, læse med og melde sig ind.',
+    kindInteresseTipLocation:
+        'Hører I til et bestemt sted, så skriv det. Er I fra hele landet, kan du springe over.',
+    kindInteresseTipChat:
+        'Chatten er god til at snakke løst om det, I har til fælles, mellem opslagene.',
+    kindInteresseTipSubGroup:
+        'Kan bruges, hvis nogle af jer står for noget særligt, fx et træf.',
+    kindInteresseTipTabs:
+        'Interessefællesskaber bruger tit galleriet til billeder, men sjældent dokumenter og undergrupper.',
+    kindInteresseTipRules:
+        'Et godt sted at starte: "Hold dig til emnet" og "Ingen salg uden aftale".',
+    kindInteresseTipInvite:
+        'Del linket der, hvor I plejer at mødes, fx et forum eller en anden gruppe.',
     kindBegivenhedHead: 'Til en begivenhed eller fest',
-    kindBegivenhedTipPrivacy: 'Offentlig gør det let at dele festen med alle, der skal med. Vælg Skjult, hvis den kun er for inviterede.',
-    kindBegivenhedTipLocation: 'Skriv det område, festen hører til, så folk i nærheden kan finde den.',
-    kindBegivenhedTipChat: 'Op til en fest er chatten god til det praktiske. Men med mange gæster kan det blive til rigtig mange beskeder.',
-    kindBegivenhedTipSubGroup: 'En undergruppe til arrangørerne gør det let at planlægge, uden at alle gæsterne læser med.',
-    kindBegivenhedTipTabs: 'Til en fest er begivenheder og galleri de vigtige faner. Dokumenter bliver sjældent brugt.',
-    kindBegivenhedTipRules: 'Et godt sted at starte: "Del kun billeder af andre, hvis de siger ja".',
-    kindBegivenhedTipInvite: 'Sæt linket i invitationen, så gæsterne kan komme med i gruppen med det samme.',
+    kindBegivenhedTipPrivacy:
+        'Offentlig gør det let at dele festen med alle, der skal med. Vælg Skjult, hvis den kun er for inviterede.',
+    kindBegivenhedTipLocation:
+        'Skriv det område, festen hører til, så folk i nærheden kan finde den.',
+    kindBegivenhedTipChat:
+        'Op til en fest er chatten god til det praktiske. Men med mange gæster kan det blive til rigtig mange beskeder.',
+    kindBegivenhedTipSubGroup:
+        'En undergruppe til arrangørerne gør det let at planlægge, uden at alle gæsterne læser med.',
+    kindBegivenhedTipTabs:
+        'Til en fest er begivenheder og galleri de vigtige faner. Dokumenter bliver sjældent brugt.',
+    kindBegivenhedTipRules:
+        'Et godt sted at starte: "Del kun billeder af andre, hvis de siger ja".',
+    kindBegivenhedTipInvite:
+        'Sæt linket i invitationen, så gæsterne kan komme med i gruppen med det samme.',
     kindLokalHead: 'Til et lokalfællesskab',
-    kindLokalTipPrivacy: 'Offentlig med godkendelse lader naboerne finde gruppen og læse med, mens du bestemmer, hvem der bliver medlem.',
-    kindLokalTipLocation: 'For et lokalfællesskab er placeringen det vigtigste. Det er sådan, naboerne finder jer.',
-    kindLokalTipChat: 'Med mange naboer kan en fælles chat blive til meget. Opslag lader folk følge med i deres eget tempo.',
-    kindLokalTipSubGroup: 'Kan bruges til dem, der står for noget i området, fx en vejfest eller et grundejerudvalg.',
-    kindLokalTipTabs: 'Lokalfællesskaber bruger tit begivenheder og dokumenter, men sjældnere galleriet.',
-    kindLokalTipRules: 'Et godt sted at starte: "Ingen reklame". Og som spørgsmål: "Hvilken vej bor du på?"',
-    kindLokalTipInvite: 'Del linket i områdets nyhedsbrev, eller sæt en seddel op ved postkasserne.',
+    kindLokalTipPrivacy:
+        'Offentlig med godkendelse lader naboerne finde gruppen og læse med, mens du bestemmer, hvem der bliver medlem.',
+    kindLokalTipLocation:
+        'For et lokalfællesskab er placeringen det vigtigste. Det er sådan, naboerne finder jer.',
+    kindLokalTipChat:
+        'Med mange naboer kan en fælles chat blive til meget. Opslag lader folk følge med i deres eget tempo.',
+    kindLokalTipSubGroup:
+        'Kan bruges til dem, der står for noget i området, fx en vejfest eller et grundejerudvalg.',
+    kindLokalTipTabs:
+        'Lokalfællesskaber bruger tit begivenheder og dokumenter, men sjældnere galleriet.',
+    kindLokalTipRules:
+        'Et godt sted at starte: "Ingen reklame". Og som spørgsmål: "Hvilken vej bor du på?"',
+    kindLokalTipInvite:
+        'Del linket i områdets nyhedsbrev, eller sæt en seddel op ved postkasserne.',
   );
 
   static const en = GroupCreateMessages._(
@@ -762,11 +854,14 @@ class GroupCreateMessages {
     createNewGroup: 'Create a new group',
     subGroupOf: _enSubGroupOf,
     privacyPublic: 'Public',
-    privacyPublicDescription: 'Anyone can see the group\'s content, but only members can take part',
+    privacyPublicDescription:
+        'Anyone can see the group\'s content, but only members can take part',
     privacyPrivate: 'Private',
-    privacyPrivateDescription: 'Visible in search, but only members can see the content',
+    privacyPrivateDescription:
+        'Visible in search, but only members can see the content',
     privacySecret: 'Hidden',
-    privacySecretDescription: 'Not shown in search or suggestions. Only people with the link can find it.',
+    privacySecretDescription:
+        'Not shown in search or suggestions. Only people with the link can find it.',
     groupName: 'Group name',
     groupNamePlaceholder: 'Give your group a name',
     groupNameMissing: 'Give the group a name.',
@@ -781,28 +876,35 @@ class GroupCreateMessages {
     coverDrop: 'Drag a picture here, or click to choose',
     privacy: 'Visibility',
     requiresApproval: 'Requires approval',
-    requiresApprovalHelp: 'An administrator or moderator must approve new members.',
+    requiresApprovalHelp:
+        'An administrator or moderator must approve new members.',
     creating: 'Creating...',
     kindVenner: 'Friends or family',
     kindVennerExamples: 'e.g. as a group chat',
     kindVennerName: 'e.g. The Hansen family',
-    kindVennerAbout: 'e.g. Where we share news and photos with the whole family',
+    kindVennerAbout:
+        'e.g. Where we share news and photos with the whole family',
     kindForening: 'An association',
     kindForeningExamples: 'e.g. a housing association, a sports club',
     kindForeningName: 'e.g. Oak Lane Housing Association',
-    kindForeningAbout: 'e.g. News from the board, minutes and events for the residents of Oak Lane',
+    kindForeningAbout:
+        'e.g. News from the board, minutes and events for the residents of Oak Lane',
     kindInteresse: 'A community of interest',
     kindInteresseExamples: 'e.g. Great Dane owners, Harley Davidson fans DK',
     kindInteresseName: 'e.g. Harley Davidson fans DK',
-    kindInteresseAbout: 'e.g. For everyone who loves Harley Davidson. We share rides, meets and good advice',
+    kindInteresseAbout:
+        'e.g. For everyone who loves Harley Davidson. We share rides, meets and good advice',
     kindBegivenhed: 'An event or a party',
-    kindBegivenhedExamples: 'e.g. Elm Street party 2026, the university festival',
+    kindBegivenhedExamples:
+        'e.g. Elm Street party 2026, the university festival',
     kindBegivenhedName: 'e.g. Elm Street party 2026',
-    kindBegivenhedAbout: 'e.g. All about the street party: the programme, practical details and photos afterwards',
+    kindBegivenhedAbout:
+        'e.g. All about the street party: the programme, practical details and photos afterwards',
     kindLokal: 'A local community',
     kindLokalExamples: 'e.g. 9000 Aalborg, Komponistkvarteret',
     kindLokalName: 'e.g. Komponistkvarteret',
-    kindLokalAbout: 'e.g. For the neighbours in Komponistkvarteret: news, events and things to lend',
+    kindLokalAbout:
+        'e.g. For the neighbours in Komponistkvarteret: news, events and things to lend',
     proposalChat: 'Group chat',
     subBoard: 'The board',
     subOrganisers: 'Organisers',
@@ -820,45 +922,57 @@ class GroupCreateMessages {
     removeRule: _enRemoveRule,
     addRule: 'Add rule',
     rulesHelp: 'Set rules for how members should treat each other.',
-    rulesChangeLater: 'You can always change the rules after the group is created.',
+    rulesChangeLater:
+        'You can always change the rules after the group is created.',
     questions: 'Application questions',
     question: _enQuestion,
     removeQuestion: _enRemoveQuestion,
     addQuestion: 'Add question',
-    questionsHelp: 'Set questions to be answered when someone applies for membership. You can use the applicants\' answers to decide whether to approve them. You can always change the questions after the group is created.',
+    questionsHelp:
+        'Set questions to be answered when someone applies for membership. You can use the applicants\' answers to decide whether to approve them. You can always change the questions after the group is created.',
     questionsLocked: 'Only for groups where new members must be approved.',
     createGroupFailed: 'Couldn\'t create the group. Please try again.',
     nameMissingTitle: 'The group has no name',
-    nameMissingText: 'You need to give the group a name before you can create it.',
+    nameMissingText:
+        'You need to give the group a name before you can create it.',
     nameMissingGo: 'Give the group a name',
     notCreatedTitle: 'The group hasn\'t been created yet',
-    notCreatedText: 'Once you\'ve created the group, you can share its link and invite people from here.',
+    notCreatedText:
+        'Once you\'ve created the group, you can share its link and invite people from here.',
     startQuestion: 'How do you want to start?',
-    startHelp: 'You can switch at any time without losing what you\'ve written.',
+    startHelp:
+        'You can switch at any time without losing what you\'ve written.',
     startExplore: 'Looking for a group that already exists?',
     startExploreLink: 'Explore groups',
     startQuick: 'Quick setup',
     startQuickTime: 'about 1 minute',
-    startQuickDescription: 'The essentials together on one page. Fill in what you like, the rest can wait.',
+    startQuickDescription:
+        'The essentials together on one page. Fill in what you like, the rest can wait.',
     startGuided: 'Step by step',
     startGuidedTime: 'about 5 minutes',
-    startGuidedDescription: 'We explain each setting and suggest what suits your group.',
+    startGuidedDescription:
+        'We explain each setting and suggest what suits your group.',
     startShowChoices: 'Show the choices again',
     startHideChoices: 'Hide the choices',
     startOver: 'Clear all and start over',
     startOverShort: 'Clear all',
     startOverTitle: 'Clear all and start over?',
-    startOverText: 'Everything you have written and chosen will be deleted, in both Quick setup and Step by step.',
+    startOverText:
+        'Everything you have written and chosen will be deleted, in both Quick setup and Step by step.',
     startOverConfirm: 'Clear and start over',
     approvalHelp: 'The group admin or a moderator must approve new members.',
-    approvalAlways: 'In a private or hidden group, new members must always be approved.',
-    subGroupHelp: 'A group within the group, for example the board of an association or the hosts of a party.',
+    approvalAlways:
+        'In a private or hidden group, new members must always be approved.',
+    subGroupHelp:
+        'A group within the group, for example the board of an association or the hosts of a party.',
     tabs: 'Tabs',
-    tabsQuestion: 'Which tabs should the group\'s members have? It can be clearer to include only what\'s relevant to the group.',
+    tabsQuestion:
+        'Which tabs should the group\'s members have? It can be clearer to include only what\'s relevant to the group.',
     tabPosts: 'Posts',
     tabAlwaysShown: 'Always shown',
     documentsQuestion: 'Who can upload documents?',
-    documentsHelp: 'The group admin is you, the person creating the group. Moderators are the people you allow to help you run it.',
+    documentsHelp:
+        'The group admin is you, the person creating the group. Moderators are the people you allow to help you run it.',
     documentsAll: 'All members',
     documentsModerators: 'Only the group admin and moderators',
     emojisQuestion: 'Who can add emojis?',
@@ -866,9 +980,12 @@ class GroupCreateMessages {
     allowAnonymous: 'Allow anonymous posts',
     allowAnonymousHelp: 'Members can choose to hide their name on posts',
     allowPublicPosts: 'Allow public posts and events',
-    allowPublicPostsHelp: 'Whoever writes a post or creates an event can make that one visible to anyone with the link. The comments stay for members only, and for an event\'s attendees.',
-    rulesHelpModeration: 'Members can read the rules, and when you moderate the group\'s content, you can use them to support your decision.',
-    questionsLockedOpen: 'Only for groups where new members must be approved. Your group is public with no approval.',
+    allowPublicPostsHelp:
+        'Whoever writes a post or creates an event can make that one visible to anyone with the link. The comments stay for members only, and for an event\'s attendees.',
+    rulesHelpModeration:
+        'Members can read the rules, and when you moderate the group\'s content, you can use them to support your decision.',
+    questionsLockedOpen:
+        'Only for groups where new members must be approved. Your group is public with no approval.',
     optional: 'optional',
     wizardStepOf: _enWizardStepOf,
     wizardProgress: 'Progress',
@@ -885,41 +1002,52 @@ class GroupCreateMessages {
     useProposal: 'Use the suggestion',
     stepType: 'Group type',
     stepTypeQuestion: 'What best describes the group you want to create?',
-    stepTypeWhat: 'Your answer is used to suggest settings and to explain them with examples that suit your group. You can change all of it along the way.',
+    stepTypeWhat:
+        'Your answer is used to suggest settings and to explain them with examples that suit your group. You can change all of it along the way.',
     stepName: 'Name and picture',
     stepNameQuestion: 'What should the group be called?',
     nameHelp: 'The name is the first thing people see when they\'re invited.',
-    aboutHelp: 'The description says why the group was created and who it\'s for.',
+    aboutHelp:
+        'The description says why the group was created and who it\'s for.',
     coverHelp: 'The cover photo makes the group easy to recognise.',
     stepPrivacy: 'Visibility',
     stepPrivacyQuestion: 'Who should be able to find and read the group?',
-    privacyHelp: 'Visibility decides who can find the group when they search, and who can read what you write.',
+    privacyHelp:
+        'Visibility decides who can find the group when they search, and who can read what you write.',
     stepLocation: 'Location',
     stepLocationQuestion: 'Where does the group belong?',
-    locationHelp: 'Set the group\'s location. Then we put the group on the [map] under [Explore groups], which can help new members find it.',
-    exploreHelp: 'Explore groups is where people find groups to join, as a list and on a map. With a location, the group shows as a pin on the map, so newcomers in the area can find it.',
+    locationHelp:
+        'Set the group\'s location. Then we put the group on the [map] under [Explore groups], which can help new members find it.',
+    exploreHelp:
+        'Explore groups is where people find groups to join, as a list and on a map. With a location, the group shows as a pin on the map, so newcomers in the area can find it.',
     stepChat: 'Group chat',
     stepChatQuestion: 'Should the group have a chat?',
-    stepChatWhat: 'The group chat is a conversation for all members, alongside the posts. Posts are for what should be easy to find again. The chat is for quick things, like "I\'m on my way" or "Who\'s bringing cake?".',
+    stepChatWhat:
+        'The group chat is a conversation for all members, alongside the posts. Posts are for what should be easy to find again. The chat is for quick things, like "I\'m on my way" or "Who\'s bringing cake?".',
     stepSubGroup: 'Subgroups',
-    subGroupsHelp: 'A subgroup is a set of the group\'s members who gather around a topic that isn\'t relevant to the whole group. It could be the party committee at work or the board of a housing cooperative. A subgroup is run by both its own administrators and the group\'s.',
+    subGroupsHelp:
+        'A subgroup is a set of the group\'s members who gather around a topic that isn\'t relevant to the whole group. It could be the party committee at work or the board of a housing cooperative. A subgroup is run by both its own administrators and the group\'s.',
     addSubGroup: 'Add subgroup',
     removeSubGroup: _enRemoveSubGroup,
     subGroupPlaceholder: _enSubGroupPlaceholder,
     stepSubGroupQuestion: 'Should some people have their own closed room?',
-    stepSubGroupWhat: 'A subgroup is a smaller group inside the group, with its own posts. It is private, so only its members can see what is written. You become its admin and can let others in on it afterwards.',
+    stepSubGroupWhat:
+        'A subgroup is a smaller group inside the group, with its own posts. It is private, so only its members can see what is written. You become its admin and can let others in on it afterwards.',
     stepTabs: 'Tabs',
     stepTabsQuestion: 'What will you use the group for?',
-    stepTabsWhat: 'The tabs are the menu at the top of the group. Posts are always there. Remove the tabs you won\'t use, and the group is easier to find your way around. Documents are files such as minutes, by-laws or a packing list.',
+    stepTabsWhat:
+        'The tabs are the menu at the top of the group. Posts are always there. Remove the tabs you won\'t use, and the group is easier to find your way around. Documents are files such as minutes, by-laws or a packing list.',
     stepFeatures: 'Features',
     stepFeaturesQuestion: 'What should the group have besides posts?',
     moreSettings: 'More settings',
-    createdChangeLater: 'You can change the group\'s settings in the [administration].',
+    createdChangeLater:
+        'You can change the group\'s settings in the [administration].',
     stepRules: 'Rules and joining',
     stepRulesQuestion: 'How should you treat each other?',
     stepReview: 'Create the group',
     stepReviewQuestion: 'Ready to create the group?',
-    stepReviewWhat: 'Here it all is in one place. Change what you like, or create the group. Everything can be changed afterwards in the group settings.',
+    stepReviewWhat:
+        'Here it all is in one place. Change what you like, or create the group. Everything can be changed afterwards in the group settings.',
     stepInvite: 'Invite people',
     stepInviteQuestion: 'How to invite people to the group',
     summaryName: 'Name',
@@ -941,63 +1069,104 @@ class GroupCreateMessages {
     proposalSubGroups: _enProposalSubGroups,
     proposalNoSubGroup: 'No subgroup',
     inviteCreated: _enInviteCreated,
-    inviteIntro: 'A group only comes alive when people join it. Here\'s how to bring them in:',
+    inviteIntro:
+        'A group only comes alive when people join it. Here\'s how to bring them in:',
     inviteShareTitle: 'Share the link to the group',
-    inviteShareApproval: 'Anyone with the link can find the group and ask to join, and you approve them. Send it by text message, email or wherever you usually talk.',
-    inviteShareOpen: 'Anyone with the link can join straight away. Send it by text message, email or wherever you usually talk.',
+    inviteShareApproval:
+        'Anyone with the link can find the group and ask to join, and you approve them. Send it by text message, email or wherever you usually talk.',
+    inviteShareOpen:
+        'Anyone with the link can join straight away. Send it by text message, email or wherever you usually talk.',
     inviteLinkLabel: 'Link to the group',
     inviteCopy: 'Copy',
     inviteCopied: 'Copied',
     inviteCopyFailed: 'Couldn\'t copy the link.',
     inviteMembersTitle: 'Invite people you know on Theta',
-    inviteMembersText: '[Click here] to send invitations to your group to people on Theta, or to an email address.',
+    inviteMembersText:
+        '[Click here] to send invitations to your group to people on Theta, or to an email address.',
     inviteFirstPostTitle: 'Write a first post',
-    inviteFirstPostText: 'Say welcome and tell people what the group is for. Then there\'s something to see when the first members arrive. [Go to the group\'s posts.]',
+    inviteFirstPostText:
+        'Say welcome and tell people what the group is for. Then there\'s something to see when the first members arrive. [Go to the group\'s posts.]',
     kindAndet: 'Something else',
     kindAndetExamples: 'If none of these fits',
     kindAndetHead: 'Good to know',
-    kindAndetTipPrivacy: 'If you\'re unsure, choose Private. You can always change it later.',
+    kindAndetTipPrivacy:
+        'If you\'re unsure, choose Private. You can always change it later.',
     kindAndetTipInvite: 'Send the link to the people you want to join.',
     kindVennerHead: 'For friends and family',
-    kindVennerTipPrivacy: 'Most family and friends groups are hidden. The group doesn\'t show up when people search, and only the people you send the link to can find it.',
-    kindVennerTipLocation: 'Family and friends groups rarely need to be found by strangers. You can safely skip this.',
-    kindVennerTipChat: 'With friends and family, the chat is often what gets used most. It\'s good for the small everyday messages.',
-    kindVennerTipSubGroup: 'Family and friends groups rarely need one. But it\'s handy if you\'re planning a surprise.',
-    kindVennerTipTabs: 'Family and friends groups rarely use documents and subgroups, so those tabs can be hidden.',
-    kindVennerTipRules: 'Family and friends groups rarely need rules or questions. You can safely skip this.',
-    kindVennerTipInvite: 'Send the link in the chat you already share, or by text message.',
+    kindVennerTipPrivacy:
+        'Most family and friends groups are hidden. The group doesn\'t show up when people search, and only the people you send the link to can find it.',
+    kindVennerTipLocation:
+        'Family and friends groups rarely need to be found by strangers. You can safely skip this.',
+    kindVennerTipChat:
+        'With friends and family, the chat is often what gets used most. It\'s good for the small everyday messages.',
+    kindVennerTipSubGroup:
+        'Family and friends groups rarely need one. But it\'s handy if you\'re planning a surprise.',
+    kindVennerTipTabs:
+        'Family and friends groups rarely use documents and subgroups, so those tabs can be hidden.',
+    kindVennerTipRules:
+        'Family and friends groups rarely need rules or questions. You can safely skip this.',
+    kindVennerTipInvite:
+        'Send the link in the chat you already share, or by text message.',
     kindForeningHead: 'For an association',
-    kindForeningTipPrivacy: 'Private suits most associations. New members can find the group and ask to join, but only members can read along.',
-    kindForeningTipLocation: 'With a location, newcomers in the area can find the association on the map. We recommend it.',
-    kindForeningTipChat: 'In an association, a shared chat can quickly turn into a lot of messages. Most stick to posts, so the important things don\'t get lost.',
-    kindForeningTipSubGroup: 'Many associations make a subgroup for the board, so it can prepare meetings on its own.',
-    kindForeningTipTabs: 'In an association, it\'s often only the board that uploads minutes and by-laws. The gallery is rarely used.',
-    kindForeningTipRules: 'A good place to start: "We speak kindly to each other, even when we disagree". And as a question: "Which number do you live at?"',
-    kindForeningTipInvite: 'Put the link in the newsletter, or put up a note in the stairwell or the clubhouse.',
+    kindForeningTipPrivacy:
+        'Private suits most associations. New members can find the group and ask to join, but only members can read along.',
+    kindForeningTipLocation:
+        'With a location, newcomers in the area can find the association on the map. We recommend it.',
+    kindForeningTipChat:
+        'In an association, a shared chat can quickly turn into a lot of messages. Most stick to posts, so the important things don\'t get lost.',
+    kindForeningTipSubGroup:
+        'Many associations make a subgroup for the board, so it can prepare meetings on its own.',
+    kindForeningTipTabs:
+        'In an association, it\'s often only the board that uploads minutes and by-laws. The gallery is rarely used.',
+    kindForeningTipRules:
+        'A good place to start: "We speak kindly to each other, even when we disagree". And as a question: "Which number do you live at?"',
+    kindForeningTipInvite:
+        'Put the link in the newsletter, or put up a note in the stairwell or the clubhouse.',
     kindInteresseHead: 'For a community of interest',
-    kindInteresseTipPrivacy: 'Public makes it easy for others with the same interest to find you, read along and join.',
-    kindInteresseTipLocation: 'If you belong to a particular place, write it. If you\'re from all over the country, you can skip this.',
-    kindInteresseTipChat: 'The chat is good for chatting freely about what you have in common, between the posts.',
-    kindInteresseTipSubGroup: 'Useful if some of you run something special, e.g. a meet-up.',
-    kindInteresseTipTabs: 'Communities of interest often use the gallery for pictures, but rarely documents and subgroups.',
-    kindInteresseTipRules: 'A good place to start: "Stay on topic" and "No selling without agreement".',
-    kindInteresseTipInvite: 'Share the link where you usually meet, e.g. a forum or another group.',
+    kindInteresseTipPrivacy:
+        'Public makes it easy for others with the same interest to find you, read along and join.',
+    kindInteresseTipLocation:
+        'If you belong to a particular place, write it. If you\'re from all over the country, you can skip this.',
+    kindInteresseTipChat:
+        'The chat is good for chatting freely about what you have in common, between the posts.',
+    kindInteresseTipSubGroup:
+        'Useful if some of you run something special, e.g. a meet-up.',
+    kindInteresseTipTabs:
+        'Communities of interest often use the gallery for pictures, but rarely documents and subgroups.',
+    kindInteresseTipRules:
+        'A good place to start: "Stay on topic" and "No selling without agreement".',
+    kindInteresseTipInvite:
+        'Share the link where you usually meet, e.g. a forum or another group.',
     kindBegivenhedHead: 'For an event or a party',
-    kindBegivenhedTipPrivacy: 'Public makes it easy to share the party with everyone who\'s coming. Choose Hidden if it\'s for invited guests only.',
-    kindBegivenhedTipLocation: 'Write the area the party belongs to, so people nearby can find it.',
-    kindBegivenhedTipChat: 'In the run-up to a party, the chat is good for the practical things. But with many guests it can turn into a great many messages.',
-    kindBegivenhedTipSubGroup: 'A subgroup for the organisers makes planning easy, without all the guests reading along.',
-    kindBegivenhedTipTabs: 'For a party, events and the gallery are the tabs that matter. Documents are rarely used.',
-    kindBegivenhedTipRules: 'A good place to start: "Only share pictures of others if they say yes".',
-    kindBegivenhedTipInvite: 'Put the link in the invitation, so the guests can join the group straight away.',
+    kindBegivenhedTipPrivacy:
+        'Public makes it easy to share the party with everyone who\'s coming. Choose Hidden if it\'s for invited guests only.',
+    kindBegivenhedTipLocation:
+        'Write the area the party belongs to, so people nearby can find it.',
+    kindBegivenhedTipChat:
+        'In the run-up to a party, the chat is good for the practical things. But with many guests it can turn into a great many messages.',
+    kindBegivenhedTipSubGroup:
+        'A subgroup for the organisers makes planning easy, without all the guests reading along.',
+    kindBegivenhedTipTabs:
+        'For a party, events and the gallery are the tabs that matter. Documents are rarely used.',
+    kindBegivenhedTipRules:
+        'A good place to start: "Only share pictures of others if they say yes".',
+    kindBegivenhedTipInvite:
+        'Put the link in the invitation, so the guests can join the group straight away.',
     kindLokalHead: 'For a local community',
-    kindLokalTipPrivacy: 'Public with approval lets the neighbours find the group and read along, while you decide who becomes a member.',
-    kindLokalTipLocation: 'For a local community, the location matters most. It\'s how the neighbours find you.',
-    kindLokalTipChat: 'With many neighbours, a shared chat can get to be a lot. Posts let people keep up at their own pace.',
-    kindLokalTipSubGroup: 'Useful for the people who run something in the area, e.g. a street party or a residents\' committee.',
-    kindLokalTipTabs: 'Local communities often use events and documents, but the gallery less often.',
-    kindLokalTipRules: 'A good place to start: "No advertising". And as a question: "Which street do you live on?"',
-    kindLokalTipInvite: 'Share the link in the area\'s newsletter, or put up a note by the letterboxes.',
+    kindLokalTipPrivacy:
+        'Public with approval lets the neighbours find the group and read along, while you decide who becomes a member.',
+    kindLokalTipLocation:
+        'For a local community, the location matters most. It\'s how the neighbours find you.',
+    kindLokalTipChat:
+        'With many neighbours, a shared chat can get to be a lot. Posts let people keep up at their own pace.',
+    kindLokalTipSubGroup:
+        'Useful for the people who run something in the area, e.g. a street party or a residents\' committee.',
+    kindLokalTipTabs:
+        'Local communities often use events and documents, but the gallery less often.',
+    kindLokalTipRules:
+        'A good place to start: "No advertising". And as a question: "Which street do you live on?"',
+    kindLokalTipInvite:
+        'Share the link in the area\'s newsletter, or put up a note by the letterboxes.',
   );
 
   static const kl = GroupCreateMessages._(
@@ -1006,11 +1175,14 @@ class GroupCreateMessages {
     createNewGroup: 'Eqimattanik nutaanik pilersitsigit',
     subGroupOf: _klSubGroupOf,
     privacyPublic: 'Tamanut ammasoq',
-    privacyPublicDescription: 'Kikkut tamarmik eqimattap imai takusinnaavaat, ilaasortalli kisimik peqataasinnaapput',
+    privacyPublicDescription:
+        'Kikkut tamarmik eqimattap imai takusinnaavaat, ilaasortalli kisimik peqataasinnaapput',
     privacyPrivate: 'Matoqqasoq',
-    privacyPrivateDescription: 'Ujaasinermi takussaasoq, ilaasortalli kisimik imarisaa takusinnaavaat',
+    privacyPrivateDescription:
+        'Ujaasinermi takussaasoq, ilaasortalli kisimik imarisaa takusinnaavaat',
     privacySecret: 'Toqqortaq',
-    privacySecretDescription: 'Ujaasinermi siunnersuutinilu takussaanngitsoq. Linkimik pigisaqartut kisimik nassaarisinnaavaat.',
+    privacySecretDescription:
+        'Ujaasinermi siunnersuutinilu takussaanngitsoq. Linkimik pigisaqartut kisimik nassaarisinnaavaat.',
     groupName: 'Eqimattap aqqa',
     groupNamePlaceholder: 'Eqimattaq peqataaffigisat atseruk',
     groupNameMissing: 'Eqimattaq atseruk.',
@@ -1025,7 +1197,8 @@ class GroupCreateMessages {
     coverDrop: 'Asseq maanga nuukkiuk, imaluunniit tooruk assimillu toqqaagit',
     privacy: 'Takussaaneq',
     requiresApproval: 'Akuersissummik piumasaqarpoq',
-    requiresApprovalHelp: 'Ilaasortat nutaat aqutsisumit imaluunniit nakkutilliisumit akuerineqartassapput.',
+    requiresApprovalHelp:
+        'Ilaasortat nutaat aqutsisumit imaluunniit nakkutilliisumit akuerineqartassapput.',
     creating: 'Pilersinneqarpoq...',
     kindVenner: 'Ikinngutit imaluunniit ilaqutariit',
     kindVennerExamples: 'ass. eqimattat oqaloqatigiinneratut',
@@ -1034,19 +1207,25 @@ class GroupCreateMessages {
     kindForening: 'Peqatigiiffik',
     kindForeningExamples: 'ass. ineqartut peqatigiiffiat, timersoqatigiiffik',
     kindForeningName: 'ass. Ineqartut peqatigiiffiat Egebakken',
-    kindForeningAbout: 'fx Nyt fra bestyrelsen, referater og arrangementer for beboerne i Lærkehaven',
+    kindForeningAbout:
+        'fx Nyt fra bestyrelsen, referater og arrangementer for beboerne i Lærkehaven',
     kindInteresse: 'Soqutigisaqaqatigiit',
-    kindInteresseExamples: 'Soorlu uagut Grand Danois-imik qimmillit, Harley Davidsonip nuannarinnittai DK',
+    kindInteresseExamples:
+        'Soorlu uagut Grand Danois-imik qimmillit, Harley Davidsonip nuannarinnittai DK',
     kindInteresseName: 'Soorlu Harley Davidsonip nuannarinnittai DK',
-    kindInteresseAbout: 'fx For alle, der elsker Harley Davidson. Vi deler ture, træf og gode råd',
+    kindInteresseAbout:
+        'fx For alle, der elsker Harley Davidson. Vi deler ture, træf og gode råd',
     kindBegivenhed: 'Pisussaq imaluunniit nalliuttorsiorneq',
-    kindBegivenhedExamples: 'ass. Aqqusinermi nalliuttorsiorneq Solbakken 2026, Ilisimatusarfimmi festivaali',
+    kindBegivenhedExamples:
+        'ass. Aqqusinermi nalliuttorsiorneq Solbakken 2026, Ilisimatusarfimmi festivaali',
     kindBegivenhedName: 'ass. Aqqusinermi nalliuttorsiorneq Solbakken 2026',
-    kindBegivenhedAbout: 'fx Alt om vejfesten: program, praktisk info og billeder bagefter',
+    kindBegivenhedAbout:
+        'fx Alt om vejfesten: program, praktisk info og billeder bagefter',
     kindLokal: 'Eqqaamioriit peqatigiinnerat',
     kindLokalExamples: 'ass. 9000 Aalborg, Komponistkvarteret',
     kindLokalName: 'ass. Komponistkvarteret',
-    kindLokalAbout: 'fx For naboerne i Komponistkvarteret: nyt, arrangementer og ting at låne ud',
+    kindLokalAbout:
+        'fx For naboerne i Komponistkvarteret: nyt, arrangementer og ting at låne ud',
     proposalChat: 'Eqimattat oqaloqatigiinnerat',
     subBoard: 'Siulersuisut',
     subOrganisers: 'Aaqqissuussisut',
@@ -1069,50 +1248,66 @@ class GroupCreateMessages {
     question: _klQuestion,
     removeQuestion: _klRemoveQuestion,
     addQuestion: 'Apeqqummik ilanngussigit',
-    questionsHelp: 'Opstil spørgsmål, som skal besvares, når der ansøges om medlemskab. Du kan bruge ansøgernes svar til at beslutte, om medlemskabet skal godkendes. Du kan altid ændre spørgsmålene, efter gruppen er oprettet.',
-    questionsLocked: 'Taamaallaat eqimattanut ilaasortanik nutaanik akuersisussanut',
+    questionsHelp:
+        'Opstil spørgsmål, som skal besvares, når der ansøges om medlemskab. Du kan bruge ansøgernes svar til at beslutte, om medlemskabet skal godkendes. Du kan altid ændre spørgsmålene, efter gruppen er oprettet.',
+    questionsLocked:
+        'Taamaallaat eqimattanut ilaasortanik nutaanik akuersisussanut',
     createGroupFailed: 'Eqimattat pilersinneqarsinnaanngillat. Misileeqqigit.',
     nameMissingTitle: 'Gruppen mangler et navn',
     nameMissingText: 'Du skal give gruppen et navn, før du kan oprette den.',
     nameMissingGo: 'Giv gruppen et navn',
     notCreatedTitle: 'Gruppen er ikke oprettet endnu',
-    notCreatedText: 'Når du har oprettet gruppen, kan du dele linket og invitere folk herfra.',
+    notCreatedText:
+        'Når du har oprettet gruppen, kan du dele linket og invitere folk herfra.',
     startQuestion: 'Hvordan vil du starte?',
-    startHelp: 'Du kan altid skifte undervejs uden at miste det, du har skrevet.',
+    startHelp:
+        'Du kan altid skifte undervejs uden at miste det, du har skrevet.',
     startExplore: 'Leder du efter en gruppe, der allerede findes?',
     startExploreLink: 'Eqimattat misissukkit',
     startQuick: 'Hurtig oprettelse',
     startQuickTime: 'ca. 1 minut',
-    startQuickDescription: 'Det vigtigste samlet på én side. Udfyld det du vil, resten kan vente.',
+    startQuickDescription:
+        'Det vigtigste samlet på én side. Udfyld det du vil, resten kan vente.',
     startGuided: 'Trin for trin',
     startGuidedTime: 'ca. 5 minutter',
-    startGuidedDescription: 'Vi forklarer hver indstilling og foreslår det, der passer til din gruppe.',
+    startGuidedDescription:
+        'Vi forklarer hver indstilling og foreslår det, der passer til din gruppe.',
     startShowChoices: 'Vis valgene igen',
     startHideChoices: 'Skjul valgene',
     startOver: 'Ryd alt og start forfra',
     startOverShort: 'Ryd alt',
     startOverTitle: 'Ryd alt og start forfra?',
-    startOverText: 'Alt, du har skrevet og valgt, bliver slettet, både i Hurtig oprettelse og Trin for trin.',
+    startOverText:
+        'Alt, du har skrevet og valgt, bliver slettet, både i Hurtig oprettelse og Trin for trin.',
     startOverConfirm: 'Ryd og start forfra',
-    approvalHelp: 'Gruppeadministratoren eller en ordstyrer skal godkende nye medlemmer.',
-    approvalAlways: 'I en privat eller skjult gruppe skal nye medlemmer altid godkendes.',
-    subGroupHelp: 'En gruppe i gruppen, for eksempel en bestyrelse i en forening eller værterne til en fest.',
+    approvalHelp:
+        'Gruppeadministratoren eller en ordstyrer skal godkende nye medlemmer.',
+    approvalAlways:
+        'I en privat eller skjult gruppe skal nye medlemmer altid godkendes.',
+    subGroupHelp:
+        'En gruppe i gruppen, for eksempel en bestyrelse i en forening eller værterne til en fest.',
     tabs: 'Fanet',
-    tabsQuestion: 'Hvilke faner skal være tilgængelige for gruppens medlemmer? Det kan gøre det mere overskueligt, kun at inkludere dét, der er relevant for gruppen.',
+    tabsQuestion:
+        'Hvilke faner skal være tilgængelige for gruppens medlemmer? Det kan gøre det mere overskueligt, kun at inkludere dét, der er relevant for gruppen.',
     tabPosts: 'Allagarsiussat',
     tabAlwaysShown: 'Vises altid',
     documentsQuestion: 'Hvem må lægge dokumenter op?',
-    documentsHelp: 'Gruppeadministratoren er dig, der opretter gruppen. Ordstyrere er dem, du giver lov til at hjælpe med at styre den.',
+    documentsHelp:
+        'Gruppeadministratoren er dig, der opretter gruppen. Ordstyrere er dem, du giver lov til at hjælpe med at styre den.',
     documentsAll: 'Ilaasortat tamarmik',
     documentsModerators: 'Kun gruppeadministrator og ordstyrere',
     emojisQuestion: 'Hvem må tilføje emojis?',
     emojisAdmin: 'Kun gruppeadministrator',
     allowAnonymous: 'Allagarsiussat ateqanngitsut akuerikkit',
-    allowAnonymousHelp: 'Ilaasortat allagarsiussaminni atertik isertorsinnaavaat',
+    allowAnonymousHelp:
+        'Ilaasortat allagarsiussaminni atertik isertorsinnaavaat',
     allowPublicPosts: 'Tillad offentlige opslag og begivenheder',
-    allowPublicPostsHelp: 'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere.',
-    rulesHelpModeration: 'Medlemmerne kan læse reglerne, og når du modererer gruppens indhold, kan du bruge reglerne til at understøtte din beslutning.',
-    questionsLockedOpen: 'Kun for grupper, hvor nye medlemmer skal godkendes. Din gruppe er offentlig uden godkendelse.',
+    allowPublicPostsHelp:
+        'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere.',
+    rulesHelpModeration:
+        'Medlemmerne kan læse reglerne, og når du modererer gruppens indhold, kan du bruge reglerne til at understøtte din beslutning.',
+    questionsLockedOpen:
+        'Kun for grupper, hvor nye medlemmer skal godkendes. Din gruppe er offentlig uden godkendelse.',
     optional: 'valgfrit',
     wizardStepOf: _daWizardStepOf,
     wizardProgress: 'Fremskridt',
@@ -1129,41 +1324,52 @@ class GroupCreateMessages {
     useProposal: 'Brug forslaget',
     stepType: 'Gruppetype',
     stepTypeQuestion: 'Hvad beskriver bedst den gruppe, du vil oprette?',
-    stepTypeWhat: 'Dit svar bruges til at foreslå indstillinger og til at forklare dem med eksempler, der passer til din gruppe. Du kan ændre det hele undervejs.',
+    stepTypeWhat:
+        'Dit svar bruges til at foreslå indstillinger og til at forklare dem med eksempler, der passer til din gruppe. Du kan ændre det hele undervejs.',
     stepName: 'Navn og billede',
     stepNameQuestion: 'Hvad skal gruppen hedde?',
     nameHelp: 'Navnet er det første, folk ser, når de bliver inviteret.',
-    aboutHelp: 'Beskrivelsen fortæller, hvorfor gruppen er oprettet, og hvem den er til.',
+    aboutHelp:
+        'Beskrivelsen fortæller, hvorfor gruppen er oprettet, og hvem den er til.',
     coverHelp: 'Coverbilledet gør det let at genkende gruppen.',
     stepPrivacy: 'Takussaaneq',
     stepPrivacyQuestion: 'Hvem skal kunne finde og læse gruppen?',
-    privacyHelp: 'Synligheden bestemmer, hvem der kan finde gruppen, når de søger, og hvem der kan læse det, I skriver.',
+    privacyHelp:
+        'Synligheden bestemmer, hvem der kan finde gruppen, når de søger, og hvem der kan læse det, I skriver.',
     stepLocation: 'Inissiiffik',
     stepLocationQuestion: 'Hvor hører gruppen til?',
-    locationHelp: 'Sæt gruppens placering. Så putter vi gruppen på [landkortet] under [Udforsk grupper], som kan hjælpe nye medlemmer til at finde gruppen.',
-    exploreHelp: 'Under Udforsk grupper finder man grupper at blive medlem af, som en liste og på et landkort. Med en placering står gruppen som en nål på kortet, så nye i området kan finde den.',
+    locationHelp:
+        'Sæt gruppens placering. Så putter vi gruppen på [landkortet] under [Udforsk grupper], som kan hjælpe nye medlemmer til at finde gruppen.',
+    exploreHelp:
+        'Under Udforsk grupper finder man grupper at blive medlem af, som en liste og på et landkort. Med en placering står gruppen som en nål på kortet, så nye i området kan finde den.',
     stepChat: 'Eqimattat oqaloqatigiinnerat',
     stepChatQuestion: 'Skal gruppen have en chat?',
-    stepChatWhat: 'Gruppechatten er en samtale for alle medlemmer, ved siden af opslagene. Opslag er til det, der skal kunne findes igen. Chatten er til det hurtige, som "Jeg er på vej" eller "Hvem tager kage med?".',
+    stepChatWhat:
+        'Gruppechatten er en samtale for alle medlemmer, ved siden af opslagene. Opslag er til det, der skal kunne findes igen. Chatten er til det hurtige, som "Jeg er på vej" eller "Hvem tager kage med?".',
     stepSubGroup: 'Eqimattat ataaniittut',
-    subGroupsHelp: 'En undergruppe er en fraktion af medlemmer fra gruppen, der samles om et emne, der ikke er relevant for hele gruppen. Det kan for eksempel være festudvalget på arbejdet eller bestyrelsen i en andelsforening. En undergruppe administreres både af egne og gruppens administratorer.',
+    subGroupsHelp:
+        'En undergruppe er en fraktion af medlemmer fra gruppen, der samles om et emne, der ikke er relevant for hele gruppen. Det kan for eksempel være festudvalget på arbejdet eller bestyrelsen i en andelsforening. En undergruppe administreres både af egne og gruppens administratorer.',
     addSubGroup: 'Tilføj undergruppe',
     removeSubGroup: _klRemoveSubGroup,
     subGroupPlaceholder: _daSubGroupPlaceholder,
     stepSubGroupQuestion: 'Skal nogle have deres eget lukkede rum?',
-    stepSubGroupWhat: 'En undergruppe er en mindre gruppe inde i gruppen, med sine egne opslag. Den er privat, så kun dens medlemmer kan se, hvad der bliver skrevet. Du bliver administrator af den og kan give andre lov bagefter.',
+    stepSubGroupWhat:
+        'En undergruppe er en mindre gruppe inde i gruppen, med sine egne opslag. Den er privat, så kun dens medlemmer kan se, hvad der bliver skrevet. Du bliver administrator af den og kan give andre lov bagefter.',
     stepTabs: 'Fanet',
     stepTabsQuestion: 'Hvad skal I bruge gruppen til?',
-    stepTabsWhat: 'Fanerne er menuen øverst i gruppen. Opslag er der altid. Fjern de faner, I ikke skal bruge, så er gruppen nemmere at finde rundt i. Dokumenter er filer som referater, vedtægter eller en pakkeliste.',
+    stepTabsWhat:
+        'Fanerne er menuen øverst i gruppen. Opslag er der altid. Fjern de faner, I ikke skal bruge, så er gruppen nemmere at finde rundt i. Dokumenter er filer som referater, vedtægter eller en pakkeliste.',
     stepFeatures: 'Funktioner',
     stepFeaturesQuestion: 'Hvad skal gruppen have ud over opslag?',
     moreSettings: 'Flere indstillinger',
-    createdChangeLater: 'Du kan ændre gruppens indstillinger i [administrationen].',
+    createdChangeLater:
+        'Du kan ændre gruppens indstillinger i [administrationen].',
     stepRules: 'Regler og optagelse',
     stepRulesQuestion: 'Hvordan skal I omgås hinanden?',
     stepReview: 'Opret gruppen',
     stepReviewQuestion: 'Klar til at oprette gruppen?',
-    stepReviewWhat: 'Her er det hele samlet. Ret det, du vil, eller opret gruppen. Alt kan ændres bagefter i gruppeindstillingerne.',
+    stepReviewWhat:
+        'Her er det hele samlet. Ret det, du vil, eller opret gruppen. Alt kan ændres bagefter i gruppeindstillingerne.',
     stepInvite: 'Inviter folk',
     stepInviteQuestion: 'Sådan inviterer du folk til gruppen',
     summaryName: 'Ateq',
@@ -1185,70 +1391,112 @@ class GroupCreateMessages {
     proposalSubGroups: _daProposalSubGroups,
     proposalNoSubGroup: 'Ingen undergruppe',
     inviteCreated: _daInviteCreated,
-    inviteIntro: 'En gruppe bliver først levende, når der kommer folk i den. Sådan får du dem med:',
+    inviteIntro:
+        'En gruppe bliver først levende, når der kommer folk i den. Sådan får du dem med:',
     inviteShareTitle: 'Del linket til gruppen',
-    inviteShareApproval: 'Alle med linket kan finde gruppen og bede om at blive medlem, og du godkender dem. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
-    inviteShareOpen: 'Alle med linket kan melde sig ind med det samme. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
+    inviteShareApproval:
+        'Alle med linket kan finde gruppen og bede om at blive medlem, og du godkender dem. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
+    inviteShareOpen:
+        'Alle med linket kan melde sig ind med det samme. Send det på SMS, mail eller der, hvor I plejer at skrive sammen.',
     inviteLinkLabel: 'Link til gruppen',
     inviteCopy: 'Kopiér',
     inviteCopied: 'Kopeerneqarpoq',
     inviteCopyFailed: 'Linki assilineqarsinnaanngilaq.',
     inviteMembersTitle: 'Inviter folk, du kender på Theta',
-    inviteMembersText: '[Klik her] for at sende invitationer til din gruppe afsted til brugere på Theta, eller til en email-adresse.',
+    inviteMembersText:
+        '[Klik her] for at sende invitationer til din gruppe afsted til brugere på Theta, eller til en email-adresse.',
     inviteFirstPostTitle: 'Skriv et første opslag',
-    inviteFirstPostText: 'Byd velkommen og fortæl, hvad gruppen skal bruges til. Så er der noget at se, når de første medlemmer ankommer. [Gå til gruppens opslag.]',
+    inviteFirstPostText:
+        'Byd velkommen og fortæl, hvad gruppen skal bruges til. Så er der noget at se, når de første medlemmer ankommer. [Gå til gruppens opslag.]',
     kindAndet: 'Noget andet',
     kindAndetExamples: 'Hvis ingen af dem passer',
     kindAndetHead: 'Godt at vide',
-    kindAndetTipPrivacy: 'Er du i tvivl, så vælg Privat. Du kan altid ændre det senere.',
+    kindAndetTipPrivacy:
+        'Er du i tvivl, så vælg Privat. Du kan altid ændre det senere.',
     kindAndetTipInvite: 'Send linket til dem, du vil have med.',
     kindVennerHead: 'Til venner og familie',
-    kindVennerTipPrivacy: 'De fleste familie- og vennegrupper er skjulte. Gruppen dukker ikke op, når folk søger, og kun dem, du sender linket til, kan finde den.',
-    kindVennerTipLocation: 'Familie- og vennegrupper skal sjældent findes af fremmede. Du kan trygt springe over.',
-    kindVennerTipChat: 'Hos venner og familie er det tit chatten, der bliver brugt mest. Den er god til de små beskeder i hverdagen.',
-    kindVennerTipSubGroup: 'Familie- og vennegrupper har sjældent brug for en. Men den er smart, hvis I skal planlægge en overraskelse.',
-    kindVennerTipTabs: 'Familie- og vennegrupper bruger sjældent dokumenter og undergrupper, så de faner kan godt skjules.',
-    kindVennerTipRules: 'Familie- og vennegrupper har sjældent brug for regler eller spørgsmål. Du kan trygt springe over.',
-    kindVennerTipInvite: 'Send linket i den chat, I allerede har sammen, eller på SMS.',
+    kindVennerTipPrivacy:
+        'De fleste familie- og vennegrupper er skjulte. Gruppen dukker ikke op, når folk søger, og kun dem, du sender linket til, kan finde den.',
+    kindVennerTipLocation:
+        'Familie- og vennegrupper skal sjældent findes af fremmede. Du kan trygt springe over.',
+    kindVennerTipChat:
+        'Hos venner og familie er det tit chatten, der bliver brugt mest. Den er god til de små beskeder i hverdagen.',
+    kindVennerTipSubGroup:
+        'Familie- og vennegrupper har sjældent brug for en. Men den er smart, hvis I skal planlægge en overraskelse.',
+    kindVennerTipTabs:
+        'Familie- og vennegrupper bruger sjældent dokumenter og undergrupper, så de faner kan godt skjules.',
+    kindVennerTipRules:
+        'Familie- og vennegrupper har sjældent brug for regler eller spørgsmål. Du kan trygt springe over.',
+    kindVennerTipInvite:
+        'Send linket i den chat, I allerede har sammen, eller på SMS.',
     kindForeningHead: 'Til en forening',
-    kindForeningTipPrivacy: 'Privat passer til de fleste foreninger. Nye medlemmer kan finde gruppen og søge om at komme med, men kun medlemmer kan læse med.',
-    kindForeningTipLocation: 'Med en placering kan nye i området finde foreningen på kortet. Det anbefaler vi.',
-    kindForeningTipChat: 'I en forening kan en fælles chat hurtigt blive til mange beskeder. De fleste holder sig til opslag, så det vigtige ikke drukner.',
-    kindForeningTipSubGroup: 'Mange foreninger laver en undergruppe til bestyrelsen, så den kan forberede møder for sig selv.',
-    kindForeningTipTabs: 'I en forening er det tit kun bestyrelsen, der lægger referater og vedtægter op. Galleriet bliver sjældent brugt.',
-    kindForeningTipRules: 'Et godt sted at starte: "Vi taler pænt til hinanden, også når vi er uenige". Og som spørgsmål: "Hvilket nummer bor du i?"',
-    kindForeningTipInvite: 'Sæt linket i nyhedsbrevet, eller hæng en seddel op i opgangen eller klubhuset.',
+    kindForeningTipPrivacy:
+        'Privat passer til de fleste foreninger. Nye medlemmer kan finde gruppen og søge om at komme med, men kun medlemmer kan læse med.',
+    kindForeningTipLocation:
+        'Med en placering kan nye i området finde foreningen på kortet. Det anbefaler vi.',
+    kindForeningTipChat:
+        'I en forening kan en fælles chat hurtigt blive til mange beskeder. De fleste holder sig til opslag, så det vigtige ikke drukner.',
+    kindForeningTipSubGroup:
+        'Mange foreninger laver en undergruppe til bestyrelsen, så den kan forberede møder for sig selv.',
+    kindForeningTipTabs:
+        'I en forening er det tit kun bestyrelsen, der lægger referater og vedtægter op. Galleriet bliver sjældent brugt.',
+    kindForeningTipRules:
+        'Et godt sted at starte: "Vi taler pænt til hinanden, også når vi er uenige". Og som spørgsmål: "Hvilket nummer bor du i?"',
+    kindForeningTipInvite:
+        'Sæt linket i nyhedsbrevet, eller hæng en seddel op i opgangen eller klubhuset.',
     kindInteresseHead: 'Til et interessefællesskab',
-    kindInteresseTipPrivacy: 'Offentlig gør det let for andre med samme interesse at finde jer, læse med og melde sig ind.',
-    kindInteresseTipLocation: 'Hører I til et bestemt sted, så skriv det. Er I fra hele landet, kan du springe over.',
-    kindInteresseTipChat: 'Chatten er god til at snakke løst om det, I har til fælles, mellem opslagene.',
-    kindInteresseTipSubGroup: 'Kan bruges, hvis nogle af jer står for noget særligt, fx et træf.',
-    kindInteresseTipTabs: 'Interessefællesskaber bruger tit galleriet til billeder, men sjældent dokumenter og undergrupper.',
-    kindInteresseTipRules: 'Et godt sted at starte: "Hold dig til emnet" og "Ingen salg uden aftale".',
-    kindInteresseTipInvite: 'Del linket der, hvor I plejer at mødes, fx et forum eller en anden gruppe.',
+    kindInteresseTipPrivacy:
+        'Offentlig gør det let for andre med samme interesse at finde jer, læse med og melde sig ind.',
+    kindInteresseTipLocation:
+        'Hører I til et bestemt sted, så skriv det. Er I fra hele landet, kan du springe over.',
+    kindInteresseTipChat:
+        'Chatten er god til at snakke løst om det, I har til fælles, mellem opslagene.',
+    kindInteresseTipSubGroup:
+        'Kan bruges, hvis nogle af jer står for noget særligt, fx et træf.',
+    kindInteresseTipTabs:
+        'Interessefællesskaber bruger tit galleriet til billeder, men sjældent dokumenter og undergrupper.',
+    kindInteresseTipRules:
+        'Et godt sted at starte: "Hold dig til emnet" og "Ingen salg uden aftale".',
+    kindInteresseTipInvite:
+        'Del linket der, hvor I plejer at mødes, fx et forum eller en anden gruppe.',
     kindBegivenhedHead: 'Til en begivenhed eller fest',
-    kindBegivenhedTipPrivacy: 'Offentlig gør det let at dele festen med alle, der skal med. Vælg Skjult, hvis den kun er for inviterede.',
-    kindBegivenhedTipLocation: 'Skriv det område, festen hører til, så folk i nærheden kan finde den.',
-    kindBegivenhedTipChat: 'Op til en fest er chatten god til det praktiske. Men med mange gæster kan det blive til rigtig mange beskeder.',
-    kindBegivenhedTipSubGroup: 'En undergruppe til arrangørerne gør det let at planlægge, uden at alle gæsterne læser med.',
-    kindBegivenhedTipTabs: 'Til en fest er begivenheder og galleri de vigtige faner. Dokumenter bliver sjældent brugt.',
-    kindBegivenhedTipRules: 'Et godt sted at starte: "Del kun billeder af andre, hvis de siger ja".',
-    kindBegivenhedTipInvite: 'Sæt linket i invitationen, så gæsterne kan komme med i gruppen med det samme.',
+    kindBegivenhedTipPrivacy:
+        'Offentlig gør det let at dele festen med alle, der skal med. Vælg Skjult, hvis den kun er for inviterede.',
+    kindBegivenhedTipLocation:
+        'Skriv det område, festen hører til, så folk i nærheden kan finde den.',
+    kindBegivenhedTipChat:
+        'Op til en fest er chatten god til det praktiske. Men med mange gæster kan det blive til rigtig mange beskeder.',
+    kindBegivenhedTipSubGroup:
+        'En undergruppe til arrangørerne gør det let at planlægge, uden at alle gæsterne læser med.',
+    kindBegivenhedTipTabs:
+        'Til en fest er begivenheder og galleri de vigtige faner. Dokumenter bliver sjældent brugt.',
+    kindBegivenhedTipRules:
+        'Et godt sted at starte: "Del kun billeder af andre, hvis de siger ja".',
+    kindBegivenhedTipInvite:
+        'Sæt linket i invitationen, så gæsterne kan komme med i gruppen med det samme.',
     kindLokalHead: 'Til et lokalfællesskab',
-    kindLokalTipPrivacy: 'Offentlig med godkendelse lader naboerne finde gruppen og læse med, mens du bestemmer, hvem der bliver medlem.',
-    kindLokalTipLocation: 'For et lokalfællesskab er placeringen det vigtigste. Det er sådan, naboerne finder jer.',
-    kindLokalTipChat: 'Med mange naboer kan en fælles chat blive til meget. Opslag lader folk følge med i deres eget tempo.',
-    kindLokalTipSubGroup: 'Kan bruges til dem, der står for noget i området, fx en vejfest eller et grundejerudvalg.',
-    kindLokalTipTabs: 'Lokalfællesskaber bruger tit begivenheder og dokumenter, men sjældnere galleriet.',
-    kindLokalTipRules: 'Et godt sted at starte: "Ingen reklame". Og som spørgsmål: "Hvilken vej bor du på?"',
-    kindLokalTipInvite: 'Del linket i områdets nyhedsbrev, eller sæt en seddel op ved postkasserne.',
+    kindLokalTipPrivacy:
+        'Offentlig med godkendelse lader naboerne finde gruppen og læse med, mens du bestemmer, hvem der bliver medlem.',
+    kindLokalTipLocation:
+        'For et lokalfællesskab er placeringen det vigtigste. Det er sådan, naboerne finder jer.',
+    kindLokalTipChat:
+        'Med mange naboer kan en fælles chat blive til meget. Opslag lader folk følge med i deres eget tempo.',
+    kindLokalTipSubGroup:
+        'Kan bruges til dem, der står for noget i området, fx en vejfest eller et grundejerudvalg.',
+    kindLokalTipTabs:
+        'Lokalfællesskaber bruger tit begivenheder og dokumenter, men sjældnere galleriet.',
+    kindLokalTipRules:
+        'Et godt sted at starte: "Ingen reklame". Og som spørgsmål: "Hvilken vej bor du på?"',
+    kindLokalTipInvite:
+        'Del linket i områdets nyhedsbrev, eller sæt en seddel op ved postkasserne.',
   );
 
   static GroupCreateMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupCreateMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupCreateMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

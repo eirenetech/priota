@@ -46,6 +46,7 @@ class IllegalReportMessages {
   final String routeIllegal;
   final String routeIllegalHint;
   final String categoryLegend;
+
   /// illegalReport.category: a function message, ported by hand in illegal_report.fn.dart.
   final IllegalReportCategoryFn category;
   final String more;
@@ -61,12 +62,15 @@ class IllegalReportMessages {
   final String contentHeading;
   final String contentIntro;
   final String noContentReports;
+
   /// illegalReport.reportedPost: a function message, ported by hand in illegal_report.fn.dart.
   final IllegalReportReportedPostFn reportedPost;
+
   /// illegalReport.reportedComment: a function message, ported by hand in illegal_report.fn.dart.
   final IllegalReportReportedCommentFn reportedComment;
   final String openPost;
   final String openComment;
+
   /// illegalReport.illegalLabel: a function message, ported by hand in illegal_report.fn.dart.
   final IllegalReportIllegalLabelFn illegalLabel;
 
@@ -76,21 +80,28 @@ class IllegalReportMessages {
     routeRulesHint: 'Går til gruppens administratorer.',
     routeRulesHintDm: 'Går til administratorerne i en gruppe, I deler.',
     routeIllegal: 'Ulovligt indhold',
-    routeIllegalHint: 'Går til Theta. Gruppens administratorer får det ikke at vide.',
+    routeIllegalHint:
+        'Går til Theta. Gruppens administratorer får det ikke at vide.',
     categoryLegend: 'Hvilken slags ulovligt indhold?',
     category: _daCategory,
     more: 'Fortæl gerne mere (valgfrit)',
     moreRequired: 'Skriv kort, hvad der er ulovligt',
     thanks: 'Tak for din anmeldelse',
-    receipt: 'Thetas team kigger på den. Gruppens administratorer får det ikke at vide.',
+    receipt:
+        'Thetas team kigger på den. Gruppens administratorer får det ikke at vide.',
     already: 'Du har allerede anmeldt det her til Theta. Teamet kigger på det.',
     failed: 'Anmeldelsen blev ikke sendt. Prøv igen.',
-    onlyIllegal: 'Anmeldelsen går til Theta som ulovligt indhold. Gruppens administratorer får det ikke at vide.',
-    dmReportedAdmins: 'Du har allerede anmeldt personen til en gruppes administratorer. Du kan stadig anmelde ulovligt indhold til Theta.',
-    dmReportedStaff: 'Du har allerede anmeldt personen til Theta. Du kan stadig anmelde ulovligt indhold.',
-    dmReportedIllegal: 'Du har allerede anmeldt ulovligt indhold fra personen til Theta.',
+    onlyIllegal:
+        'Anmeldelsen går til Theta som ulovligt indhold. Gruppens administratorer får det ikke at vide.',
+    dmReportedAdmins:
+        'Du har allerede anmeldt personen til en gruppes administratorer. Du kan stadig anmelde ulovligt indhold til Theta.',
+    dmReportedStaff:
+        'Du har allerede anmeldt personen til Theta. Du kan stadig anmelde ulovligt indhold.',
+    dmReportedIllegal:
+        'Du har allerede anmeldt ulovligt indhold fra personen til Theta.',
     contentHeading: 'Ulovligt indhold i opslag og kommentarer',
-    contentIntro: 'Opslag og kommentarer anmeldt til Theta som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Theta fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.',
+    contentIntro:
+        'Opslag og kommentarer anmeldt til Theta som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Theta fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.',
     noContentReports: 'Ingen anmeldelser af ulovligt indhold endnu',
     reportedPost: _daReportedPost,
     reportedComment: _daReportedComment,
@@ -111,15 +122,22 @@ class IllegalReportMessages {
     more: 'Tell us more (optional)',
     moreRequired: 'Say briefly what is illegal',
     thanks: 'Thanks for your report',
-    receipt: 'Theta\'s team will look at it. The group\'s admins won\'t be told.',
-    already: 'You\'ve already reported this to Theta. The team is looking at it.',
+    receipt:
+        'Theta\'s team will look at it. The group\'s admins won\'t be told.',
+    already:
+        'You\'ve already reported this to Theta. The team is looking at it.',
     failed: 'The report wasn\'t sent. Please try again.',
-    onlyIllegal: 'The report goes to Theta, as illegal content. The group\'s admins won\'t be told.',
-    dmReportedAdmins: 'You\'ve already reported this person to a group\'s admins. You can still report illegal content to Theta.',
-    dmReportedStaff: 'You\'ve already reported this person to Theta. You can still report illegal content.',
-    dmReportedIllegal: 'You\'ve already reported illegal content from this person to Theta.',
+    onlyIllegal:
+        'The report goes to Theta, as illegal content. The group\'s admins won\'t be told.',
+    dmReportedAdmins:
+        'You\'ve already reported this person to a group\'s admins. You can still report illegal content to Theta.',
+    dmReportedStaff:
+        'You\'ve already reported this person to Theta. You can still report illegal content.',
+    dmReportedIllegal:
+        'You\'ve already reported illegal content from this person to Theta.',
     contentHeading: 'Illegal content in posts and comments',
-    contentIntro: 'Posts and comments reported to Theta as illegal content. Hide, delete or dismiss each one. The author is told, and so are the group\'s admins once Theta removes something; nobody is told who reported. A report stays on the list after its post or group is deleted.',
+    contentIntro:
+        'Posts and comments reported to Theta as illegal content. Hide, delete or dismiss each one. The author is told, and so are the group\'s admins once Theta removes something; nobody is told who reported. A report stays on the list after its post or group is deleted.',
     noContentReports: 'No reports of illegal content yet',
     reportedPost: _enReportedPost,
     reportedComment: _enReportedComment,
@@ -132,24 +150,34 @@ class IllegalReportMessages {
     routeLegend: 'Nalunaarutiginninneq sumut tunngava?',
     routeRules: 'Eqimattap malittarisassaanik unioqqutitsivoq',
     routeRulesHint: 'Eqimattap aqutsisuinut ingerlavoq.',
-    routeRulesHintDm: 'Eqimattami avitseqatigisartakkassinni aqutsisunut ingerlavoq.',
+    routeRulesHintDm:
+        'Eqimattami avitseqatigisartakkassinni aqutsisunut ingerlavoq.',
     routeIllegal: 'Imarisap inatsisinik unioqqutitsinertaa',
-    routeIllegalHint: 'Theta-mut ingerlavoq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
+    routeIllegalHint:
+        'Theta-mut ingerlavoq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
     categoryLegend: 'Imarisami inatsisinik unioqqutitsineq sumut tunngasoq?',
     category: _klCategory,
     more: 'Annertunerusumik oqaluttuarit (piumagaanni)',
     moreRequired: 'Suna inerteqqutaanersoq pillugu naatsumik allagit',
     thanks: 'Nalunaarutiginninninnut qujanaq',
-    receipt: 'Theta-p sulisuisa misissussavaat. Eqimattap aqutsisui ilisimatinneqassanngillat.',
+    receipt:
+        'Theta-p sulisuisa misissussavaat. Eqimattap aqutsisui ilisimatinneqassanngillat.',
     already: 'Una Theta-mut nalunaarutigereerpat. Sulisut misissorpaat.',
     failed: 'Nalunaarutiginninneq nassiunneqanngilaq. Misileeqqigit.',
-    onlyIllegal: 'Imarisap inatsisinik unioqqutitsisuunera pillugu nalunaarutiginninneq Thetamut ingerlassaaq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
-    dmReportedAdmins: 'Inuttaa eqimattami aqutsisunut nalunaarutigereerpat. Imarisanik inatsisinik unioqqutitsisunik Thetamut suli nalunaarutiginnissinnaavutit.',
-    dmReportedStaff: 'Inuk taanna Thetamut nalunaarutigereerpat. Suli imarisami inatsisinik unioqqutitsineq nalunaarutigisinnaavat.',
-    dmReportedIllegal: 'Inuup taassuma imarisani inatsisinik unioqqutitsinera Thetamut nalunaarutigereerpat.',
-    contentHeading: 'Allagarsiussat oqaaseqaatillu imarisaanni inatsisinik unioqqutitsinerit',
-    contentIntro: 'Opslag og kommentarer anmeldt til Theta som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Theta fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.',
-    noContentReports: 'Imarisaq inatsisinik unioqqutitsinerusoq pillugu suli nalunaarutiginnittoqanngilaq.',
+    onlyIllegal:
+        'Imarisap inatsisinik unioqqutitsisuunera pillugu nalunaarutiginninneq Thetamut ingerlassaaq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
+    dmReportedAdmins:
+        'Inuttaa eqimattami aqutsisunut nalunaarutigereerpat. Imarisanik inatsisinik unioqqutitsisunik Thetamut suli nalunaarutiginnissinnaavutit.',
+    dmReportedStaff:
+        'Inuk taanna Thetamut nalunaarutigereerpat. Suli imarisami inatsisinik unioqqutitsineq nalunaarutigisinnaavat.',
+    dmReportedIllegal:
+        'Inuup taassuma imarisani inatsisinik unioqqutitsinera Thetamut nalunaarutigereerpat.',
+    contentHeading:
+        'Allagarsiussat oqaaseqaatillu imarisaanni inatsisinik unioqqutitsinerit',
+    contentIntro:
+        'Opslag og kommentarer anmeldt til Theta som ulovligt indhold. Skjul, slet eller afvis hver enkelt. Forfatteren får besked, og gruppens administratorer får besked, når Theta fjerner noget; ingen får at vide, hvem der anmeldte. En anmeldelse bliver stående, selvom opslaget eller gruppen slettes.',
+    noContentReports:
+        'Imarisaq inatsisinik unioqqutitsinerusoq pillugu suli nalunaarutiginnittoqanngilaq.',
     reportedPost: _klReportedPost,
     reportedComment: _klReportedComment,
     openPost: 'Allagarsiussaq ammaruk',
@@ -158,10 +186,11 @@ class IllegalReportMessages {
   );
 
   static IllegalReportMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static IllegalReportMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static IllegalReportMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

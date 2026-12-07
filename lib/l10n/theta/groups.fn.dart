@@ -32,9 +32,12 @@ String _klBackToNamed(String name) => name;
 // da (upstream, compiled): (query) => `Ingen af dine grupper hedder \u201C${query}\u201D.`
 // en (upstream, compiled): (query) => `None of your groups is called \u201C${query}\u201D.`
 // kl (upstream, compiled): (query) => `Eqimattatit \u201C${query}\u201D-mik ateqanngillat.`
-String _daNoGroupNamed(String query) => 'Ingen af dine grupper hedder “$query”.';
-String _enNoGroupNamed(String query) => 'None of your groups is called “$query”.';
-String _klNoGroupNamed(String query) => 'Eqimattatit “$query”-mik ateqanngillat.';
+String _daNoGroupNamed(String query) =>
+    'Ingen af dine grupper hedder “$query”.';
+String _enNoGroupNamed(String query) =>
+    'None of your groups is called “$query”.';
+String _klNoGroupNamed(String query) =>
+    'Eqimattatit “$query”-mik ateqanngillat.';
 
 // ---- groups.sortPostsBy ----
 // da (upstream, compiled): (order) => `Sort\xE9r opslag: ${order}`
@@ -97,7 +100,8 @@ String _klPlayVideo(String filename) => 'Video isiginnaaruk: $filename';
 // en (upstream, compiled): (n, more) => `${n}${more ? "+" : ""} ${n === 1 && !more ? "match" : "matches"}`
 // kl (upstream, compiled): (n, more) => `Naapertuuttut ${n}${more ? "+" : ""}`
 String _daMatchCount(num n, bool more) => '$n${more ? '+' : ''} match';
-String _enMatchCount(num n, bool more) => '$n${more ? '+' : ''} ${n == 1 && !more ? 'match' : 'matches'}';
+String _enMatchCount(num n, bool more) =>
+    '$n${more ? '+' : ''} ${n == 1 && !more ? 'match' : 'matches'}';
 String _klMatchCount(num n, bool more) => 'Naapertuuttut $n${more ? '+' : ''}';
 
 // ---- groups.subGroupCount ----
@@ -106,13 +110,15 @@ String _klMatchCount(num n, bool more) => 'Naapertuuttut $n${more ? '+' : ''}';
 // kl (upstream, compiled): (n) => n === 1 ? "eqimattat ataaniittut 1" : `eqimattat ataaniittut ${n}`
 String _daSubGroupCount(num n) => n == 1 ? '1 undergruppe' : '$n undergrupper';
 String _enSubGroupCount(num n) => n == 1 ? '1 subgroup' : '$n subgroups';
-String _klSubGroupCount(num n) => n == 1 ? 'eqimattat ataaniittut 1' : 'eqimattat ataaniittut $n';
+String _klSubGroupCount(num n) =>
+    n == 1 ? 'eqimattat ataaniittut 1' : 'eqimattat ataaniittut $n';
 
 // ---- groups.noSubGroupsMatch ----
 // da (upstream, compiled): (query) => `Ingen undergrupper matcher \u201C${query}\u201D.`
 // en (upstream, compiled): (query) => `No subgroups match \u201C${query}\u201D.`
 // kl (upstream, compiled): (query) => `\u201C${klCase(query, "-mi", "-imi")}\u201D eqimattat ataaniittunik tulluartoqanngilaq.`
-String _daNoSubGroupsMatch(String query) => 'Ingen undergrupper matcher “$query”.';
+String _daNoSubGroupsMatch(String query) =>
+    'Ingen undergrupper matcher “$query”.';
 String _enNoSubGroupsMatch(String query) => 'No subgroups match “$query”.';
 String _klNoSubGroupsMatch(String query) =>
     '“${klCase(query, '-mi', '-imi')}” eqimattat ataaniittunik tulluartoqanngilaq.';

@@ -58,14 +58,17 @@ class CPollsMessages {
   final String resultsStaffOnly;
   final String issueCloseAtRequired;
   final String issueCloseAtPast;
+
   /// cPolls.closesAt: a function message, ported by hand in c_polls.fn.dart.
   final CPollsClosesAtFn closesAt;
   final String createPoll;
   final String closePoll;
   final String question;
   final String questionLabel;
+
   /// cPolls.option: a function message, ported by hand in c_polls.fn.dart.
   final CPollsOptionFn option;
+
   /// cPolls.removeOption: a function message, ported by hand in c_polls.fn.dart.
   final CPollsRemoveOptionFn removeOption;
   final String addOption;
@@ -78,6 +81,7 @@ class CPollsMessages {
   final String closeAtHint;
   final String duplicateOptions;
   final String addPoll;
+
   /// cPolls.resultsShownOnCloseAt: a function message, ported by hand in c_polls.fn.dart.
   final CPollsResultsShownOnCloseAtFn resultsShownOnCloseAt;
   final String resultsShownOnClose;
@@ -85,6 +89,7 @@ class CPollsMessages {
   final String resultsShownOnVote;
   final String resultsHidden;
   final String vote;
+
   /// cPolls.votes: a function message, ported by hand in c_polls.fn.dart.
   final CPollsVotesFn votes;
   final String chooseSeveral;
@@ -92,6 +97,7 @@ class CPollsMessages {
   final String votersVisible;
   final String updating;
   final String pollClosed;
+
   /// cPolls.closesOn: a function message, ported by hand in c_polls.fn.dart.
   final CPollsClosesOnFn closesOn;
   final String changeAnswer;
@@ -103,7 +109,8 @@ class CPollsMessages {
     resultsOnVote: 'Når man selv har stemt',
     resultsOnClose: 'Når afstemningen lukker',
     resultsStaffOnly: 'Kun administratorer',
-    issueCloseAtRequired: 'Vælg hvornår afstemningen lukker, når resultatet først må vises ved lukning.',
+    issueCloseAtRequired:
+        'Vælg hvornår afstemningen lukker, når resultatet først må vises ved lukning.',
     issueCloseAtPast: 'Afstemningen skal lukke på et tidspunkt i fremtiden.',
     closesAt: _daClosesAt,
     createPoll: 'Opret afstemning',
@@ -145,7 +152,8 @@ class CPollsMessages {
     resultsOnVote: 'Once they\'ve voted',
     resultsOnClose: 'When the poll closes',
     resultsStaffOnly: 'Admins only',
-    issueCloseAtRequired: 'Choose when the poll closes, since the result is only shown when it closes.',
+    issueCloseAtRequired:
+        'Choose when the poll closes, since the result is only shown when it closes.',
     issueCloseAtPast: 'The poll has to close at a time in the future.',
     closesAt: _enClosesAt,
     createPoll: 'Create poll',
@@ -187,7 +195,8 @@ class CPollsMessages {
     resultsOnVote: 'Nammineq taasereeraanni',
     resultsOnClose: 'Taasineq matuppat',
     resultsStaffOnly: 'Tamaallaat aqutsisut',
-    issueCloseAtRequired: 'Taasinerup inernera qaqugu matussanersoq toqqaruk, taasinerup inernera aatsaat matoreerpat takutinneqassappat.',
+    issueCloseAtRequired:
+        'Taasinerup inernera qaqugu matussanersoq toqqaruk, taasinerup inernera aatsaat matoreerpat takutinneqassappat.',
     issueCloseAtPast: 'Taasineq siunissami matussaaq.',
     closesAt: _klClosesAt,
     createPoll: 'Taasinermik pilersitsigit',
@@ -225,10 +234,11 @@ class CPollsMessages {
   );
 
   static CPollsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CPollsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CPollsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

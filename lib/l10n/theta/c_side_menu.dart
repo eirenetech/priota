@@ -42,14 +42,18 @@ class CSideMenuMessages {
   final String allGroups;
   final String allEvents;
   final String admin;
+
   /// cSideMenu.manageGroup: a function message, ported by hand in c_side_menu.fn.dart.
   final CSideMenuManageGroupFn manageGroup;
+
   /// cSideMenu.manageGroupWaiting: a function message, ported by hand in c_side_menu.fn.dart.
   final CSideMenuManageGroupWaitingFn manageGroupWaiting;
+
   /// cSideMenu.unread: a function message, ported by hand in c_side_menu.fn.dart.
   final CSideMenuUnreadFn unread;
   final String reorder;
   final String reorderDone;
+
   /// cSideMenu.moveGroup: a function message, ported by hand in c_side_menu.fn.dart.
   final CSideMenuMoveGroupFn moveGroup;
   final String moveHint;
@@ -57,6 +61,7 @@ class CSideMenuMessages {
   final String moveUp;
   final String moveDown;
   final String moveBottom;
+
   /// cSideMenu.moved: a function message, ported by hand in c_side_menu.fn.dart.
   final CSideMenuMovedFn moved;
 
@@ -121,7 +126,8 @@ class CSideMenuMessages {
     reorder: 'Tulleriiaarnera allanngortiguk',
     reorderDone: 'Naammassivoq',
     moveGroup: _klMoveGroup,
-    moveHint: 'Nuukkumallugu nusuguk, imaluunniit periarfissanut allanut tooruk',
+    moveHint:
+        'Nuukkumallugu nusuguk, imaluunniit periarfissanut allanut tooruk',
     moveTop: 'Qulaanut nuuguk',
     moveUp: 'Qummut nuuguk',
     moveDown: 'Ammut nuuguk',
@@ -130,10 +136,11 @@ class CSideMenuMessages {
   );
 
   static CSideMenuMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CSideMenuMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CSideMenuMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

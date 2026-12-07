@@ -22,8 +22,10 @@ class CAudioMessages {
   final String play;
   final String pause;
   final String position;
+
   /// cAudio.positionOf: a function message, ported by hand in c_audio.fn.dart.
   final CAudioPositionOfFn positionOf;
+
   /// cAudio.speed: a function message, ported by hand in c_audio.fn.dart.
   final CAudioSpeedFn speed;
   final String unplayable;
@@ -56,10 +58,11 @@ class CAudioMessages {
   );
 
   static CAudioMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CAudioMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CAudioMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

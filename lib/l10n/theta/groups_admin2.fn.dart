@@ -21,7 +21,8 @@ typedef GroupsAdmin2InvitationSentToFn = String Function(String name);
 typedef GroupsAdmin2SendInvitationToFn = String Function(String email);
 typedef GroupsAdmin2JoinCountFn = String Function(num n);
 typedef GroupsAdmin2SentOnFn = String Function(String date);
-typedef GroupsAdmin2DeleteInvitationDescriptionFn = String Function(String label);
+typedef GroupsAdmin2DeleteInvitationDescriptionFn =
+    String Function(String label);
 typedef GroupsAdmin2BroadcastTitleFn = String Function(String group);
 typedef GroupsAdmin2BroadcastIntroFn = String Function(String group);
 typedef GroupsAdmin2SendingToFn = RichMsg Function(RichSpan count, num total);
@@ -34,9 +35,12 @@ typedef GroupsAdmin2BotTitleFn = String Function(String group);
 // da (upstream, compiled): (group) => `Medlemmer & roller \xB7 Administration \xB7 ${group}`
 // en (upstream, compiled): (group) => `Members & roles \xB7 Administration \xB7 ${group}`
 // kl (upstream, compiled): (group) => `Medlemmer & roller \xB7 Administration \xB7 ${group}`
-String _daMembersTitle(String group) => 'Medlemmer & roller · Administration · $group';
-String _enMembersTitle(String group) => 'Members & roles · Administration · $group';
-String _klMembersTitle(String group) => 'Ilaasortat & atuuffiit · Aqutsineq · $group';
+String _daMembersTitle(String group) =>
+    'Medlemmer & roller · Administration · $group';
+String _enMembersTitle(String group) =>
+    'Members & roles · Administration · $group';
+String _klMembersTitle(String group) =>
+    'Ilaasortat & atuuffiit · Aqutsineq · $group';
 
 // ---- groupsAdmin2.roleFor ----
 // da (upstream, compiled): (name) => `Rolle for ${name}`
@@ -66,12 +70,15 @@ String _klBannedUntil(String date) => '$date tikillugu';
 // da (upstream, compiled): (group, by) => by ? `Kom ind via ${group} (inviteret af ${by})` : `Kom ind via ${group}`
 // en (upstream, compiled): (group, by) => by ? `Joined through ${group} (invited by ${by})` : `Joined through ${group}`
 // kl (upstream, compiled): (group, by) => by ? `Kom ind via ${group} (inviteret af ${by})` : `Kom ind via ${group}`
-String _daJoinedVia(String group, String? by) =>
-    by != null && by.isNotEmpty ? 'Kom ind via $group (inviteret af $by)' : 'Kom ind via $group';
-String _enJoinedVia(String group, String? by) =>
-    by != null && by.isNotEmpty ? 'Joined through $group (invited by $by)' : 'Joined through $group';
-String _klJoinedVia(String group, String? by) =>
-    by != null && by.isNotEmpty ? '$group aqqutigalugu iserpoq (qaaqqusisoq: $by)' : '$group aqqutigalugu iserpoq';
+String _daJoinedVia(String group, String? by) => by != null && by.isNotEmpty
+    ? 'Kom ind via $group (inviteret af $by)'
+    : 'Kom ind via $group';
+String _enJoinedVia(String group, String? by) => by != null && by.isNotEmpty
+    ? 'Joined through $group (invited by $by)'
+    : 'Joined through $group';
+String _klJoinedVia(String group, String? by) => by != null && by.isNotEmpty
+    ? '$group aqqutigalugu iserpoq (qaaqqusisoq: $by)'
+    : '$group aqqutigalugu iserpoq';
 
 // ---- groupsAdmin2.tempBanDescription ----
 // da (upstream, compiled): (who) => `${who} kan ikke skrive, kommentere eller reagere i gruppen i et antal dage, men er stadig medlem og kan l\xE6se med. Suspensionen oph\xF8rer automatisk.`
@@ -91,8 +98,10 @@ String _klTempBanDescription(String who) =>
 // da (upstream, compiled): (who) => `${who} fjernes fra gruppen, men kan anmode om at blive optaget igen.`
 // en (upstream, compiled): (who) => `${who} will be removed from the group, but can ask to join again.`
 // kl (upstream, compiled): (who) => `${who} eqimattanit peerneqassaaq, ilanngunneqaqqinnissamulli qinnuteqarsinnaavoq.`
-String _daExpelDescription(String who) => '$who fjernes fra gruppen, men kan anmode om at blive optaget igen.';
-String _enExpelDescription(String who) => '$who will be removed from the group, but can ask to join again.';
+String _daExpelDescription(String who) =>
+    '$who fjernes fra gruppen, men kan anmode om at blive optaget igen.';
+String _enExpelDescription(String who) =>
+    '$who will be removed from the group, but can ask to join again.';
 String _klExpelDescription(String who) =>
     '$who eqimattanit peerneqassaaq, ilanngunneqaqqinnissamulli qinnuteqarsinnaavoq.';
 
@@ -100,8 +109,10 @@ String _klExpelDescription(String who) =>
 // da (upstream, compiled): (who) => `${who} udelukkes permanent fra gruppen og kan ikke genoptages.`
 // en (upstream, compiled): (who) => `${who} will be banned from the group permanently and can't rejoin.`
 // kl (upstream, compiled): (who) => `${who} eqimattamit peerneqassaaq atuuttuartussamik ilannguteqqissinnaanaviarnanilu.`
-String _daBanDescription(String who) => '$who udelukkes permanent fra gruppen og kan ikke genoptages.';
-String _enBanDescription(String who) => "$who will be banned from the group permanently and can't rejoin.";
+String _daBanDescription(String who) =>
+    '$who udelukkes permanent fra gruppen og kan ikke genoptages.';
+String _enBanDescription(String who) =>
+    "$who will be banned from the group permanently and can't rejoin.";
 String _klBanDescription(String who) =>
     '$who eqimattamit peerneqassaaq atuuttuartussamik ilannguteqqissinnaanaviarnanilu.';
 
@@ -109,8 +120,10 @@ String _klBanDescription(String who) =>
 // da (upstream, compiled): (who) => `${who} kan skrive i gruppen igen med det samme og f\xE5r besked om det.`
 // en (upstream, compiled): (who) => `${who} can post in the group again right away, and is told so.`
 // kl (upstream, compiled): (who) => `${who} kan skrive i gruppen igen med det samme og f\xE5r besked om det.`
-String _daLiftSuspensionDescription(String who) => '$who kan skrive i gruppen igen med det samme og får besked om det.';
-String _enLiftSuspensionDescription(String who) => '$who can post in the group again right away, and is told so.';
+String _daLiftSuspensionDescription(String who) =>
+    '$who kan skrive i gruppen igen med det samme og får besked om det.';
+String _enLiftSuspensionDescription(String who) =>
+    '$who can post in the group again right away, and is told so.';
 String _klLiftSuspensionDescription(String who) =>
     '$who eqimattami erniinnaq allaqqissinnaalissaaq, tamannalu ilisimatitsissutigineqassaaq.';
 
@@ -118,16 +131,21 @@ String _klLiftSuspensionDescription(String who) =>
 // da (upstream, compiled): (group) => `Invitationer \xB7 Administration \xB7 ${group}`
 // en (upstream, compiled): (group) => `Invitations \xB7 Administration \xB7 ${group}`
 // kl (upstream, compiled): (group) => `Invitationer \xB7 Administration \xB7 ${group}`
-String _daInvitationsTitle(String group) => 'Invitationer · Administration · $group';
-String _enInvitationsTitle(String group) => 'Invitations · Administration · $group';
-String _klInvitationsTitle(String group) => 'Qaaqqusissutit · Aqutsineq · $group';
+String _daInvitationsTitle(String group) =>
+    'Invitationer · Administration · $group';
+String _enInvitationsTitle(String group) =>
+    'Invitations · Administration · $group';
+String _klInvitationsTitle(String group) =>
+    'Qaaqqusissutit · Aqutsineq · $group';
 
 // ---- groupsAdmin2.invitationSentTo ----
 // da (upstream, compiled): (name) => `Invitation sendt til ${name}. Brugeren skal acceptere for at blive medlem.`
 // en (upstream, compiled): (name) => `Invitation sent to ${name}. They need to accept it to become a member.`
 // kl (upstream, compiled): (name) => `${toName(name)} qaaqqusissut nassiunneqarpoq. Ilaasortanngorniarluni akuersissaaq.`
-String _daInvitationSentTo(String name) => 'Invitation sendt til $name. Brugeren skal acceptere for at blive medlem.';
-String _enInvitationSentTo(String name) => 'Invitation sent to $name. They need to accept it to become a member.';
+String _daInvitationSentTo(String name) =>
+    'Invitation sendt til $name. Brugeren skal acceptere for at blive medlem.';
+String _enInvitationSentTo(String name) =>
+    'Invitation sent to $name. They need to accept it to become a member.';
 String _klInvitationSentTo(String name) =>
     '${_toName(name)} qaaqqusissut nassiunneqarpoq. Ilaasortanngorniarluni akuersissaaq.';
 
@@ -137,7 +155,8 @@ String _klInvitationSentTo(String name) =>
 // kl (upstream, compiled): (email) => `${toName(email)} qaaqqusissut nassiuguk`
 String _daSendInvitationTo(String email) => 'Send invitation til $email';
 String _enSendInvitationTo(String email) => 'Send an invitation to $email';
-String _klSendInvitationTo(String email) => '${_toName(email)} qaaqqusissut nassiuguk';
+String _klSendInvitationTo(String email) =>
+    '${_toName(email)} qaaqqusissut nassiuguk';
 
 // ---- groupsAdmin2.joinCount ----
 // da (upstream, compiled): (n) => n === 0 ? "Ingen er kommet ind via linket endnu." : n === 1 ? "1 person er kommet ind via linket." : `${n} personer er kommet ind via linket.`
@@ -184,7 +203,8 @@ String _klDeleteInvitationDescription(String label) =>
 // kl (upstream, compiled): (group) => `Massepost \xB7 Administration \xB7 ${group}`
 String _daBroadcastTitle(String group) => 'Massepost · Administration · $group';
 String _enBroadcastTitle(String group) => 'Broadcast · Administration · $group';
-String _klBroadcastTitle(String group) => 'Ataatsikkut nassiussaq · Aqutsineq · $group';
+String _klBroadcastTitle(String group) =>
+    'Ataatsikkut nassiussaq · Aqutsineq · $group';
 
 // ---- groupsAdmin2.broadcastIntro ----
 // da (upstream, compiled): (group) => `Sl\xE5 \xE9t opslag op i alle undergrupper p\xE5 \xE9n gang. Hvert opslag f\xE5r sin egen kommentartr\xE5d i hver gruppe og markeres som sendt fra ${group}.`
@@ -204,8 +224,11 @@ String _klBroadcastIntro(String group) =>
 // da (upstream, compiled): (count, total) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Sendes til ", count, " af", " ", total, " undergrupper" ] })
 // en (upstream, compiled): (count, total) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Sending to ", count, " of", " ", total, " ", total === 1 ? "subgroup" : "subgroups" ] })
 // kl (upstream, compiled): (count, total) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Eqimattat ataaniittut ", total, "-t ilaannut", " ", count, "-nut nassiunneqassaaq" ] })
-RichMsg _daSendingTo(RichSpan count, num total) =>
-    RichMsg([const RichSpan.text('Sendes til '), count, RichSpan.text(' af $total undergrupper')]);
+RichMsg _daSendingTo(RichSpan count, num total) => RichMsg([
+  const RichSpan.text('Sendes til '),
+  count,
+  RichSpan.text(' af $total undergrupper'),
+]);
 RichMsg _enSendingTo(RichSpan count, num total) => RichMsg([
   const RichSpan.text('Sending to '),
   count,
@@ -222,7 +245,8 @@ RichMsg _klSendingTo(RichSpan count, num total) => RichMsg([
 // en (upstream, compiled): (n) => n === 1 ? "Send to 1 group" : `Send to ${n} groups`
 // kl (upstream, compiled): (n) => `Eqimattanut ${n}-nut nassiuguk`
 String _daSendToGroups(num n) => 'Send til $n grupper';
-String _enSendToGroups(num n) => n == 1 ? 'Send to 1 group' : 'Send to $n groups';
+String _enSendToGroups(num n) =>
+    n == 1 ? 'Send to 1 group' : 'Send to $n groups';
 String _klSendToGroups(num n) => 'Eqimattanut $n-nut nassiuguk';
 
 // ---- groupsAdmin2.groupsProgress ----
@@ -230,16 +254,21 @@ String _klSendToGroups(num n) => 'Eqimattanut $n-nut nassiuguk';
 // en (upstream, compiled): (done, total) => `${done} of ${total} ${total === 1 ? "group" : "groups"}`
 // kl (upstream, compiled): (done, total) => `eqimattat ${total}-t ilaat ${done}`
 String _daGroupsProgress(num done, num total) => '$done af $total grupper';
-String _enGroupsProgress(num done, num total) => '$done of $total ${total == 1 ? 'group' : 'groups'}';
-String _klGroupsProgress(num done, num total) => 'eqimattat $total-t ilaat $done';
+String _enGroupsProgress(num done, num total) =>
+    '$done of $total ${total == 1 ? 'group' : 'groups'}';
+String _klGroupsProgress(num done, num total) =>
+    'eqimattat $total-t ilaat $done';
 
 // ---- groupsAdmin2.subGroupsProgress ----
 // da (upstream, compiled): (done, total) => `${done} af ${total} undergrupper`
 // en (upstream, compiled): (done, total) => `${done} of ${total} ${total === 1 ? "subgroup" : "subgroups"}`
 // kl (upstream, compiled): (done, total) => `eqimattat ataaniittut ${total}-t ilaat ${done}`
-String _daSubGroupsProgress(num done, num total) => '$done af $total undergrupper';
-String _enSubGroupsProgress(num done, num total) => '$done of $total ${total == 1 ? 'subgroup' : 'subgroups'}';
-String _klSubGroupsProgress(num done, num total) => 'eqimattat ataaniittut $total-t ilaat $done';
+String _daSubGroupsProgress(num done, num total) =>
+    '$done af $total undergrupper';
+String _enSubGroupsProgress(num done, num total) =>
+    '$done of $total ${total == 1 ? 'subgroup' : 'subgroups'}';
+String _klSubGroupsProgress(num done, num total) =>
+    'eqimattat ataaniittut $total-t ilaat $done';
 
 // ---- groupsAdmin2.botTitle ----
 // da (upstream, compiled): (group) => `Bot \xB7 Administration \xB7 ${group}`

@@ -10,13 +10,11 @@ import '../l10n.dart';
 part 'c_group_tree.fn.dart';
 
 class CGroupTreeMessages {
-  const CGroupTreeMessages._({
-    required this.foldIn,
-    required this.foldOut,
-  });
+  const CGroupTreeMessages._({required this.foldIn, required this.foldOut});
 
   /// cGroupTree.foldIn: a function message, ported by hand in c_group_tree.fn.dart.
   final CGroupTreeFoldInFn foldIn;
+
   /// cGroupTree.foldOut: a function message, ported by hand in c_group_tree.fn.dart.
   final CGroupTreeFoldOutFn foldOut;
 
@@ -36,10 +34,11 @@ class CGroupTreeMessages {
   );
 
   static CGroupTreeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupTreeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupTreeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

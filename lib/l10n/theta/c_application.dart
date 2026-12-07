@@ -42,10 +42,11 @@ class CApplicationMessages {
   );
 
   static CApplicationMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CApplicationMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CApplicationMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

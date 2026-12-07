@@ -8,8 +8,10 @@
 part of 'illegal_report.dart';
 
 typedef IllegalReportCategoryFn = String Function(String category);
-typedef IllegalReportReportedPostFn = String Function(String reporter, String group);
-typedef IllegalReportReportedCommentFn = String Function(String reporter, String group);
+typedef IllegalReportReportedPostFn =
+    String Function(String reporter, String group);
+typedef IllegalReportReportedCommentFn =
+    String Function(String reporter, String group);
 typedef IllegalReportIllegalLabelFn = String Function(String category);
 
 // ---- illegalReport.category ----
@@ -24,17 +26,23 @@ String _klCategory(String category) => _categoryKl[category] ?? category;
 // da (upstream, compiled): (reporter, group) => `${reporter} anmeldte et opslag i ${group}`
 // en (upstream, compiled): (reporter, group) => `${reporter} reported a post in ${group}`
 // kl (upstream, compiled): (reporter, group) => `${reporter}: allagarsiussaq nalunaarutigaa (${group})`
-String _daReportedPost(String reporter, String group) => '$reporter anmeldte et opslag i $group';
-String _enReportedPost(String reporter, String group) => '$reporter reported a post in $group';
-String _klReportedPost(String reporter, String group) => '$reporter: allagarsiussaq nalunaarutigaa ($group)';
+String _daReportedPost(String reporter, String group) =>
+    '$reporter anmeldte et opslag i $group';
+String _enReportedPost(String reporter, String group) =>
+    '$reporter reported a post in $group';
+String _klReportedPost(String reporter, String group) =>
+    '$reporter: allagarsiussaq nalunaarutigaa ($group)';
 
 // ---- illegalReport.reportedComment ----
 // da (upstream, compiled): (reporter, group) => `${reporter} anmeldte en kommentar i ${group}`
 // en (upstream, compiled): (reporter, group) => `${reporter} reported a comment in ${group}`
 // kl (upstream, compiled): (reporter, group) => `${reporter}: oqaaseqaat nalunaarutigaa (${group})`
-String _daReportedComment(String reporter, String group) => '$reporter anmeldte en kommentar i $group';
-String _enReportedComment(String reporter, String group) => '$reporter reported a comment in $group';
-String _klReportedComment(String reporter, String group) => '$reporter: oqaaseqaat nalunaarutigaa ($group)';
+String _daReportedComment(String reporter, String group) =>
+    '$reporter anmeldte en kommentar i $group';
+String _enReportedComment(String reporter, String group) =>
+    '$reporter reported a comment in $group';
+String _klReportedComment(String reporter, String group) =>
+    '$reporter: oqaaseqaat nalunaarutigaa ($group)';
 
 // ---- illegalReport.illegalLabel ----
 // da (upstream, compiled): (category) => `Ulovligt indhold: ${category}`
@@ -42,7 +50,8 @@ String _klReportedComment(String reporter, String group) => '$reporter: oqaaseqa
 // kl (upstream, compiled): (category) => `Imarisaq inatsisinik unioqqutitsisoq: ${category}`
 String _daIllegalLabel(String category) => 'Ulovligt indhold: $category';
 String _enIllegalLabel(String category) => 'Illegal content: $category';
-String _klIllegalLabel(String category) => 'Imarisaq inatsisinik unioqqutitsisoq: $category';
+String _klIllegalLabel(String category) =>
+    'Imarisaq inatsisinik unioqqutitsisoq: $category';
 
 // `IllegalContentCategory` (lib/api/contentReports): the six categories.
 const _categoryDa = {
@@ -64,8 +73,10 @@ const _categoryEn = {
 const _categoryKl = {
   'threats': 'Sioorasaarineq iml. nakuuserneq',
   'hate_speech': 'Uumissuilluni oqalunneq',
-  'child_sexual_material': 'Meeqqanik kinguaassiutitigut kannguttaatsuliornermut tunngasut',
-  'intimate_images': 'Akuerineqarnani assinik qaninngoornermut tunngasunik siammarterineq',
+  'child_sexual_material':
+      'Meeqqanik kinguaassiutitigut kannguttaatsuliornermut tunngasut',
+  'intimate_images':
+      'Akuerineqarnani assinik qaninngoornermut tunngasunik siammarterineq',
   'fraud': 'Peqquserlunneq',
   'other': 'Inerteqqutaasut allat',
 };

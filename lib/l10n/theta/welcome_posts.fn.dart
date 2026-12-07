@@ -13,12 +13,15 @@ typedef WelcomePostsWelcomeHelloFn = String Function(String? firstName);
 // da (upstream, compiled): (firstName) => firstName ? `Hej ${firstName} - velkommen til Theta. Vi anbefaler at du udfylder din profil, s\xE5 andre medlemmer nemmere kan genkende dig.` : "Hej og velkommen til Theta. Vi anbefaler at du udfylder din profil, s\xE5 andre medlemmer nemmere kan genkende dig."
 // en (upstream, compiled): (firstName) => firstName ? `Hi ${firstName} - welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily.` : "Hi and welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily."
 // kl (upstream, compiled): (firstName) => firstName ? `Hej ${firstName} - velkommen til Theta. Vi anbefaler at du udfylder din profil, s\xE5 andre medlemmer nemmere kan genkende dig.` : "Hej og velkommen til Theta. Vi anbefaler at du udfylder din profil, s\xE5 andre medlemmer nemmere kan genkende dig."
-String _daWelcomeHello(String? firstName) => firstName != null && firstName.isNotEmpty
+String _daWelcomeHello(String? firstName) =>
+    firstName != null && firstName.isNotEmpty
     ? 'Hej $firstName - velkommen til Theta. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.'
     : 'Hej og velkommen til Theta. Vi anbefaler at du udfylder din profil, så andre medlemmer nemmere kan genkende dig.';
-String _enWelcomeHello(String? firstName) => firstName != null && firstName.isNotEmpty
+String _enWelcomeHello(String? firstName) =>
+    firstName != null && firstName.isNotEmpty
     ? 'Hi $firstName - welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily.'
     : 'Hi and welcome to Theta. We recommend filling in your profile, so other members can recognise you more easily.';
-String _klWelcomeHello(String? firstName) => firstName != null && firstName.isNotEmpty
+String _klWelcomeHello(String? firstName) =>
+    firstName != null && firstName.isNotEmpty
     ? 'Aluu $firstName - Theta-mut tikilluarit. Profilit immersoqqullugu kaammattuutigaarput, ilaasortat allat ilisarisinnaaqqullutit.'
     : 'Aluu, Theta-mut tikilluarit. Profilit immersoqqullugu kaammattuutigaarput, ilaasortat allat ilisarisinnaaqqullutit.';

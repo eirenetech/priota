@@ -37,10 +37,11 @@ class PinPageMessages {
   );
 
   static PinPageMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static PinPageMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static PinPageMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

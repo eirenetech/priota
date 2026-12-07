@@ -35,8 +35,10 @@ class SearchMessages {
   final String searching;
   final String failed;
   final String showMoreResults;
+
   /// search.noResults: a function message, ported by hand in search.fn.dart.
   final SearchNoResultsFn noResults;
+
   /// search.resultCount: a function message, ported by hand in search.fn.dart.
   final SearchResultCountFn resultCount;
   final String filterLabel;
@@ -44,8 +46,10 @@ class SearchMessages {
   final String filterGroups;
   final String filterPosts;
   final String filterEvents;
+
   /// search.scopedTo: a function message, ported by hand in search.fn.dart.
   final SearchScopedToFn scopedTo;
+
   /// search.removeScope: a function message, ported by hand in search.fn.dart.
   final SearchRemoveScopeFn removeScope;
   final String scopedPlaceholder;
@@ -108,10 +112,11 @@ class SearchMessages {
   );
 
   static SearchMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static SearchMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static SearchMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

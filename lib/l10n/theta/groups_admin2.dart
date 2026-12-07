@@ -168,6 +168,7 @@ class GroupsAdmin2Messages {
   final String delete;
   final String deleting;
   final String somethingWentWrong;
+
   /// groupsAdmin2.membersTitle: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2MembersTitleFn membersTitle;
   final String membersAndRoles;
@@ -185,15 +186,19 @@ class GroupsAdmin2Messages {
   final String exportCsv;
   final String searchMembers;
   final String searchMembersLabel;
+
   /// groupsAdmin2.roleFor: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2RoleForFn roleFor;
+
   /// groupsAdmin2.actionsFor: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2ActionsForFn actionsFor;
   final String showMoreForRest;
   final String noMembersYet;
   final String noMembersMatch;
+
   /// groupsAdmin2.bannedUntil: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2BannedUntilFn bannedUntil;
+
   /// groupsAdmin2.joinedVia: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2JoinedViaFn joinedVia;
   final String bot;
@@ -201,14 +206,18 @@ class GroupsAdmin2Messages {
   final String expel;
   final String banPermanently;
   final String expelMember;
+
   /// groupsAdmin2.tempBanDescription: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2TempBanDescriptionFn tempBanDescription;
+
   /// groupsAdmin2.expelDescription: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2ExpelDescriptionFn expelDescription;
+
   /// groupsAdmin2.banDescription: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2BanDescriptionFn banDescription;
   final String suspend;
   final String liftSuspension;
+
   /// groupsAdmin2.liftSuspensionDescription: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2LiftSuspensionDescriptionFn liftSuspensionDescription;
   final String lift;
@@ -217,9 +226,11 @@ class GroupsAdmin2Messages {
   final String reason;
   final String reasonPlaceholder;
   final String wait;
+
   /// groupsAdmin2.invitationsTitle: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2InvitationsTitleFn invitationsTitle;
   final String invitations;
+
   /// groupsAdmin2.invitationSentTo: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2InvitationSentToFn invitationSentTo;
   final String invitationSent;
@@ -232,6 +243,7 @@ class GroupsAdmin2Messages {
   final String couldNotCreateLink;
   final String invitePerson;
   final String namePlaceholder;
+
   /// groupsAdmin2.sendInvitationTo: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2SendInvitationToFn sendInvitationTo;
   final String inviteHelp;
@@ -241,6 +253,7 @@ class GroupsAdmin2Messages {
   final String inviteLinkLabel;
   final String copiedBang;
   final String copy;
+
   /// groupsAdmin2.joinCount: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2JoinCountFn joinCount;
   final String creating;
@@ -258,6 +271,7 @@ class GroupsAdmin2Messages {
   final String couldNotSaveInvitePolicy;
   final String createLink;
   final String pendingInvitations;
+
   /// groupsAdmin2.sentOn: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2SentOnFn sentOn;
   final String copyLink;
@@ -265,15 +279,18 @@ class GroupsAdmin2Messages {
   final String resend;
   final String theInvitation;
   final String deleteInvitationTitle;
+
   /// groupsAdmin2.deleteInvitationDescription: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2DeleteInvitationDescriptionFn deleteInvitationDescription;
   final String deleteLinkTitle;
   final String deleteLinkDescription;
   final String linkAlreadyDeleted;
   final String couldNotDeleteLink;
+
   /// groupsAdmin2.broadcastTitle: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2BroadcastTitleFn broadcastTitle;
   final String broadcast;
+
   /// groupsAdmin2.broadcastIntro: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2BroadcastIntroFn broadcastIntro;
   final String titleOptional;
@@ -286,15 +303,18 @@ class GroupsAdmin2Messages {
   final String postcodes;
   final String postcodesPlaceholder;
   final String loadingSubGroups;
+
   /// groupsAdmin2.sendingTo: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2SendingToFn sendingTo;
   final String sendingEllipsis;
+
   /// groupsAdmin2.sendToGroups: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2SendToGroupsFn sendToGroups;
   final String sendFailed;
   final String broadcastSent;
   final String broadcastFailed;
   final String sendingBroadcast;
+
   /// groupsAdmin2.groupsProgress: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2GroupsProgressFn groupsProgress;
   final String newBroadcast;
@@ -306,9 +326,11 @@ class GroupsAdmin2Messages {
   final String historyLoadFailed;
   final String noBroadcastsYet;
   final String unknownSender;
+
   /// groupsAdmin2.subGroupsProgress: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2SubGroupsProgressFn subGroupsProgress;
   final String follow;
+
   /// groupsAdmin2.botTitle: a function message, ported by hand in groups_admin2.fn.dart.
   final GroupsAdmin2BotTitleFn botTitle;
   final String groupBot;
@@ -395,9 +417,11 @@ class GroupsAdmin2Messages {
     invitePerson: 'Inviter en person',
     namePlaceholder: 'Navn eller e-mailadresse…',
     sendInvitationTo: _daSendInvitationTo,
-    inviteHelp: 'Søg efter en person, du deler en gruppe med — eller skriv en e-mailadresse for at invitere nogen udefra.',
+    inviteHelp:
+        'Søg efter en person, du deler en gruppe med — eller skriv en e-mailadresse for at invitere nogen udefra.',
     openLink: 'Åbent invitationslink',
-    openLinkHelp: 'Alle med et invitationslink kan blive medlem. Del det, hvor folk er — og slet det, når det har gjort sit.',
+    openLinkHelp:
+        'Alle med et invitationslink kan blive medlem. Del det, hvor folk er — og slet det, når det har gjort sit.',
     fetchingLink: 'Henter link…',
     inviteLinkLabel: 'Invitationslink',
     copiedBang: 'Kopieret!',
@@ -407,15 +431,20 @@ class GroupsAdmin2Messages {
     inviteButton: 'Inviter',
     inviteToGroup: 'Inviter til gruppen',
     whoCanInvite: 'Hvem kan invitere til denne gruppe?',
-    whoCanInviteHelp: 'Vælg hvilken type medlem der kan invitere til gruppen, uden at det kræver godkendelse.',
+    whoCanInviteHelp:
+        'Vælg hvilken type medlem der kan invitere til gruppen, uden at det kræver godkendelse.',
     inviteByMembers: 'Alle medlemmer af gruppen',
-    inviteByMembersHelp: 'Medlemmer af gruppen kan invitere andre uden at det kræver godkendelse.',
+    inviteByMembersHelp:
+        'Medlemmer af gruppen kan invitere andre uden at det kræver godkendelse.',
     inviteByModerators: 'Moderator og administrator',
-    inviteByModeratorsHelp: 'Man skal være moderator eller admin for at kunne invitere nye medlemmer.',
+    inviteByModeratorsHelp:
+        'Man skal være moderator eller admin for at kunne invitere nye medlemmer.',
     inviteByAdmins: 'Kun administratorer',
-    inviteByAdminsHelp: 'Det er kun en administrator der kan invitere og godkende nye medlemmer.',
+    inviteByAdminsHelp:
+        'Det er kun en administrator der kan invitere og godkende nye medlemmer.',
     recommended: 'Anbefalet',
-    couldNotSaveInvitePolicy: 'Kunne ikke gemme, hvem der kan invitere. Prøv igen.',
+    couldNotSaveInvitePolicy:
+        'Kunne ikke gemme, hvem der kan invitere. Prøv igen.',
     createLink: 'Opret link',
     pendingInvitations: 'Afventende invitationer',
     sentOn: _daSentOn,
@@ -426,7 +455,8 @@ class GroupsAdmin2Messages {
     deleteInvitationTitle: 'Slet invitationen?',
     deleteInvitationDescription: _daDeleteInvitationDescription,
     deleteLinkTitle: 'Slet invitationslinket?',
-    deleteLinkDescription: 'Linket holder op med at virke med det samme, også for dem, der allerede har fået det. De, der allerede er kommet ind, bliver i gruppen. Du kan lave et nyt bagefter.',
+    deleteLinkDescription:
+        'Linket holder op med at virke med det samme, også for dem, der allerede har fået det. De, der allerede er kommet ind, bliver i gruppen. Du kan lave et nyt bagefter.',
     linkAlreadyDeleted: 'Linket er allerede slettet.',
     couldNotDeleteLink: 'Kunne ikke slette linket. Prøv igen.',
     broadcastTitle: _daBroadcastTitle,
@@ -435,7 +465,8 @@ class GroupsAdmin2Messages {
     titleOptional: 'Titel (valgfri)',
     titlePlaceholder: 'Kort titel…',
     message: 'Besked',
-    messagePlaceholder: 'Skriv beskeden, der sendes til alle valgte undergrupper…',
+    messagePlaceholder:
+        'Skriv beskeden, der sendes til alle valgte undergrupper…',
     narrowRecipients: 'Afgræns modtagere (valgfrit)',
     minMembers: 'Mindst antal medlemmer',
     minMembersPlaceholder: 'fx 100',
@@ -463,7 +494,8 @@ class GroupsAdmin2Messages {
     follow: 'Følg',
     botTitle: _daBotTitle,
     groupBot: 'Gruppens Bot',
-    botIntro: 'Botten er gruppens AI-assistent. Den svarer, når du @-nævner den i et opslag eller en kommentar, og når du skriver til den i en besked.',
+    botIntro:
+        'Botten er gruppens AI-assistent. Den svarer, når du @-nævner den i et opslag eller en kommentar, og når du skriver til den i en besked.',
     botRepliesSwitch: 'Botten svarer',
     botOn: 'Botten svarer på @nævn i feedet og på alle beskeder i en DM.',
     botOff: 'Botten er slået fra — den svarer ikke, indtil den slås til igen.',
@@ -471,16 +503,19 @@ class GroupsAdmin2Messages {
     botName: 'Botnavn',
     botNamePlaceholder: 'F.eks. Hjælperen',
     persona: 'Persona / instruktioner',
-    personaPlaceholder: 'Beskriv hvem Botten er, og hvordan den skal svare. Lagt oven på platformens egne faste regler — de kan ikke overskrives herfra.',
+    personaPlaceholder:
+        'Beskriv hvem Botten er, og hvordan den skal svare. Lagt oven på platformens egne faste regler — de kan ikke overskrives herfra.',
     saving: 'Gemmer...',
     saveChanges: 'Gem ændringer',
     createBot: 'Opret Bot',
     saved: 'Gemt',
     couldNotSave: 'Kunne ikke gemme',
     tools: 'Det kan Botten gøre',
-    toolsHelp: 'Når Botten skriver, kan den bruge disse værktøjer som hjælp. Den vurderer selv, hvilke der er nyttige for det, der skrives om. Teksten ved hvert værktøj er det, Botten får at vide om værktøjet.',
+    toolsHelp:
+        'Når Botten skriver, kan den bruge disse værktøjer som hjælp. Den vurderer selv, hvilke der er nyttige for det, der skrives om. Teksten ved hvert værktøj er det, Botten får at vide om værktøjet.',
     recentAttempts: 'Seneste svar-forsøg',
-    recentAttemptsHelp: 'Et groft fejlfindingslog — ikke live. Genindlæs for at se noget nyt.',
+    recentAttemptsHelp:
+        'Et groft fejlfindingslog — ikke live. Genindlæs for at se noget nyt.',
     noAttemptsYet: 'Botten har ikke forsøgt at svare endnu.',
     traceOk: 'OK',
     traceFailed: 'FEJL',
@@ -547,9 +582,11 @@ class GroupsAdmin2Messages {
     invitePerson: 'Invite someone',
     namePlaceholder: 'Name or email address…',
     sendInvitationTo: _enSendInvitationTo,
-    inviteHelp: 'Search for someone you share a group with, or type an email address to invite someone from outside.',
+    inviteHelp:
+        'Search for someone you share a group with, or type an email address to invite someone from outside.',
     openLink: 'Open invitation link',
-    openLinkHelp: 'Anyone with an invitation link can join. Share it where people are, and delete it once it has done its job.',
+    openLinkHelp:
+        'Anyone with an invitation link can join. Share it where people are, and delete it once it has done its job.',
     fetchingLink: 'Getting link…',
     inviteLinkLabel: 'Invitation link',
     copiedBang: 'Copied!',
@@ -559,15 +596,19 @@ class GroupsAdmin2Messages {
     inviteButton: 'Invite',
     inviteToGroup: 'Invite to the group',
     whoCanInvite: 'Who can invite people to this group?',
-    whoCanInviteHelp: 'Choose which members can invite people, who then join without needing approval.',
+    whoCanInviteHelp:
+        'Choose which members can invite people, who then join without needing approval.',
     inviteByMembers: 'All members of the group',
-    inviteByMembersHelp: 'Members of the group can invite others without needing approval.',
+    inviteByMembersHelp:
+        'Members of the group can invite others without needing approval.',
     inviteByModerators: 'Moderators and admins',
-    inviteByModeratorsHelp: 'You have to be a moderator or an admin to invite new members.',
+    inviteByModeratorsHelp:
+        'You have to be a moderator or an admin to invite new members.',
     inviteByAdmins: 'Admins only',
     inviteByAdminsHelp: 'Only an admin can invite and approve new members.',
     recommended: 'Recommended',
-    couldNotSaveInvitePolicy: 'Couldn\'t save who can invite. Please try again.',
+    couldNotSaveInvitePolicy:
+        'Couldn\'t save who can invite. Please try again.',
     createLink: 'Create link',
     pendingInvitations: 'Pending invitations',
     sentOn: _enSentOn,
@@ -578,7 +619,8 @@ class GroupsAdmin2Messages {
     deleteInvitationTitle: 'Delete the invitation?',
     deleteInvitationDescription: _enDeleteInvitationDescription,
     deleteLinkTitle: 'Delete the invitation link?',
-    deleteLinkDescription: 'The link stops working straight away, even for people who already have it. Those who have already joined stay in the group. You can make a new one afterwards.',
+    deleteLinkDescription:
+        'The link stops working straight away, even for people who already have it. Those who have already joined stay in the group. You can make a new one afterwards.',
     linkAlreadyDeleted: 'The link has already been deleted.',
     couldNotDeleteLink: 'Couldn\'t delete the link. Please try again.',
     broadcastTitle: _enBroadcastTitle,
@@ -587,7 +629,8 @@ class GroupsAdmin2Messages {
     titleOptional: 'Title (optional)',
     titlePlaceholder: 'Short title…',
     message: 'Message',
-    messagePlaceholder: 'Write the message to send to all the chosen subgroups…',
+    messagePlaceholder:
+        'Write the message to send to all the chosen subgroups…',
     narrowRecipients: 'Narrow down recipients (optional)',
     minMembers: 'Minimum number of members',
     minMembersPlaceholder: 'e.g. 100',
@@ -615,24 +658,30 @@ class GroupsAdmin2Messages {
     follow: 'Follow',
     botTitle: _enBotTitle,
     groupBot: 'The group\'s Bot',
-    botIntro: 'The Bot is the group\'s AI assistant. It answers when you @mention it in a post or a comment, and when you write to it in a message.',
+    botIntro:
+        'The Bot is the group\'s AI assistant. It answers when you @mention it in a post or a comment, and when you write to it in a message.',
     botRepliesSwitch: 'The Bot replies',
-    botOn: 'The Bot replies to @mentions in the feed and to every message in a DM.',
-    botOff: 'The Bot is switched off. It won\'t reply until it\'s switched on again.',
+    botOn:
+        'The Bot replies to @mentions in the feed and to every message in a DM.',
+    botOff:
+        'The Bot is switched off. It won\'t reply until it\'s switched on again.',
     noBotYet: 'The group doesn\'t have a Bot yet.',
     botName: 'Bot name',
     botNamePlaceholder: 'E.g. Assistant',
     persona: 'Persona / instructions',
-    personaPlaceholder: 'Describe who the Bot is and how it should reply. This is added on top of the platform\'s own fixed rules, which can\'t be overridden from here.',
+    personaPlaceholder:
+        'Describe who the Bot is and how it should reply. This is added on top of the platform\'s own fixed rules, which can\'t be overridden from here.',
     saving: 'Saving...',
     saveChanges: 'Save changes',
     createBot: 'Create Bot',
     saved: 'Saved',
     couldNotSave: 'Couldn\'t save',
     tools: 'What the Bot can do',
-    toolsHelp: 'When the Bot writes, it can use these tools to help. It decides for itself which are useful for what is being discussed. The text by each tool is what the Bot is told about the tool.',
+    toolsHelp:
+        'When the Bot writes, it can use these tools to help. It decides for itself which are useful for what is being discussed. The text by each tool is what the Bot is told about the tool.',
     recentAttempts: 'Recent reply attempts',
-    recentAttemptsHelp: 'A rough debugging log, not live. Reload to see anything new.',
+    recentAttemptsHelp:
+        'A rough debugging log, not live. Reload to see anything new.',
     noAttemptsYet: 'The Bot hasn\'t tried to reply yet.',
     traceOk: 'OK',
     traceFailed: 'FAILED',
@@ -663,9 +712,11 @@ class GroupsAdmin2Messages {
     searchMembersLabel: 'Søg efter medlemmer',
     roleFor: _daRoleFor,
     actionsFor: _daActionsFor,
-    showMoreForRest: 'Allattorsimaffiup sinneraniittut takuniarlugit arlaqarnerusut takukkit.',
+    showMoreForRest:
+        'Allattorsimaffiup sinneraniittut takuniarlugit arlaqarnerusut takukkit.',
     noMembersYet: 'Ilaasortaqanngilaq suli.',
-    noMembersMatch: 'Ujaasinermi suli ilaasortanik tulluuttunik nassaartoqanngilaq.',
+    noMembersMatch:
+        'Ujaasinermi suli ilaasortanik tulluuttunik nassaartoqanngilaq.',
     bannedUntil: _klBannedUntil,
     joinedVia: _daJoinedVia,
     bot: 'Botti',
@@ -699,9 +750,11 @@ class GroupsAdmin2Messages {
     invitePerson: 'Inummik qaaqqusigit',
     namePlaceholder: 'Ateq imaluunniit e-mail…',
     sendInvitationTo: _klSendInvitationTo,
-    inviteHelp: 'Eqimattami peqatigisat ujaruk - imaluunniit avataaniittoq qaaqquniarlugu e-mailia allaguk',
+    inviteHelp:
+        'Eqimattami peqatigisat ujaruk - imaluunniit avataaniittoq qaaqquniarlugu e-mailia allaguk',
     openLink: 'Qaaqqusissummut linki ammavoq',
-    openLinkHelp: 'Linki kikkut tamarmik kontomik pilersitsinissamut ilaasortanngornissamullu atorsinnaasaat, Inui sumiiffiinut siammaruk - suliassani naammassereerpagu peeruk.',
+    openLinkHelp:
+        'Linki kikkut tamarmik kontomik pilersitsinissamut ilaasortanngornissamullu atorsinnaasaat, Inui sumiiffiinut siammaruk - suliassani naammassereerpagu peeruk.',
     fetchingLink: 'Linki aaneqarpoq...',
     inviteLinkLabel: 'Qaaqqusissummut linki',
     copiedBang: 'Assilineqarpoq!',
@@ -711,15 +764,20 @@ class GroupsAdmin2Messages {
     inviteButton: 'Inviter',
     inviteToGroup: 'Inviter til gruppen',
     whoCanInvite: 'Hvem kan invitere til denne gruppe?',
-    whoCanInviteHelp: 'Vælg hvilken type medlem der kan invitere til gruppen, uden at det kræver godkendelse.',
+    whoCanInviteHelp:
+        'Vælg hvilken type medlem der kan invitere til gruppen, uden at det kræver godkendelse.',
     inviteByMembers: 'Alle medlemmer af gruppen',
-    inviteByMembersHelp: 'Medlemmer af gruppen kan invitere andre uden at det kræver godkendelse.',
+    inviteByMembersHelp:
+        'Medlemmer af gruppen kan invitere andre uden at det kræver godkendelse.',
     inviteByModerators: 'Moderator og administrator',
-    inviteByModeratorsHelp: 'Man skal være moderator eller admin for at kunne invitere nye medlemmer.',
+    inviteByModeratorsHelp:
+        'Man skal være moderator eller admin for at kunne invitere nye medlemmer.',
     inviteByAdmins: 'Kun administratorer',
-    inviteByAdminsHelp: 'Det er kun en administrator der kan invitere og godkende nye medlemmer.',
+    inviteByAdminsHelp:
+        'Det er kun en administrator der kan invitere og godkende nye medlemmer.',
     recommended: 'Anbefalet',
-    couldNotSaveInvitePolicy: 'Kunne ikke gemme, hvem der kan invitere. Prøv igen.',
+    couldNotSaveInvitePolicy:
+        'Kunne ikke gemme, hvem der kan invitere. Prøv igen.',
     createLink: 'Linkimik pilersitsigit',
     pendingInvitations: 'Qaaqqusissutit utaqqisut',
     sentOn: _klSentOn,
@@ -730,7 +788,8 @@ class GroupsAdmin2Messages {
     deleteInvitationTitle: 'Qaaqqusissut peerniarpiuk?',
     deleteInvitationDescription: _klDeleteInvitationDescription,
     deleteLinkTitle: 'Qaaqqusissummut linki peerniarpiuk?',
-    deleteLinkDescription: 'Linki erniinnaq atorunnaassaaq, aamma pigereersunut. Isereersut eqimattani uninngassapput. Kingorna nutaamik pilersitsisinnaavutit.',
+    deleteLinkDescription:
+        'Linki erniinnaq atorunnaassaaq, aamma pigereersunut. Isereersut eqimattani uninngassapput. Kingorna nutaamik pilersitsisinnaavutit.',
     linkAlreadyDeleted: 'Linki peerneqareerpoq.',
     couldNotDeleteLink: 'Linki peerneqarsinnaanngilaq. Misileeqqigit.',
     broadcastTitle: _daBroadcastTitle,
@@ -739,7 +798,8 @@ class GroupsAdmin2Messages {
     titleOptional: 'Taaguut (piumagaanni)',
     titlePlaceholder: 'Taaguut naatsoq…',
     message: 'Oqariartuut',
-    messagePlaceholder: 'Oqariartuut eqimattanut ataaniittunut toqqakkanut tamanut nassiunneqartussaq allaguk...',
+    messagePlaceholder:
+        'Oqariartuut eqimattanut ataaniittunut toqqakkanut tamanut nassiunneqartussaq allaguk...',
     narrowRecipients: 'Tigusisussanik killiliineq (piumagaanni)',
     minMembers: 'Ilaasortat minnerpaamik qassit',
     minMembersPlaceholder: 'ass. 100',
@@ -760,41 +820,48 @@ class GroupsAdmin2Messages {
     statusSent: 'Nassiunneqareerpoq',
     statusFailed: 'Ajutoorpoq',
     sentBroadcasts: 'Ataatsikkut nassiussat nassiunneqareersut',
-    historyLoadFailed: 'Siusinnerusukkut ataatsikkut nassiussat aaneqarsinnaanngillat.',
+    historyLoadFailed:
+        'Siusinnerusukkut ataatsikkut nassiussat aaneqarsinnaanngillat.',
     noBroadcastsYet: 'Ataatsikkut nassiussamik suli nassiussisoqanngilaq.',
     unknownSender: 'Nassitsisoq ilisimaneqanngitsoq',
     subGroupsProgress: _klSubGroupsProgress,
     follow: 'Malinnaagit',
     botTitle: _daBotTitle,
     groupBot: 'Gruppens Bot',
-    botIntro: 'Botten er gruppens AI-assistent. Den svarer, når du @-nævner den i et opslag eller en kommentar, og når du skriver til den i en besked.',
+    botIntro:
+        'Botten er gruppens AI-assistent. Den svarer, når du @-nævner den i et opslag eller en kommentar, og når du skriver til den i en besked.',
     botRepliesSwitch: 'Botten svarer',
-    botOn: 'Botti allagarsiussani @-mik taaneqaraangami aamma DM-ikkut oqariartuutinut tamanut akisarpoq.',
+    botOn:
+        'Botti allagarsiussani @-mik taaneqaraangami aamma DM-ikkut oqariartuutinut tamanut akisarpoq.',
     botOff: 'Botti qamippoq — ikinneqaqqinnissami tungaanut akissanngilaq.',
     noBotYet: 'Gruppen har endnu ikke en Bot.',
     botName: 'Bottip atia',
     botNamePlaceholder: 'Ass. Ikiorti',
     persona: 'Kinaassuseq / ilitsersuutit',
-    personaPlaceholder: 'Beskriv hvem Botten er, og hvordan den skal svare. Lagt oven på platformens egne faste regler — de kan ikke overskrives herfra.',
+    personaPlaceholder:
+        'Beskriv hvem Botten er, og hvordan den skal svare. Lagt oven på platformens egne faste regler — de kan ikke overskrives herfra.',
     saving: 'Toqqorneqarpoq...',
     saveChanges: 'Allannguutit toqqukkit',
     createBot: 'Opret Bot',
     saved: 'Toqqorneqareerpoq',
     couldNotSave: 'Toqqorneqarsinnaanngilaq',
     tools: 'Det kan Botten gøre',
-    toolsHelp: 'Når Botten skriver, kan den bruge disse værktøjer som hjælp. Den vurderer selv, hvilke der er nyttige for det, der skrives om. Teksten ved hvert værktøj er det, Botten får at vide om værktøjet.',
+    toolsHelp:
+        'Når Botten skriver, kan den bruge disse værktøjer som hjælp. Den vurderer selv, hvilke der er nyttige for det, der skrives om. Teksten ved hvert værktøj er det, Botten får at vide om værktøjet.',
     recentAttempts: 'Akiniarnerit kingulliit',
-    recentAttemptsHelp: 'Kukkunernut angisuunut nalunaarsuiffik - live-unngitsut. Nutaamik noqqaagit nutaat takuniarlugit.',
+    recentAttemptsHelp:
+        'Kukkunernut angisuunut nalunaarsuiffik - live-unngitsut. Nutaamik noqqaagit nutaat takuniarlugit.',
     noAttemptsYet: 'Botti suli akisimanngilaq.',
     traceOk: 'OK',
     traceFailed: 'KUKKUNEQ',
   );
 
   static GroupsAdmin2Messages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupsAdmin2Messages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupsAdmin2Messages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

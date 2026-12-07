@@ -45,7 +45,8 @@ String _klSentOn(String date) => 'Nassiunneqarpoq $date';
 // kl (upstream, compiled): (date) => `Kinaassutsit ${date} sioqqullugu uppernarsaruk`
 String _daAnnouncedTitle(String date) => 'Bliv verificeret inden den $date';
 String _enAnnouncedTitle(String date) => 'Get verified before $date';
-String _klAnnouncedTitle(String date) => 'Kinaassutsit $date sioqqullugu uppernarsaruk';
+String _klAnnouncedTitle(String date) =>
+    'Kinaassutsit $date sioqqullugu uppernarsaruk';
 
 // ---- verificationGate.announcedBody ----
 // da (upstream, compiled): (date) => `Fra den ${date} skal du v\xE6re verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.`
@@ -64,15 +65,18 @@ String _klAnnouncedBody(String date) =>
 // kl (upstream, compiled): (date) => `Theta-mit uppernarsarneqarpoq ${date}`
 String _daConfirmedByTheta(String date) => 'Bekræftet af Theta den $date';
 String _enConfirmedByTheta(String date) => 'Confirmed by Theta on $date';
-String _klConfirmedByTheta(String date) => 'Theta-mit uppernarsarneqarpoq $date';
+String _klConfirmedByTheta(String date) =>
+    'Theta-mit uppernarsarneqarpoq $date';
 
 // ---- verificationGate.withdrawJoin ----
 // da (upstream, compiled): (group) => `Fortryd dit \xF8nske om at blive medlem af ${group}`
 // en (upstream, compiled): (group) => `Undo your wish to join ${group}`
 // kl (upstream, compiled): (group) => `Peqqissimigit: ${klCase(group, "-mut", "-imut")} ilaasortanngorniarnerit`
-String _daWithdrawJoin(String group) => 'Fortryd dit ønske om at blive medlem af $group';
+String _daWithdrawJoin(String group) =>
+    'Fortryd dit ønske om at blive medlem af $group';
 String _enWithdrawJoin(String group) => 'Undo your wish to join $group';
-String _klWithdrawJoin(String group) => 'Peqqissimigit: ${klCase(group, '-mut', '-imut')} ilaasortanngorniarnerit';
+String _klWithdrawJoin(String group) =>
+    'Peqqissimigit: ${klCase(group, '-mut', '-imut')} ilaasortanngorniarnerit';
 
 // ---- verificationGate.withdrawGroup ----
 // da (upstream, compiled): (name) => `Fortryd oprettelsen af ${name}`
@@ -80,7 +84,8 @@ String _klWithdrawJoin(String group) => 'Peqqissimigit: ${klCase(group, '-mut', 
 // kl (upstream, compiled): (name) => `Peqqissimigit: ${klCase(name, "-mik", "-imik")} pilersitsiniarneq`
 String _daWithdrawGroup(String name) => 'Fortryd oprettelsen af $name';
 String _enWithdrawGroup(String name) => 'Undo creating $name';
-String _klWithdrawGroup(String name) => 'Peqqissimigit: ${klCase(name, '-mik', '-imik')} pilersitsiniarneq';
+String _klWithdrawGroup(String name) =>
+    'Peqqissimigit: ${klCase(name, '-mik', '-imik')} pilersitsiniarneq';
 
 // ---- verificationGate.signupKept ----
 // da (upstream, compiled): (groups) => `${groups} venter p\xE5 dig. Du bliver medlem, eller din anmodning bliver sendt, s\xE5 snart du er verificeret.`
@@ -97,8 +102,10 @@ String _klSignupKept(String groups) =>
 // da (upstream, compiled): (name) => `${name} er ikke verificeret endnu og kan f\xF8rst svare, n\xE5r det er sket.`
 // en (upstream, compiled): (name) => `${name} isn't verified yet and can't reply until they are.`
 // kl (upstream, compiled): (name) => `${name} suli uppernarsarneqanngilaq, uppernarsarneqareeruni aatsaat akisinnaassaaq.`
-String _daRecipientReadOnly(String name) => '$name er ikke verificeret endnu og kan først svare, når det er sket.';
-String _enRecipientReadOnly(String name) => "$name isn't verified yet and can't reply until they are.";
+String _daRecipientReadOnly(String name) =>
+    '$name er ikke verificeret endnu og kan først svare, når det er sket.';
+String _enRecipientReadOnly(String name) =>
+    "$name isn't verified yet and can't reply until they are.";
 String _klRecipientReadOnly(String name) =>
     '$name suli uppernarsarneqanngilaq, uppernarsarneqareeruni aatsaat akisinnaassaaq.';
 
@@ -117,14 +124,20 @@ String _klLaunchBody(String name) =>
 // da (upstream, compiled): (name) => `Du er verificeret, og ${name} er oprettet.`
 // en (upstream, compiled): (name) => `You're verified, and ${name} has been created.`
 // kl (upstream, compiled): (name) => `Uppernarsarneqarputit, aamma ${name} pilersinneqareerpoq.`
-String _daLaunchCreated(String name) => 'Du er verificeret, og $name er oprettet.';
-String _enLaunchCreated(String name) => "You're verified, and $name has been created.";
-String _klLaunchCreated(String name) => 'Uppernarsarneqarputit, aamma $name pilersinneqareerpoq.';
+String _daLaunchCreated(String name) =>
+    'Du er verificeret, og $name er oprettet.';
+String _enLaunchCreated(String name) =>
+    "You're verified, and $name has been created.";
+String _klLaunchCreated(String name) =>
+    'Uppernarsarneqarputit, aamma $name pilersinneqareerpoq.';
 
 // ---- verificationGate.launchCreating ----
 // da (upstream, compiled): (name) => `Du er verificeret. ${name} bliver oprettet\u2026`
 // en (upstream, compiled): (name) => `You're verified. ${name} is being created\u2026`
 // kl (upstream, compiled): (name) => `Uppernarsarneqarputit. ${name} pilersinneqarpoq\u2026`
-String _daLaunchCreating(String name) => 'Du er verificeret. $name bliver oprettet…';
-String _enLaunchCreating(String name) => "You're verified. $name is being created…";
-String _klLaunchCreating(String name) => 'Uppernarsarneqarputit. $name pilersinneqarpoq…';
+String _daLaunchCreating(String name) =>
+    'Du er verificeret. $name bliver oprettet…';
+String _enLaunchCreating(String name) =>
+    "You're verified. $name is being created…";
+String _klLaunchCreating(String name) =>
+    'Uppernarsarneqarputit. $name pilersinneqarpoq…';

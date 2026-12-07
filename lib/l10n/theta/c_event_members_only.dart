@@ -21,6 +21,7 @@ class CEventMembersOnlyMessages {
 
   /// cEventMembersOnly.titleOne: a function message, ported by hand in c_event_members_only.fn.dart.
   final CEventMembersOnlyTitleOneFn titleOne;
+
   /// cEventMembersOnly.bodyOne: a function message, ported by hand in c_event_members_only.fn.dart.
   final CEventMembersOnlyBodyOneFn bodyOne;
   final String titleMany;
@@ -32,34 +33,44 @@ class CEventMembersOnlyMessages {
     titleOne: _daTitleOne,
     bodyOne: _daBodyOne,
     titleMany: 'Kun for medlemmer',
-    bodyMany: 'For at se begivenheden skal du være medlem af mindst én af følgende grupper:',
-    joinBodyOne: 'Du kan tilmelde dig, når du er medlem af gruppen bag begivenheden.',
-    joinBodyMany: 'Du kan tilmelde dig, når du er medlem af én af grupperne bag begivenheden. Vælg den, du vil være medlem af:',
+    bodyMany:
+        'For at se begivenheden skal du være medlem af mindst én af følgende grupper:',
+    joinBodyOne:
+        'Du kan tilmelde dig, når du er medlem af gruppen bag begivenheden.',
+    joinBodyMany:
+        'Du kan tilmelde dig, når du er medlem af én af grupperne bag begivenheden. Vælg den, du vil være medlem af:',
   );
 
   static const en = CEventMembersOnlyMessages._(
     titleOne: _enTitleOne,
     bodyOne: _enBodyOne,
     titleMany: 'For members only',
-    bodyMany: 'To see the event, you need to be a member of at least one of these groups:',
+    bodyMany:
+        'To see the event, you need to be a member of at least one of these groups:',
     joinBodyOne: 'You can sign up once you\'re a member of the event\'s group.',
-    joinBodyMany: 'You can sign up once you\'re a member of one of the event\'s groups. Choose the one you want to join:',
+    joinBodyMany:
+        'You can sign up once you\'re a member of one of the event\'s groups. Choose the one you want to join:',
   );
 
   static const kl = CEventMembersOnlyMessages._(
     titleOne: _klTitleOne,
     bodyOne: _klBodyOne,
     titleMany: 'Taamaallaat ilaasortanut',
-    bodyMany: 'Pisussaq takuniarlugu eqimattani makkunani minnerpaamik ataatsimi ilaasortaasariaqarputit:',
-    joinBodyOne: 'Nalunaarniaruit eqimattamut pisussamik aaqqissuisumut ilaasortanngorit',
-    joinBodyMany: 'Nalunaarniaruit eqimattat makkua akornanni ataatsimi ilaasortanngorit. Ilaasortaaffigerusutat toqqaruk:',
+    bodyMany:
+        'Pisussaq takuniarlugu eqimattani makkunani minnerpaamik ataatsimi ilaasortaasariaqarputit:',
+    joinBodyOne:
+        'Nalunaarniaruit eqimattamut pisussamik aaqqissuisumut ilaasortanngorit',
+    joinBodyMany:
+        'Nalunaarniaruit eqimattat makkua akornanni ataatsimi ilaasortanngorit. Ilaasortaaffigerusutat toqqaruk:',
   );
 
-  static CEventMembersOnlyMessages forLocale(AppLocale locale) => switch (locale) {
+  static CEventMembersOnlyMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static CEventMembersOnlyMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CEventMembersOnlyMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

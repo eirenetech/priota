@@ -53,8 +53,10 @@ class EventOrganizersMessages {
   final String noEditors;
   final String searchIn;
   final String searchMembers;
+
   /// eventOrganizers.addEditor: a function message, ported by hand in event_organizers.fn.dart.
   final EventOrganizersAddEditorFn addEditor;
+
   /// eventOrganizers.removeEditor: a function message, ported by hand in event_organizers.fn.dart.
   final EventOrganizersRemoveEditorFn removeEditor;
   final String remove;
@@ -74,11 +76,13 @@ class EventOrganizersMessages {
     organizerRequired: 'Arrangør *',
     newGroup: '+ Ny gruppe',
     newGroupTitle: 'Ny gruppe',
-    newGroupUnlisted: 'Gruppen er oprettet, men kunne ikke vælges endnu. Den bliver valgt, så snart listen er hentet.',
+    newGroupUnlisted:
+        'Gruppen er oprettet, men kunne ikke vælges endnu. Den bliver valgt, så snart listen er hentet.',
     shownAs: 'Vises som',
     shownAsHelp: 'Kun admins kan lade gruppen stå som arrangør.',
     editors: 'Redaktører',
-    editorsHelp: 'Redaktører kan rette alt ved begivenheden og se, hvem der kommer. De kan ikke aflyse den.',
+    editorsHelp:
+        'Redaktører kan rette alt ved begivenheden og se, hvem der kommer. De kan ikke aflyse den.',
     noEditors: 'Ingen redaktører endnu.',
     searchIn: 'Søg blandt medlemmer af',
     searchMembers: 'Find et medlem',
@@ -102,11 +106,13 @@ class EventOrganizersMessages {
     organizerRequired: 'Organiser *',
     newGroup: '+ New group',
     newGroupTitle: 'New group',
-    newGroupUnlisted: 'The group was created but can\'t be chosen yet. It will be chosen as soon as the list has loaded.',
+    newGroupUnlisted:
+        'The group was created but can\'t be chosen yet. It will be chosen as soon as the list has loaded.',
     shownAs: 'Shown as',
     shownAsHelp: 'Only admins can have the group shown as the organiser.',
     editors: 'Editors',
-    editorsHelp: 'Editors can change everything about the event and see who is coming. They can\'t cancel it.',
+    editorsHelp:
+        'Editors can change everything about the event and see who is coming. They can\'t cancel it.',
     noEditors: 'No editors yet.',
     searchIn: 'Search the members of',
     searchMembers: 'Find a member',
@@ -130,11 +136,13 @@ class EventOrganizersMessages {
     organizerRequired: 'Arrangør *',
     newGroup: '+ Ny gruppe',
     newGroupTitle: 'Ny gruppe',
-    newGroupUnlisted: 'Gruppen er oprettet, men kunne ikke vælges endnu. Den bliver valgt, så snart listen er hentet.',
+    newGroupUnlisted:
+        'Gruppen er oprettet, men kunne ikke vælges endnu. Den bliver valgt, så snart listen er hentet.',
     shownAs: 'Vises som',
     shownAsHelp: 'Kun admins kan lade gruppen stå som arrangør.',
     editors: 'Redaktører',
-    editorsHelp: 'Redaktører kan rette alt ved begivenheden og se, hvem der kommer. De kan ikke aflyse den.',
+    editorsHelp:
+        'Redaktører kan rette alt ved begivenheden og se, hvem der kommer. De kan ikke aflyse den.',
     noEditors: 'Ingen redaktører endnu.',
     searchIn: 'Søg blandt medlemmer af',
     searchMembers: 'Find et medlem',
@@ -150,11 +158,13 @@ class EventOrganizersMessages {
     muteFailed: 'Notifikationerne kunne ikke ændres. Prøv igen.',
   );
 
-  static EventOrganizersMessages forLocale(AppLocale locale) => switch (locale) {
+  static EventOrganizersMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static EventOrganizersMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static EventOrganizersMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

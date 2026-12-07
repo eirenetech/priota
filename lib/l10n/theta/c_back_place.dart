@@ -8,29 +8,24 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class CBackPlaceMessages {
-  const CBackPlaceMessages._({
-    required this.previousPage,
-  });
+  const CBackPlaceMessages._({required this.previousPage});
 
   final String previousPage;
 
-  static const da = CBackPlaceMessages._(
-    previousPage: 'Forrige side',
-  );
+  static const da = CBackPlaceMessages._(previousPage: 'Forrige side');
 
-  static const en = CBackPlaceMessages._(
-    previousPage: 'Previous page',
-  );
+  static const en = CBackPlaceMessages._(previousPage: 'Previous page');
 
   static const kl = CBackPlaceMessages._(
     previousPage: 'Qupperneq siulianiittoq',
   );
 
   static CBackPlaceMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CBackPlaceMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CBackPlaceMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

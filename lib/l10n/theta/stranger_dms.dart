@@ -27,13 +27,16 @@ class StrangerDmsMessages {
   final String whoCanMessageEveryone;
   final String whoCanMessageSharedGroups;
   final String whoCanMessageHelp;
+
   /// strangerDms.onlySharedGroups: a function message, ported by hand in stranger_dms.fn.dart.
   final StrangerDmsOnlySharedGroupsFn onlySharedGroups;
   final String mitIdVerified;
   final String notMitIdVerified;
   final String noGroupsInCommon;
+
   /// strangerDms.organizerOf: a function message, ported by hand in stranger_dms.fn.dart.
   final StrangerDmsOrganizerOfFn organizerOf;
+
   /// strangerDms.askedToJoin: a function message, ported by hand in stranger_dms.fn.dart.
   final StrangerDmsAskedToJoinFn askedToJoin;
 
@@ -41,7 +44,8 @@ class StrangerDmsMessages {
     whoCanMessageHeading: 'Hvem kan skrive til dig',
     whoCanMessageEveryone: 'Alle',
     whoCanMessageSharedGroups: 'Kun folk jeg deler en gruppe med',
-    whoCanMessageHelp: 'Den første besked fra en, du ikke har skrevet med før, lander som en anmodning, som du kan acceptere eller afvise, uden at afsenderen får at vide, hvad du vælger. Vælger du „Kun folk jeg deler en gruppe med“, kan folk, du ikke deler en gruppe med, hverken starte en samtale med dig eller finde dig i søgningen.',
+    whoCanMessageHelp:
+        'Den første besked fra en, du ikke har skrevet med før, lander som en anmodning, som du kan acceptere eller afvise, uden at afsenderen får at vide, hvad du vælger. Vælger du „Kun folk jeg deler en gruppe med“, kan folk, du ikke deler en gruppe med, hverken starte en samtale med dig eller finde dig i søgningen.',
     onlySharedGroups: _daOnlySharedGroups,
     mitIdVerified: 'MitID-verificeret',
     notMitIdVerified: 'Ikke MitID-verificeret',
@@ -54,7 +58,8 @@ class StrangerDmsMessages {
     whoCanMessageHeading: 'Who can message you',
     whoCanMessageEveryone: 'Everyone',
     whoCanMessageSharedGroups: 'Only people I share a group with',
-    whoCanMessageHelp: 'A first message from someone you haven\'t written with before arrives as a request you can accept or decline, without them being told which you chose. Choose “Only people I share a group with”, and people you share no group with can neither start a conversation with you nor find you in search.',
+    whoCanMessageHelp:
+        'A first message from someone you haven\'t written with before arrives as a request you can accept or decline, without them being told which you chose. Choose “Only people I share a group with”, and people you share no group with can neither start a conversation with you nor find you in search.',
     onlySharedGroups: _enOnlySharedGroups,
     mitIdVerified: 'MitID verified',
     notMitIdVerified: 'Not MitID verified',
@@ -67,7 +72,8 @@ class StrangerDmsMessages {
     whoCanMessageHeading: 'Kia allaffigisinnaavaatit',
     whoCanMessageEveryone: 'Tamarmik',
     whoCanMessageSharedGroups: 'Taamaallaat eqimattami peqatigisakka',
-    whoCanMessageHelp: 'Den første besked fra en, du ikke har skrevet med før, lander som en anmodning, som du kan acceptere eller afvise, uden at afsenderen får at vide, hvad du vælger. Vælger du „Kun folk jeg deler en gruppe med“, kan folk, du ikke deler en gruppe med, hverken starte en samtale med dig eller finde dig i søgningen.',
+    whoCanMessageHelp:
+        'Den første besked fra en, du ikke har skrevet med før, lander som en anmodning, som du kan acceptere eller afvise, uden at afsenderen får at vide, hvad du vælger. Vælger du „Kun folk jeg deler en gruppe med“, kan folk, du ikke deler en gruppe med, hverken starte en samtale med dig eller finde dig i søgningen.',
     onlySharedGroups: _klOnlySharedGroups,
     mitIdVerified: 'MitID-ikkut uppernarsagaq',
     notMitIdVerified: 'MitID-ikkut uppernarsarneqanngitsoq',
@@ -77,10 +83,11 @@ class StrangerDmsMessages {
   );
 
   static StrangerDmsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static StrangerDmsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static StrangerDmsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

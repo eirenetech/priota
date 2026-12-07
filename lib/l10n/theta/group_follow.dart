@@ -23,6 +23,7 @@ class GroupFollowMessages {
   final String unfollow;
   final String youFollow;
   final String following;
+
   /// groupFollow.followingGroup: a function message, ported by hand in group_follow.fn.dart.
   final GroupFollowFollowingGroupFn followingGroup;
   final String followFailed;
@@ -55,10 +56,11 @@ class GroupFollowMessages {
   );
 
   static GroupFollowMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupFollowMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupFollowMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

@@ -75,7 +75,8 @@ String _klSelectAllFrom(String group) => '$group: ilaasortat tamaasa toqqakkit';
 // da (upstream, compiled): (names) => `${(0, import_joinList.joinList)(names, "og")} kan se alle tidligere beskeder i samtalen.`
 // en (upstream, compiled): (names) => `${(0, import_joinList.joinList)(names, "and")} can see every earlier message in the conversation.`
 // kl (upstream, compiled): (names) => `${klCase((0, import_joinList.joinList)(names, "aamma"), "-mi", "-imi")} siornatigut oqariartuutit oqaloqatigiinnermiittut tamarmik takuneqarsinnaapput.`
-String _daAddSeesHistory(List<String> names) => '${_joinList(names, 'og')} kan se alle tidligere beskeder i samtalen.';
+String _daAddSeesHistory(List<String> names) =>
+    '${_joinList(names, 'og')} kan se alle tidligere beskeder i samtalen.';
 String _enAddSeesHistory(List<String> names) =>
     '${_joinList(names, 'and')} can see every earlier message in the conversation.';
 String _klAddSeesHistory(List<String> names) =>

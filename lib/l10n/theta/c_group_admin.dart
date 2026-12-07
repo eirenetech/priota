@@ -75,12 +75,14 @@ class CGroupAdminMessages {
   final String descBroadcast;
   final String administration;
   final String overview;
+
   /// cGroupAdmin.overviewTitle: a function message, ported by hand in c_group_admin.fn.dart.
   final CGroupAdminOverviewTitleFn overviewTitle;
   final String sectionMembers;
   final String sectionContent;
   final String sectionGroup;
   final String sectionTools;
+
   /// cGroupAdmin.waiting: a function message, ported by hand in c_group_admin.fn.dart.
   final CGroupAdminWaitingFn waiting;
 
@@ -100,16 +102,19 @@ class CGroupAdminMessages {
     navBroadcast: 'Massepost',
     descStats: 'Medlemmer og aktivitet over tid.',
     descRequests: 'Godkend eller afvis folk, der beder om at blive medlem.',
-    descModeration: 'Bestem om opslag skal godkendes, og hvilke ord der fanges.',
+    descModeration:
+        'Bestem om opslag skal godkendes, og hvilke ord der fanges.',
     descSpam: 'Opslag, som medlemmer har meldt som spam.',
     descInvitations: 'Inviter nye medlemmer på mail eller med et link.',
     descMembers: 'Se medlemmerne, giv roller, og udeluk eller udvis.',
-    descSettings: 'Navn, beskrivelse, synlighed, regler og sletning af gruppen.',
+    descSettings:
+        'Navn, beskrivelse, synlighed, regler og sletning af gruppen.',
     descBot: 'En AI-assistent, der kan svare i gruppen.',
     descMessenger: 'Hent en Messenger-samtale ind i gruppens chat.',
     descSubgroups: 'Opret og organisér grupper under denne.',
     descTabs: 'Vælg hvilke faner gruppen viser, fx begivenheder og dokumenter.',
-    descGroupChat: 'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
+    descGroupChat:
+        'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
     descBroadcast: 'Send ét opslag til alle undergrupper på én gang.',
     administration: 'Administration',
     overview: 'Oversigt',
@@ -137,16 +142,20 @@ class CGroupAdminMessages {
     navBroadcast: 'Broadcast',
     descStats: 'Members and activity over time.',
     descRequests: 'Approve or decline people who ask to join.',
-    descModeration: 'Decide whether posts need approval, and which words get caught.',
+    descModeration:
+        'Decide whether posts need approval, and which words get caught.',
     descSpam: 'Posts that members have reported as spam.',
     descInvitations: 'Invite new members by email or with a link.',
     descMembers: 'See the members, give roles, and ban or remove people.',
-    descSettings: 'The group\'s name, description, visibility, rules and deletion.',
+    descSettings:
+        'The group\'s name, description, visibility, rules and deletion.',
     descBot: 'An AI assistant that can reply in the group.',
     descMessenger: 'Bring a Messenger conversation into the group\'s chat.',
     descSubgroups: 'Create and organise groups under this one.',
-    descTabs: 'Choose which tabs the group shows, such as events and documents.',
-    descGroupChat: 'Turn on the group\'s chat, and choose whether new posts and events are shared in it.',
+    descTabs:
+        'Choose which tabs the group shows, such as events and documents.',
+    descGroupChat:
+        'Turn on the group\'s chat, and choose whether new posts and events are shared in it.',
     descBroadcast: 'Send one post to every subgroup at once.',
     administration: 'Admin',
     overview: 'Overview',
@@ -174,16 +183,19 @@ class CGroupAdminMessages {
     navBroadcast: 'Ataatsikkut nassiussaq',
     descStats: 'Medlemmer og aktivitet over tid.',
     descRequests: 'Godkend eller afvis folk, der beder om at blive medlem.',
-    descModeration: 'Bestem om opslag skal godkendes, og hvilke ord der fanges.',
+    descModeration:
+        'Bestem om opslag skal godkendes, og hvilke ord der fanges.',
     descSpam: 'Opslag, som medlemmer har meldt som spam.',
     descInvitations: 'Inviter nye medlemmer på mail eller med et link.',
     descMembers: 'Se medlemmerne, giv roller, og udeluk eller udvis.',
-    descSettings: 'Navn, beskrivelse, synlighed, regler og sletning af gruppen.',
+    descSettings:
+        'Navn, beskrivelse, synlighed, regler og sletning af gruppen.',
     descBot: 'En AI-assistent, der kan svare i gruppen.',
     descMessenger: 'Hent en Messenger-samtale ind i gruppens chat.',
     descSubgroups: 'Opret og organisér grupper under denne.',
     descTabs: 'Vælg hvilke faner gruppen viser, fx begivenheder og dokumenter.',
-    descGroupChat: 'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
+    descGroupChat:
+        'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
     descBroadcast: 'Send ét opslag til alle undergrupper på én gang.',
     administration: 'Aqutsineq',
     overview: 'Oversigt',
@@ -196,10 +208,11 @@ class CGroupAdminMessages {
   );
 
   static CGroupAdminMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupAdminMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupAdminMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

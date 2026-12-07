@@ -58,11 +58,13 @@ class CGroupHeaderMessages {
   final CGroupHeaderPrivacyFn privacy;
   final String tabDiscussion;
   final String tabGroupChat;
+
   /// cGroupHeader.groupChatUnread: a function message, ported by hand in c_group_header.fn.dart.
   final CGroupHeaderGroupChatUnreadFn groupChatUnread;
   final String tabAbout;
   final String tabEvents;
   final String tabMembers;
+
   /// cGroupHeader.seeAllMembers: a function message, ported by hand in c_group_header.fn.dart.
   final CGroupHeaderSeeAllMembersFn seeAllMembers;
   final String tabGallery;
@@ -81,6 +83,7 @@ class CGroupHeaderMessages {
   final String membership;
   final String administration;
   final String groupPages;
+
   /// cGroupHeader.waiting: a function message, ported by hand in c_group_header.fn.dart.
   final CGroupHeaderWaitingFn waiting;
   final String undo;
@@ -94,8 +97,10 @@ class CGroupHeaderMessages {
   final String newToTheta;
   final String withdrawTitle;
   final String leaveTitle;
+
   /// cGroupHeader.withdrawBody: a function message, ported by hand in c_group_header.fn.dart.
   final CGroupHeaderWithdrawBodyFn withdrawBody;
+
   /// cGroupHeader.leaveBody: a function message, ported by hand in c_group_header.fn.dart.
   final CGroupHeaderLeaveBodyFn leaveBody;
   final String withdraw;
@@ -136,7 +141,8 @@ class CGroupHeaderMessages {
     requestToJoin: 'Anmod om adgang',
     join: 'Bliv medlem',
     signInToJoin: 'Log ind for at blive medlem',
-    newToTheta: 'Ny på Theta? Bed den, der delte linket, om et invitationslink.',
+    newToTheta:
+        'Ny på Theta? Bed den, der delte linket, om et invitationslink.',
     withdrawTitle: 'Træk anmodningen tilbage?',
     leaveTitle: 'Forlad gruppen?',
     withdrawBody: _daWithdrawBody,
@@ -180,7 +186,8 @@ class CGroupHeaderMessages {
     requestToJoin: 'Request to join',
     join: 'Join',
     signInToJoin: 'Sign in to join',
-    newToTheta: 'New to Theta? Ask whoever shared the link for an invitation link.',
+    newToTheta:
+        'New to Theta? Ask whoever shared the link for an invitation link.',
     withdrawTitle: 'Withdraw your request?',
     leaveTitle: 'Leave the group?',
     withdrawBody: _enWithdrawBody,
@@ -224,7 +231,8 @@ class CGroupHeaderMessages {
     requestToJoin: 'Ilanngunnissamut qinnuteqarit',
     join: 'Ilaasortanngorit',
     signInToJoin: 'Ilaasortanngorniarlutit iserit',
-    newToTheta: 'Thetami nutaajuit? Linkimik nassitsisoq qinnuigiuk qaaqqusissummut linkimik.',
+    newToTheta:
+        'Thetami nutaajuit? Linkimik nassitsisoq qinnuigiuk qaaqqusissummut linkimik.',
     withdrawTitle: 'Qinnuteqaat utertinniarpiuk?',
     leaveTitle: 'Eqimattat qimakkit?',
     withdrawBody: _klWithdrawBody,
@@ -235,10 +243,11 @@ class CGroupHeaderMessages {
   );
 
   static CGroupHeaderMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupHeaderMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupHeaderMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

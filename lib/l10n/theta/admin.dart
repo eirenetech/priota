@@ -91,14 +91,17 @@ class AdminMessages {
   final String navExperiments;
   final String navCalls;
   final String navReports;
+
   /// admin.waiting: a function message, ported by hand in admin.fn.dart.
   final AdminWaitingFn waiting;
   final String reportsPageTitle;
   final String reportsIntro;
   final String strangersRevoked;
+
   /// admin.strangersRevokedHint: a function message, ported by hand in admin.fn.dart.
   final AdminStrangersRevokedHintFn strangersRevokedHint;
   final String strangersRevokedFailed;
+
   /// admin.strangersRevokedToggle: a function message, ported by hand in admin.fn.dart.
   final AdminStrangersRevokedToggleFn strangersRevokedToggle;
   final String experimentsPageTitle;
@@ -111,14 +114,17 @@ class AdminMessages {
   final String memberships;
   final String dmMessages;
   final String activity;
+
   /// admin.lastDays: a function message, ported by hand in admin.fn.dart.
   final AdminLastDaysFn lastDays;
   final String newUsers;
   final String unknownUser;
   final String noData;
   final String mostActiveGroups;
+
   /// admin.members: a function message, ported by hand in admin.fn.dart.
   final AdminMembersFn members;
+
   /// admin.groupPosts: a function message, ported by hand in admin.fn.dart.
   final AdminGroupPostsFn groupPosts;
   final String newGroups;
@@ -150,16 +156,20 @@ class AdminMessages {
   final String revoke;
   final String experimentsHeading;
   final String invitesHeading;
+
   /// admin.invitedBy: a function message, ported by hand in admin.fn.dart.
   final AdminInvitedByFn invitedBy;
   final String notInvited;
+
   /// admin.invitedCount: a function message, ported by hand in admin.fn.dart.
   final AdminInvitedCountFn invitedCount;
   final String canInvite;
+
   /// admin.canInviteToggle: a function message, ported by hand in admin.fn.dart.
   final AdminCanInviteToggleFn canInviteToggle;
   final String canInviteHint;
   final String reviewAccount;
+
   /// admin.reviewAccountToggle: a function message, ported by hand in admin.fn.dart.
   final AdminReviewAccountToggleFn reviewAccountToggle;
   final String reviewAccountHint;
@@ -175,7 +185,8 @@ class AdminMessages {
     navReports: 'Anmeldelser',
     waiting: _daWaiting,
     reportsPageTitle: 'Anmeldelser – Admin',
-    reportsIntro: 'Beskeder anmeldt af medlemmer, der ikke deler en gruppe med afsenderen.',
+    reportsIntro:
+        'Beskeder anmeldt af medlemmer, der ikke deler en gruppe med afsenderen.',
     strangersRevoked: 'Må ikke skrive til fremmede',
     strangersRevokedHint: _daStrangersRevokedHint,
     strangersRevokedFailed: 'Det kunne ikke gemmes. Prøv igen.',
@@ -199,29 +210,36 @@ class AdminMessages {
     groupPosts: _daGroupPosts,
     newGroups: 'Nye grupper',
     experimentsTitle: 'Eksperimenter pr. gruppe',
-    experimentsIntro: 'Slå en funktion under udvikling til for én gruppe ad gangen. Alt er slået fra som udgangspunkt.',
+    experimentsIntro:
+        'Slå en funktion under udvikling til for én gruppe ad gangen. Alt er slået fra som udgangspunkt.',
     groupRefLabel: 'Gruppe (id eller slug)',
     groupRefPlaceholder: 'fx 47670 eller min-gruppe',
     lookUp: 'Slå op',
     loading: 'Henter…',
     noSuchGroup: 'Ingen gruppe med det id eller slug.',
     groupBots: 'Gruppebots',
-    groupBotsIntro: 'Giver gruppens administrator adgang til at oprette en bot. Slår den fra, forsvinder bot-siden igen — botten og dens persona slettes ikke.',
+    groupBotsIntro:
+        'Giver gruppens administrator adgang til at oprette en bot. Slår den fra, forsvinder bot-siden igen — botten og dens persona slettes ikke.',
     messengerImport: 'Messenger-import',
-    messengerImportIntro: 'Lader gruppens administratorer hente en gruppechat fra Facebook Messenger ind i gruppens chat — én gang, mens chatten er tom. Slår den fra, forsvinder import-siden; chatten og det importerede bliver.',
+    messengerImportIntro:
+        'Lader gruppens administratorer hente en gruppechat fra Facebook Messenger ind i gruppens chat — én gang, mens chatten er tom. Slår den fra, forsvinder import-siden; chatten og det importerede bliver.',
     turnOff: 'Slå fra',
     turnOn: 'Slå til',
     userExperimentsTitle: 'Personer',
-    userExperimentsIntro: 'Slå én person op: hvem der inviterede dem, deres invitationslinks, og adgang til funktioner under udvikling, som de ser under Indstillinger → Eksperimentelt og selv slår til.',
+    userExperimentsIntro:
+        'Slå én person op: hvem der inviterede dem, deres invitationslinks, og adgang til funktioner under udvikling, som de ser under Indstillinger → Eksperimentelt og selv slår til.',
     userRefLabel: 'Person (e-mail eller id)',
     userRefPlaceholder: 'fx navn@eksempel.dk eller 4711',
     noSuchUser: 'Ingen person med den e-mail eller det id.',
     channelsFeature: 'Kanal-visning',
-    channelsFeatureIntro: 'Grupperne som kanaler i en liste i venstre side, som i Slack, i stedet for det fælles feed. Kun på hjemmesiden.',
+    channelsFeatureIntro:
+        'Grupperne som kanaler i en liste i venstre side, som i Slack, i stedet for det fælles feed. Kun på hjemmesiden.',
     newsFeature: 'Nyheder-fanen',
-    newsFeatureIntro: 'En Nyheder-fane ved siden af personens feed, med lokale og landsdækkende nyheder, hvis de selv slår den til.',
+    newsFeatureIntro:
+        'En Nyheder-fane ved siden af personens feed, med lokale og landsdækkende nyheder, hvis de selv slår den til.',
     callsFeature: 'Opkald',
-    callsFeatureIntro: 'Lyd- og videoopkald i beskeder, med folk der også har adgang, hvis de selv slår det til.',
+    callsFeatureIntro:
+        'Lyd- og videoopkald i beskeder, med folk der også har adgang, hvis de selv slår det til.',
     grant: 'Giv adgang',
     revoke: 'Fjern adgang',
     experimentsHeading: 'Eksperimenter',
@@ -231,10 +249,12 @@ class AdminMessages {
     invitedCount: _daInvitedCount,
     canInvite: 'Kan invitere',
     canInviteToggle: _daCanInviteToggle,
-    canInviteHint: 'Slår du det fra, lukkes personens invitationslinks for altid, og de kan ikke lave nye.',
+    canInviteHint:
+        'Slår du det fra, lukkes personens invitationslinks for altid, og de kan ikke lave nye.',
     reviewAccount: 'App-review-konto',
     reviewAccountToggle: _daReviewAccountToggle,
-    reviewAccountHint: 'Kontoen App Store og Google Play tester med. Slået til bliver den i sine nuværende grupper: den kan ikke melde sig ind, ansøge, tage imod invitationer, tilmelde sig andres begivenheder, lave offentlige begivenheder, oprette grupper eller invitere.',
+    reviewAccountHint:
+        'Kontoen App Store og Google Play tester med. Slået til bliver den i sine nuværende grupper: den kan ikke melde sig ind, ansøge, tage imod invitationer, tilmelde sig andres begivenheder, lave offentlige begivenheder, oprette grupper eller invitere.',
   );
 
   static const en = AdminMessages._(
@@ -248,7 +268,8 @@ class AdminMessages {
     navReports: 'Reports',
     waiting: _enWaiting,
     reportsPageTitle: 'Reports – Admin',
-    reportsIntro: 'Messages reported by members who share no group with the sender.',
+    reportsIntro:
+        'Messages reported by members who share no group with the sender.',
     strangersRevoked: 'May not write to strangers',
     strangersRevokedHint: _enStrangersRevokedHint,
     strangersRevokedFailed: 'Couldn\'t save that. Please try again.',
@@ -272,29 +293,36 @@ class AdminMessages {
     groupPosts: _enGroupPosts,
     newGroups: 'New groups',
     experimentsTitle: 'Experiments per group',
-    experimentsIntro: 'Turn on a feature that\'s still being built for one group at a time. Everything is off by default.',
+    experimentsIntro:
+        'Turn on a feature that\'s still being built for one group at a time. Everything is off by default.',
     groupRefLabel: 'Group (id or slug)',
     groupRefPlaceholder: 'e.g. 47670 or my-group',
     lookUp: 'Look up',
     loading: 'Loading…',
     noSuchGroup: 'No group with that id or slug.',
     groupBots: 'Group bots',
-    groupBotsIntro: 'Lets the group\'s admin create a bot. Turn it off and the bot page disappears again; the bot and its persona aren\'t deleted.',
+    groupBotsIntro:
+        'Lets the group\'s admin create a bot. Turn it off and the bot page disappears again; the bot and its persona aren\'t deleted.',
     messengerImport: 'Messenger import',
-    messengerImportIntro: 'Lets the group\'s admins bring a group chat from Facebook Messenger into the group\'s chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.',
+    messengerImportIntro:
+        'Lets the group\'s admins bring a group chat from Facebook Messenger into the group\'s chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.',
     turnOff: 'Turn off',
     turnOn: 'Turn on',
     userExperimentsTitle: 'People',
-    userExperimentsIntro: 'Look one person up: who invited them, their invitation links, and access to features still being built, which they find under Settings → Experimental and turn on themselves.',
+    userExperimentsIntro:
+        'Look one person up: who invited them, their invitation links, and access to features still being built, which they find under Settings → Experimental and turn on themselves.',
     userRefLabel: 'Person (email or id)',
     userRefPlaceholder: 'e.g. name@example.com or 4711',
     noSuchUser: 'No one with that email or id.',
     channelsFeature: 'Channel view',
-    channelsFeatureIntro: 'Groups as channels in a list on the left, as in Slack, instead of the shared feed. Website only.',
+    channelsFeatureIntro:
+        'Groups as channels in a list on the left, as in Slack, instead of the shared feed. Website only.',
     newsFeature: 'The News tab',
-    newsFeatureIntro: 'A News tab beside the person\'s feed, with local and national news, if they turn it on themselves.',
+    newsFeatureIntro:
+        'A News tab beside the person\'s feed, with local and national news, if they turn it on themselves.',
     callsFeature: 'Calls',
-    callsFeatureIntro: 'Voice and video calls in messages, with people who also have access, if they turn it on themselves.',
+    callsFeatureIntro:
+        'Voice and video calls in messages, with people who also have access, if they turn it on themselves.',
     grant: 'Give access',
     revoke: 'Remove access',
     experimentsHeading: 'Experiments',
@@ -304,10 +332,12 @@ class AdminMessages {
     invitedCount: _enInvitedCount,
     canInvite: 'Can invite',
     canInviteToggle: _enCanInviteToggle,
-    canInviteHint: 'Turning it off closes the person\'s invitation links for good, and they cannot make new ones.',
+    canInviteHint:
+        'Turning it off closes the person\'s invitation links for good, and they cannot make new ones.',
     reviewAccount: 'App review account',
     reviewAccountToggle: _enReviewAccountToggle,
-    reviewAccountHint: 'The account the App Store and Google Play test with. On, it stays in the groups it is in: it cannot join, apply, accept invitations, sign up for other groups\' events, make public events, create groups or invite.',
+    reviewAccountHint:
+        'The account the App Store and Google Play test with. On, it stays in the groups it is in: it cannot join, apply, accept invitations, sign up for other groups\' events, make public events, create groups or invite.',
   );
 
   static const kl = AdminMessages._(
@@ -321,7 +351,8 @@ class AdminMessages {
     navReports: 'Nalunaarutit',
     waiting: _klWaiting,
     reportsPageTitle: 'Nalunaarutit – Admin',
-    reportsIntro: 'Oqariartuutit ilaasortanit nalunaarutigineqartut, nassiussisumik eqimattami peqateqanngitsunit.',
+    reportsIntro:
+        'Oqariartuutit ilaasortanit nalunaarutigineqartut, nassiussisumik eqimattami peqateqanngitsunit.',
     strangersRevoked: 'Ilisarisimanngisaminut allassanngilaq',
     strangersRevokedHint: _klStrangersRevokedHint,
     strangersRevokedFailed: 'Toqqorneqarsinnaanngilaq. Misileeqqigit.',
@@ -345,29 +376,36 @@ class AdminMessages {
     groupPosts: _klGroupPosts,
     newGroups: 'Eqimattat nutaat',
     experimentsTitle: 'Misiliutit eqimattanut ataasiakkaanut',
-    experimentsIntro: 'Periarfissaq suli ineriartortinneqartoq eqimattanut ataatsinut ikikkiuk. Aallaqqaataani tamarmik qaminneqarsimapput.',
+    experimentsIntro:
+        'Periarfissaq suli ineriartortinneqartoq eqimattanut ataatsinut ikikkiuk. Aallaqqaataani tamarmik qaminneqarsimapput.',
     groupRefLabel: 'Eqimattat (id imaluunniit slug)',
     groupRefPlaceholder: 'ass. 47670 imaluunniit eqimattakka',
     lookUp: 'Ujaruk',
     loading: 'Utaqqilaarit…',
     noSuchGroup: 'Id-mik slug-imilluunniit taassuminnga eqimattaqanngilaq.',
     groupBots: 'Eqimattani bot-it',
-    groupBotsIntro: 'Eqimattat aqutsisuat bot-imik pilersitsisinnaalersippaa. Qamikkukku bot-ip quppernera tammaqqissaaq — bot personaalu peerneqassanngillat.',
+    groupBotsIntro:
+        'Eqimattat aqutsisuat bot-imik pilersitsisinnaalersippaa. Qamikkukku bot-ip quppernera tammaqqissaaq — bot personaalu peerneqassanngillat.',
     messengerImport: 'Messenger import',
-    messengerImportIntro: 'Lets the group\'s admins bring a group chat from Facebook Messenger into the group\'s chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.',
+    messengerImportIntro:
+        'Lets the group\'s admins bring a group chat from Facebook Messenger into the group\'s chat — once, while the chat is empty. Turn it off and the import page disappears; the chat and what was imported stay.',
     turnOff: 'Qamikkiuk',
     turnOn: 'Ikikkiuk',
     userExperimentsTitle: 'Inuit',
-    userExperimentsIntro: 'Inuk ataaseq ujaruk: kia qaaqqusimaneraa, qaaqqusissutaasa linkii, periarfissallu suli ineriartortinneqartut, Inissiffissat → Misiliutit ataani takusinnaasai namminerlu ikissinnaasai.',
+    userExperimentsIntro:
+        'Inuk ataaseq ujaruk: kia qaaqqusimaneraa, qaaqqusissutaasa linkii, periarfissallu suli ineriartortinneqartut, Inissiffissat → Misiliutit ataani takusinnaasai namminerlu ikissinnaasai.',
     userRefLabel: 'Inuk (e-mail imaluunniit id)',
     userRefPlaceholder: 'ass. ateq@assersuut.dk imaluunniit 4711',
     noSuchUser: 'E-mailimik id-imilluunniit taassuminnga inoqanngilaq.',
     channelsFeature: 'Kanalitut takutitsineq',
-    channelsFeatureIntro: 'Eqimattat kanalitut saamerlermi allattorsimaffimmi, Slack-itut, saqqaata ataatsimoortup taarsiullugu. Nittartakkami kisimi.',
+    channelsFeatureIntro:
+        'Eqimattat kanalitut saamerlermi allattorsimaffimmi, Slack-itut, saqqaata ataatsimoortup taarsiullugu. Nittartakkami kisimi.',
     newsFeature: 'Nutaarsiassat',
-    newsFeatureIntro: 'Inuup saqqaata saniani nutaarsiassanut immikkoortoq, najukkami nunamilu nutaarsiassat, namminerlu ikikkuniuk.',
+    newsFeatureIntro:
+        'Inuup saqqaata saniani nutaarsiassanut immikkoortoq, najukkami nunamilu nutaarsiassat, namminerlu ikikkuniuk.',
     callsFeature: 'Opkald',
-    callsFeatureIntro: 'Lyd- og videoopkald i beskeder, med folk der også har adgang, hvis de selv slår det til.',
+    callsFeatureIntro:
+        'Lyd- og videoopkald i beskeder, med folk der også har adgang, hvis de selv slår det til.',
     grant: 'Ammaruk',
     revoke: 'Matuuk',
     experimentsHeading: 'Misiliutit',
@@ -377,17 +415,20 @@ class AdminMessages {
     invitedCount: _klInvitedCount,
     canInvite: 'Qaaqqusisinnaavoq',
     canInviteToggle: _klCanInviteToggle,
-    canInviteHint: 'Qamikkukku inuup qaaqqusissutaasa linkii atorunnaassapput, nutaanillu pilersitsisinnaajunnaassaaq.',
+    canInviteHint:
+        'Qamikkukku inuup qaaqqusissutaasa linkii atorunnaassapput, nutaanillu pilersitsisinnaajunnaassaaq.',
     reviewAccount: 'App-review-kontoq',
     reviewAccountToggle: _klReviewAccountToggle,
-    reviewAccountHint: 'Kontoq App Store aamma Google Play-p misiliutigisartagaat. Ikikkukku eqimattani maannakkut ilaaffigisamini kisimi atorneqarsinnaavoq.',
+    reviewAccountHint:
+        'Kontoq App Store aamma Google Play-p misiliutigisartagaat. Ikikkukku eqimattani maannakkut ilaaffigisamini kisimi atorneqarsinnaavoq.',
   );
 
   static AdminMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static AdminMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static AdminMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

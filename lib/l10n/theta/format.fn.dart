@@ -15,8 +15,24 @@ const _monthsEn = [
   'January', 'February', 'March', 'April', 'May', 'June', //
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
-const _daysDa = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
-const _daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const _daysDa = [
+  'søndag',
+  'mandag',
+  'tirsdag',
+  'onsdag',
+  'torsdag',
+  'fredag',
+  'lørdag',
+];
+const _daysEn = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 
 /// Greenlandic months only where a sentence inflects them (`kl.monthYear`);
 /// a standalone kl date uses the Danish names (the translator's decision).
@@ -34,7 +50,8 @@ typedef FormatMonthFn = String Function(num month);
 
 /// 0 = Sunday, as JS `Date#getDay` (Dart's `DateTime.weekday % 7`).
 typedef FormatWeekdayFn = String Function(num day);
-typedef FormatFullDateFn = String Function(String weekday, num day, String month, num year);
+typedef FormatFullDateFn =
+    String Function(String weekday, num day, String month, num year);
 typedef FormatDateAtTimeFn = String Function(String date, String time);
 
 /// 1-based month.
@@ -48,7 +65,8 @@ typedef FormatInterestedFn = String Function(num n);
 typedef FormatSubGroupFn = String Function(num n);
 typedef FormatCommentFn = String Function(num n);
 typedef FormatReactionFn = String Function(num n);
-typedef FormatTooLargeFn = String Function(String noun, String size, num limitMb);
+typedef FormatTooLargeFn =
+    String Function(String noun, String size, num limitMb);
 typedef FormatMunicipalityFn = String Function(String name);
 
 // ---- format.month ----
@@ -71,9 +89,12 @@ String _klWeekday(num day) => _daysKl[day.toInt()];
 // da (upstream, compiled): (weekday, day, month, year) => `${weekday} d. ${day}. ${month} ${year}`
 // en (upstream, compiled): (weekday, day, month, year) => `${weekday} ${day} ${month} ${year}`
 // kl (upstream, compiled): (weekday, day, month, year) => `${weekday} ${day}. ${month} ${year}`
-String _daFullDate(String weekday, num day, String month, num year) => '$weekday d. $day. $month $year';
-String _enFullDate(String weekday, num day, String month, num year) => '$weekday $day $month $year';
-String _klFullDate(String weekday, num day, String month, num year) => '$weekday $day. $month $year';
+String _daFullDate(String weekday, num day, String month, num year) =>
+    '$weekday d. $day. $month $year';
+String _enFullDate(String weekday, num day, String month, num year) =>
+    '$weekday $day $month $year';
+String _klFullDate(String weekday, num day, String month, num year) =>
+    '$weekday $day. $month $year';
 
 // ---- format.dateAtTime ----
 // da (upstream, compiled): (date, time) => `${date} kl. ${time}`
@@ -87,9 +108,12 @@ String _klDateAtTime(String date, String time) => '$date nal. $time';
 // da (upstream, compiled): (month, year) => `${MONTHS_DA[month - 1]} ${year}`
 // en (upstream, compiled): (month, year) => `${MONTHS_EN[month - 1]} ${year}`
 // kl (upstream, compiled): (month, year) => `${MONTHS_KL[month - 1]}mi ${year}-mi`
-String _daMonthYear(num month, num year) => '${_monthsDa[month.toInt() - 1]} $year';
-String _enMonthYear(num month, num year) => '${_monthsEn[month.toInt() - 1]} $year';
-String _klMonthYear(num month, num year) => '${_monthsKl[month.toInt() - 1]}mi $year-mi';
+String _daMonthYear(num month, num year) =>
+    '${_monthsDa[month.toInt() - 1]} $year';
+String _enMonthYear(num month, num year) =>
+    '${_monthsEn[month.toInt() - 1]} $year';
+String _klMonthYear(num month, num year) =>
+    '${_monthsKl[month.toInt() - 1]}mi $year-mi';
 
 // ---- format.count ----
 // da (upstream, compiled): (n, word) => `${n} ${word}`
@@ -151,14 +175,19 @@ String _klReaction(num n) => n == 1 ? 'qisuariarneq' : 'qisuariarnerit';
 // da (upstream, compiled): (noun, size, limitMb) => `${noun} (${size}). Gr\xE6nsen er ${limitMb} MB.`
 // en (upstream, compiled): (noun, size, limitMb) => `${noun} (${size}). The limit is ${limitMb} MB.`
 // kl (upstream, compiled): (noun, size, limitMb) => `${noun} (${size}). Killissaa ${limitMb} MB.`
-String _daTooLarge(String noun, String size, num limitMb) => '$noun ($size). Grænsen er $limitMb MB.';
-String _enTooLarge(String noun, String size, num limitMb) => '$noun ($size). The limit is $limitMb MB.';
-String _klTooLarge(String noun, String size, num limitMb) => '$noun ($size). Killissaa $limitMb MB.';
+String _daTooLarge(String noun, String size, num limitMb) =>
+    '$noun ($size). Grænsen er $limitMb MB.';
+String _enTooLarge(String noun, String size, num limitMb) =>
+    '$noun ($size). The limit is $limitMb MB.';
+String _klTooLarge(String noun, String size, num limitMb) =>
+    '$noun ($size). Killissaa $limitMb MB.';
 
 // ---- format.municipality ----
 // da (upstream, compiled): (name) => name === "K\xF8benhavn" ? "K\xF8benhavns Kommune" : `${name} Kommune`
 // en (upstream, compiled): (name) => `${name} Municipality`
 // kl (upstream, compiled): (name) => name === "K\xF8benhavn" ? "K\xF8benhavnip kommunia" : `${name} Kommune`
-String _daMunicipality(String name) => name == 'København' ? 'Københavns Kommune' : '$name Kommune';
+String _daMunicipality(String name) =>
+    name == 'København' ? 'Københavns Kommune' : '$name Kommune';
 String _enMunicipality(String name) => '$name Municipality';
-String _klMunicipality(String name) => name == 'København' ? 'Københavnip kommunia' : '$name Kommune';
+String _klMunicipality(String name) =>
+    name == 'København' ? 'Københavnip kommunia' : '$name Kommune';

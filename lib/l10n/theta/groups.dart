@@ -97,6 +97,7 @@ class GroupsMessages {
   final String checkConnection;
   final String backToGroup;
   final String showWhichEvents;
+
   /// groups.backToNamed: a function message, ported by hand in groups.fn.dart.
   final GroupsBackToNamedFn backToNamed;
   final String anonymous;
@@ -114,6 +115,7 @@ class GroupsMessages {
   final String myGroups;
   final String searchMyGroupsPlaceholder;
   final String searchMyGroups;
+
   /// groups.noGroupNamed: a function message, ported by hand in groups.fn.dart.
   final GroupsNoGroupNamedFn noGroupNamed;
   final String noGroupsYet;
@@ -125,6 +127,7 @@ class GroupsMessages {
   final String privateGroup;
   final String requestPending;
   final String requestToSee;
+
   /// groups.sortPostsBy: a function message, ported by hand in groups.fn.dart.
   final GroupsSortPostsByFn sortPostsBy;
   final String sortNewest;
@@ -134,14 +137,19 @@ class GroupsMessages {
   final String privacyPublic;
   final String privacyPrivate;
   final String privacySecret;
+
   /// groups.membersTitle: a function message, ported by hand in groups.fn.dart.
   final GroupsMembersTitleFn membersTitle;
+
   /// groups.eventsTitle: a function message, ported by hand in groups.fn.dart.
   final GroupsEventsTitleFn eventsTitle;
+
   /// groups.galleryTitle: a function message, ported by hand in groups.fn.dart.
   final GroupsGalleryTitleFn galleryTitle;
+
   /// groups.aboutTitle: a function message, ported by hand in groups.fn.dart.
   final GroupsAboutTitleFn aboutTitle;
+
   /// groups.subGroupsTitle: a function message, ported by hand in groups.fn.dart.
   final GroupsSubGroupsTitleFn subGroupsTitle;
   final String upcoming;
@@ -152,6 +160,7 @@ class GroupsMessages {
   final String noPastEventsBody;
   final String firstEventBody;
   final String goToPost;
+
   /// groups.playVideo: a function message, ported by hand in groups.fn.dart.
   final GroupsPlayVideoFn playVideo;
   final String galleryIntro;
@@ -162,10 +171,13 @@ class GroupsMessages {
   final String moderators;
   final String noSubGroupsYet;
   final String searchSubGroups;
+
   /// groups.matchCount: a function message, ported by hand in groups.fn.dart.
   final GroupsMatchCountFn matchCount;
+
   /// groups.subGroupCount: a function message, ported by hand in groups.fn.dart.
   final GroupsSubGroupCountFn subGroupCount;
+
   /// groups.noSubGroupsMatch: a function message, ported by hand in groups.fn.dart.
   final GroupsNoSubGroupsMatchFn noSubGroupsMatch;
   final String writePostTitle;
@@ -212,7 +224,8 @@ class GroupsMessages {
     loadingGroup: 'Indlæser gruppe...',
     loadingPost: 'Indlæser opslag...',
     privateGroup: 'Privat gruppe',
-    requestPending: 'Din anmodning er modtaget og afventer godkendelse fra en administrator.',
+    requestPending:
+        'Din anmodning er modtaget og afventer godkendelse fra en administrator.',
     requestToSee: 'Anmod om adgang for at se opslag og deltage i diskussioner.',
     sortPostsBy: _daSortPostsBy,
     sortNewest: 'Seneste opslag',
@@ -236,7 +249,8 @@ class GroupsMessages {
     firstEventBody: 'Opret den første begivenhed i denne gruppe!',
     goToPost: 'Gå til opslag',
     playVideo: _daPlayVideo,
-    galleryIntro: 'Her finder du billeder og videoer, der er delt i diskussionerne.',
+    galleryIntro:
+        'Her finder du billeder og videoer, der er delt i diskussionerne.',
     noMediaYet: 'Ingen billeder eller videoer delt endnu',
     listLoadFailed: 'Listen kunne ikke indlæses.',
     restOfListFailed: 'Resten af listen kunne ikke indlæses.',
@@ -292,7 +306,8 @@ class GroupsMessages {
     loadingGroup: 'Loading group...',
     loadingPost: 'Loading post...',
     privateGroup: 'Private group',
-    requestPending: 'Your request has been received and is waiting for an admin to approve it.',
+    requestPending:
+        'Your request has been received and is waiting for an admin to approve it.',
     requestToSee: 'Request to join to see posts and take part in discussions.',
     sortPostsBy: _enSortPostsBy,
     sortNewest: 'Latest posts',
@@ -316,7 +331,8 @@ class GroupsMessages {
     firstEventBody: 'Create the first event in this group!',
     goToPost: 'Go to post',
     playVideo: _enPlayVideo,
-    galleryIntro: 'Here you\'ll find the photos and videos shared in the discussions.',
+    galleryIntro:
+        'Here you\'ll find the photos and videos shared in the discussions.',
     noMediaYet: 'No photos or videos shared yet',
     listLoadFailed: 'Couldn\'t load the list.',
     restOfListFailed: 'Couldn\'t load the rest of the list.',
@@ -372,8 +388,10 @@ class GroupsMessages {
     loadingGroup: 'Eqimattat aaneqarput...',
     loadingPost: 'Allagarsiussaq aaneqarpoq...',
     privateGroup: 'Eqimattat matoqqasut',
-    requestPending: 'Qinnuteqaatit tiguneqarpoq, aqutsisumit akuerineqarnissaa utaqqineqarpoq.',
-    requestToSee: 'Allagarsiussat takuniarlugit oqallinnernilu peqataaniarlutit ilanngunnissamut qinnuteqarit.',
+    requestPending:
+        'Qinnuteqaatit tiguneqarpoq, aqutsisumit akuerineqarnissaa utaqqineqarpoq.',
+    requestToSee:
+        'Allagarsiussat takuniarlugit oqallinnernilu peqataaniarlutit ilanngunnissamut qinnuteqarit.',
     sortPostsBy: _klSortPostsBy,
     sortNewest: 'Allagarsiussat kingulliit',
     sortRecentComments: 'Oqaaseqaatit kingulliit',
@@ -396,7 +414,8 @@ class GroupsMessages {
     firstEventBody: 'Eqimattami uani pisussaq siulleq pilersiguk!',
     goToPost: 'Allagarsiussamukarit',
     playVideo: _klPlayVideo,
-    galleryIntro: 'Maani assit videollu oqallinnerni siammarneqarsimasut nassaassaapput.',
+    galleryIntro:
+        'Maani assit videollu oqallinnerni siammarneqarsimasut nassaassaapput.',
     noMediaYet: 'Assit videolluunniit suli siammarneqanngillat',
     listLoadFailed: 'Allattorsimaffik aaneqarsinnaanngilaq.',
     restOfListFailed: 'Allattorsimaffiup sinnera aaneqarsinnaanngilaq.',
@@ -408,12 +427,14 @@ class GroupsMessages {
     subGroupCount: _klSubGroupCount,
     noSubGroupsMatch: _klNoSubGroupsMatch,
     writePostTitle: 'Nalunaarummik pilersitsigit',
-    onlyMembersCanPost: 'Eqimattat ilaasortat kisimik uani allagarsiussisinnaapput.',
+    onlyMembersCanPost:
+        'Eqimattat ilaasortat kisimik uani allagarsiussisinnaapput.',
     editPostTitle: 'Allagarsiussaq aaqqissoruk',
     signedOut: 'Isersimajunnaarputit.',
     signInAgain: 'Iseqqigit',
     signIn: 'Iserit',
-    postNotFound: 'Allagarsiussaq nassaassaanngilaq - imaluunniit isersinnaatitaanngilat.',
+    postNotFound:
+        'Allagarsiussaq nassaassaanngilaq - imaluunniit isersinnaatitaanngilat.',
     postLoadFailed: 'Allagarsiussaq aaneqarsinnaanngilaq.',
     postLoadFailedHeading: 'Allagarsiussaq aaneqarsinnaanngilaq',
     cannotEditPost: 'Allagarsiussaq una aaqqissorsinnaanngilat.',
@@ -421,10 +442,11 @@ class GroupsMessages {
   );
 
   static GroupsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

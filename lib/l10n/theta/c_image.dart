@@ -72,6 +72,7 @@ class CImageMessages {
   final String squarePreview;
   final String untitled;
   final String fill;
+
   /// cImage.fillName: a function message, ported by hand in c_image.fn.dart.
   final CImageFillNameFn fillName;
   final String stepCover;
@@ -81,13 +82,17 @@ class CImageMessages {
   final String closeViewer;
   final String previous;
   final String next;
+
   /// cImage.showImage: a function message, ported by hand in c_image.fn.dart.
   final CImageShowImageFn showImage;
+
   /// cImage.playVideo: a function message, ported by hand in c_image.fn.dart.
   final CImagePlayVideoFn playVideo;
+
   /// cImage.position: a function message, ported by hand in c_image.fn.dart.
   final CImagePositionFn position;
   final String anonymous;
+
   /// cImage.comments: a function message, ported by hand in c_image.fn.dart.
   final CImageCommentsFn comments;
 
@@ -95,8 +100,10 @@ class CImageMessages {
     adjustAvatar: 'Tilpas profilbillede',
     adjustCover: 'Tilpas coverbillede',
     cropHint: 'Træk for at flytte. Scroll eller brug slideren for at zoome.',
-    lowRes: 'Billedet er i lav opløsning og kan blive utydeligt. Vælg evt. et større billede.',
-    squareHint: 'Træk firkanten hen over det, der skal vises som lille billede.',
+    lowRes:
+        'Billedet er i lav opløsning og kan blive utydeligt. Vælg evt. et større billede.',
+    squareHint:
+        'Træk firkanten hen over det, der skal vises som lille billede.',
     squareLabel: 'Det lille billede',
     panLabel: 'Billedet. Flyt det med piletasterne',
     zoom: 'Zoom',
@@ -134,7 +141,8 @@ class CImageMessages {
     adjustAvatar: 'Adjust profile picture',
     adjustCover: 'Adjust cover photo',
     cropHint: 'Drag to move. Scroll or use the slider to zoom.',
-    lowRes: 'The image is low resolution and may look blurry. Consider choosing a larger image.',
+    lowRes:
+        'The image is low resolution and may look blurry. Consider choosing a larger image.',
     squareHint: 'Drag the square over the part to show as the small picture.',
     squareLabel: 'The small picture',
     panLabel: 'The picture. Move it with the arrow keys',
@@ -172,9 +180,12 @@ class CImageMessages {
   static const kl = CImageMessages._(
     adjustAvatar: 'Profilimi asseq naleqqussaruk',
     adjustCover: 'Saqqaani asseq naleqqussaruk',
-    cropHint: 'Nuunniarlugu nusuguk. Angissusaa allanngortinniarlugu scrollerit imaluunniit slideri atoruk.',
-    lowRes: 'Asseq takujuminaappoq ersernerluttunngorsinnaallunilu. Assimik anginerusumik toqqaasinnaasuuguit.',
-    squareHint: 'Sisamanik teqeqqulik assitut mikisutut takutinneqartussap qulaanut nusuguk.',
+    cropHint:
+        'Nuunniarlugu nusuguk. Angissusaa allanngortinniarlugu scrollerit imaluunniit slideri atoruk.',
+    lowRes:
+        'Asseq takujuminaappoq ersernerluttunngorsinnaallunilu. Assimik anginerusumik toqqaasinnaasuuguit.',
+    squareHint:
+        'Sisamanik teqeqqulik assitut mikisutut takutinneqartussap qulaanut nusuguk.',
     squareLabel: 'Asseq mikisoq',
     panLabel: 'Asseq. Tuugassat qarsuusallit atorlugit nuuguk',
     zoom: 'Zoom',
@@ -209,10 +220,11 @@ class CImageMessages {
   );
 
   static CImageMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CImageMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CImageMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

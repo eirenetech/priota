@@ -40,12 +40,15 @@ class CProfileMessages {
   final String userGone;
   final String userGoneBody;
   final String theProfile;
+
   /// cProfile.profileCardFor: a function message, ported by hand in c_profile.fn.dart.
   final CProfileProfileCardForFn profileCardFor;
   final String profileCard;
   final String verifiedWithMitId;
+
   /// cProfile.memberSince: a function message, ported by hand in c_profile.fn.dart.
   final CProfileMemberSinceFn memberSince;
+
   /// cProfile.groupMemberSince: a function message, ported by hand in c_profile.fn.dart.
   final CProfileGroupMemberSinceFn groupMemberSince;
   final String replyToRequest;
@@ -65,7 +68,8 @@ class CProfileMessages {
     roleAdmin: 'Admin',
     roleModerator: 'Moderator',
     userGone: 'Denne bruger findes ikke længere',
-    userGoneBody: 'Navnet står stadig i teksten, fordi det blev skrevet dengang kontoen fandtes.',
+    userGoneBody:
+        'Navnet står stadig i teksten, fordi det blev skrevet dengang kontoen fandtes.',
     theProfile: 'profilen',
     profileCardFor: _daProfileCardFor,
     profileCard: 'Profilkort',
@@ -90,7 +94,8 @@ class CProfileMessages {
     roleAdmin: 'Admin',
     roleModerator: 'Moderator',
     userGone: 'This user no longer exists',
-    userGoneBody: 'The name is still in the text because it was written while the account existed.',
+    userGoneBody:
+        'The name is still in the text because it was written while the account existed.',
     theProfile: 'the profile',
     profileCardFor: _enProfileCardFor,
     profileCard: 'Profile card',
@@ -101,7 +106,8 @@ class CProfileMessages {
     sendMessage: 'Send message',
     nudgeTitle: 'Finish your profile',
     hideNudge: 'Hide the profile reminder',
-    nudgeIntro: 'It makes it easier for others in the community to recognise you.',
+    nudgeIntro:
+        'It makes it easier for others in the community to recognise you.',
     gapName: 'Your first and last name',
     gapNameHint: 'So others know who they\'re talking to.',
     gapAvatar: 'A profile picture',
@@ -115,7 +121,8 @@ class CProfileMessages {
     roleAdmin: 'Aqutsisoq',
     roleModerator: 'Nakkutilliisoq',
     userGone: 'Atuisoq una piujunnaarnikuuvoq',
-    userGoneBody: 'Atia suli allakkami allassimavoq, kontoqarallarmat allanneqarsimagami.',
+    userGoneBody:
+        'Atia suli allakkami allassimavoq, kontoqarallarmat allanneqarsimagami.',
     theProfile: 'profili',
     profileCardFor: _klProfileCardFor,
     profileCard: 'Profilip allagartaa',
@@ -137,10 +144,11 @@ class CProfileMessages {
   );
 
   static CProfileMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CProfileMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CProfileMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

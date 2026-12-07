@@ -66,6 +66,7 @@ class GroupEmojisMessages {
   final String creating;
   final String add;
   final String createFailed;
+
   /// groupEmojis.addedBy: a function message, ported by hand in group_emojis.fn.dart.
   final GroupEmojisAddedByFn addedBy;
   final String unknown;
@@ -73,6 +74,7 @@ class GroupEmojisMessages {
   final String delete;
   final String cancel;
   final String yourEmojis;
+
   /// groupEmojis.reuseEmoji: a function message, ported by hand in group_emojis.fn.dart.
   final GroupEmojisReuseEmojiFn reuseEmoji;
   final String deleteEmoji;
@@ -85,7 +87,8 @@ class GroupEmojisMessages {
     searchPlaceholder: 'Søg i emojis...',
     searchLabel: 'Søg i emojis',
     noneYet: 'Ingen brugerdefinerede emojis endnu',
-    noneYetUploadFirst: 'Ingen brugerdefinerede emojis endnu — upload den første ovenfor',
+    noneYetUploadFirst:
+        'Ingen brugerdefinerede emojis endnu — upload den første ovenfor',
     noMatch: 'Ingen emojis matcher søgningen',
     whoCanAdd: 'Hvem kan tilføje emojis?',
     adminsOnly: 'Kun admins',
@@ -99,7 +102,8 @@ class GroupEmojisMessages {
     shortcodePlaceholder: 'emoji_navn',
     creating: 'Opretter...',
     add: 'Tilføj',
-    createFailed: 'Kunne ikke oprette emoji — tjek at navnet er unikt og gyldigt',
+    createFailed:
+        'Kunne ikke oprette emoji — tjek at navnet er unikt og gyldigt',
     addedBy: _daAddedBy,
     unknown: 'Ukendt',
     deleting: 'Sletter...',
@@ -132,7 +136,8 @@ class GroupEmojisMessages {
     shortcodePlaceholder: 'emoji_name',
     creating: 'Creating...',
     add: 'Add',
-    createFailed: 'Couldn\'t create the emoji. Check that the name is unique and valid',
+    createFailed:
+        'Couldn\'t create the emoji. Check that the name is unique and valid',
     addedBy: _enAddedBy,
     unknown: 'Unknown',
     deleting: 'Deleting...',
@@ -165,7 +170,8 @@ class GroupEmojisMessages {
     shortcodePlaceholder: 'emoji_ateq',
     creating: 'Pilersinneqarpoq...',
     add: 'Ilanngukkiuk',
-    createFailed: 'Emoji pilersinneqarsinnaanngilaq — ateq allanit atorneqanngitsoq atorsinnaasorlu misissoruk',
+    createFailed:
+        'Emoji pilersinneqarsinnaanngilaq — ateq allanit atorneqanngitsoq atorsinnaasorlu misissoruk',
     addedBy: _klAddedBy,
     unknown: 'Ilisimaneqanngitsoq',
     deleting: 'Peerneqarpoq...',
@@ -177,10 +183,11 @@ class GroupEmojisMessages {
   );
 
   static GroupEmojisMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static GroupEmojisMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static GroupEmojisMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

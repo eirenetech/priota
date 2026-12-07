@@ -48,6 +48,7 @@ class CGroupNotificationsMessages {
   final String summaryMe;
   final String summaryCustom;
   final String fromTheGroup;
+
   /// cGroupNotifications.fromTheGroupWithSummary: a function message, ported by hand in c_group_notifications.fn.dart.
   final CGroupNotificationsFromTheGroupWithSummaryFn fromTheGroupWithSummary;
   final String reset;
@@ -58,11 +59,13 @@ class CGroupNotificationsMessages {
     togglePostsLabel: 'Ved alle nye opslag',
     togglePostsHint: 'Når nogen skriver et nyt opslag',
     toggleCommentsLabel: 'Ved alle nye kommentarer',
-    toggleCommentsHint: 'Når nogen kommenterer et opslag eller svarer på en kommentar',
+    toggleCommentsHint:
+        'Når nogen kommenterer et opslag eller svarer på en kommentar',
     toggleEventsLabel: 'Ved alle nye begivenheder',
     toggleEventsHint: 'Når nogen opretter en begivenhed',
     toggleAboutMeLabel: 'Når det angår mig',
-    toggleAboutMeHint: 'Når nogen omtaler dig, svarer dig eller reagerer på det, du skriver',
+    toggleAboutMeHint:
+        'Når nogen omtaler dig, svarer dig eller reagerer på det, du skriver',
     mutedStatus: 'Gruppen er lydløs. Du får ingen notifikationer herfra.',
     digestQuestion: 'Skal gruppen med i den daglige email?',
     toggleDigestLabel: 'Ja, inkludér nyheder fra gruppen i min daglige email',
@@ -80,11 +83,13 @@ class CGroupNotificationsMessages {
     togglePostsLabel: 'For every new post',
     togglePostsHint: 'When someone writes a new post',
     toggleCommentsLabel: 'For every new comment',
-    toggleCommentsHint: 'When someone comments on a post or replies to a comment',
+    toggleCommentsHint:
+        'When someone comments on a post or replies to a comment',
     toggleEventsLabel: 'For every new event',
     toggleEventsHint: 'When someone creates an event',
     toggleAboutMeLabel: 'When it concerns me',
-    toggleAboutMeHint: 'When someone mentions you, replies to you or reacts to what you write',
+    toggleAboutMeHint:
+        'When someone mentions you, replies to you or reacts to what you write',
     mutedStatus: 'The group is muted. You get no notifications from it.',
     digestQuestion: 'Should the group be in your daily email?',
     toggleDigestLabel: 'Yes, include news from the group in my daily email',
@@ -102,14 +107,18 @@ class CGroupNotificationsMessages {
     togglePostsLabel: 'Allagarsiussat nutaat tamaasa',
     togglePostsHint: 'Allagarsiussamik nutaamik allattoqaraangat',
     toggleCommentsLabel: 'Oqaaseqaatini nutaani tamani',
-    toggleCommentsHint: 'Allagarsiussamut oqaaseqartoqaraangat imaluunniit oqaaseqaammut akisisoqaraangat',
+    toggleCommentsHint:
+        'Allagarsiussamut oqaaseqartoqaraangat imaluunniit oqaaseqaammut akisisoqaraangat',
     toggleEventsLabel: 'Pisussat nutaat tamaasa',
     toggleEventsHint: 'Pisussamik pilersitsisoqaraangat',
     toggleAboutMeLabel: 'Uannut tunngagaangat',
-    toggleAboutMeHint: 'Taaneqaraangavit, akineqaraangavit allakkannulluunniit qisuariartoqaraangat',
-    mutedStatus: 'Eqimattaq nipaqanngilaq. Maanngaanit nalunaarfigineqassanngilatit.',
+    toggleAboutMeHint:
+        'Taaneqaraangavit, akineqaraangavit allakkannulluunniit qisuariartoqaraangat',
+    mutedStatus:
+        'Eqimattaq nipaqanngilaq. Maanngaanit nalunaarfigineqassanngilatit.',
     digestQuestion: 'Eqimattat ullormut e-mail-imut ilanngunneqassappat?',
-    toggleDigestLabel: 'Aap, eqimattamit nutaarsiassat ullormut e-mailisiannut ilanngutikkit',
+    toggleDigestLabel:
+        'Aap, eqimattamit nutaarsiassat ullormut e-mailisiannut ilanngutikkit',
     summaryMuted: 'Nipaqanngitsoq',
     summaryMe: 'Taamaallaat uannut tunngappat',
     summaryCustom: 'Tulluarsagaq',
@@ -119,11 +128,13 @@ class CGroupNotificationsMessages {
     loadingSettings: 'Inissiiffiit aaneqarput …',
   );
 
-  static CGroupNotificationsMessages forLocale(AppLocale locale) => switch (locale) {
+  static CGroupNotificationsMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static CGroupNotificationsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupNotificationsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

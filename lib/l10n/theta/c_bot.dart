@@ -63,7 +63,8 @@ class CBotMessages {
     signInToSeeWhat: 'hvordan botten nåede frem til svaret',
     loadFailed: 'Transskriptionen kunne ikke hentes. Prøv igen.',
     noTranscript: 'Der er ikke gemt nogen transskription for dette svar.',
-    fellBack: 'Botten kunne ikke svare og skrev sit standardsvar i stedet. Transskriptionen nedenfor viser hvor langt den nåede.',
+    fellBack:
+        'Botten kunne ikke svare og skrev sit standardsvar i stedet. Transskriptionen nedenfor viser hvor langt den nåede.',
   );
 
   static const en = CBotMessages._(
@@ -83,7 +84,8 @@ class CBotMessages {
     signInToSeeWhat: 'how the bot arrived at its reply',
     loadFailed: 'Couldn\'t load the transcript. Please try again.',
     noTranscript: 'No transcript was saved for this reply.',
-    fellBack: 'The bot couldn\'t reply and posted its default reply instead. The transcript below shows how far it got.',
+    fellBack:
+        'The bot couldn\'t reply and posted its default reply instead. The transcript below shows how far it got.',
   );
 
   static const kl = CBotMessages._(
@@ -103,14 +105,16 @@ class CBotMessages {
     signInToSeeWhat: 'botti akissuminut qanoq pisimasoq',
     loadFailed: 'Allaqqiineq aaneqarsinnaanngilaq. Misileeqqigit.',
     noTranscript: 'Akissummut uunga allaqqiineq toqqorneqarsimanngilaq.',
-    fellBack: 'Botti akisinnaanngilaq, taamaattumik akissutini nalinginnaasoq allappaa. Allaqqiineq ataani sumut killinnersoq takutippaa.',
+    fellBack:
+        'Botti akisinnaanngilaq, taamaattumik akissutini nalinginnaasoq allappaa. Allaqqiineq ataani sumut killinnersoq takutippaa.',
   );
 
   static CBotMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CBotMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CBotMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

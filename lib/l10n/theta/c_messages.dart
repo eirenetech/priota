@@ -72,10 +72,11 @@ class CMessagesMessages {
   );
 
   static CMessagesMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CMessagesMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CMessagesMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

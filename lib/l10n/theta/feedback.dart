@@ -8,29 +8,22 @@ import 'package:flutter/widgets.dart';
 import '../l10n.dart';
 
 class FeedbackMessages {
-  const FeedbackMessages._({
-    required this.title,
-  });
+  const FeedbackMessages._({required this.title});
 
   final String title;
 
-  static const da = FeedbackMessages._(
-    title: 'Giv feedback',
-  );
+  static const da = FeedbackMessages._(title: 'Giv feedback');
 
-  static const en = FeedbackMessages._(
-    title: 'Give feedback',
-  );
+  static const en = FeedbackMessages._(title: 'Give feedback');
 
-  static const kl = FeedbackMessages._(
-    title: 'Isummersorit',
-  );
+  static const kl = FeedbackMessages._(title: 'Isummersorit');
 
   static FeedbackMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static FeedbackMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static FeedbackMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

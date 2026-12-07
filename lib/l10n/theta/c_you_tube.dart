@@ -21,8 +21,10 @@ class CYouTubeMessages {
   final String iframeTitle;
   final String play;
   final String brand;
+
   /// cYouTube.more: a function message, ported by hand in c_you_tube.fn.dart.
   final CYouTubeMoreFn more;
+
   /// cYouTube.row: a function message, ported by hand in c_you_tube.fn.dart.
   final CYouTubeRowFn row;
 
@@ -51,10 +53,11 @@ class CYouTubeMessages {
   );
 
   static CYouTubeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CYouTubeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CYouTubeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

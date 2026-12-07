@@ -31,6 +31,7 @@ class FeedMessages {
   });
 
   final String title;
+
   /// feed.newPosts: a function message, ported by hand in feed.fn.dart.
   final FeedNewPostsFn newPosts;
   final String noGroupsHeading;
@@ -46,6 +47,7 @@ class FeedMessages {
   final String loadFailed;
   final String reloadHint;
   final String emptyHeading;
+
   /// feed.emptyHint: a function message, ported by hand in feed.fn.dart.
   final FeedEmptyHintFn emptyHint;
   final String loadingMore;
@@ -54,14 +56,16 @@ class FeedMessages {
     title: 'Feed',
     newPosts: _daNewPosts,
     noGroupsHeading: 'Du er ikke med i nogen grupper',
-    noGroupsIntro: 'Find de fællesskaber, der passer til dig, eller start dit eget. Kom i gang med disse trin:',
+    noGroupsIntro:
+        'Find de fællesskaber, der passer til dig, eller start dit eget. Kom i gang med disse trin:',
     hideWelcome: 'Skjul velkomsten',
     editProfile: 'Redigér din profil',
     editProfileHint: 'Tilføj et billede og fortæl lidt om dig selv',
     exploreGroups: 'Udforsk grupper',
     exploreGroupsHint: 'Find og bliv medlem af grupper der interesserer dig',
     createGroup: 'Opret en gruppe',
-    createGroupHint: 'Start et nyt fællesskab, hvis du ikke finder det du søger',
+    createGroupHint:
+        'Start et nyt fællesskab, hvis du ikke finder det du søger',
     signInToSeeWhat: 'dit feed',
     loadFailed: 'Dit feed kunne ikke hentes',
     reloadHint: 'Prøv at genindlæse siden.',
@@ -74,14 +78,16 @@ class FeedMessages {
     title: 'Feed',
     newPosts: _enNewPosts,
     noGroupsHeading: 'You\'re not in any groups',
-    noGroupsIntro: 'Find the communities that suit you, or start your own. Get going with these steps:',
+    noGroupsIntro:
+        'Find the communities that suit you, or start your own. Get going with these steps:',
     hideWelcome: 'Hide the welcome',
     editProfile: 'Edit your profile',
     editProfileHint: 'Add a picture and tell us a little about yourself',
     exploreGroups: 'Explore groups',
     exploreGroupsHint: 'Find and join groups that interest you',
     createGroup: 'Create a group',
-    createGroupHint: 'Start a new community if you can\'t find what you\'re looking for',
+    createGroupHint:
+        'Start a new community if you can\'t find what you\'re looking for',
     signInToSeeWhat: 'your feed',
     loadFailed: 'Your feed couldn\'t be loaded',
     reloadHint: 'Try reloading the page.',
@@ -94,14 +100,17 @@ class FeedMessages {
     title: 'Saqqaa',
     newPosts: _klNewPosts,
     noGroupsHeading: 'Eqimattanut ilaanngilatit',
-    noGroupsIntro: 'Peqatigiinnerit ilinnut naleqquttut nassaarikkit, imaluunniit nammineq aallartitsigit. Alloriarnerit ukua atorlugit aallartigit:',
+    noGroupsIntro:
+        'Peqatigiinnerit ilinnut naleqquttut nassaarikkit, imaluunniit nammineq aallartitsigit. Alloriarnerit ukua atorlugit aallartigit:',
     hideWelcome: 'Tikilluaqqusissut isertuuguk',
     editProfile: 'Profilit aaqqissoruk',
     editProfileHint: 'Asseq ilannguguk ilinnullu oqaluttuarilaarlutit',
     exploreGroups: 'Eqimattat misissukkit',
-    exploreGroupsHint: 'Eqimattat soqutigisatit nassaarikkit ilaasortanngorfigalugillu',
+    exploreGroupsHint:
+        'Eqimattat soqutigisatit nassaarikkit ilaasortanngorfigalugillu',
     createGroup: 'Eqimattanik pilersitsigit',
-    createGroupHint: 'Ujakkat nassaarinngikkukku peqatigiinnermik nutaamik aallartitsigit',
+    createGroupHint:
+        'Ujakkat nassaarinngikkukku peqatigiinnermik nutaamik aallartitsigit',
     signInToSeeWhat: 'Saqqa',
     loadFailed: 'Saqqaa aaneqarsinnaangilaq',
     reloadHint: 'Qupperneq nutarteqqillugu misiliguk.',
@@ -111,10 +120,11 @@ class FeedMessages {
   );
 
   static FeedMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static FeedMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static FeedMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

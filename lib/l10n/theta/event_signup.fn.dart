@@ -17,7 +17,8 @@ typedef EventSignupSeatsLeftFn = String Function(num n);
 // kl (upstream, compiled): (email) => `E-mail uunga nassiupparput: ${email}. Nalunaarnerit uppernarsarniarlugu attataasaq tassaniittoq tooruk.`
 String _daEmailSent(String email) =>
     "Vi har sendt en e-mail til $email. Tryk på knappen i den for at bekræfte din tilmelding.";
-String _enEmailSent(String email) => "We've sent an email to $email. Press the button in it to confirm your sign-up.";
+String _enEmailSent(String email) =>
+    "We've sent an email to $email. Press the button in it to confirm your sign-up.";
 String _klEmailSent(String email) =>
     "E-mail uunga nassiupparput: $email. Nalunaarnerit uppernarsarniarlugu attataasaq tassaniittoq tooruk.";
 

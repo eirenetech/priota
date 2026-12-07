@@ -28,10 +28,13 @@ class CReactionsMessages {
   });
 
   final String addReaction;
+
   /// cReactions.showMoreReactions: a function message, ported by hand in c_reactions.fn.dart.
   final CReactionsShowMoreReactionsFn showMoreReactions;
+
   /// cReactions.reactionChip: a function message, ported by hand in c_reactions.fn.dart.
   final CReactionsReactionChipFn reactionChip;
+
   /// cReactions.whoReacted: a function message, ported by hand in c_reactions.fn.dart.
   final CReactionsWhoReactedFn whoReacted;
   final String noNames;
@@ -41,8 +44,10 @@ class CReactionsMessages {
   final String addYours;
   final String unknownName;
   final String reactions;
+
   /// cReactions.reactionCount: a function message, ported by hand in c_reactions.fn.dart.
   final CReactionsReactionCountFn reactionCount;
+
   /// cReactions.pillTip: a function message, ported by hand in c_reactions.fn.dart.
   final CReactionsPillTipFn pillTip;
   final String pillTipOk;
@@ -99,10 +104,11 @@ class CReactionsMessages {
   );
 
   static CReactionsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CReactionsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CReactionsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

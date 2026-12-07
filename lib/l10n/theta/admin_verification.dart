@@ -68,10 +68,13 @@ class AdminVerificationMessages {
   final String intro;
   final String statusTitle;
   final String noDate;
+
   /// adminVerification.announced: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationAnnouncedFn announced;
+
   /// adminVerification.enforced: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationEnforcedFn enforced;
+
   /// adminVerification.unverified: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationUnverifiedFn unverified;
   final String cprNotConfigured;
@@ -81,31 +84,39 @@ class AdminVerificationMessages {
   final String announce;
   final String announcing;
   final String announceConfirmTitle;
+
   /// adminVerification.announceConfirmBody: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationAnnounceConfirmBodyFn announceConfirmBody;
+
   /// adminVerification.announceSent: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationAnnounceSentFn announceSent;
   final String announceFailed;
   final String requestsTitle;
   final String requestsEmpty;
+
   /// adminVerification.requestedOn: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationRequestedOnFn requestedOn;
+
   /// adminVerification.consentOn: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationConsentOnFn consentOn;
   final String verify;
   final String dismiss;
   final String dismissConfirmTitle;
+
   /// adminVerification.dismissConfirmBody: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationDismissConfirmBodyFn dismissConfirmBody;
   final String requestsFailed;
   final String actionFailed;
   final String lookupTitle;
   final String lookupIntro;
+
   /// adminVerification.statusMitid: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationStatusMitidFn statusMitid;
+
   /// adminVerification.statusTheta: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationStatusThetaFn statusTheta;
   final String statusThetaCpr;
+
   /// adminVerification.statusThetaNote: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationStatusThetaNoteFn statusThetaNote;
   final String statusNone;
@@ -113,8 +124,10 @@ class AdminVerificationMessages {
   final String revoke;
   final String revoking;
   final String revokeConfirmTitle;
+
   /// adminVerification.revokeConfirmBody: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationRevokeConfirmBodyFn revokeConfirmBody;
+
   /// adminVerification.grantHeading: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationGrantHeadingFn grantHeading;
   final String cprLabel;
@@ -124,6 +137,7 @@ class AdminVerificationMessages {
   final String grantNeedsOne;
   final String grant;
   final String granting;
+
   /// adminVerification.granted: a function message, ported by hand in admin_verification.fn.dart.
   final AdminVerificationGrantedFn granted;
   final String cancel;
@@ -131,15 +145,18 @@ class AdminVerificationMessages {
   static const da = AdminVerificationMessages._(
     nav: 'Verificering',
     pageTitle: 'Verificering – Admin',
-    intro: 'Mødeanmodninger fra folk uden MitID, og hvem Theta selv har verificeret.',
+    intro:
+        'Mødeanmodninger fra folk uden MitID, og hvem Theta selv har verificeret.',
     statusTitle: 'Reglen',
     noDate: 'Der er ikke sat en dato. Verificering er frivillig.',
     announced: _daAnnounced,
     enforced: _daEnforced,
     unverified: _daUnverified,
-    cprNotConfigured: 'CPR-nøglen er ikke sat på serveren (THETA_VERIFICATION_CPR_HMAC_SECRET). Du kan kun verificere med en note, ikke med et CPR-nummer.',
+    cprNotConfigured:
+        'CPR-nøglen er ikke sat på serveren (THETA_VERIFICATION_CPR_HMAC_SECRET). Du kan kun verificere med en note, ikke med et CPR-nummer.',
     announceTitle: 'Varsling',
-    announceIntro: 'Én mail til alle aktive konti, der ikke er verificeret: datoen, hvordan man verificerer sig, og mødet for dem uden MitID.',
+    announceIntro:
+        'Én mail til alle aktive konti, der ikke er verificeret: datoen, hvordan man verificerer sig, og mødet for dem uden MitID.',
     announceNeedsDate: 'Sæt en dato på serveren, før varslet kan sendes.',
     announce: 'Send varsel',
     announcing: 'Sender…',
@@ -158,7 +175,8 @@ class AdminVerificationMessages {
     requestsFailed: 'Anmodningerne kunne ikke hentes.',
     actionFailed: 'Det lykkedes ikke. Prøv igen.',
     lookupTitle: 'Verificér en konto uden anmodning',
-    lookupIntro: 'Til testkonti, App Store-reviewkonti og andre, der ikke har sendt en anmodning. Slå personen op på e-mail eller id.',
+    lookupIntro:
+        'Til testkonti, App Store-reviewkonti og andre, der ikke har sendt en anmodning. Slå personen op på e-mail eller id.',
     statusMitid: _daStatusMitid,
     statusTheta: _daStatusTheta,
     statusThetaCpr: 'Med CPR-nummer.',
@@ -171,9 +189,11 @@ class AdminVerificationMessages {
     revokeConfirmBody: _daRevokeConfirmBody,
     grantHeading: _daGrantHeading,
     cprLabel: 'CPR-nummer',
-    cprHelp: 'Aflæst fra pas eller kørekort i mødet. Kun en envejskode gemmes, aldrig selve nummeret.',
+    cprHelp:
+        'Aflæst fra pas eller kørekort i mødet. Kun en envejskode gemmes, aldrig selve nummeret.',
     noteLabel: 'Note',
-    noteHelp: 'Påkrævet uden CPR-nummer: hvorfor kontoen verificeres (fx testkonto eller App Store-review).',
+    noteHelp:
+        'Påkrævet uden CPR-nummer: hvorfor kontoen verificeres (fx testkonto eller App Store-review).',
     grantNeedsOne: 'Skriv et CPR-nummer eller en note.',
     grant: 'Verificér',
     granting: 'Verificerer…',
@@ -184,16 +204,20 @@ class AdminVerificationMessages {
   static const en = AdminVerificationMessages._(
     nav: 'Verification',
     pageTitle: 'Verification – Admin',
-    intro: 'Meeting requests from people without MitID, and who Theta has verified itself.',
+    intro:
+        'Meeting requests from people without MitID, and who Theta has verified itself.',
     statusTitle: 'The rule',
     noDate: 'No date is set. Verification is optional.',
     announced: _enAnnounced,
     enforced: _enEnforced,
     unverified: _enUnverified,
-    cprNotConfigured: 'The CPR key is not set on the server (THETA_VERIFICATION_CPR_HMAC_SECRET). You can only verify with a note, not with a CPR number.',
+    cprNotConfigured:
+        'The CPR key is not set on the server (THETA_VERIFICATION_CPR_HMAC_SECRET). You can only verify with a note, not with a CPR number.',
     announceTitle: 'Announcement',
-    announceIntro: 'One email to every active account that is not verified: the date, how to verify, and the meeting for those without MitID.',
-    announceNeedsDate: 'Set a date on the server before the announcement can be sent.',
+    announceIntro:
+        'One email to every active account that is not verified: the date, how to verify, and the meeting for those without MitID.',
+    announceNeedsDate:
+        'Set a date on the server before the announcement can be sent.',
     announce: 'Send announcement',
     announcing: 'Sending…',
     announceConfirmTitle: 'Send the announcement now?',
@@ -211,7 +235,8 @@ class AdminVerificationMessages {
     requestsFailed: 'The requests couldn\'t be loaded.',
     actionFailed: 'That didn\'t work. Try again.',
     lookupTitle: 'Verify an account without a request',
-    lookupIntro: 'For test accounts, App Store review accounts and others who have not sent a request. Look the person up by email or id.',
+    lookupIntro:
+        'For test accounts, App Store review accounts and others who have not sent a request. Look the person up by email or id.',
     statusMitid: _enStatusMitid,
     statusTheta: _enStatusTheta,
     statusThetaCpr: 'With a CPR number.',
@@ -224,9 +249,11 @@ class AdminVerificationMessages {
     revokeConfirmBody: _enRevokeConfirmBody,
     grantHeading: _enGrantHeading,
     cprLabel: 'CPR number',
-    cprHelp: 'Read off the passport or driving licence in the meeting. Only a one-way code is stored, never the number itself.',
+    cprHelp:
+        'Read off the passport or driving licence in the meeting. Only a one-way code is stored, never the number itself.',
     noteLabel: 'Note',
-    noteHelp: 'Required without a CPR number: why the account is verified (a test account or App Store review, say).',
+    noteHelp:
+        'Required without a CPR number: why the account is verified (a test account or App Store review, say).',
     grantNeedsOne: 'Enter a CPR number or a note.',
     grant: 'Verify',
     granting: 'Verifying…',
@@ -237,15 +264,18 @@ class AdminVerificationMessages {
   static const kl = AdminVerificationMessages._(
     nav: 'Verificering',
     pageTitle: 'Verificering – Admin',
-    intro: 'Mødeanmodninger fra folk uden MitID, og hvem Theta selv har verificeret.',
+    intro:
+        'Mødeanmodninger fra folk uden MitID, og hvem Theta selv har verificeret.',
     statusTitle: 'Reglen',
     noDate: 'Der er ikke sat en dato. Verificering er frivillig.',
     announced: _daAnnounced,
     enforced: _daEnforced,
     unverified: _daUnverified,
-    cprNotConfigured: 'CPR-nøglen er ikke sat på serveren (THETA_VERIFICATION_CPR_HMAC_SECRET). Du kan kun verificere med en note, ikke med et CPR-nummer.',
+    cprNotConfigured:
+        'CPR-nøglen er ikke sat på serveren (THETA_VERIFICATION_CPR_HMAC_SECRET). Du kan kun verificere med en note, ikke med et CPR-nummer.',
     announceTitle: 'Varsling',
-    announceIntro: 'Én mail til alle aktive konti, der ikke er verificeret: datoen, hvordan man verificerer sig, og mødet for dem uden MitID.',
+    announceIntro:
+        'Én mail til alle aktive konti, der ikke er verificeret: datoen, hvordan man verificerer sig, og mødet for dem uden MitID.',
     announceNeedsDate: 'Sæt en dato på serveren, før varslet kan sendes.',
     announce: 'Send varsel',
     announcing: 'Sender…',
@@ -264,7 +294,8 @@ class AdminVerificationMessages {
     requestsFailed: 'Anmodningerne kunne ikke hentes.',
     actionFailed: 'Det lykkedes ikke. Prøv igen.',
     lookupTitle: 'Verificér en konto uden anmodning',
-    lookupIntro: 'Til testkonti, App Store-reviewkonti og andre, der ikke har sendt en anmodning. Slå personen op på e-mail eller id.',
+    lookupIntro:
+        'Til testkonti, App Store-reviewkonti og andre, der ikke har sendt en anmodning. Slå personen op på e-mail eller id.',
     statusMitid: _daStatusMitid,
     statusTheta: _daStatusTheta,
     statusThetaCpr: 'Med CPR-nummer.',
@@ -277,9 +308,11 @@ class AdminVerificationMessages {
     revokeConfirmBody: _daRevokeConfirmBody,
     grantHeading: _daGrantHeading,
     cprLabel: 'CPR-nummer',
-    cprHelp: 'Aflæst fra pas eller kørekort i mødet. Kun en envejskode gemmes, aldrig selve nummeret.',
+    cprHelp:
+        'Aflæst fra pas eller kørekort i mødet. Kun en envejskode gemmes, aldrig selve nummeret.',
     noteLabel: 'Note',
-    noteHelp: 'Påkrævet uden CPR-nummer: hvorfor kontoen verificeres (fx testkonto eller App Store-review).',
+    noteHelp:
+        'Påkrævet uden CPR-nummer: hvorfor kontoen verificeres (fx testkonto eller App Store-review).',
     grantNeedsOne: 'Skriv et CPR-nummer eller en note.',
     grant: 'Verificér',
     granting: 'Verificerer…',
@@ -287,11 +320,13 @@ class AdminVerificationMessages {
     cancel: 'Annullér',
   );
 
-  static AdminVerificationMessages forLocale(AppLocale locale) => switch (locale) {
+  static AdminVerificationMessages forLocale(AppLocale locale) =>
+      switch (locale) {
         AppLocale.da => da,
         AppLocale.en => en,
         AppLocale.kl => kl,
       };
 
-  static AdminVerificationMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static AdminVerificationMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

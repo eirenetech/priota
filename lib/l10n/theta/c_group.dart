@@ -70,13 +70,17 @@ class CGroupMessages {
   /// cGroup.privacy: a function message, ported by hand in c_group.fn.dart.
   final CGroupPrivacyFn privacy;
   final String member;
+
   /// cGroup.subGroupOf: a function message, ported by hand in c_group.fn.dart.
   final CGroupSubGroupOfFn subGroupOf;
+
   /// cGroup.groupCardFor: a function message, ported by hand in c_group.fn.dart.
   final CGroupGroupCardForFn groupCardFor;
   final String sortGroups;
+
   /// cGroup.sortGroupsBy: a function message, ported by hand in c_group.fn.dart.
   final CGroupSortGroupsByFn sortGroupsBy;
+
   /// cGroup.sortGroupsByPublic: a function message, ported by hand in c_group.fn.dart.
   final CGroupSortGroupsByPublicFn sortGroupsByPublic;
   final String sortRecommended;
@@ -100,27 +104,36 @@ class CGroupMessages {
   final String mapFailed;
   final String noPlacesYet;
   final String noPublicPlacesYet;
+
   /// cGroup.groupWord: a function message, ported by hand in c_group.fn.dart.
   final CGroupGroupWordFn groupWord;
+
   /// cGroup.openGroup: a function message, ported by hand in c_group.fn.dart.
   final CGroupOpenGroupFn openGroup;
   final String showNearestResult;
+
   /// cGroup.withoutLocation: a function message, ported by hand in c_group.fn.dart.
   final CGroupWithoutLocationFn withoutLocation;
+
   /// cGroup.subGroupWord: a function message, ported by hand in c_group.fn.dart.
   final CGroupSubGroupWordFn subGroupWord;
+
   /// cGroup.subGroupsWithoutLocation: a function message, ported by hand in c_group.fn.dart.
   final CGroupSubGroupsWithoutLocationFn subGroupsWithoutLocation;
+
   /// cGroup.welcomeGreetingFrom: a function message, ported by hand in c_group.fn.dart.
   final CGroupWelcomeGreetingFromFn welcomeGreetingFrom;
   final String welcomeGreeting;
+
   /// cGroup.welcomeTo: a function message, ported by hand in c_group.fn.dart.
   final CGroupWelcomeToFn welcomeTo;
   final String defaultGreeting;
+
   /// cGroup.noDescriptionYet: a function message, ported by hand in c_group.fn.dart.
   final CGroupNoDescriptionYetFn noDescriptionYet;
   final String groups;
   final String yourCommunities;
+
   /// cGroup.showAllGroups: a function message, ported by hand in c_group.fn.dart.
   final CGroupShowAllGroupsFn showAllGroups;
   final String events;
@@ -131,6 +144,7 @@ class CGroupMessages {
   final String showMoreText;
   final String rules;
   final String info;
+
   /// cGroup.created: a function message, ported by hand in c_group.fn.dart.
   final CGroupCreatedFn created;
   final String shareLink;
@@ -175,7 +189,8 @@ class CGroupMessages {
     welcomeGreetingFrom: _daWelcomeGreetingFrom,
     welcomeGreeting: 'Velkomsthilsen',
     welcomeTo: _daWelcomeTo,
-    defaultGreeting: 'Her kan gruppen dele opslag, billeder og dokumenter med hinanden. Skriv gerne en hilsen i tråden.',
+    defaultGreeting:
+        'Her kan gruppen dele opslag, billeder og dokumenter med hinanden. Skriv gerne en hilsen i tråden.',
     noDescriptionYet: _daNoDescriptionYet,
     groups: 'Grupper',
     yourCommunities: 'Dine fællesskaber',
@@ -191,7 +206,8 @@ class CGroupMessages {
     created: _daCreated,
     shareLink: 'Del link til gruppe',
     shareGroup: 'Del gruppen',
-    hiddenLinkNote: 'Gruppen vises ikke i søgning og forslag — kun dem med linket kan finde den.',
+    hiddenLinkNote:
+        'Gruppen vises ikke i søgning og forslag — kun dem med linket kan finde den.',
   );
 
   static const en = CGroupMessages._(
@@ -232,7 +248,8 @@ class CGroupMessages {
     welcomeGreetingFrom: _enWelcomeGreetingFrom,
     welcomeGreeting: 'Welcome message',
     welcomeTo: _enWelcomeTo,
-    defaultGreeting: 'Here the group can share posts, pictures and documents with each other. Feel free to say hello in the thread.',
+    defaultGreeting:
+        'Here the group can share posts, pictures and documents with each other. Feel free to say hello in the thread.',
     noDescriptionYet: _enNoDescriptionYet,
     groups: 'Groups',
     yourCommunities: 'Your communities',
@@ -248,7 +265,8 @@ class CGroupMessages {
     created: _enCreated,
     shareLink: 'Share link to group',
     shareGroup: 'Share the group',
-    hiddenLinkNote: 'The group isn\'t shown in search or suggestions — only people with the link can find it.',
+    hiddenLinkNote:
+        'The group isn\'t shown in search or suggestions — only people with the link can find it.',
   );
 
   static const kl = CGroupMessages._(
@@ -271,7 +289,8 @@ class CGroupMessages {
     inYourArea: 'Sumiiffinni',
     nearApproximate: 'Sumiiffivit qeqqaniit',
     nearFailed: 'Eqimattat aaneqarsinnaanngillat.',
-    nearAreaPrompt: 'Eqimattat qaninnerit takuniarlugit profilinni sumiiffimmik toqqaagit',
+    nearAreaPrompt:
+        'Eqimattat qaninnerit takuniarlugit profilinni sumiiffimmik toqqaagit',
     nearAreaPick: 'Sumiiffimmik toqqaagit',
     searchGroups: 'Eqimattanik ujaasigit...',
     loadingMoreGroups: 'Eqimattat allat aaneqarput…',
@@ -279,7 +298,8 @@ class CGroupMessages {
     loadingMap: 'Nunap assinga aaneqarpoq…',
     mapFailed: 'Nunap assinga aaneqarsinnaanngilaq.',
     noPlacesYet: 'Suli eqimattat inissiiffimmik toqqaasimanngillat.',
-    noPublicPlacesYet: 'Suli eqimattat tamanut ammasut inissiiffimmik toqqaasimanngillat.',
+    noPublicPlacesYet:
+        'Suli eqimattat tamanut ammasut inissiiffimmik toqqaasimanngillat.',
     groupWord: _klGroupWord,
     openGroup: _klOpenGroup,
     showNearestResult: 'Inerneq qaninneq takutiguk',
@@ -289,7 +309,8 @@ class CGroupMessages {
     welcomeGreetingFrom: _klWelcomeGreetingFrom,
     welcomeGreeting: 'Tikilluaqqusissut',
     welcomeTo: _klWelcomeTo,
-    defaultGreeting: 'Maani eqimattat allagarsiussanik, assinik allakkianillu imminnut siammaasinnaapput. Oqaaseqarfimmi inuulluaqqusissummik allagit.',
+    defaultGreeting:
+        'Maani eqimattat allagarsiussanik, assinik allakkianillu imminnut siammaasinnaapput. Oqaaseqarfimmi inuulluaqqusissummik allagit.',
     noDescriptionYet: _klNoDescriptionYet,
     groups: 'Eqimattat',
     yourCommunities: 'Peqataaffitit',
@@ -305,14 +326,16 @@ class CGroupMessages {
     created: _klCreated,
     shareLink: 'Linki eqimattanut siammaruk',
     shareGroup: 'Eqimattaq siammaruk',
-    hiddenLinkNote: 'Eqimattat ujaasinermi siunnersuutinilu takussaanngillat - linkimik pigisallit kisiisa nassaarisinnaavatit',
+    hiddenLinkNote:
+        'Eqimattat ujaasinermi siunnersuutinilu takussaanngillat - linkimik pigisallit kisiisa nassaarisinnaavatit',
   );
 
   static CGroupMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static CGroupMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static CGroupMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

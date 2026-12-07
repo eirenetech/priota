@@ -103,6 +103,7 @@ class AdminFeedbackMessages {
   final String syncHint;
   final String syncing;
   final String sync_;
+
   /// adminFeedback.syncResult: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackSyncResultFn syncResult;
   final String syncFailed;
@@ -118,8 +119,10 @@ class AdminFeedbackMessages {
   final String statusSolved;
   final String statusIgnored;
   final String unknownUser;
+
   /// adminFeedback.summaryVoice: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackSummaryVoiceFn summaryVoice;
+
   /// adminFeedback.summaryImages: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackSummaryImagesFn summaryImages;
   final String collapse;
@@ -128,19 +131,25 @@ class AdminFeedbackMessages {
   final String transcribeAgain;
   final String transcribe;
   final String noSpeech;
+
   /// adminFeedback.images: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackImagesFn images;
+
   /// adminFeedback.imageAlt: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackImageAltFn imageAlt;
   final String markSolved;
   final String ignore;
   final String reopen;
+
   /// adminFeedback.markSolvedFor: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackMarkSolvedForFn markSolvedFor;
+
   /// adminFeedback.ignoreFor: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackIgnoreForFn ignoreFor;
+
   /// adminFeedback.reopenFor: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackReopenForFn reopenFor;
+
   /// adminFeedback.emailTo: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackEmailToFn emailTo;
   final String noEmail;
@@ -149,9 +158,11 @@ class AdminFeedbackMessages {
   final String openIssue;
   final String creating;
   final String createIssue;
+
   /// adminFeedback.replySent: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackReplySentFn replySent;
   final String defaultSubject;
+
   /// adminFeedback.replyTo: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackReplyToFn replyTo;
   final String subject;
@@ -175,10 +186,12 @@ class AdminFeedbackMessages {
   final String replyFailed;
   final String filterFixed;
   final String emptyFixed;
+
   /// adminFeedback.fixedBanner: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackFixedBannerFn fixedBanner;
   final String writeFixReply;
   final String dismissFixReply;
+
   /// adminFeedback.repliesHeading: a function message, ported by hand in admin_feedback.fn.dart.
   final AdminFeedbackRepliesHeadingFn repliesHeading;
   final String postedToLinear;
@@ -197,11 +210,13 @@ class AdminFeedbackMessages {
     heading: 'Feedback log',
     searchPlaceholder: 'Søg på navn eller indhold…',
     searchLabel: 'Søg på navn eller indhold',
-    syncHint: 'Tjekker åbne, Linear-forbundne sager og markerer dem som løst/ignoreret ud fra Linears status',
+    syncHint:
+        'Tjekker åbne, Linear-forbundne sager og markerer dem som løst/ignoreret ud fra Linears status',
     syncing: 'Synkroniserer…',
     sync_: 'Synkronisér med Linear',
     syncResult: _daSyncResult,
-    syncFailed: 'Kunne ikke synkronisere med Linear. Tjek at API-nøglen er konfigureret.',
+    syncFailed:
+        'Kunne ikke synkronisere med Linear. Tjek at API-nøglen er konfigureret.',
     filterAll: 'Alle',
     filterOpen: 'Åbne',
     filterSolved: 'Løste',
@@ -247,16 +262,21 @@ class AdminFeedbackMessages {
     sendEmail: 'Send e-mail',
     cancel: 'Annullér',
     nothingToTranscribe: 'Der er ingen stemmebesked at transskribere.',
-    transcriptionNotConfigured: 'Transskribering er ikke konfigureret på dette miljø.',
+    transcriptionNotConfigured:
+        'Transskribering er ikke konfigureret på dette miljø.',
     mediaUnreadable: 'Lydfilen kunne ikke læses fra lageret.',
     transcodeFailed: 'Lydfilen kunne ikke konverteres. Prøv igen.',
-    transcriptionUnavailable: 'Transskriberingstjenesten svarer ikke lige nu. Prøv igen.',
+    transcriptionUnavailable:
+        'Transskriberingstjenesten svarer ikke lige nu. Prøv igen.',
     transcribeFailed: 'Kunne ikke transskribere stemmebeskeden.',
-    linearInFlight: 'En Linear-sag er ved at blive oprettet for denne feedback. Prøv igen om et øjeblik.',
+    linearInFlight:
+        'En Linear-sag er ved at blive oprettet for denne feedback. Prøv igen om et øjeblik.',
     linearNotConfigured: 'Linear er ikke konfigureret på dette miljø.',
-    linearUnavailable: 'Linear svarer ikke lige nu. Der blev ikke oprettet noget. Prøv igen.',
+    linearUnavailable:
+        'Linear svarer ikke lige nu. Der blev ikke oprettet noget. Prøv igen.',
     linearFailed: 'Kunne ikke oprette Linear-issue.',
-    noRecipientAddress: 'Afsenderen har ingen e-mailadresse, så svaret kan ikke sendes.',
+    noRecipientAddress:
+        'Afsenderen har ingen e-mailadresse, så svaret kan ikke sendes.',
     emailDisabled: 'Udsendelse af e-mail er slået fra på dette miljø.',
     replyFailed: 'Kunne ikke sende e-mailen. Prøv igen.',
     filterFixed: 'Fikset – mangler svar',
@@ -282,11 +302,13 @@ class AdminFeedbackMessages {
     heading: 'Feedback log',
     searchPlaceholder: 'Search by name or content…',
     searchLabel: 'Search by name or content',
-    syncHint: 'Checks open items linked to Linear and marks them solved or ignored based on their status in Linear',
+    syncHint:
+        'Checks open items linked to Linear and marks them solved or ignored based on their status in Linear',
     syncing: 'Syncing…',
     sync_: 'Sync with Linear',
     syncResult: _enSyncResult,
-    syncFailed: 'Couldn\'t sync with Linear. Check that the API key is configured.',
+    syncFailed:
+        'Couldn\'t sync with Linear. Check that the API key is configured.',
     filterAll: 'All',
     filterOpen: 'Open',
     filterSolved: 'Solved',
@@ -332,16 +354,21 @@ class AdminFeedbackMessages {
     sendEmail: 'Send email',
     cancel: 'Cancel',
     nothingToTranscribe: 'There\'s no voice message to transcribe.',
-    transcriptionNotConfigured: 'Transcription isn\'t configured in this environment.',
+    transcriptionNotConfigured:
+        'Transcription isn\'t configured in this environment.',
     mediaUnreadable: 'The audio file couldn\'t be read from storage.',
     transcodeFailed: 'The audio file couldn\'t be converted. Please try again.',
-    transcriptionUnavailable: 'The transcription service isn\'t responding right now. Please try again.',
+    transcriptionUnavailable:
+        'The transcription service isn\'t responding right now. Please try again.',
     transcribeFailed: 'Couldn\'t transcribe the voice message.',
-    linearInFlight: 'A Linear issue is being created for this feedback. Try again in a moment.',
+    linearInFlight:
+        'A Linear issue is being created for this feedback. Try again in a moment.',
     linearNotConfigured: 'Linear isn\'t configured in this environment.',
-    linearUnavailable: 'Linear isn\'t responding right now. Nothing was created. Please try again.',
+    linearUnavailable:
+        'Linear isn\'t responding right now. Nothing was created. Please try again.',
     linearFailed: 'Couldn\'t create the Linear issue.',
-    noRecipientAddress: 'The sender has no email address, so the reply can\'t be sent.',
+    noRecipientAddress:
+        'The sender has no email address, so the reply can\'t be sent.',
     emailDisabled: 'Sending email is turned off in this environment.',
     replyFailed: 'Couldn\'t send the email. Please try again.',
     filterFixed: 'Fixed – not answered',
@@ -367,11 +394,13 @@ class AdminFeedbackMessages {
     heading: 'Isummersuutit',
     searchPlaceholder: 'Atermik imarisaanilluunniit ujarlerit…',
     searchLabel: 'Atermik imarisaanilluunniit ujarlerit',
-    syncHint: 'Suliassat ammasut Linear-imut atasut misissorpai, Linear-imi killiffiat malillugu naammassisutut/soqutiginngisatut nalunaaqutserlugit',
+    syncHint:
+        'Suliassat ammasut Linear-imut atasut misissorpai, Linear-imi killiffiat malillugu naammassisutut/soqutiginngisatut nalunaaqutserlugit',
     syncing: 'Linear-imit nutarterneqarpoq…',
     sync_: 'Linear-imit nutarteruk',
     syncResult: _klSyncResult,
-    syncFailed: 'Linear-imit nutarterneqarsinnaanngilaq. API-mut matuersaat aaqqissuunneqarsimanersoq misissoruk.',
+    syncFailed:
+        'Linear-imit nutarterneqarsinnaanngilaq. API-mut matuersaat aaqqissuunneqarsimanersoq misissoruk.',
     filterAll: 'Tamaasa',
     filterOpen: 'Ammasut',
     filterSolved: 'Naammassisat',
@@ -417,16 +446,22 @@ class AdminFeedbackMessages {
     sendEmail: 'E-mail nassiuguk',
     cancel: 'Unitsiguk',
     nothingToTranscribe: 'Nipikkut oqariartuut allagaanngortitassaq pinngilaq.',
-    transcriptionNotConfigured: 'Allagaanngortitsineq uani aaqqissuunneqarsimanngilaq.',
+    transcriptionNotConfigured:
+        'Allagaanngortitsineq uani aaqqissuunneqarsimanngilaq.',
     mediaUnreadable: 'Nipimik fili toqqorsivimmit atuarneqarsinnaanngilaq.',
-    transcodeFailed: 'Nipimik fili allanngortinneqarsinnaanngilaq. Misileqqiuk.',
-    transcriptionUnavailable: 'Allagaanngortitsivik maannakkut akinngilaq. Misileqqiuk.',
+    transcodeFailed:
+        'Nipimik fili allanngortinneqarsinnaanngilaq. Misileqqiuk.',
+    transcriptionUnavailable:
+        'Allagaanngortitsivik maannakkut akinngilaq. Misileqqiuk.',
     transcribeFailed: 'Nipikkut oqariartuut allagaanngortinneqarsinnaanngilaq.',
-    linearInFlight: 'Isummersuummut uunga Linear-imi suliassaq pilersinneqartuuvoq. Utaqqilaarlutit misileqqiuk.',
+    linearInFlight:
+        'Isummersuummut uunga Linear-imi suliassaq pilersinneqartuuvoq. Utaqqilaarlutit misileqqiuk.',
     linearNotConfigured: 'Linear uani aaqqissuunneqarsimanngilaq.',
-    linearUnavailable: 'Linear maannakkut akinngilaq. Sumik pilersitsisoqanngilaq. Misileqqiuk.',
+    linearUnavailable:
+        'Linear maannakkut akinngilaq. Sumik pilersitsisoqanngilaq. Misileqqiuk.',
     linearFailed: 'Linear-imi issue pilersinneqarsinnaanngilaq.',
-    noRecipientAddress: 'Nassiussisoq e-mailimik najugaqanngilaq, taamaattumik akissut nassiunneqarsinnaanngilaq.',
+    noRecipientAddress:
+        'Nassiussisoq e-mailimik najugaqanngilaq, taamaattumik akissut nassiunneqarsinnaanngilaq.',
     emailDisabled: 'E-mailinik nassiussineq uani qaminneqarsimavoq.',
     replyFailed: 'E-mail nassiunneqarsinnaanngilaq. Misileqqiuk.',
     filterFixed: 'Fixed – not answered',
@@ -447,10 +482,11 @@ class AdminFeedbackMessages {
   );
 
   static AdminFeedbackMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static AdminFeedbackMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static AdminFeedbackMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

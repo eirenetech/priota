@@ -37,10 +37,10 @@ class UiMessages {
   );
 
   static UiMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
   static UiMessages of(BuildContext context) => forLocale(appLocaleOf(context));
 }

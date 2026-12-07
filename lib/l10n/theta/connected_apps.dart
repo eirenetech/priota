@@ -45,12 +45,16 @@ class ConnectedAppsMessages {
 
   /// connectedApps.via: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsViaFn via;
+
   /// connectedApps.viaTitle: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsViaTitleFn viaTitle;
+
   /// connectedApps.postedByApp: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsPostedByAppFn postedByApp;
+
   /// connectedApps.commentedByApp: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsCommentedByAppFn commentedByApp;
+
   /// connectedApps.cardLabel: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsCardLabelFn cardLabel;
   final String opensInNewTab;
@@ -63,6 +67,7 @@ class ConnectedAppsMessages {
   final String settingsIntro;
   final String empty;
   final String emptyHint;
+
   /// connectedApps.grantedOn: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsGrantedOnFn grantedOn;
   final String disabled;
@@ -75,8 +80,10 @@ class ConnectedAppsMessages {
   final String scopePosts;
   final String remove;
   final String removing;
+
   /// connectedApps.removeConfirmTitle: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsRemoveConfirmTitleFn removeConfirmTitle;
+
   /// connectedApps.removeConfirmBody: a function message, ported by hand in connected_apps.fn.dart.
   final ConnectedAppsRemoveConfirmBodyFn removeConfirmBody;
   final String removeFailed;
@@ -95,9 +102,11 @@ class ConnectedAppsMessages {
     failed: 'Det lykkedes ikke. Prøv igen.',
     dismiss: 'Luk besked',
     settingsTitle: 'Forbundne apps',
-    settingsIntro: 'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
+    settingsIntro:
+        'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
     empty: 'Du har ikke forbundet nogen apps endnu.',
-    emptyHint: 'Når du logger ind i en app med Theta, kommer den til at stå her.',
+    emptyHint:
+        'Når du logger ind i en app med Theta, kommer den til at stå her.',
     grantedOn: _daGrantedOn,
     disabled: 'Deaktiveret',
     accessHeading: 'Har adgang til',
@@ -105,7 +114,8 @@ class ConnectedAppsMessages {
     scopeEmail: 'Din e-mailadresse',
     scopeVerifications: 'Dine verificeringer',
     scopeGroups: 'Om du er medlem af de grupper, appen er knyttet til',
-    scopeFeed: 'Vise dig opslag og kommentarer fra de grupper, appen er knyttet til',
+    scopeFeed:
+        'Vise dig opslag og kommentarer fra de grupper, appen er knyttet til',
     scopePosts: 'Skrive opslag og kommentarer i dit navn',
     remove: 'Fjern adgang',
     removing: 'Fjerner …',
@@ -128,7 +138,8 @@ class ConnectedAppsMessages {
     failed: 'That didn\'t work. Try again.',
     dismiss: 'Dismiss message',
     settingsTitle: 'Connected apps',
-    settingsIntro: 'Apps you have allowed to sign you in with your Theta account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.',
+    settingsIntro:
+        'Apps you have allowed to sign you in with your Theta account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.',
     empty: 'You haven\'t connected any apps yet.',
     emptyHint: 'When you sign in to an app with Theta, it will be listed here.',
     grantedOn: _enGrantedOn,
@@ -137,8 +148,10 @@ class ConnectedAppsMessages {
     scopeProfile: 'Your name and profile picture',
     scopeEmail: 'Your email address',
     scopeVerifications: 'Your verifications',
-    scopeGroups: 'Whether you are a member of the groups the app is connected to',
-    scopeFeed: 'Show you posts and comments from the groups the app is connected to',
+    scopeGroups:
+        'Whether you are a member of the groups the app is connected to',
+    scopeFeed:
+        'Show you posts and comments from the groups the app is connected to',
     scopePosts: 'Write posts and comments in your name',
     remove: 'Remove access',
     removing: 'Removing …',
@@ -161,9 +174,11 @@ class ConnectedAppsMessages {
     failed: 'Iluatsinngilaq. Misileeqqigit.',
     dismiss: 'Luk besked',
     settingsTitle: 'Forbundne apps',
-    settingsIntro: 'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
+    settingsIntro:
+        'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
     empty: 'Du har ikke forbundet nogen apps endnu.',
-    emptyHint: 'Når du logger ind i en app med Theta, kommer den til at stå her.',
+    emptyHint:
+        'Når du logger ind i en app med Theta, kommer den til at stå her.',
     grantedOn: _daGrantedOn,
     disabled: 'Deaktiveret',
     accessHeading: 'Har adgang til',
@@ -171,7 +186,8 @@ class ConnectedAppsMessages {
     scopeEmail: 'Din e-mailadresse',
     scopeVerifications: 'Dine verificeringer',
     scopeGroups: 'Om du er medlem af de grupper, appen er knyttet til',
-    scopeFeed: 'Vise dig opslag og kommentarer fra de grupper, appen er knyttet til',
+    scopeFeed:
+        'Vise dig opslag og kommentarer fra de grupper, appen er knyttet til',
     scopePosts: 'Skrive opslag og kommentarer i dit navn',
     remove: 'Fjern adgang',
     removing: 'Fjerner …',
@@ -182,10 +198,11 @@ class ConnectedAppsMessages {
   );
 
   static ConnectedAppsMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static ConnectedAppsMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static ConnectedAppsMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }

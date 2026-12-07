@@ -23,8 +23,10 @@ class WelcomeMessages {
 
   final String title;
   final String intro;
+
   /// welcome.invitedBy: a function message, ported by hand in welcome.fn.dart.
   final WelcomeInvitedByFn invitedBy;
+
   /// welcome.recommends: a function message, ported by hand in welcome.fn.dart.
   final WelcomeRecommendsFn recommends;
   final String findMore;
@@ -34,7 +36,8 @@ class WelcomeMessages {
 
   static const da = WelcomeMessages._(
     title: 'Velkommen til Theta',
-    intro: 'Theta er fællesskaber tæt på dig. Find en gruppe at være med i — eller se dig omkring først.',
+    intro:
+        'Theta er fællesskaber tæt på dig. Find en gruppe at være med i — eller se dig omkring først.',
     invitedBy: _daInvitedBy,
     recommends: _daRecommends,
     findMore: 'Find flere fællesskaber',
@@ -45,7 +48,8 @@ class WelcomeMessages {
 
   static const en = WelcomeMessages._(
     title: 'Welcome to Theta',
-    intro: 'Theta is communities close to you. Find a group to join — or look around first.',
+    intro:
+        'Theta is communities close to you. Find a group to join — or look around first.',
     invitedBy: _enInvitedBy,
     recommends: _enRecommends,
     findMore: 'Find more communities',
@@ -56,7 +60,8 @@ class WelcomeMessages {
 
   static const kl = WelcomeMessages._(
     title: 'Theta-mut tikilluarit',
-    intro: 'Theta peqatigiiffiuvoq ilinnut qanittoq. Eqimattamik peqataaffissannik nassaarit - imaluunniit misissuigallarit.',
+    intro:
+        'Theta peqatigiiffiuvoq ilinnut qanittoq. Eqimattamik peqataaffissannik nassaarit - imaluunniit misissuigallarit.',
     invitedBy: _klInvitedBy,
     recommends: _klRecommends,
     findMore: 'Peqatigiiffinnik amerlanerusunik nassaarit',
@@ -66,10 +71,11 @@ class WelcomeMessages {
   );
 
   static WelcomeMessages forLocale(AppLocale locale) => switch (locale) {
-        AppLocale.da => da,
-        AppLocale.en => en,
-        AppLocale.kl => kl,
-      };
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
 
-  static WelcomeMessages of(BuildContext context) => forLocale(appLocaleOf(context));
+  static WelcomeMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
 }
