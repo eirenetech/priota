@@ -19,6 +19,7 @@ import 'package:priota/l10n/theta/lib.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/features/posts/text_utils.dart';
 
+/// Callers get [PostCardX] (`wasRemoved`, `isHidden`, …) with this import.
 export 'package:priota/features/posts/models.dart' show PostCardX;
 
 enum _Action {
