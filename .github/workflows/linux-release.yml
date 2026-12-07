@@ -18,6 +18,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # The version we develop and test with; newer stable deprecates
+          # package:flutter/material.dart (material_ui), a later migration.
+          flutter-version: 3.38.9
           cache: true
       - run: flutter pub get
       - run: flutter analyze
@@ -37,6 +40,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # The version we develop and test with; newer stable deprecates
+          # package:flutter/material.dart (material_ui), a later migration.
+          flutter-version: 3.38.9
           cache: true
       - run: flutter pub get
       - run: flutter build linux --release
