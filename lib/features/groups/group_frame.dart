@@ -18,6 +18,7 @@ import 'package:priota/features/groups/groups_api.dart';
 import 'package:priota/features/groups/models.dart';
 import 'package:priota/features/groups/widgets.dart';
 import 'package:priota/l10n/app/groups.dart';
+import 'package:priota/l10n/theta/c_post.dart';
 import 'package:priota/l10n/theta/c_group.dart';
 import 'package:priota/l10n/theta/c_group_header.dart';
 import 'package:priota/l10n/theta/c_favourite.dart';
@@ -537,6 +538,10 @@ class _GroupHeaderState extends State<GroupHeader> {
             _run(() => toggleFollow(context, g));
           case 'share':
             shareGroupLink(context, g);
+          case 'message':
+            context.push(
+              '/beskeder/send?del=${Uri.encodeQueryComponent('/grupper/${g.slug}')}',
+            );
           case 'leave':
             _run(() => leaveGroupFlow(context, g));
           case 'report':
@@ -551,6 +556,10 @@ class _GroupHeaderState extends State<GroupHeader> {
             child: Text(g.isFollowing ? follow.unfollow : follow.follow),
           ),
         PopupMenuItem(value: 'share', child: Text(report.shareGroup)),
+        PopupMenuItem(
+          value: 'message',
+          child: Text(CPostMessages.of(context).sendAsMessage),
+        ),
         if (g.isDirectMember && g.canLeave)
           PopupMenuItem(value: 'leave', child: Text(m.leaveGroup)),
         PopupMenuItem(value: 'report', child: Text(report.reportGroup)),

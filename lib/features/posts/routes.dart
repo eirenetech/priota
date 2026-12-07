@@ -40,11 +40,16 @@ final List<RouteBase> postsRoutes = [
     path: '/grupper/:slug/skriv',
     builder: (context, state) {
       final del = state.uri.queryParameters['del'];
+      // A news item shared into a group comes as `extra: {'text': url}`.
+      final extra = state.extra;
+      final text = extra is Map ? extra['text'] as String? : null;
       return WritePostScreen(
         slug: state.pathParameters['slug']!,
         sharePath: del != null && RegExp(r'^/opslag/\d+$').hasMatch(del)
             ? del
-            : null,
+            : (text != null && RegExp(r'^https?://').hasMatch(text)
+                  ? text
+                  : null),
       );
     },
   ),

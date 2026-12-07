@@ -38,6 +38,7 @@ enum _Action {
   unmute,
   copyLink,
   copyText,
+  sendAsMessage,
   shareToGroup,
   delete,
   report,
@@ -152,6 +153,12 @@ Future<PostCard?> showPostActions(
               label: m.muteNotifications,
               icon: Icons.notifications_off_outlined,
             ),
+    if (me != null && !permalink.startsWith('/begivenheder/'))
+      SheetAction(
+        value: _Action.sendAsMessage,
+        label: m.sendAsMessage,
+        icon: Icons.send_outlined,
+      ),
     SheetAction(value: _Action.copyLink, label: m.copyLink, icon: Icons.link),
     if (_plainText(post).isNotEmpty)
       SheetAction(value: _Action.copyText, label: m.copyText, icon: Icons.copy),
@@ -317,6 +324,12 @@ Future<PostCard?> _run(
         await api.unmutePost(post.id);
         return post.copyWithRaw({'notificationsMuted': false});
       }, m.notificationsFailed);
+    case _Action.sendAsMessage:
+      // The messages area's "Send opslag som besked" (`/beskeder/send`).
+      await context.push(
+        '/beskeder/send?del=${Uri.encodeQueryComponent('/opslag/${post.id}')}',
+      );
+      return null;
     case _Action.copyLink:
       final link = permalink.startsWith('/begivenheder/')
           ? permalink

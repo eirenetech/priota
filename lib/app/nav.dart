@@ -26,6 +26,26 @@ class ProfileButton extends StatelessWidget {
     final me = auth.me;
     final m = CSiteHeaderMessages.of(context);
     final common = CommonMessages.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: common.search,
+          icon: const Icon(Icons.search),
+          onPressed: () => context.push('/soeg'),
+        ),
+        _accountButton(context, auth, me, m, common),
+      ],
+    );
+  }
+
+  Widget _accountButton(
+    BuildContext context,
+    AuthController auth,
+    Me? me,
+    CSiteHeaderMessages m,
+    CommonMessages common,
+  ) {
     return IconButton(
       tooltip: m.accountMenu,
       icon: UserAvatar(avatar: me?.avatar, name: me?.name, size: 30),
@@ -60,6 +80,30 @@ class ProfileButton extends StatelessWidget {
                 onTap: () {
                   Navigator.pop(sheet);
                   context.push('/indstillinger');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.event_outlined),
+                title: Text(m.events),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  context.push('/begivenheder');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.feedback_outlined),
+                title: Text(m.giveFeedback),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  context.push('/feedback');
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(m.aboutTheta),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  context.push('/om');
                 },
               ),
               ListTile(

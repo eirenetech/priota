@@ -61,6 +61,8 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
     return null;
   },
   routes: [
+    // The web's front page: signed in it is the feed.
+    GoRoute(path: '/', redirect: (context, state) => '/feed'),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => HomeShell(shell: shell),
       branches: [

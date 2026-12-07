@@ -131,8 +131,10 @@ class PostComposerState extends State<PostComposer> {
       if (d != null && _text.text.isEmpty) _text.restore(d.text, d.mentions);
     }
     final path = widget.prefillPath;
-    if (path != null && RegExp(r'^/opslag/\d+$').hasMatch(path)) {
-      final link = '$kThetaUrl$path';
+    final isPost = path != null && RegExp(r'^/opslag/\d+$').hasMatch(path);
+    final isUrl = path != null && RegExp(r'^https?://').hasMatch(path);
+    if (isPost || isUrl) {
+      final link = isPost ? '$kThetaUrl$path' : path;
       if (!_text.text.contains(link)) {
         _text.value = TextEditingValue(
           text: _text.text.isEmpty ? link : '${_text.text}\n$link',

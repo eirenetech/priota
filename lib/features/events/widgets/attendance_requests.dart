@@ -409,7 +409,8 @@ class _RequestRow extends StatelessWidget {
             children: [
               if (request.can['message'] == true)
                 OutlinedButton.icon(
-                  onPressed: openProfile,
+                  onPressed: () =>
+                      context.push('/beskeder/ny?til-id=${request.user.id}'),
                   icon: const Icon(Icons.mail_outline, size: 16),
                   label: Semantics(
                     label: t.writeTo(name),
