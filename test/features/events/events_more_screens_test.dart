@@ -255,6 +255,39 @@ void main() {
     );
   });
 
+  testWidgets('edit from the event page sends only what changed', (
+    tester,
+  ) async {
+    await window(tester, const Size(1200, 2400));
+    var title = 'Fællesspisning';
+    final fake = FakeTheta({
+      'GET /events/9': (r) => jsonResponse(
+        envelope(eventJson(9, title: title, can: {'edit': true})),
+      ),
+      'GET /groups': (r) =>
+          jsonResponse(envelope([groupJson(7, 'Naboerne')], page: pageOf())),
+      'PATCH /events/9': (r) {
+        title = body(r)['title'] as String;
+        return jsonResponse(envelope(eventJson(9, title: title)));
+      },
+    });
+    await tester.pumpWidget(eventsApp(fake, '/begivenheder/9'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Redigér begivenhed'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Navn *'),
+      'Fællesspisning i gården',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Gem ændringer').first);
+    await tester.pumpAndSettle();
+    expect(body(fake.calls('PATCH', '/events/9').single), {
+      'title': 'Fællesspisning i gården',
+    });
+    expect(find.text('Navn *'), findsNothing);
+    expect(find.text('Fællesspisning i gården'), findsWidgets);
+  });
+
   testWidgets('a narrow window: list, detail and form lay out', (tester) async {
     await window(tester, const Size(400, 900));
     final fake = FakeTheta({
