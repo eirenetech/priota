@@ -371,10 +371,14 @@ class InviteLinkSection extends StatefulWidget {
     super.key,
     required this.conversationId,
     this.createAtOnce = false,
+    this.canRevoke = false,
   });
 
   final int conversationId;
   final bool createAtOnce;
+
+  /// Offer "Slå invitationslinket fra".
+  final bool canRevoke;
 
   @override
   State<InviteLinkSection> createState() => _InviteLinkSectionState();
@@ -417,6 +421,26 @@ class _InviteLinkSectionState extends State<InviteLinkSection> {
         _loading = false;
         _failed = true;
       });
+    }
+  }
+
+  Future<void> _revoke() async {
+    final ti = DmInviteMessages.of(context);
+    final ok = await showConfirmDialog(
+      context,
+      title: ti.revokeTitle,
+      body: ti.revokeBody,
+      confirmLabel: ti.revokeLink,
+      destructive: true,
+    );
+    if (!ok || !mounted) return;
+    try {
+      await AppScope.api(context).revokeInviteLink(widget.conversationId);
+      if (!mounted) return;
+      setState(() => _link = null);
+      showToast(context, ti.revoked);
+    } catch (_) {
+      if (mounted) showToast(context, ti.revokeFailed);
     }
   }
 
@@ -484,11 +508,15 @@ class _InviteLinkSectionState extends State<InviteLinkSection> {
           Text(ti.newLinkMade)
         else if (link.joinCount > 0)
           Text(ti.joinCount(link.joinCount)),
-        if (!widget.createAtOnce)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton(onPressed: _replace, child: Text(ti.newLink)),
-          ),
+        Wrap(
+          spacing: 8,
+          children: [
+            if (!widget.createAtOnce)
+              TextButton(onPressed: _replace, child: Text(ti.newLink)),
+            if (widget.canRevoke)
+              TextButton(onPressed: _revoke, child: Text(ti.revokeLink)),
+          ],
+        ),
       ],
     );
   }

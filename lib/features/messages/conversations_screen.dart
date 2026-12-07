@@ -577,8 +577,8 @@ class _BlockedUsersState extends State<_BlockedUsers> {
     setState(() => _error = null);
     try {
       await AppScope.api(context).unblockUser(userId);
-      if (mounted)
-        setState(() => _blocked.removeWhere((b) => b.user.id == userId));
+      if (!mounted) return;
+      setState(() => _blocked.removeWhere((b) => b.user.id == userId));
     } catch (_) {
       if (mounted) setState(() => _error = t.unblockFailed);
     }
