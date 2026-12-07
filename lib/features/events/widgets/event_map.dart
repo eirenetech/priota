@@ -68,7 +68,7 @@ class EventMap extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Semantics(
-            label: address != null ? t.mapOf(address) : t.mapOfPlace,
+            label: address != null ? t.mapOf(address!) : t.mapOfPlace,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(

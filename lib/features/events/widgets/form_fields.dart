@@ -13,6 +13,7 @@ import 'package:priota/l10n/theta/event_faq.dart';
 import 'package:priota/l10n/theta/event_organizers.dart';
 import 'package:priota/l10n/theta/groupless_events.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/l10n/l10n.dart';
 
 /// One FAQ entry while it is being written.
 class FaqDraft {
@@ -392,7 +393,7 @@ class _EventInviteListManagerState extends State<EventInviteListManager> {
       setState(
         () => _error = problem == 'invalid'
             ? t.fixInvalid
-            : t.tooMany(maxInvitees),
+            : t.tooMany(_n(context, maxInvitees)),
       );
       return;
     }
@@ -435,8 +436,10 @@ class _EventInviteListManagerState extends State<EventInviteListManager> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(t.statusHeading, style: theme.textTheme.titleSmall),
-        Text(t.attendingOf(l.attending, l.total)),
-        Text(t.restCounts(l.declined, l.notResponded)),
+        Text(t.attendingOf(_n(context, l.attending), _n(context, l.total))),
+        Text(
+          t.restCounts(_n(context, l.declined), _n(context, l.notResponded)),
+        ),
         const SizedBox(height: 8),
         if (l.invitees.isEmpty)
           Text(t.noInvitees, style: theme.textTheme.bodySmall)
@@ -451,7 +454,7 @@ class _EventInviteListManagerState extends State<EventInviteListManager> {
               style: theme.textTheme.bodySmall,
             ),
         if (l.invitees.length > 50)
-          Text(t.showMoreInvitees(l.invitees.length - 50)),
+          Text(t.showMoreInvitees(_n(context, l.invitees.length - 50))),
         const SizedBox(height: 12),
         InviteListInput(controller: _text, onChanged: () => setState(() {})),
         const SizedBox(height: 6),
@@ -542,3 +545,7 @@ class InviteListInput extends StatelessWidget {
     );
   }
 }
+
+/// Upstream passes these counts already formatted (`toLocaleString`).
+String _n(BuildContext context, num n) =>
+    NumberFormat.decimalPattern(appLocaleOf(context).intlTag).format(n);

@@ -5,7 +5,6 @@
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/core/config.dart';
 import 'package:priota/features/events/models.dart';

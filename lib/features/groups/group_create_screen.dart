@@ -207,7 +207,7 @@ class _GroupCreateScreenState extends State<GroupCreateScreen> {
           children.add(
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(t.subGroupOf(_parentName)),
+              child: Text(t.subGroupOf(_parentName ?? '')),
             ),
           );
         }

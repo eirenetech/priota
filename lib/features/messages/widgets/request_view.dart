@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -10,7 +9,6 @@ import 'package:priota/features/messages/models.dart';
 import 'package:priota/features/messages/participants.dart';
 import 'package:priota/features/messages/widgets/report_dialog.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/c_profile.dart';
 import 'package:priota/l10n/theta/dms.dart';
 import 'package:priota/l10n/theta/stranger_dms.dart';

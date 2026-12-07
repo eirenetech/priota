@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';

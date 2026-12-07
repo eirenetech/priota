@@ -1,13 +1,11 @@
 // Small widgets and helpers shared by the groups pages.
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/features/groups/models.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/c_group.dart';
 import 'package:priota/l10n/theta/format.dart';
 import 'package:priota/ui/net_image.dart';

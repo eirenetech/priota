@@ -74,13 +74,12 @@ void main() {
       expect(find.text('Carl Clausen'), findsOneWidget);
       expect(find.text('Ny besked · åbn for at acceptere'), findsOneWidget);
       expect(find.text('Køb billigt guld'), findsNothing);
-      // A group with a name, its count, and the system sentence (the
-      // function messages may still be ⟨…⟩ stand-ins).
+      // A group with a name, its count, and the system sentence.
       expect(find.textContaining('Haveholdet'), findsOneWidget);
       expect(find.textContaining('Haveholdet · 3'), findsOneWidget);
-      expect(find.textContaining('systemLeft'), findsOneWidget);
+      expect(find.textContaining('forlod samtalen'), findsOneWidget);
       // My own last line goes through "Du: …".
-      expect(find.textContaining('mineExcerpt'), findsOneWidget);
+      expect(find.textContaining('Du: '), findsOneWidget);
 
       await tester.tap(find.text('Anna Andersen'));
       await tester.pumpAndSettle();
@@ -242,11 +241,11 @@ void main() {
       expect(find.text('Anna Andersen'), findsWidgets); // the app bar
       expect(find.text('Hej Mia'), findsOneWidget);
       expect(find.text('Hej Anna'), findsWidgets); // and in the quote
-      expect(find.textContaining('systemRenamed'), findsOneWidget);
+      expect(find.textContaining('ændrede samtalens navn'), findsOneWidget);
       expect(find.text('Mistet taleopkald'), findsOneWidget);
       expect(find.text('❤️'), findsOneWidget);
       // The other one cannot answer until verified.
-      expect(find.textContaining('recipientReadOnly'), findsOneWidget);
+      expect(find.textContaining('er ikke verificeret endnu'), findsOneWidget);
       // The read marker moved to the newest.
       expect(fake.bodyOf(fake.calls('POST', '/conversations/5/read').first), {
         'throughMessageId': 14,
@@ -298,7 +297,7 @@ void main() {
       final fake = FakeTheta(threadRoutes(sent: sent));
       await pumpAt(tester, fake, '/beskeder/5');
       await tester.tap(
-        find.byTooltip('⟨dmsBubble.actionsFor: Anna Andersen⟩').first,
+        find.byTooltip('Handlinger for besked fra Anna Andersen').first,
       );
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ListTile, 'Svar'));
@@ -342,9 +341,17 @@ void main() {
         'POST /conversations/5/accept': (_) => envelope(conversationJson(5)),
       });
       await pumpAt(tester, fake, '/beskeder/5');
-      expect(find.textContaining('requestFrom'), findsOneWidget);
+      expect(
+        find.textContaining(
+          RegExp('har sendt dig en besked|vil starte en gruppesamtale'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Må jeg låne din stige?'), findsOneWidget);
-      expect(find.textContaining('moreWaiting'), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'\+\d+ (besked|beskeder) mere venter')),
+        findsOneWidget,
+      );
       expect(find.text('Ingen fælles grupper'), findsOneWidget);
       // Not read while a request.
       expect(fake.calls('POST', '/conversations/5/read'), isEmpty);
@@ -428,7 +435,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(fake.calls('GET', '/users/2/messaging'), hasLength(1));
-      expect(find.textContaining('requestNotice'), findsOneWidget);
+      expect(
+        find.textContaining('Din første besked er en anmodning'),
+        findsOneWidget,
+      );
 
       await tester.enterText(find.byType(TextField).last, 'Hej Anna');
       await tester.pump();
@@ -580,7 +590,7 @@ void main() {
       expect(find.text('Seneste'), findsOneWidget);
       await tester.tap(find.text('Anna Andersen'));
       await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('sendToName'));
+      await tester.tap(find.textContaining(RegExp('^Send til ')));
       await tester.pumpAndSettle();
       final post = fake.calls('POST', '/conversations/5/messages').single;
       expect(fake.bodyOf(post)['bodyMarkdown'], endsWith('/opslag/42'));

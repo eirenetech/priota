@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/features/events/event_format.dart';
 import 'package:priota/features/events/models.dart';
@@ -185,7 +184,7 @@ class _CalendarViewState extends State<CalendarView> {
             if (_selected != null) ...[
               const SizedBox(height: 16),
               Text(
-                t.dayAndMonth(_selected, monthName),
+                t.dayAndMonth(_selected!, monthName),
                 style: theme.textTheme.titleSmall,
               ),
               const SizedBox(height: 8),

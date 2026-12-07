@@ -663,7 +663,7 @@ class _InviteDialogState extends State<_InviteDialog> {
       setState(() {
         _ok = true;
         _result = user?.name != null
-            ? m.invitationSentTo(user!.name)
+            ? m.invitationSentTo(user!.name!)
             : m.invitationSent;
         _email.clear();
       });
