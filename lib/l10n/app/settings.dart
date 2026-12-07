@@ -35,7 +35,60 @@ class SettingsAppMessages {
 
   // ---- settings ----
 
+  // /indstillinger/notifikationer: the devices that get push. Theta's web
+  // page has no such list (a browser only knows its own subscription).
+  String get notifDevicesHeading =>
+      _t('Enheder, der får push', 'Devices that get push');
+  String get notifDevicesIntro => _t(
+    'Push-notifikationer sendes til disse browsere og telefoner. Priota kan '
+        'ikke selv modtage push. Fjern en enhed, du ikke bruger længere.',
+    'Push notifications go to these browsers and phones. Priota can\'t '
+        'receive push itself. Remove a device you no longer use.',
+  );
+  String get notifDevicesEmpty => _t(
+    'Ingen enheder får push-notifikationer.',
+    'No devices get push notifications.',
+  );
+  String get notifDeviceBrowser => _t('Browser', 'Browser');
+  String get notifDeviceIphone =>
+      _t('Theta-appen på iPhone', 'The Theta app on iPhone');
+  String get notifDeviceAndroid =>
+      _t('Theta-appen på Android', 'The Theta app on Android');
+  String get notifDeviceApp => _t('Theta-appen', 'The Theta app');
+  String get notifDeviceCalls => _t('Opkald på iPhone', 'Calls on iPhone');
+  String get notifDeviceFailing => _t(
+    'De seneste push kunne ikke leveres.',
+    'The latest push could not be delivered.',
+  );
+  String get notifDeviceRemove => _t('Fjern enhed', 'Remove device');
+  String notifDeviceAdded(String date) => _t('Tilføjet $date', 'Added $date');
+
   String get openOnWeb => _t('Åbn på theta.dk', 'Open on theta.dk');
+
+  /// Privatliv: the people the viewer has blocked (`GET /me/blocks`); Theta's
+  /// web has no list of them.
+  String get privacyBlockedHeading =>
+      _t('Blokerede personer', 'Blocked people');
+  String get privacyBlockedIntro => _t(
+    'Folk, du har blokeret, kan ikke skrive til dig. Fjerner du blokeringen, '
+        'kan de igen.',
+    'People you have blocked can\'t message you. Unblock them and they can '
+        'again.',
+  );
+  String get privacyBlockedEmpty =>
+      _t('Du har ikke blokeret nogen.', 'You haven\'t blocked anyone.');
+
+  /// The data export, saved on this computer.
+  String privacyExportSaved(String path) =>
+      _t('Gemt i $path', 'Saved to $path');
+
+  /// MitID and organisation sign-ins run on theta.dk in the browser.
+  String get verifOpensInBrowser => _t(
+    'Bekræftelsen sker på theta.dk i din browser. Kom tilbage hertil, når du '
+        'er færdig, og opdatér siden.',
+    'Confirmation happens on theta.dk in your browser. Come back here when '
+        'you\'re done and refresh the page.',
+  );
 
   // ---- notifications, profile, search ----
 
