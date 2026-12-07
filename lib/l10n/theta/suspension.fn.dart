@@ -7,21 +7,21 @@
 
 part of 'suspension.dart';
 
-typedef SuspensionSuspendedUntilFn = String Function(Object? a0);
-typedef SuspensionSuspendedUntilShortFn = String Function(Object? a0);
+typedef SuspensionSuspendedUntilFn = String Function(String until);
+typedef SuspensionSuspendedUntilShortFn = String Function(String until);
 
 // ---- suspension.suspendedUntil ----
 // da (upstream, compiled): (until) => `Du er suspenderet fra at skrive i gruppen indtil ${until}.`
 // en (upstream, compiled): (until) => `You're suspended from posting in the group until ${until}.`
 // kl (upstream, compiled): (until) => `${until} tikillugu eqimattami allanissamut tunuartitaavutit.`
-String _daSuspendedUntil(Object? a0) => todoMessage('suspension.suspendedUntil', [a0]);
-String _enSuspendedUntil(Object? a0) => todoMessage('suspension.suspendedUntil', [a0]);
-String _klSuspendedUntil(Object? a0) => todoMessage('suspension.suspendedUntil', [a0]);
+String _daSuspendedUntil(String until) => 'Du er suspenderet fra at skrive i gruppen indtil $until.';
+String _enSuspendedUntil(String until) => "You're suspended from posting in the group until $until.";
+String _klSuspendedUntil(String until) => '$until tikillugu eqimattami allanissamut tunuartitaavutit.';
 
 // ---- suspension.suspendedUntilShort ----
 // da (upstream, compiled): (until) => `Suspenderet til ${until}`
 // en (upstream, compiled): (until) => `Suspended until ${until}`
 // kl (upstream, compiled): (until) => `${until} tikillugu tunuartitaavoq`
-String _daSuspendedUntilShort(Object? a0) => todoMessage('suspension.suspendedUntilShort', [a0]);
-String _enSuspendedUntilShort(Object? a0) => todoMessage('suspension.suspendedUntilShort', [a0]);
-String _klSuspendedUntilShort(Object? a0) => todoMessage('suspension.suspendedUntilShort', [a0]);
+String _daSuspendedUntilShort(String until) => 'Suspenderet til $until';
+String _enSuspendedUntilShort(String until) => 'Suspended until $until';
+String _klSuspendedUntilShort(String until) => '$until tikillugu tunuartitaavoq';

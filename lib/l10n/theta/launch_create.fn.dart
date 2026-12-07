@@ -7,12 +7,15 @@
 
 part of 'launch_create.dart';
 
-typedef LaunchCreateCodeSentToFn = String Function(Object? a0);
+typedef LaunchCreateCodeSentToFn = RichMsg Function(RichSpan email);
 
 // ---- launchCreate.codeSentTo ----
 // da (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Vi har sendt en kode til ", email, "." ] })
 // en (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "We've sent a code to ", email, "." ] })
 // kl (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Vi har sendt en kode til ", email, "." ] })
-String _daCodeSentTo(Object? a0) => todoMessage('launchCreate.codeSentTo', [a0]);
-String _enCodeSentTo(Object? a0) => todoMessage('launchCreate.codeSentTo', [a0]);
-String _klCodeSentTo(Object? a0) => todoMessage('launchCreate.codeSentTo', [a0]);
+RichMsg _daCodeSentTo(RichSpan email) =>
+    RichMsg([const RichSpan.text('Vi har sendt en kode til '), email, const RichSpan.text('.')]);
+RichMsg _enCodeSentTo(RichSpan email) =>
+    RichMsg([const RichSpan.text("We've sent a code to "), email, const RichSpan.text('.')]);
+RichMsg _klCodeSentTo(RichSpan email) =>
+    RichMsg([const RichSpan.text('Kodi uunga nassiupparput: '), email, const RichSpan.text('.')]);

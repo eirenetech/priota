@@ -7,273 +7,286 @@
 
 part of 'event_attendance_admin.dart';
 
-typedef EventAttendanceAdminPreviewFn = String Function(Object? a0, Object? a1, Object? a2);
-typedef EventAttendanceAdminLineNFn = String Function(Object? a0);
-typedef EventAttendanceAdminGoToLineFn = String Function(Object? a0);
-typedef EventAttendanceAdminAlsoOnLineFn = String Function(Object? a0);
-typedef EventAttendanceAdminTooManyFn = String Function(Object? a0);
-typedef EventAttendanceAdminDiffFn = String Function(Object? a0, Object? a1);
-typedef EventAttendanceAdminAddedListFn = String Function(Object? a0);
-typedef EventAttendanceAdminRemovedListFn = String Function(Object? a0);
-typedef EventAttendanceAdminSavedListFn = String Function(Object? a0, Object? a1, Object? a2);
-typedef EventAttendanceAdminAttendingOfFn = String Function(Object? a0, Object? a1);
-typedef EventAttendanceAdminRestCountsFn = String Function(Object? a0, Object? a1);
-typedef EventAttendanceAdminShowMoreInviteesFn = String Function(Object? a0);
-typedef EventAttendanceAdminInviteOffBodyFn = String Function(Object? a0);
-typedef EventAttendanceAdminRequestsToJoinTabFn = String Function(Object? a0);
-typedef EventAttendanceAdminApproveOneFn = String Function(Object? a0);
-typedef EventAttendanceAdminDeclineOneFn = String Function(Object? a0);
-typedef EventAttendanceAdminApproveAnywayOneFn = String Function(Object? a0);
-typedef EventAttendanceAdminSelectFn = String Function(Object? a0);
-typedef EventAttendanceAdminApproveSelectedFn = String Function(Object? a0);
-typedef EventAttendanceAdminDeclineSelectedFn = String Function(Object? a0);
-typedef EventAttendanceAdminRequestedAtFn = String Function(Object? a0);
-typedef EventAttendanceAdminDeclinedAtFn = String Function(Object? a0);
-typedef EventAttendanceAdminWriteToFn = String Function(Object? a0);
-typedef EventAttendanceAdminMoreSharedGroupsFn = String Function(Object? a0);
-typedef EventAttendanceAdminApprovedNFn = String Function(Object? a0);
-typedef EventAttendanceAdminDeclinedNFn = String Function(Object? a0);
-typedef EventAttendanceAdminDeclineTitleFn = String Function(Object? a0);
-typedef EventAttendanceAdminCharCountFn = String Function(Object? a0, Object? a1);
-typedef EventAttendanceAdminRemoveAttendeeFn = String Function(Object? a0);
-typedef EventAttendanceAdminRemoveTitleFn = String Function(Object? a0);
+typedef EventAttendanceAdminPreviewFn = String Function(num valid, num invalid, num duplicates);
+typedef EventAttendanceAdminLineNFn = String Function(num n);
+typedef EventAttendanceAdminGoToLineFn = String Function(num n);
+typedef EventAttendanceAdminAlsoOnLineFn = String Function(num n);
+typedef EventAttendanceAdminTooManyFn = String Function(String max);
+typedef EventAttendanceAdminDiffFn = String Function(num added, num removed);
+typedef EventAttendanceAdminAddedListFn = String Function(num n);
+typedef EventAttendanceAdminRemovedListFn = String Function(num n);
+typedef EventAttendanceAdminSavedListFn = String Function(num added, num removed, num autoApproved);
+typedef EventAttendanceAdminAttendingOfFn = String Function(String attending, String total);
+typedef EventAttendanceAdminRestCountsFn = String Function(String declined, String notResponded);
+typedef EventAttendanceAdminShowMoreInviteesFn = String Function(String n);
+typedef EventAttendanceAdminInviteOffBodyFn = String Function(num n);
+typedef EventAttendanceAdminRequestsToJoinTabFn = String Function(num n);
+typedef EventAttendanceAdminApproveOneFn = String Function(String name);
+typedef EventAttendanceAdminDeclineOneFn = String Function(String name);
+typedef EventAttendanceAdminApproveAnywayOneFn = String Function(String name);
+typedef EventAttendanceAdminSelectFn = String Function(String name);
+typedef EventAttendanceAdminApproveSelectedFn = String Function(num n);
+typedef EventAttendanceAdminDeclineSelectedFn = String Function(num n);
+typedef EventAttendanceAdminRequestedAtFn = String Function(String when);
+typedef EventAttendanceAdminDeclinedAtFn = String Function(String when);
+typedef EventAttendanceAdminWriteToFn = String Function(String name);
+typedef EventAttendanceAdminMoreSharedGroupsFn = String Function(num n);
+typedef EventAttendanceAdminApprovedNFn = String Function(num n);
+typedef EventAttendanceAdminDeclinedNFn = String Function(num n);
+typedef EventAttendanceAdminDeclineTitleFn = String Function(num n);
+typedef EventAttendanceAdminCharCountFn = String Function(num n, num max);
+typedef EventAttendanceAdminRemoveAttendeeFn = String Function(String name);
+typedef EventAttendanceAdminRemoveTitleFn = String Function(String name);
 
 // ---- eventAttendanceAdmin.preview ----
 // da (upstream, compiled): (valid, invalid, duplicates) => `${valid} ${valid === 1 ? "gyldig" : "gyldige"}, ${invalid} ${invalid === 1 ? "ugyldig" : "ugyldige"}, ${duplicates} ${duplicates === 1 ? "dublet" : "dubletter"}`
 // en (upstream, compiled): (valid, invalid, duplicates) => `${valid} valid, ${invalid} invalid, ${duplicates} ${duplicates === 1 ? "duplicate" : "duplicates"}`
 // kl (upstream, compiled): (valid, invalid, duplicates) => `${valid} ${valid === 1 ? "gyldig" : "gyldige"}, ${invalid} ${invalid === 1 ? "ugyldig" : "ugyldige"}, ${duplicates} ${duplicates === 1 ? "dublet" : "dubletter"}`
-String _daPreview(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.preview', [a0, a1, a2]);
-String _enPreview(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.preview', [a0, a1, a2]);
-String _klPreview(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.preview', [a0, a1, a2]);
+String _daPreview(num valid, num invalid, num duplicates) =>
+    "$valid ${valid == 1 ? "gyldig" : "gyldige"}, $invalid ${invalid == 1 ? "ugyldig" : "ugyldige"}, $duplicates ${duplicates == 1 ? "dublet" : "dubletter"}";
+String _enPreview(num valid, num invalid, num duplicates) =>
+    "$valid valid, $invalid invalid, $duplicates ${duplicates == 1 ? "duplicate" : "duplicates"}";
+String _klPreview(num valid, num invalid, num duplicates) =>
+    "$valid atorsinnaasut, $invalid atorsinnaanngitsut, $duplicates marloriaammik allatat";
 
 // ---- eventAttendanceAdmin.lineN ----
 // da (upstream, compiled): (n) => `Linje ${n}`
 // en (upstream, compiled): (n) => `Line ${n}`
 // kl (upstream, compiled): (n) => `Linje ${n}`
-String _daLineN(Object? a0) => todoMessage('eventAttendanceAdmin.lineN', [a0]);
-String _enLineN(Object? a0) => todoMessage('eventAttendanceAdmin.lineN', [a0]);
-String _klLineN(Object? a0) => todoMessage('eventAttendanceAdmin.lineN', [a0]);
+String _daLineN(num n) => "Linje $n";
+String _enLineN(num n) => "Line $n";
+String _klLineN(num n) => "Titarneq $n";
 
 // ---- eventAttendanceAdmin.goToLine ----
 // da (upstream, compiled): (n) => `G\xE5 til linje ${n}`
 // en (upstream, compiled): (n) => `Go to line ${n}`
 // kl (upstream, compiled): (n) => `G\xE5 til linje ${n}`
-String _daGoToLine(Object? a0) => todoMessage('eventAttendanceAdmin.goToLine', [a0]);
-String _enGoToLine(Object? a0) => todoMessage('eventAttendanceAdmin.goToLine', [a0]);
-String _klGoToLine(Object? a0) => todoMessage('eventAttendanceAdmin.goToLine', [a0]);
+String _daGoToLine(num n) => "Gå til linje $n";
+String _enGoToLine(num n) => "Go to line $n";
+String _klGoToLine(num n) => "Titarnermut $n-mut ingerlagit";
 
 // ---- eventAttendanceAdmin.alsoOnLine ----
 // da (upstream, compiled): (n) => `st\xE5r ogs\xE5 p\xE5 linje ${n}`
 // en (upstream, compiled): (n) => `also on line ${n}`
 // kl (upstream, compiled): (n) => `st\xE5r ogs\xE5 p\xE5 linje ${n}`
-String _daAlsoOnLine(Object? a0) => todoMessage('eventAttendanceAdmin.alsoOnLine', [a0]);
-String _enAlsoOnLine(Object? a0) => todoMessage('eventAttendanceAdmin.alsoOnLine', [a0]);
-String _klAlsoOnLine(Object? a0) => todoMessage('eventAttendanceAdmin.alsoOnLine', [a0]);
+String _daAlsoOnLine(num n) => "står også på linje $n";
+String _enAlsoOnLine(num n) => "also on line $n";
+String _klAlsoOnLine(num n) => "aamma titarnermi $n-mi";
 
 // ---- eventAttendanceAdmin.tooMany ----
 // da (upstream, compiled): (max) => `Listen kan h\xF8jst have ${max} adresser.`
 // en (upstream, compiled): (max) => `The list can hold at most ${max} addresses.`
 // kl (upstream, compiled): (max) => `Listen kan h\xF8jst have ${max} adresser.`
-String _daTooMany(Object? a0) => todoMessage('eventAttendanceAdmin.tooMany', [a0]);
-String _enTooMany(Object? a0) => todoMessage('eventAttendanceAdmin.tooMany', [a0]);
-String _klTooMany(Object? a0) => todoMessage('eventAttendanceAdmin.tooMany', [a0]);
+String _daTooMany(String max) => "Listen kan højst have $max adresser.";
+String _enTooMany(String max) => "The list can hold at most $max addresses.";
+String _klTooMany(String max) => "Allattorsimaffimmi e-mailit $max sinnerlugit allanneqarsinnaanngillat.";
 
 // ---- eventAttendanceAdmin.diff ----
 // da (upstream, compiled): (added, removed) => `+${added} / \u2212${removed}`
 // en (upstream, compiled): (added, removed) => `+${added} / \u2212${removed}`
 // kl (upstream, compiled): (added, removed) => `+${added} / \u2212${removed}`
-String _daDiff(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.diff', [a0, a1]);
-String _enDiff(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.diff', [a0, a1]);
-String _klDiff(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.diff', [a0, a1]);
+String _daDiff(num added, num removed) => "+$added / −$removed";
+String _enDiff(num added, num removed) => "+$added / −$removed";
+String _klDiff(num added, num removed) => "+$added / −$removed";
 
 // ---- eventAttendanceAdmin.addedList ----
 // da (upstream, compiled): (n) => `Tilf\xF8jes (${n})`
 // en (upstream, compiled): (n) => `Added (${n})`
 // kl (upstream, compiled): (n) => `Tilf\xF8jes (${n})`
-String _daAddedList(Object? a0) => todoMessage('eventAttendanceAdmin.addedList', [a0]);
-String _enAddedList(Object? a0) => todoMessage('eventAttendanceAdmin.addedList', [a0]);
-String _klAddedList(Object? a0) => todoMessage('eventAttendanceAdmin.addedList', [a0]);
+String _daAddedList(num n) => "Tilføjes ($n)";
+String _enAddedList(num n) => "Added ($n)";
+String _klAddedList(num n) => "Ilanngunneqartut ($n)";
 
 // ---- eventAttendanceAdmin.removedList ----
 // da (upstream, compiled): (n) => `Fjernes (${n})`
 // en (upstream, compiled): (n) => `Removed (${n})`
 // kl (upstream, compiled): (n) => `Fjernes (${n})`
-String _daRemovedList(Object? a0) => todoMessage('eventAttendanceAdmin.removedList', [a0]);
-String _enRemovedList(Object? a0) => todoMessage('eventAttendanceAdmin.removedList', [a0]);
-String _klRemovedList(Object? a0) => todoMessage('eventAttendanceAdmin.removedList', [a0]);
+String _daRemovedList(num n) => "Fjernes ($n)";
+String _enRemovedList(num n) => "Removed ($n)";
+String _klRemovedList(num n) => "Peerneqartut ($n)";
 
 // ---- eventAttendanceAdmin.savedList ----
 // da (upstream, compiled): (added, removed, autoApproved) => `Listen er gemt: ${added} tilf\xF8jet, ${removed} fjernet` + (autoApproved > 0 ? `, ${autoApproved} ${autoApproved === 1 ? "anmodning" : "anmodninger"} godkendt automatisk.` : ".")
 // en (upstream, compiled): (added, removed, autoApproved) => `The list is saved: ${added} added, ${removed} removed` + (autoApproved > 0 ? `, ${autoApproved} ${autoApproved === 1 ? "request" : "requests"} approved automatically.` : ".")
 // kl (upstream, compiled): (added, removed, autoApproved) => `Listen er gemt: ${added} tilf\xF8jet, ${removed} fjernet` + (autoApproved > 0 ? `, ${autoApproved} ${autoApproved === 1 ? "anmodning" : "anmodninger"} godkendt automatisk.` : ".")
-String _daSavedList(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.savedList', [a0, a1, a2]);
-String _enSavedList(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.savedList', [a0, a1, a2]);
-String _klSavedList(Object? a0, Object? a1, Object? a2) => todoMessage('eventAttendanceAdmin.savedList', [a0, a1, a2]);
+String _daSavedList(num added, num removed, num autoApproved) =>
+    "Listen er gemt: $added tilføjet, $removed fjernet"
+    "${autoApproved > 0 ? ", $autoApproved ${autoApproved == 1 ? "anmodning" : "anmodninger"} godkendt automatisk." : "."}";
+String _enSavedList(num added, num removed, num autoApproved) =>
+    "The list is saved: $added added, $removed removed"
+    "${autoApproved > 0 ? ", $autoApproved ${autoApproved == 1 ? "request" : "requests"} approved automatically." : "."}";
+String _klSavedList(num added, num removed, num autoApproved) =>
+    "Allattorsimaffik toqqorneqarpoq: $added ilanngunneqarput, $removed peerneqarput"
+    "${autoApproved > 0 ? ", qinnuteqaatit $autoApproved nammineq akuerineqarput." : "."}";
 
 // ---- eventAttendanceAdmin.attendingOf ----
 // da (upstream, compiled): (attending, total) => `${attending} af ${total} inviterede deltager`
 // en (upstream, compiled): (attending, total) => `${attending} of ${total} invited are attending`
 // kl (upstream, compiled): (attending, total) => `${attending} af ${total} inviterede deltager`
-String _daAttendingOf(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.attendingOf', [a0, a1]);
-String _enAttendingOf(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.attendingOf', [a0, a1]);
-String _klAttendingOf(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.attendingOf', [a0, a1]);
+String _daAttendingOf(String attending, String total) => "$attending af $total inviterede deltager";
+String _enAttendingOf(String attending, String total) => "$attending of $total invited are attending";
+String _klAttendingOf(String attending, String total) => "Qaaqqusat $total-niit $attending peqataapput";
 
 // ---- eventAttendanceAdmin.restCounts ----
 // da (upstream, compiled): (declined, notResponded) => `${declined} afvist \xB7 ${notResponded} har ikke svaret`
 // en (upstream, compiled): (declined, notResponded) => `${declined} declined \xB7 ${notResponded} not responded`
 // kl (upstream, compiled): (declined, notResponded) => `${declined} afvist \xB7 ${notResponded} har ikke svaret`
-String _daRestCounts(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.restCounts', [a0, a1]);
-String _enRestCounts(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.restCounts', [a0, a1]);
-String _klRestCounts(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.restCounts', [a0, a1]);
+String _daRestCounts(String declined, String notResponded) => "$declined afvist · $notResponded har ikke svaret";
+String _enRestCounts(String declined, String notResponded) => "$declined declined · $notResponded not responded";
+String _klRestCounts(String declined, String notResponded) =>
+    "$declined itigartinneqarsimapput · $notResponded akinngillat";
 
 // ---- eventAttendanceAdmin.showMoreInvitees ----
 // da (upstream, compiled): (n) => `Vis ${n} flere`
 // en (upstream, compiled): (n) => `Show ${n} more`
 // kl (upstream, compiled): (n) => `Vis ${n} flere`
-String _daShowMoreInvitees(Object? a0) => todoMessage('eventAttendanceAdmin.showMoreInvitees', [a0]);
-String _enShowMoreInvitees(Object? a0) => todoMessage('eventAttendanceAdmin.showMoreInvitees', [a0]);
-String _klShowMoreInvitees(Object? a0) => todoMessage('eventAttendanceAdmin.showMoreInvitees', [a0]);
+String _daShowMoreInvitees(String n) => "Vis $n flere";
+String _enShowMoreInvitees(String n) => "Show $n more";
+String _klShowMoreInvitees(String n) => "Suli $n takukkit";
 
 // ---- eventAttendanceAdmin.inviteOffBody ----
 // da (upstream, compiled): (n) => `${n} ${n === 1 ? "ventende anmodning bliver godkendt" : "ventende anmodninger bliver godkendt"} (s\xE5 l\xE6nge der er pladser; resten bliver \u201Dinteresseret\u201D). Afviste forbliver afviste.`
 // en (upstream, compiled): (n) => `${n} pending ${n === 1 ? "request" : "requests"} will be approved (as long as there are places; the rest become \u201Cinterested\u201D). Declined people stay declined.`
 // kl (upstream, compiled): (n) => `${n} ${n === 1 ? "ventende anmodning bliver godkendt" : "ventende anmodninger bliver godkendt"} (s\xE5 l\xE6nge der er pladser; resten bliver \u201Dinteresseret\u201D). Afviste forbliver afviste.`
-String _daInviteOffBody(Object? a0) => todoMessage('eventAttendanceAdmin.inviteOffBody', [a0]);
-String _enInviteOffBody(Object? a0) => todoMessage('eventAttendanceAdmin.inviteOffBody', [a0]);
-String _klInviteOffBody(Object? a0) => todoMessage('eventAttendanceAdmin.inviteOffBody', [a0]);
+String _daInviteOffBody(num n) =>
+    "$n ${n == 1 ? "ventende anmodning bliver godkendt" : "ventende anmodninger bliver godkendt"} (så længe der er pladser; resten bliver ”interesseret”). Afviste forbliver afviste.";
+String _enInviteOffBody(num n) =>
+    "$n pending ${n == 1 ? "request" : "requests"} will be approved (as long as there are places; the rest become “interested”). Declined people stay declined.";
+String _klInviteOffBody(num n) =>
+    "Qinnuteqaatit utaqqisut $n akuerineqassapput (inissaqartillugu; sinneri ”soqutiginnittunngorlutik”). Itigartitat itigartitaajuarput.";
 
 // ---- eventAttendanceAdmin.requestsToJoinTab ----
 // da (upstream, compiled): (n) => `Anmodninger om at deltage (${n})`
 // en (upstream, compiled): (n) => `Requests to join (${n})`
 // kl (upstream, compiled): (n) => `Anmodninger om at deltage (${n})`
-String _daRequestsToJoinTab(Object? a0) => todoMessage('eventAttendanceAdmin.requestsToJoinTab', [a0]);
-String _enRequestsToJoinTab(Object? a0) => todoMessage('eventAttendanceAdmin.requestsToJoinTab', [a0]);
-String _klRequestsToJoinTab(Object? a0) => todoMessage('eventAttendanceAdmin.requestsToJoinTab', [a0]);
+String _daRequestsToJoinTab(num n) => "Anmodninger om at deltage ($n)";
+String _enRequestsToJoinTab(num n) => "Requests to join ($n)";
+String _klRequestsToJoinTab(num n) => "Peqataanissamut qinnuteqaatit ($n)";
 
 // ---- eventAttendanceAdmin.approveOne ----
 // da (upstream, compiled): (name) => `Godkend ${name}`
 // en (upstream, compiled): (name) => `Approve ${name}`
 // kl (upstream, compiled): (name) => `Godkend ${name}`
-String _daApproveOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveOne', [a0]);
-String _enApproveOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveOne', [a0]);
-String _klApproveOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveOne', [a0]);
+String _daApproveOne(String name) => "Godkend $name";
+String _enApproveOne(String name) => "Approve $name";
+String _klApproveOne(String name) => "$name akueruk";
 
 // ---- eventAttendanceAdmin.declineOne ----
 // da (upstream, compiled): (name) => `Afvis ${name}`
 // en (upstream, compiled): (name) => `Decline ${name}`
 // kl (upstream, compiled): (name) => `${name} itigartiguk`
-String _daDeclineOne(Object? a0) => todoMessage('eventAttendanceAdmin.declineOne', [a0]);
-String _enDeclineOne(Object? a0) => todoMessage('eventAttendanceAdmin.declineOne', [a0]);
-String _klDeclineOne(Object? a0) => todoMessage('eventAttendanceAdmin.declineOne', [a0]);
+String _daDeclineOne(String name) => "Afvis $name";
+String _enDeclineOne(String name) => "Decline $name";
+String _klDeclineOne(String name) => "$name itigartiguk";
 
 // ---- eventAttendanceAdmin.approveAnywayOne ----
 // da (upstream, compiled): (name) => `Godkend ${name} alligevel`
 // en (upstream, compiled): (name) => `Approve ${name} anyway`
 // kl (upstream, compiled): (name) => `Godkend ${name} alligevel`
-String _daApproveAnywayOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveAnywayOne', [a0]);
-String _enApproveAnywayOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveAnywayOne', [a0]);
-String _klApproveAnywayOne(Object? a0) => todoMessage('eventAttendanceAdmin.approveAnywayOne', [a0]);
+String _daApproveAnywayOne(String name) => "Godkend $name alligevel";
+String _enApproveAnywayOne(String name) => "Approve $name anyway";
+String _klApproveAnywayOne(String name) => "$name akueriinnaruk";
 
 // ---- eventAttendanceAdmin.select ----
 // da (upstream, compiled): (name) => `V\xE6lg ${name}`
 // en (upstream, compiled): (name) => `Select ${name}`
 // kl (upstream, compiled): (name) => `V\xE6lg ${name}`
-String _daSelect(Object? a0) => todoMessage('eventAttendanceAdmin.select', [a0]);
-String _enSelect(Object? a0) => todoMessage('eventAttendanceAdmin.select', [a0]);
-String _klSelect(Object? a0) => todoMessage('eventAttendanceAdmin.select', [a0]);
+String _daSelect(String name) => "Vælg $name";
+String _enSelect(String name) => "Select $name";
+String _klSelect(String name) => "$name toqqaruk";
 
 // ---- eventAttendanceAdmin.approveSelected ----
 // da (upstream, compiled): (n) => `Godkend valgte (${n})`
 // en (upstream, compiled): (n) => `Approve selected (${n})`
 // kl (upstream, compiled): (n) => `Godkend valgte (${n})`
-String _daApproveSelected(Object? a0) => todoMessage('eventAttendanceAdmin.approveSelected', [a0]);
-String _enApproveSelected(Object? a0) => todoMessage('eventAttendanceAdmin.approveSelected', [a0]);
-String _klApproveSelected(Object? a0) => todoMessage('eventAttendanceAdmin.approveSelected', [a0]);
+String _daApproveSelected(num n) => "Godkend valgte ($n)";
+String _enApproveSelected(num n) => "Approve selected ($n)";
+String _klApproveSelected(num n) => "Toqqakkat akuerikkit ($n)";
 
 // ---- eventAttendanceAdmin.declineSelected ----
 // da (upstream, compiled): (n) => `Afvis valgte (${n})`
 // en (upstream, compiled): (n) => `Decline selected (${n})`
 // kl (upstream, compiled): (n) => `Afvis valgte (${n})`
-String _daDeclineSelected(Object? a0) => todoMessage('eventAttendanceAdmin.declineSelected', [a0]);
-String _enDeclineSelected(Object? a0) => todoMessage('eventAttendanceAdmin.declineSelected', [a0]);
-String _klDeclineSelected(Object? a0) => todoMessage('eventAttendanceAdmin.declineSelected', [a0]);
+String _daDeclineSelected(num n) => "Afvis valgte ($n)";
+String _enDeclineSelected(num n) => "Decline selected ($n)";
+String _klDeclineSelected(num n) => "Toqqakkat itigartikkit ($n)";
 
 // ---- eventAttendanceAdmin.requestedAt ----
 // da (upstream, compiled): (when) => `Anmodede ${when}`
 // en (upstream, compiled): (when) => `Asked ${when}`
 // kl (upstream, compiled): (when) => `Anmodede ${when}`
-String _daRequestedAt(Object? a0) => todoMessage('eventAttendanceAdmin.requestedAt', [a0]);
-String _enRequestedAt(Object? a0) => todoMessage('eventAttendanceAdmin.requestedAt', [a0]);
-String _klRequestedAt(Object? a0) => todoMessage('eventAttendanceAdmin.requestedAt', [a0]);
+String _daRequestedAt(String when) => "Anmodede $when";
+String _enRequestedAt(String when) => "Asked $when";
+String _klRequestedAt(String when) => "Qinnuteqarpoq $when";
 
 // ---- eventAttendanceAdmin.declinedAt ----
 // da (upstream, compiled): (when) => `Afvist ${when}`
 // en (upstream, compiled): (when) => `Declined ${when}`
 // kl (upstream, compiled): (when) => `Afvist ${when}`
-String _daDeclinedAt(Object? a0) => todoMessage('eventAttendanceAdmin.declinedAt', [a0]);
-String _enDeclinedAt(Object? a0) => todoMessage('eventAttendanceAdmin.declinedAt', [a0]);
-String _klDeclinedAt(Object? a0) => todoMessage('eventAttendanceAdmin.declinedAt', [a0]);
+String _daDeclinedAt(String when) => "Afvist $when";
+String _enDeclinedAt(String when) => "Declined $when";
+String _klDeclinedAt(String when) => "Itigartinneqarpoq $when";
 
 // ---- eventAttendanceAdmin.writeTo ----
 // da (upstream, compiled): (name) => `Skriv til ${name}`
 // en (upstream, compiled): (name) => `Write to ${name}`
 // kl (upstream, compiled): (name) => `Skriv til ${name}`
-String _daWriteTo(Object? a0) => todoMessage('eventAttendanceAdmin.writeTo', [a0]);
-String _enWriteTo(Object? a0) => todoMessage('eventAttendanceAdmin.writeTo', [a0]);
-String _klWriteTo(Object? a0) => todoMessage('eventAttendanceAdmin.writeTo', [a0]);
+String _daWriteTo(String name) => "Skriv til $name";
+String _enWriteTo(String name) => "Write to $name";
+String _klWriteTo(String name) => "$name allaffigiuk";
 
 // ---- eventAttendanceAdmin.moreSharedGroups ----
 // da (upstream, compiled): (n) => `og ${n} flere`
 // en (upstream, compiled): (n) => `and ${n} more`
 // kl (upstream, compiled): (n) => `og ${n} flere`
-String _daMoreSharedGroups(Object? a0) => todoMessage('eventAttendanceAdmin.moreSharedGroups', [a0]);
-String _enMoreSharedGroups(Object? a0) => todoMessage('eventAttendanceAdmin.moreSharedGroups', [a0]);
-String _klMoreSharedGroups(Object? a0) => todoMessage('eventAttendanceAdmin.moreSharedGroups', [a0]);
+String _daMoreSharedGroups(num n) => "og $n flere";
+String _enMoreSharedGroups(num n) => "and $n more";
+String _klMoreSharedGroups(num n) => "aammalu $n allat";
 
 // ---- eventAttendanceAdmin.approvedN ----
 // da (upstream, compiled): (n) => `${n} godkendt.`
 // en (upstream, compiled): (n) => `${n} approved.`
 // kl (upstream, compiled): (n) => `${n} godkendt.`
-String _daApprovedN(Object? a0) => todoMessage('eventAttendanceAdmin.approvedN', [a0]);
-String _enApprovedN(Object? a0) => todoMessage('eventAttendanceAdmin.approvedN', [a0]);
-String _klApprovedN(Object? a0) => todoMessage('eventAttendanceAdmin.approvedN', [a0]);
+String _daApprovedN(num n) => "$n godkendt.";
+String _enApprovedN(num n) => "$n approved.";
+String _klApprovedN(num n) => "$n akuerineqarput.";
 
 // ---- eventAttendanceAdmin.declinedN ----
 // da (upstream, compiled): (n) => `${n} afvist.`
 // en (upstream, compiled): (n) => `${n} declined.`
 // kl (upstream, compiled): (n) => `${n} afvist.`
-String _daDeclinedN(Object? a0) => todoMessage('eventAttendanceAdmin.declinedN', [a0]);
-String _enDeclinedN(Object? a0) => todoMessage('eventAttendanceAdmin.declinedN', [a0]);
-String _klDeclinedN(Object? a0) => todoMessage('eventAttendanceAdmin.declinedN', [a0]);
+String _daDeclinedN(num n) => "$n afvist.";
+String _enDeclinedN(num n) => "$n declined.";
+String _klDeclinedN(num n) => "$n itigartinneqarput.";
 
 // ---- eventAttendanceAdmin.declineTitle ----
 // da (upstream, compiled): (n) => n === 1 ? "Afvis anmodningen" : `Afvis ${n} anmodninger`
 // en (upstream, compiled): (n) => n === 1 ? "Decline the request" : `Decline ${n} requests`
 // kl (upstream, compiled): (n) => n === 1 ? "Afvis anmodningen" : `Afvis ${n} anmodninger`
-String _daDeclineTitle(Object? a0) => todoMessage('eventAttendanceAdmin.declineTitle', [a0]);
-String _enDeclineTitle(Object? a0) => todoMessage('eventAttendanceAdmin.declineTitle', [a0]);
-String _klDeclineTitle(Object? a0) => todoMessage('eventAttendanceAdmin.declineTitle', [a0]);
+String _daDeclineTitle(num n) => n == 1 ? "Afvis anmodningen" : "Afvis $n anmodninger";
+String _enDeclineTitle(num n) => n == 1 ? "Decline the request" : "Decline $n requests";
+String _klDeclineTitle(num n) => n == 1 ? "Qinnuteqaat itigartiguk" : "Qinnuteqaatit $n itigartikkit";
 
 // ---- eventAttendanceAdmin.charCount ----
 // da (upstream, compiled): (n, max) => `${n}/${max} tegn`
 // en (upstream, compiled): (n, max) => `${n}/${max} characters`
 // kl (upstream, compiled): (n, max) => `${n}/${max} tegn`
-String _daCharCount(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.charCount', [a0, a1]);
-String _enCharCount(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.charCount', [a0, a1]);
-String _klCharCount(Object? a0, Object? a1) => todoMessage('eventAttendanceAdmin.charCount', [a0, a1]);
+String _daCharCount(num n, num max) => "$n/$max tegn";
+String _enCharCount(num n, num max) => "$n/$max characters";
+String _klCharCount(num n, num max) => "$n/$max naqinnerit";
 
 // ---- eventAttendanceAdmin.removeAttendee ----
 // da (upstream, compiled): (name) => `Fjern ${name} fra deltagerne`
 // en (upstream, compiled): (name) => `Remove ${name} from the attendees`
 // kl (upstream, compiled): (name) => `Fjern ${name} fra deltagerne`
-String _daRemoveAttendee(Object? a0) => todoMessage('eventAttendanceAdmin.removeAttendee', [a0]);
-String _enRemoveAttendee(Object? a0) => todoMessage('eventAttendanceAdmin.removeAttendee', [a0]);
-String _klRemoveAttendee(Object? a0) => todoMessage('eventAttendanceAdmin.removeAttendee', [a0]);
+String _daRemoveAttendee(String name) => "Fjern $name fra deltagerne";
+String _enRemoveAttendee(String name) => "Remove $name from the attendees";
+String _klRemoveAttendee(String name) => "$name peqataasuniit peeruk";
 
 // ---- eventAttendanceAdmin.removeTitle ----
 // da (upstream, compiled): (name) => `Fjern ${name}?`
 // en (upstream, compiled): (name) => `Remove ${name}?`
 // kl (upstream, compiled): (name) => `Fjern ${name}?`
-String _daRemoveTitle(Object? a0) => todoMessage('eventAttendanceAdmin.removeTitle', [a0]);
-String _enRemoveTitle(Object? a0) => todoMessage('eventAttendanceAdmin.removeTitle', [a0]);
-String _klRemoveTitle(Object? a0) => todoMessage('eventAttendanceAdmin.removeTitle', [a0]);
+String _daRemoveTitle(String name) => "Fjern $name?";
+String _enRemoveTitle(String name) => "Remove $name?";
+String _klRemoveTitle(String name) => "$name peerniarpiuk?";

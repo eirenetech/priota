@@ -7,30 +7,51 @@
 
 part of 'group_report.dart';
 
-typedef GroupReportMoreForFn = String Function(Object? a0);
-typedef GroupReportReasonFn = String Function(Object? a0);
-typedef GroupReportReportedFn = String Function(Object? a0, Object? a1);
+// `GroupReportReason` (lib/api/groupReports.ts): spam, hateful, impersonation, other.
+const _reasonDa = {
+  'spam': 'Spam eller svindel',
+  'hateful': 'Hadefuldt eller ulovligt indhold',
+  'impersonation': 'Udgiver sig for at være en anden',
+  'other': 'Andet',
+};
+const _reasonEn = {
+  'spam': 'Spam or scam',
+  'hateful': 'Hateful or illegal content',
+  'impersonation': 'Pretending to be someone else',
+  'other': 'Something else',
+};
+// Unreviewed Greenlandic (OSO-1527)
+const _reasonKl = {
+  'spam': 'Spam imaluunniit peqquserlunneq',
+  'hateful': 'Uumissuineq imaluunniit inatsisinut unioqqutitsineq',
+  'impersonation': 'Allatut inunngorsaarneq',
+  'other': 'Allat',
+};
+
+typedef GroupReportMoreForFn = String Function(String group);
+typedef GroupReportReasonFn = String Function(String reason);
+typedef GroupReportReportedFn = String Function(String reporter, String group);
 
 // ---- groupReport.moreFor ----
 // da (upstream, compiled): (group) => `Flere muligheder for ${group}`
 // en (upstream, compiled): (group) => `More options for ${group}`
 // kl (upstream, compiled): (group) => `${group}: periarfissat allat`
-String _daMoreFor(Object? a0) => todoMessage('groupReport.moreFor', [a0]);
-String _enMoreFor(Object? a0) => todoMessage('groupReport.moreFor', [a0]);
-String _klMoreFor(Object? a0) => todoMessage('groupReport.moreFor', [a0]);
+String _daMoreFor(String group) => 'Flere muligheder for $group';
+String _enMoreFor(String group) => 'More options for $group';
+String _klMoreFor(String group) => '$group: periarfissat allat';
 
 // ---- groupReport.reason ----
 // da (upstream, compiled): (reason) => REASON_DA[reason]
 // en (upstream, compiled): (reason) => REASON_EN[reason]
 // kl (upstream, compiled): (reason) => REASON_DA[reason]
-String _daReason(Object? a0) => todoMessage('groupReport.reason', [a0]);
-String _enReason(Object? a0) => todoMessage('groupReport.reason', [a0]);
-String _klReason(Object? a0) => todoMessage('groupReport.reason', [a0]);
+String _daReason(String reason) => _reasonDa[reason] ?? reason;
+String _enReason(String reason) => _reasonEn[reason] ?? reason;
+String _klReason(String reason) => _reasonKl[reason] ?? reason;
 
 // ---- groupReport.reported ----
 // da (upstream, compiled): (reporter, group) => `${reporter} anmeldte ${group}`
 // en (upstream, compiled): (reporter, group) => `${reporter} reported ${group}`
 // kl (upstream, compiled): (reporter, group) => `${reporter}: ${group} nalunaarutigaa`
-String _daReported(Object? a0, Object? a1) => todoMessage('groupReport.reported', [a0, a1]);
-String _enReported(Object? a0, Object? a1) => todoMessage('groupReport.reported', [a0, a1]);
-String _klReported(Object? a0, Object? a1) => todoMessage('groupReport.reported', [a0, a1]);
+String _daReported(String reporter, String group) => '$reporter anmeldte $group';
+String _enReported(String reporter, String group) => '$reporter reported $group';
+String _klReported(String reporter, String group) => '$reporter: $group nalunaarutigaa';

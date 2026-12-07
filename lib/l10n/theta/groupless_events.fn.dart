@@ -7,30 +7,30 @@
 
 part of 'groupless_events.dart';
 
-typedef GrouplessEventsRemoveNamedFn = String Function(Object? a0);
-typedef GrouplessEventsRemoveTitleFn = String Function(Object? a0);
-typedef GrouplessEventsUndoNamedFn = String Function(Object? a0);
+typedef GrouplessEventsRemoveNamedFn = String Function(String name);
+typedef GrouplessEventsRemoveTitleFn = String Function(String name);
+typedef GrouplessEventsUndoNamedFn = String Function(String name);
 
 // ---- grouplessEvents.removeNamed ----
 // da (upstream, compiled): (name) => `Fjern ${name} fra begivenheden`
 // en (upstream, compiled): (name) => `Remove ${name} from the event`
 // kl (upstream, compiled): (name) => `Fjern ${name} fra begivenheden`
-String _daRemoveNamed(Object? a0) => todoMessage('grouplessEvents.removeNamed', [a0]);
-String _enRemoveNamed(Object? a0) => todoMessage('grouplessEvents.removeNamed', [a0]);
-String _klRemoveNamed(Object? a0) => todoMessage('grouplessEvents.removeNamed', [a0]);
+String _daRemoveNamed(String name) => 'Fjern $name fra begivenheden';
+String _enRemoveNamed(String name) => 'Remove $name from the event';
+String _klRemoveNamed(String name) => 'Fjern $name fra begivenheden';
 
 // ---- grouplessEvents.removeTitle ----
 // da (upstream, compiled): (name) => `Fjern ${name} fra begivenheden?`
 // en (upstream, compiled): (name) => `Remove ${name} from the event?`
 // kl (upstream, compiled): (name) => `Fjern ${name} fra begivenheden?`
-String _daRemoveTitle(Object? a0) => todoMessage('grouplessEvents.removeTitle', [a0]);
-String _enRemoveTitle(Object? a0) => todoMessage('grouplessEvents.removeTitle', [a0]);
-String _klRemoveTitle(Object? a0) => todoMessage('grouplessEvents.removeTitle', [a0]);
+String _daRemoveTitle(String name) => 'Fjern $name fra begivenheden?';
+String _enRemoveTitle(String name) => 'Remove $name from the event?';
+String _klRemoveTitle(String name) => 'Fjern $name fra begivenheden?';
 
 // ---- grouplessEvents.undoNamed ----
 // da (upstream, compiled): (name) => `Fortryd at ${name} blev fjernet`
 // en (upstream, compiled): (name) => `Undo removing ${name}`
 // kl (upstream, compiled): (name) => `Fortryd at ${name} blev fjernet`
-String _daUndoNamed(Object? a0) => todoMessage('grouplessEvents.undoNamed', [a0]);
-String _enUndoNamed(Object? a0) => todoMessage('grouplessEvents.undoNamed', [a0]);
-String _klUndoNamed(Object? a0) => todoMessage('grouplessEvents.undoNamed', [a0]);
+String _daUndoNamed(String name) => 'Fortryd at $name blev fjernet';
+String _enUndoNamed(String name) => 'Undo removing $name';
+String _klUndoNamed(String name) => 'Fortryd at $name blev fjernet';

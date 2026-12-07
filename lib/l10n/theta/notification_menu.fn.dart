@@ -7,48 +7,50 @@
 
 part of 'notification_menu.dart';
 
-typedef NotificationMenuActionsFn = String Function(Object? a0);
-typedef NotificationMenuCategoryEverywhereFn = String Function(Object? a0);
-typedef NotificationMenuThisPostFn = String Function(Object? a0);
-typedef NotificationMenuTheEventFn = String Function(Object? a0);
-typedef NotificationMenuTheGroupFn = String Function(Object? a0);
+typedef NotificationMenuActionsFn = String Function(String row);
+typedef NotificationMenuCategoryEverywhereFn = String Function(String type);
+typedef NotificationMenuThisPostFn = String Function(String? excerpt);
+typedef NotificationMenuTheEventFn = String Function(String title);
+typedef NotificationMenuTheGroupFn = String Function(String name);
 
 // ---- notificationMenu.actions ----
 // da (upstream, compiled): (row) => `Handlinger for notifikationen: ${row}`
 // en (upstream, compiled): (row) => `Actions for the notification: ${row}`
 // kl (upstream, compiled): (row) => `Nalunaarummut iliuutsit: ${row}`
-String _daActions(Object? a0) => todoMessage('notificationMenu.actions', [a0]);
-String _enActions(Object? a0) => todoMessage('notificationMenu.actions', [a0]);
-String _klActions(Object? a0) => todoMessage('notificationMenu.actions', [a0]);
+String _daActions(String row) => 'Handlinger for notifikationen: $row';
+String _enActions(String row) => 'Actions for the notification: $row';
+String _klActions(String row) => 'Nalunaarummut iliuutsit: $row';
 
 // ---- notificationMenu.categoryEverywhere ----
 // da (upstream, compiled): (type) => `${type} (alle steder)`
 // en (upstream, compiled): (type) => `${type} (everywhere)`
 // kl (upstream, compiled): (type) => `${type} (sumi tamaani)`
-String _daCategoryEverywhere(Object? a0) => todoMessage('notificationMenu.categoryEverywhere', [a0]);
-String _enCategoryEverywhere(Object? a0) => todoMessage('notificationMenu.categoryEverywhere', [a0]);
-String _klCategoryEverywhere(Object? a0) => todoMessage('notificationMenu.categoryEverywhere', [a0]);
+String _daCategoryEverywhere(String type) => '$type (alle steder)';
+String _enCategoryEverywhere(String type) => '$type (everywhere)';
+String _klCategoryEverywhere(String type) => '$type (sumi tamaani)';
 
 // ---- notificationMenu.thisPost ----
 // da (upstream, compiled): (excerpt) => excerpt ? `Dette opslag: \u201C${excerpt}\u201D` : "Dette opslag"
 // en (upstream, compiled): (excerpt) => excerpt ? `This post: \u201C${excerpt}\u201D` : "This post"
 // kl (upstream, compiled): (excerpt) => excerpt ? `Allagarsiussaq una: \u201C${excerpt}\u201D` : "Allagarsiussaq una"
-String _daThisPost(Object? a0) => todoMessage('notificationMenu.thisPost', [a0]);
-String _enThisPost(Object? a0) => todoMessage('notificationMenu.thisPost', [a0]);
-String _klThisPost(Object? a0) => todoMessage('notificationMenu.thisPost', [a0]);
+String _daThisPost(String? excerpt) =>
+    excerpt != null && excerpt.isNotEmpty ? 'Dette opslag: “$excerpt”' : 'Dette opslag';
+String _enThisPost(String? excerpt) => excerpt != null && excerpt.isNotEmpty ? 'This post: “$excerpt”' : 'This post';
+String _klThisPost(String? excerpt) =>
+    excerpt != null && excerpt.isNotEmpty ? 'Allagarsiussaq una: “$excerpt”' : 'Allagarsiussaq una';
 
 // ---- notificationMenu.theEvent ----
 // da (upstream, compiled): (title) => `Begivenheden: ${title}`
 // en (upstream, compiled): (title) => `The event: ${title}`
 // kl (upstream, compiled): (title) => `Pisussaq: ${title}`
-String _daTheEvent(Object? a0) => todoMessage('notificationMenu.theEvent', [a0]);
-String _enTheEvent(Object? a0) => todoMessage('notificationMenu.theEvent', [a0]);
-String _klTheEvent(Object? a0) => todoMessage('notificationMenu.theEvent', [a0]);
+String _daTheEvent(String title) => 'Begivenheden: $title';
+String _enTheEvent(String title) => 'The event: $title';
+String _klTheEvent(String title) => 'Pisussaq: $title';
 
 // ---- notificationMenu.theGroup ----
 // da (upstream, compiled): (name) => `Gruppen: ${name}`
 // en (upstream, compiled): (name) => `The group: ${name}`
 // kl (upstream, compiled): (name) => `Eqimattaq: ${name}`
-String _daTheGroup(Object? a0) => todoMessage('notificationMenu.theGroup', [a0]);
-String _enTheGroup(Object? a0) => todoMessage('notificationMenu.theGroup', [a0]);
-String _klTheGroup(Object? a0) => todoMessage('notificationMenu.theGroup', [a0]);
+String _daTheGroup(String name) => 'Gruppen: $name';
+String _enTheGroup(String name) => 'The group: $name';
+String _klTheGroup(String name) => 'Eqimattaq: $name';

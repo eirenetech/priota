@@ -7,39 +7,39 @@
 
 part of 'search.dart';
 
-typedef SearchNoResultsFn = String Function(Object? a0);
-typedef SearchResultCountFn = String Function(Object? a0);
-typedef SearchScopedToFn = String Function(Object? a0);
-typedef SearchRemoveScopeFn = String Function(Object? a0);
+typedef SearchNoResultsFn = String Function(String query);
+typedef SearchResultCountFn = String Function(num n);
+typedef SearchScopedToFn = String Function(String group);
+typedef SearchRemoveScopeFn = String Function(String group);
 
 // ---- search.noResults ----
 // da (upstream, compiled): (query) => `Ingen resultater for \u201C${query}\u201D`
 // en (upstream, compiled): (query) => `No results for \u201C${query}\u201D`
 // kl (upstream, compiled): (query) => `\u201C${query}\u201D ujarlerfigalugu nassaartoqanngilaq`
-String _daNoResults(Object? a0) => todoMessage('search.noResults', [a0]);
-String _enNoResults(Object? a0) => todoMessage('search.noResults', [a0]);
-String _klNoResults(Object? a0) => todoMessage('search.noResults', [a0]);
+String _daNoResults(String query) => 'Ingen resultater for “$query”';
+String _enNoResults(String query) => 'No results for “$query”';
+String _klNoResults(String query) => '“$query” ujarlerfigalugu nassaartoqanngilaq';
 
 // ---- search.resultCount ----
 // da (upstream, compiled): (n) => n === 1 ? "1 resultat" : `${n} resultater`
 // en (upstream, compiled): (n) => n === 1 ? "1 result" : `${n} results`
 // kl (upstream, compiled): (n) => n === 1 ? "inerneq 1" : `inernerit ${n}`
-String _daResultCount(Object? a0) => todoMessage('search.resultCount', [a0]);
-String _enResultCount(Object? a0) => todoMessage('search.resultCount', [a0]);
-String _klResultCount(Object? a0) => todoMessage('search.resultCount', [a0]);
+String _daResultCount(num n) => n == 1 ? '1 resultat' : '$n resultater';
+String _enResultCount(num n) => n == 1 ? '1 result' : '$n results';
+String _klResultCount(num n) => n == 1 ? 'inerneq 1' : 'inernerit $n';
 
 // ---- search.scopedTo ----
 // da (upstream, compiled): (group) => `S\xF8g i ${group}`
 // en (upstream, compiled): (group) => `Search in ${group}`
 // kl (upstream, compiled): (group) => `${klCase(group, "-mi", "-imi")} ujarlerit`
-String _daScopedTo(Object? a0) => todoMessage('search.scopedTo', [a0]);
-String _enScopedTo(Object? a0) => todoMessage('search.scopedTo', [a0]);
-String _klScopedTo(Object? a0) => todoMessage('search.scopedTo', [a0]);
+String _daScopedTo(String group) => 'Søg i $group';
+String _enScopedTo(String group) => 'Search in $group';
+String _klScopedTo(String group) => '${klCase(group, '-mi', '-imi')} ujarlerit';
 
 // ---- search.removeScope ----
 // da (upstream, compiled): (group) => `Fjern afgr\xE6nsningen til ${group}`
 // en (upstream, compiled): (group) => `Stop searching only in ${group}`
 // kl (upstream, compiled): (group) => `${klCase(group, "-mut", "-imut")} killilersuineq peeruk`
-String _daRemoveScope(Object? a0) => todoMessage('search.removeScope', [a0]);
-String _enRemoveScope(Object? a0) => todoMessage('search.removeScope', [a0]);
-String _klRemoveScope(Object? a0) => todoMessage('search.removeScope', [a0]);
+String _daRemoveScope(String group) => 'Fjern afgrænsningen til $group';
+String _enRemoveScope(String group) => 'Stop searching only in $group';
+String _klRemoveScope(String group) => '${klCase(group, '-mut', '-imut')} killilersuineq peeruk';

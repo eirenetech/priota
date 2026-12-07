@@ -7,21 +7,21 @@
 
 part of 'event_organizers.dart';
 
-typedef EventOrganizersAddEditorFn = String Function(Object? a0);
-typedef EventOrganizersRemoveEditorFn = String Function(Object? a0);
+typedef EventOrganizersAddEditorFn = String Function(String name);
+typedef EventOrganizersRemoveEditorFn = String Function(String name);
 
 // ---- eventOrganizers.addEditor ----
 // da (upstream, compiled): (name) => `G\xF8r ${name} til redakt\xF8r`
 // en (upstream, compiled): (name) => `Make ${name} an editor`
 // kl (upstream, compiled): (name) => `G\xF8r ${name} til redakt\xF8r`
-String _daAddEditor(Object? a0) => todoMessage('eventOrganizers.addEditor', [a0]);
-String _enAddEditor(Object? a0) => todoMessage('eventOrganizers.addEditor', [a0]);
-String _klAddEditor(Object? a0) => todoMessage('eventOrganizers.addEditor', [a0]);
+String _daAddEditor(String name) => "Gør $name til redaktør";
+String _enAddEditor(String name) => "Make $name an editor";
+String _klAddEditor(String name) => "$name aaqqissuisunngortiguk";
 
 // ---- eventOrganizers.removeEditor ----
 // da (upstream, compiled): (name) => `Fjern ${name} som redakt\xF8r`
 // en (upstream, compiled): (name) => `Remove ${name} as editor`
 // kl (upstream, compiled): (name) => `Fjern ${name} som redakt\xF8r`
-String _daRemoveEditor(Object? a0) => todoMessage('eventOrganizers.removeEditor', [a0]);
-String _enRemoveEditor(Object? a0) => todoMessage('eventOrganizers.removeEditor', [a0]);
-String _klRemoveEditor(Object? a0) => todoMessage('eventOrganizers.removeEditor', [a0]);
+String _daRemoveEditor(String name) => "Fjern $name som redaktør";
+String _enRemoveEditor(String name) => "Remove $name as editor";
+String _klRemoveEditor(String name) => "$name aaqqissuisutut peeruk";
