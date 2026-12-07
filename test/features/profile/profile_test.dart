@@ -274,7 +274,12 @@ void main() {
       );
       expect(button.onPressed, isNull);
       expect(
-        find.textContaining('strangerDms.onlySharedGroups'),
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              (w.data ?? '').contains('Anna Andersen') &&
+              w.data != 'Anna Andersen',
+        ),
         findsOneWidget,
       );
     });
@@ -312,6 +317,23 @@ void main() {
       // Own profile: Indstillinger and Log ud under the card.
       expect(find.text('Indstillinger'), findsOneWidget);
       expect(find.text('Log ud'), findsOneWidget);
+    });
+
+    testWidgets('a 400 px window lays out, editor too', (tester) async {
+      final theta = FakeTheta((req, path) {
+        if (path == '/users/1') {
+          return ok(profileJson(1, name: 'Test Testesen', own: true));
+        }
+        return null;
+      });
+      await pumpRoutes(
+        tester,
+        theta,
+        routes: profileRoutes,
+        location: '/profil/1?rediger=1',
+        size: const Size(400, 800),
+      );
+      expect(find.text('Fornavn(e)'), findsOneWidget);
     });
 
     testWidgets('a bad link is shown, not sent', (tester) async {

@@ -211,6 +211,22 @@ void main() {
       expect(FakeTheta.body(theta.last('/notifications/read')), {'all': true});
     });
 
+    testWidgets('a 400 px window lays out', (tester) async {
+      await pumpRoutes(
+        tester,
+        theta0(),
+        routes: [
+          GoRoute(
+            path: '/notifikationer',
+            builder: (c, s) => const NotificationsScreen(),
+          ),
+        ],
+        location: '/notifikationer',
+        size: const Size(400, 800),
+      );
+      expect(find.text('Bo reagerede'), findsOneWidget);
+    });
+
     testWidgets('empty unread list says so', (tester) async {
       await pump(
         tester,

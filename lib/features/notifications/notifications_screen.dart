@@ -135,7 +135,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         actions: [
           DesktopRefreshButton(onPressed: _refresh),
           if (unreadCount > 0)
-            TextButton(onPressed: _markAll, child: Text(t.markAllRead)),
+            // In words where there is room, as an icon on a phone.
+            MediaQuery.sizeOf(context).width >= 600
+                ? TextButton(onPressed: _markAll, child: Text(t.markAllRead))
+                : IconButton(
+                    tooltip: t.markAllRead,
+                    onPressed: _markAll,
+                    icon: const Icon(Icons.done_all),
+                  ),
           const ProfileButton(),
         ],
       ),
