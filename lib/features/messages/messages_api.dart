@@ -333,12 +333,12 @@ extension MessagesApi on ApiClient {
     return DmReportResult.fromJson(res.data as Json);
   }
 
-  Future<Paged<Block>> blocks({String? cursor, int limit = 100}) async {
+  Future<Paged<BlockedUser>> blocks({String? cursor, int limit = 100}) async {
     final res = await get(
       '/me/blocks',
       query: {'cursor': cursor, 'limit': limit},
     );
-    return Paged.fromResponse(res, Block.fromJson);
+    return Paged.fromResponse(res, BlockedUser.fromJson);
   }
 
   /// Whether [userId] is among the blocked (reads at most a few pages).

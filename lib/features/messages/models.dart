@@ -417,10 +417,10 @@ class GroupChat {
 }
 
 /// One row of `GET /me/blocks`.
-class Block {
-  Block({required this.user, this.createdAt});
+class BlockedUser {
+  BlockedUser({required this.user, this.createdAt});
 
-  factory Block.fromJson(Json j) => Block(
+  factory BlockedUser.fromJson(Json j) => BlockedUser(
     user: UserSummary.fromJson(_map(j['user'])),
     createdAt: _date(j['createdAt']),
   );

@@ -1,54 +1,97 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uuid/uuid.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
-import 'package:priota/core/api/theta_api.dart';
+import 'package:priota/core/api/upload.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
-import 'package:priota/core/util/format.dart';
-import 'package:priota/ui/rich_content.dart';
+import 'package:priota/features/messages/messages_api.dart';
+import 'package:priota/features/messages/models.dart';
+import 'package:priota/features/messages/participants.dart';
+import 'package:priota/features/messages/thread_controller.dart';
+import 'package:priota/features/messages/widgets/add_participants.dart';
+import 'package:priota/features/messages/widgets/composer.dart';
+import 'package:priota/features/messages/widgets/conversation_actions.dart';
+import 'package:priota/features/messages/widgets/message_bubble.dart';
+import 'package:priota/features/messages/widgets/report_dialog.dart';
+import 'package:priota/features/messages/widgets/request_view.dart';
+import 'package:priota/l10n/app/messages.dart';
+import 'package:priota/l10n/theta/c_unread.dart';
+import 'package:priota/l10n/theta/common.dart';
+import 'package:priota/l10n/theta/dms.dart';
+import 'package:priota/l10n/theta/dms_bubble.dart';
+import 'package:priota/l10n/theta/dms_menu.dart';
+import 'package:priota/l10n/theta/verification_gate.dart';
+import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/post_parts.dart';
-import 'package:priota/app/nav.dart';
+import 'package:priota/ui/states.dart';
 
-/// One conversation. Messages are held ascending by id; the first load gets
-/// the newest page, scrolling up loads `?before=`, and a poll every few
-/// seconds asks for `?after=` the newest id held, which cannot skip a message.
+/// A new timestamp shows after this long, even within one person's run.
+const _timestampStale = Duration(minutes: 5);
+
+bool _startsRun(Message? prev, Message m) =>
+    prev == null ||
+    prev.author?.id != m.author?.id ||
+    prev.importedAuthorName != m.importedAuthorName ||
+    prev.kind == 'system';
+
+/// `/beskeder/:id`: one conversation (`ConversationThread` upstream).
+///
+/// Loads from the id alone; [initial] (the inbox row) shows at once. With
+/// [findMessageId] (`?besked=`, a search hit) it opens at that message.
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({
     super.key,
     required this.conversationId,
     this.initial,
+    this.findMessageId,
+    this.pollInterval,
   });
 
   final int conversationId;
-
-  /// The inbox row, if we came from there; otherwise it is fetched.
   final Conversation? initial;
+  final int? findMessageId;
+
+  /// Overrides the server's pace (tests).
+  final Duration? pollInterval;
 
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
 
-class _ConversationScreenState extends State<ConversationScreen> {
-  static const _pageSize = 30;
-  static const _pollEvery = Duration(seconds: 5);
+enum _MenuItem {
+  mute,
+  unmute,
+  postCardPush,
+  rename,
+  add,
+  markUnread,
+  block,
+  unblock,
+  report,
+  leave,
+}
 
-  final _messages = <Message>[];
-  bool _loading = true;
-  bool _loadingOlder = false;
-  bool _hasOlder = false;
-  ApiException? _error;
-  Timer? _poll;
-  bool _polling = false;
-  int _lastMarkedRead = 0;
-  late Conversation? _conversation = widget.initial;
-  late bool _isRequest = widget.initial?.isRequest ?? false;
-
-  final _composer = TextEditingController();
-  bool _sending = false;
+class _ConversationScreenState extends State<ConversationScreen>
+    with WidgetsBindingObserver {
+  late Conversation? _c = widget.initial;
+  Object? _convError;
+  late final ThreadController _thread;
+  final _scroll = ScrollController();
+  final _composer = GlobalKey<MessageComposerBarState>();
+  final _foundKey = GlobalKey();
+  Message? _replyingTo;
+  int? _editingId;
+  int _lastMarked = 0;
+  UserMessaging? _otherMessaging;
+  bool? _blocked;
+  bool _foundShown = false;
 
   ApiClient get _api => AppScope.api(context);
   int get _id => widget.conversationId;
@@ -56,267 +99,633 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadInitial());
+    WidgetsBinding.instance.addObserver(this);
+    _scroll.addListener(_onScroll);
+    _thread = ThreadController(
+      api: AppScope.api(context),
+      conversationId: _id,
+      fallbackPoll: widget.pollInterval ?? const Duration(seconds: 3),
+    )..onRosterChanged = _reloadConversation;
+    _thread.addListener(_onThread);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
   @override
   void dispose() {
-    _poll?.cancel();
-    _composer.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    _thread.removeListener(_onThread);
+    _thread.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _loadInitial() async {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!mounted) return;
+    if (state == AppLifecycleState.resumed) {
+      _thread.poll();
+      _thread.start();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _thread.stop();
+    }
+  }
+
+  Future<void> _start() async {
+    await Future.wait([
+      _reloadConversation(),
+      widget.findMessageId != null
+          ? _thread.openAround(widget.findMessageId!)
+          : _thread.load(),
+    ]);
+    if (!mounted) return;
+    _thread.start();
+    _checkOther();
+  }
+
+  bool _threadReady = false;
+
+  Future<void> _reloadConversation() async {
     try {
-      if (_conversation == null) {
-        final res = await _api.get(
-          '/conversations/$_id',
-          query: {'kinds': 'post_card'},
-        );
-        if (!mounted) return;
-        final c = Conversation.fromJson(res.data as Json);
-        setState(() {
-          _conversation = c;
-          _isRequest = c.isRequest;
-        });
+      final c = await _api.conversation(_id);
+      if (!mounted) return;
+      setState(() {
+        _c = c;
+        _convError = null;
+      });
+      _markRead();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _convError = e);
+    }
+  }
+
+  /// A 1:1 with a person (not a bot): whether they can answer yet, and
+  /// whether the viewer has blocked them (for the menu).
+  Future<void> _checkOther() async {
+    final other = _soleOther;
+    if (other == null) return;
+    try {
+      final m = await _api.userMessaging(other.id);
+      if (mounted) setState(() => _otherMessaging = m);
+    } catch (_) {}
+    try {
+      final b = await _api.isBlocked(other.id);
+      if (mounted) setState(() => _blocked = b);
+    } catch (_) {}
+  }
+
+  UserSummary? get _soleOther {
+    final c = _c;
+    if (c == null || c.isGroup) return null;
+    final others = otherParticipants(c.participants);
+    return others.length == 1 && !others.first.isBot ? others.first : null;
+  }
+
+  void _onThread() {
+    if (!mounted) return;
+    _threadReady = true;
+    setState(() {});
+    _markRead();
+    if (widget.findMessageId != null && !_foundShown && !_thread.loading) {
+      _foundShown = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToFound());
+    }
+  }
+
+  Future<void> _scrollToFound() async {
+    for (var i = 0; i < 30 && mounted; i++) {
+      final ctx = _foundKey.currentContext;
+      if (ctx != null && ctx.mounted) {
+        await Scrollable.ensureVisible(ctx, alignment: 0.5);
+        return;
       }
-      final page = await _api.messages(_id, limit: _pageSize);
-      if (!mounted) return;
-      setState(() {
-        _messages
-          ..clear()
-          ..addAll(page.items);
-        _hasOlder = page.prevCursor != null || page.items.length >= _pageSize;
-        _loading = false;
-      });
-      _markRead();
-      _poll = Timer.periodic(_pollEvery, (_) => _pollNewer());
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = e;
-        _loading = false;
-      });
+      if (!_scroll.hasClients) return;
+      final p = _scroll.position;
+      if (p.pixels >= p.maxScrollExtent) return;
+      _scroll.jumpTo((p.pixels + 400).clamp(0, p.maxScrollExtent));
+      await WidgetsBinding.instance.endOfFrame;
     }
-  }
-
-  Future<void> _loadOlder() async {
-    if (_loadingOlder || !_hasOlder || _messages.isEmpty) return;
-    setState(() => _loadingOlder = true);
-    try {
-      final page = await _api.messages(
-        _id,
-        before: _messages.first.id,
-        limit: _pageSize,
-      );
-      if (!mounted) return;
-      setState(() {
-        _merge(page.items);
-        _hasOlder = page.items.length >= _pageSize;
-        _loadingOlder = false;
-      });
-    } on ApiException {
-      if (mounted) setState(() => _loadingOlder = false);
-    }
-  }
-
-  Future<void> _pollNewer() async {
-    if (_polling || !mounted) return;
-    _polling = true;
-    try {
-      final after = _messages.isEmpty ? null : _messages.last.id;
-      final page = await _api.messages(_id, after: after, limit: 50);
-      if (!mounted || page.items.isEmpty) return;
-      setState(() => _merge(page.items));
-      _markRead();
-    } on ApiException {
-      // Try again on the next tick.
-    } finally {
-      _polling = false;
-    }
-  }
-
-  void _merge(List<Message> incoming) {
-    final byId = {for (final m in _messages) m.id: m};
-    for (final m in incoming) {
-      byId[m.id] = m;
-    }
-    _messages
-      ..clear()
-      ..addAll(byId.values.toList()..sort((a, b) => a.id.compareTo(b.id)));
   }
 
   void _markRead() {
-    if (_messages.isEmpty || _isRequest) return;
-    final last = _messages.last.id;
-    if (last <= _lastMarkedRead) return;
-    _lastMarkedRead = last;
-    _api.markConversationRead(_id, last).catchError((_) {});
+    final c = _c;
+    final newest = _thread.newestId;
+    if (c == null || newest == null || c.isRequest || _thread.away) return;
+    if (newest <= _lastMarked) return;
+    _lastMarked = newest;
+    final auth = AppScope.read(context);
+    _api.markRead(_id, newest).then((_) => auth.refreshMe()).catchError((_) {});
   }
 
-  Future<void> _send() async {
-    final text = _composer.text.trim();
-    if (text.isEmpty || _sending) return;
-    setState(() => _sending = true);
-    try {
-      final m = await _api.sendMessage(_id, text);
-      if (!mounted) return;
-      _composer.clear();
-      setState(() {
-        _merge([m]);
-        _isRequest = false; // Sending accepts a request.
-      });
-      _markRead();
-    } on ApiException catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
+  void _onScroll() {
+    if (!_scroll.hasClients) return;
+    final p = _scroll.position;
+    // Reversed: the top of the thread is the far end.
+    if (p.pixels >= p.maxScrollExtent - 300) _thread.loadOlder();
+    if (_thread.away && p.pixels <= 200) _thread.loadNewer();
+  }
+
+  // ---- sending ----
+
+  Future<void> _send(ComposedMessage composed) async {
+    if (_thread.away) await _thread.toNewest();
+    final reply = _replyingTo;
+    final sent = await _api.postMessage(
+      _id,
+      bodyMarkdown: composed.text,
+      replyToMessageId: reply?.id,
+      attachments: composed.attachments,
+      idempotencyKey: const Uuid().v4(),
+    );
+    if (!mounted) return;
+    _thread.addSent(sent.message);
+    setState(() => _replyingTo = null);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    if (sent.accepted) unawaited(_reloadConversation());
+  }
+
+  // ---- one message ----
+
+  Future<void> _onAction(Message m, MessageAction a) async {
+    final tb = DmsBubbleMessages.of(context);
+    switch (a) {
+      case MessageAction.react:
+        final emoji = await _pickEmoji();
+        if (emoji != null) {
+          final mine = m.reactions.counts.any(
+            (r) => r.emoji == emoji && r.mine,
+          );
+          await _toggleReaction(m, emoji, mine);
+        }
+      case MessageAction.reply:
+        setState(() => _replyingTo = m);
+        _composer.currentState?.focus();
+      case MessageAction.copy:
+        await Clipboard.setData(ClipboardData(text: m.plainText));
+        if (mounted) showToast(context, CommonMessages.of(context).copied);
+      case MessageAction.edit:
+        setState(() => _editingId = m.id);
+      case MessageAction.delete:
+        final ok = await showConfirmDialog(
           context,
-        ).showSnackBar(SnackBar(content: Text(e.message)));
-      }
-    } finally {
-      if (mounted) setState(() => _sending = false);
+          title: tb.deleteConfirmTitle,
+          body: tb.deleteConfirmBody,
+          confirmLabel: CommonMessages.of(context).delete,
+          destructive: true,
+        );
+        if (!ok || !mounted) return;
+        try {
+          await _api.deleteMessage(m.id);
+          _thread.removeMessage(m.id);
+        } catch (_) {
+          if (mounted) showToast(context, tb.deleteFailed);
+        }
+      case MessageAction.report:
+        await _report(m.author?.id);
+      case MessageAction.reactors:
+        await _showReactors(m);
     }
   }
 
-  Future<void> _answerRequest(bool accept) async {
+  Future<String?> _pickEmoji() => showModalBottomSheet<String>(
+    context: context,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: [
+            for (final e in kQuickEmojis)
+              IconButton(
+                tooltip: e,
+                onPressed: () => Navigator.pop(ctx, e),
+                icon: Text(e, style: const TextStyle(fontSize: 30)),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Future<void> _toggleReaction(Message m, String emoji, bool mine) async {
     try {
-      if (accept) {
-        await _api.acceptConversation(_id);
-        if (mounted) setState(() => _isRequest = false);
-        _markRead();
-      } else {
-        await _api.declineConversation(_id);
-        if (mounted) Navigator.of(context).pop();
-      }
-    } on ApiException catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(e.message)));
-      }
+      final reactions = mine
+          ? await _api.removeReaction(m.id, emoji)
+          : await _api.addReaction(m.id, emoji);
+      _thread.patchReactions(m.id, reactions);
+    } catch (e) {
+      if (mounted) showError(context, e);
     }
+  }
+
+  Future<void> _saveEdit(Message m, String text) async {
+    final updated = await _api.editMessage(m.id, text);
+    _thread.replaceMessage(updated);
+    if (mounted) setState(() => _editingId = null);
+  }
+
+  Future<void> _showReactors(Message m) async {
+    final td = DmsMessages.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: AsyncView<List<Reactor>>(
+          load: () async => (await _api.reactors(m.id)).items,
+          builder: (ctx, list) => ListView(
+            shrinkWrap: true,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Text(
+                  MessagesAppMessages.of(ctx).whoReacted,
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+              ),
+              for (final r in list)
+                ListTile(
+                  leading: UserAvatar(
+                    avatar: r.user.avatar,
+                    name: personName(r.user, td),
+                    size: 32,
+                  ),
+                  title: Text(personName(r.user, td)),
+                  trailing: Text(r.emoji, style: const TextStyle(fontSize: 20)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _report(int? userId) async {
+    final result = await showReportPersonDialog(
+      context,
+      conversationId: _id,
+      userId: userId,
+      defaultBlock: false,
+    );
+    if (result != null && result.blocked && mounted) _gone();
+  }
+
+  void _gone() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/beskeder');
+    }
+  }
+
+  // ---- the conversation's ⋮ ----
+
+  Future<void> _onMenu(_MenuItem item) async {
+    final c = _c;
+    if (c == null) return;
+    final td = DmsMessages.of(context);
+    final tm = DmsMenuMessages.of(context);
+    switch (item) {
+      case _MenuItem.mute:
+        if (await pickMuteAndApply(context, c)) await _reloadConversation();
+      case _MenuItem.unmute:
+        if (await unmuteAndReport(context, c)) await _reloadConversation();
+      case _MenuItem.postCardPush:
+        try {
+          await _api.setPostCardPush(c.id, !(c.postCardPush ?? false));
+          await _reloadConversation();
+        } catch (_) {
+          if (mounted) showToast(context, tm.muteFailed);
+        }
+      case _MenuItem.rename:
+        final renamed = await renameDialog(
+          context,
+          c,
+          placeholder: conversationTitle(c, td, ignoreName: true),
+        );
+        if (renamed != null && mounted) setState(() => _c = renamed);
+      case _MenuItem.add:
+        final updated = await showAddParticipants(context, c);
+        if (updated != null && mounted) setState(() => _c = updated);
+      case _MenuItem.markUnread:
+        try {
+          await _api.markUnread(c.id);
+          if (mounted) _gone();
+        } catch (e) {
+          if (mounted) showError(context, e);
+        }
+      case _MenuItem.block:
+        final other = _soleOther;
+        if (other == null) return;
+        if (await confirmAndBlock(context, other.id, personName(other, td))) {
+          if (mounted) _gone();
+        }
+      case _MenuItem.unblock:
+        final other = _soleOther;
+        if (other == null) return;
+        try {
+          await _api.unblockUser(other.id);
+          if (mounted) setState(() => _blocked = false);
+        } catch (_) {
+          if (mounted) showToast(context, tm.unblockFailed);
+        }
+      case _MenuItem.report:
+        final others = otherParticipants(c.participants);
+        if (c.isGroup) {
+          final who = await showActionSheet<int>(
+            context,
+            title: tm.whomToReport,
+            actions: [
+              for (final u in others)
+                SheetAction(value: u.id, label: personName(u, td)),
+            ],
+          );
+          if (who != null && mounted) await _report(who);
+        } else {
+          final sender = c.addedBy;
+          final target = sender != null && others.any((u) => u.id == sender.id)
+              ? sender
+              : (others.isEmpty ? null : others.first);
+          await _report(target?.id);
+        }
+      case _MenuItem.leave:
+        if (await confirmAndLeave(context, c)) {
+          if (mounted) _gone();
+        }
+    }
+  }
+
+  List<PopupMenuEntry<_MenuItem>> _menuItems(Conversation c) {
+    final tm = DmsMenuMessages.of(context);
+    final tu = CUnreadMessages.of(context);
+    final unmute = unmuteLabel(context, c);
+    final canBlock = !c.isGroup && _soleOther != null;
+    return [
+      if (c.canDo('mute'))
+        unmute != null
+            ? PopupMenuItem(value: _MenuItem.unmute, child: Text(unmute))
+            : PopupMenuItem(value: _MenuItem.mute, child: Text(tm.mute)),
+      if (c.postCardPush != null)
+        CheckedPopupMenuItem(
+          value: _MenuItem.postCardPush,
+          checked: c.postCardPush!,
+          child: Text(tm.postCardPush),
+        ),
+      if (c.canDo('rename'))
+        PopupMenuItem(
+          value: _MenuItem.rename,
+          child: Text(c.name != null ? tm.rename : tm.giveName),
+        ),
+      if (canAddAnyone(c))
+        PopupMenuItem(value: _MenuItem.add, child: Text(tm.addParticipants)),
+      if (!c.isRequest && c.canDo('markUnread'))
+        PopupMenuItem(value: _MenuItem.markUnread, child: Text(tu.markUnread)),
+      if (canBlock || c.canDo('report') || c.canDo('leave'))
+        const PopupMenuDivider(),
+      if (canBlock)
+        _blocked == true
+            ? PopupMenuItem(value: _MenuItem.unblock, child: Text(tm.unblock))
+            : PopupMenuItem(value: _MenuItem.block, child: Text(tm.blockUser)),
+      if (c.canDo('report'))
+        PopupMenuItem(
+          value: _MenuItem.report,
+          child: Text(c.isGroup ? tm.reportParticipant : tm.reportSpam),
+        ),
+      if (c.canDo('leave'))
+        PopupMenuItem(
+          value: _MenuItem.leave,
+          child: Text(tm.leaveConversation),
+        ),
+    ];
+  }
+
+  // ---- build ----
+
+  PreferredSizeWidget _appBar(Conversation? c) {
+    final td = DmsMessages.of(context);
+    if (c == null) return AppBar(title: Text(td.conversationTitle));
+    final title = conversationTitle(c, td);
+    final tp = titleParticipants(c);
+    final allLeft = tp.allLeft && (c.name?.trim().isEmpty ?? true);
+    final subtitle = c.isGroup
+        ? td.participantCount(c.participantCount)
+        : allLeft
+        ? td.allLeft
+        : c.isMuted
+        ? td.muted
+        : null;
+    final items = _menuItems(c);
+    return AppBar(
+      titleSpacing: 0,
+      title: Row(
+        children: [
+          UserAvatar(avatar: c.avatar, name: title, size: 32),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(title, overflow: TextOverflow.ellipsis),
+                if (subtitle != null)
+                  Text(
+                    msgText(subtitle),
+                    style: Theme.of(context).textTheme.labelSmall,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        DesktopRefreshButton(
+          onPressed: () {
+            _thread.poll();
+            _reloadConversation();
+          },
+        ),
+        IconButton(
+          tooltip: td.aboutConversation,
+          icon: const Icon(Icons.info_outline),
+          onPressed: () async {
+            await context.push('/beskeder/om/${c.id}');
+            if (mounted) _reloadConversation();
+          },
+        ),
+        if (items.isNotEmpty)
+          PopupMenuButton<_MenuItem>(
+            tooltip: DmsMenuMessages.of(context).menuLabel,
+            onSelected: _onMenu,
+            itemBuilder: (_) => items,
+          ),
+      ],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final c = _conversation;
-    if (c == null) {
+    final td = DmsMessages.of(context);
+    final c = _c;
+    final err = _convError ?? (_threadReady ? _thread.error : null);
+    if (err != null && (c == null || _thread.messages.isEmpty)) {
+      final notFound =
+          err is ApiException && (err.code == 'notFound' || err.status == 404);
       return Scaffold(
-        appBar: AppBar(),
-        body: Center(
-          child: _error == null
-              ? const CircularProgressIndicator()
-              : Text(_error!.message),
+        appBar: _appBar(c),
+        body: notFound
+            ? EmptyView(text: td.notFound)
+            : ErrorView(
+                error: ApiException(0, 'threadFailed', td.threadFailed),
+                onRetry: () {
+                  setState(() => _convError = null);
+                  _start();
+                },
+              ),
+      );
+    }
+    if (c == null || !_threadReady || _thread.loading) {
+      return Scaffold(appBar: _appBar(c), body: const LoadingView());
+    }
+    if (c.isRequest) {
+      return Scaffold(
+        appBar: _appBar(c),
+        body: RequestView(
+          conversation: c,
+          messages: _thread.messages,
+          onAccepted: (updated) {
+            setState(() => _c = updated);
+            _markRead();
+          },
+          onDeclined: _gone,
+          onReported: (blocked) {
+            if (blocked) _gone();
+          },
         ),
       );
     }
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 0,
-        title: Row(
-          children: [
-            UserAvatar(avatar: c.avatar, name: c.title, size: 32),
-            const SizedBox(width: 10),
-            Expanded(child: Text(c.title, overflow: TextOverflow.ellipsis)),
-          ],
-        ),
-      ),
+      appBar: _appBar(c),
       body: Column(
         children: [
-          if (_isRequest) _requestBanner(),
-          Expanded(child: _list()),
-          _composerBar(),
+          Expanded(child: _list(c)),
+          if (c.canDo('reply')) _composerArea(c),
         ],
       ),
     );
   }
 
-  Widget _requestBanner() {
+  Widget _list(Conversation c) {
+    final td = DmsMessages.of(context);
     final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Beskedanmodning. Afsenderen får ikke besked, hvis du afviser.',
-              ),
-            ),
-            TextButton(
-              onPressed: () => _answerRequest(false),
-              child: const Text('Afvis'),
-            ),
-            FilledButton(
-              onPressed: () => _answerRequest(true),
-              child: const Text('Acceptér'),
-            ),
-          ],
+    final messages = _thread.messages;
+    final selfId = c.self?.id ?? AppScope.read(context).me?.id;
+
+    // Timestamps: at a new run, or five minutes after the last one shown.
+    final stamps = List<bool>.filled(messages.length, false);
+    DateTime? lastShown;
+    for (var i = 0; i < messages.length; i++) {
+      final m = messages[i];
+      if (_startsRun(i > 0 ? messages[i - 1] : null, m) ||
+          lastShown == null ||
+          m.createdAt.difference(lastShown) > _timestampStale) {
+        stamps[i] = true;
+        lastShown = m.createdAt;
+      }
+    }
+
+    final top = <Widget>[
+      if (_thread.hasOlder)
+        Center(
+          child: _thread.loadingOlder
+              ? const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: CircularProgressIndicator(),
+                )
+              : TextButton(
+                  onPressed: _thread.loadOlder,
+                  child: Text(td.loadOlder),
+                ),
         ),
+      if (_thread.olderError != null)
+        Text(
+          td.olderFailed,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: theme.colorScheme.error),
+        ),
+      if (widget.findMessageId != null &&
+          _thread.readAround == widget.findMessageId &&
+          !messages.any((m) => m.id == widget.findMessageId))
+        Text(td.messageGone, textAlign: TextAlign.center),
+      if (messages.isEmpty)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 48),
+          child: Text(td.noMessagesYet, textAlign: TextAlign.center),
+        ),
+    ];
+    final bottom = <Widget>[
+      if (_thread.away)
+        Center(
+          child: _thread.loadingNewer
+              ? const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: CircularProgressIndicator(),
+                )
+              : TextButton(
+                  onPressed: _thread.loadNewer,
+                  child: Text(td.loadNewer),
+                ),
+        ),
+    ];
+
+    final count = messages.length;
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView.builder(
+        controller: _scroll,
+        reverse: true,
+        padding: readablePadding(
+          constraints.maxWidth,
+          vertical: 8,
+        ).add(const EdgeInsets.symmetric(horizontal: 12)),
+        itemCount: bottom.length + count + top.length,
+        itemBuilder: (context, index) {
+          if (index < bottom.length) return bottom[bottom.length - 1 - index];
+          final mi = index - bottom.length;
+          if (mi >= count) return top[top.length - 1 - (mi - count)];
+          final i = count - 1 - mi;
+          final m = messages[i];
+          final prev = i > 0 ? messages[i - 1] : null;
+          final found = m.id == widget.findMessageId;
+          return KeyedSubtree(
+            key: found ? _foundKey : ValueKey(m.id),
+            child: MessageBubble(
+              message: m,
+              showAuthor: c.isGroup && _startsRun(prev, m),
+              showTimestamp: stamps[i],
+              canReport: c.canDo('report'),
+              selfId: selfId,
+              highlighted: found,
+              editing: _editingId == m.id,
+              onAction: _onAction,
+              onToggleReaction: _toggleReaction,
+              onSaveEdit: _saveEdit,
+              onCancelEdit: () => setState(() => _editingId = null),
+            ),
+          );
+        },
       ),
     );
   }
 
-  Widget _list() {
-    if (_loading) return const Center(child: CircularProgressIndicator());
-    if (_error != null) return Center(child: Text(_error!.message));
-    if (_messages.isEmpty) {
-      return const Center(
-        child: Text('Ingen beskeder endnu. Skriv den første.'),
-      );
-    }
-
-    final count = _messages.length;
-    return ListView.builder(
-      reverse: true,
-      padding: readablePadding(
-        MediaQuery.sizeOf(context).width,
-        vertical: 8,
-      ).add(const EdgeInsets.symmetric(horizontal: 12)),
-      itemCount: count + (_hasOlder ? 1 : 0),
-      itemBuilder: (context, index) {
-        if (index == count) {
-          WidgetsBinding.instance.addPostFrameCallback((_) => _loadOlder());
-          return const Padding(
-            padding: EdgeInsets.all(16),
-            child: Center(child: CircularProgressIndicator()),
-          );
-        }
-        // reverse: index 0 is the newest message, at the bottom.
-        final i = count - 1 - index;
-        final m = _messages[i];
-        final prev = i > 0 ? _messages[i - 1] : null;
-        final showAuthor =
-            (_conversation?.isGroup ?? false) &&
-            !m.isMine &&
-            (prev == null ||
-                prev.author?.id != m.author?.id ||
-                prev.kind != 'regular');
-        final showTime =
-            prev == null ||
-            m.createdAt.difference(prev.createdAt).inMinutes > 30;
-        return Column(
-          children: [
-            if (showTime)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  relativeTime(m.createdAt),
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-              ),
-            _MessageBubble(message: m, showAuthor: showAuthor),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _composerBar() {
+  Widget _composerArea(Conversation c) {
+    final td = DmsMessages.of(context);
+    final theme = Theme.of(context);
+    final other = _soleOther;
+    final reply = _replyingTo;
     return Material(
       elevation: 3,
-      color: Theme.of(context).colorScheme.surface,
+      color: theme.colorScheme.surface,
       child: SafeArea(
         top: false,
         child: Center(
@@ -324,162 +733,78 @@ class _ConversationScreenState extends State<ConversationScreen> {
             constraints: const BoxConstraints(maxWidth: kReadableWidth),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(
-                    child: SubmitOnEnter(
-                      onSubmit: _send,
-                      child: TextField(
-                        controller: _composer,
-                        minLines: 1,
-                        maxLines: 5,
-                        textCapitalization: TextCapitalization.sentences,
-                        decoration: InputDecoration(
-                          hintText: isDesktop
-                              ? 'Skriv en besked… (Enter sender)'
-                              : 'Skriv en besked…',
-                          border: const OutlineInputBorder(),
-                          isDense: true,
-                        ),
+                  if (other != null &&
+                      (_otherMessaging?.recipientReadOnly ?? false))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Text(
+                        VerificationGateMessages.of(
+                          context,
+                        ).recipientReadOnly(firstName(personName(other, td))),
+                        style: theme.textTheme.bodySmall,
                       ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: 'Send',
-                    onPressed: _sending ? null : _send,
-                    icon: _sending
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.send),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.message, required this.showAuthor});
-
-  final Message message;
-  final bool showAuthor;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final m = message;
-
-    if (m.kind == 'system') {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text(
-          m.actionText ?? '',
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall,
-        ),
-      );
-    }
-
-    final mine = m.isMine;
-    final fg = mine ? scheme.onPrimary : scheme.onSurface;
-    final textStyle = theme.textTheme.bodyMedium!.copyWith(color: fg);
-
-    Widget content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (m.replyTo != null)
-          Container(
-            margin: const EdgeInsets.only(bottom: 6),
-            padding: const EdgeInsets.only(left: 8),
-            decoration: BoxDecoration(
-              border: Border(
-                left: BorderSide(color: fg.withValues(alpha: 0.5), width: 2),
-              ),
-            ),
-            child: Text(
-              '${m.replyTo!.authorName ?? ''}: ${m.replyTo!.excerpt}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: textStyle.copyWith(
-                fontSize: 12,
-                color: fg.withValues(alpha: 0.8),
-              ),
-            ),
-          ),
-        if (m.kind == 'post_card' && m.post != null)
-          InkWell(
-            onTap: () => openPost(context, m.post!.id, initial: m.post),
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(m.post!.group.name, style: theme.textTheme.labelSmall),
-                  Text(
-                    m.post!.title ?? m.post!.excerpt,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
+                  if (reply != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.reply, size: 18),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  reply.isMine
+                                      ? td.replyingToSelf
+                                      : td.replyingTo(
+                                          reply.author != null
+                                              ? personName(reply.author, td)
+                                              : (reply.importedAuthorName ??
+                                                    personName(null, td)),
+                                        ),
+                                  style: theme.textTheme.labelMedium,
+                                ),
+                                Text(
+                                  reply.plainText.isNotEmpty
+                                      ? reply.plainText
+                                      : reply.attachments.isNotEmpty
+                                      ? msgText(
+                                          td.attachmentKind(
+                                            reply.attachments.first.kind,
+                                          ),
+                                        )
+                                      : td.quoteNoWords,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: td.cancelReply,
+                            icon: const Icon(Icons.close),
+                            onPressed: () => setState(() => _replyingTo = null),
+                          ),
+                        ],
+                      ),
+                    ),
+                  MessageComposerBar(
+                    key: _composer,
+                    autofocus: isDesktop,
+                    uploadScope: ConversationUploadScope(c.id),
+                    onSend: _send,
                   ),
                 ],
               ),
             ),
           ),
-        if (m.bodyBlocks != null || (m.bodyMarkdown?.isNotEmpty ?? false))
-          BodyBlocksView(
-            blocks: m.bodyBlocks,
-            fallbackText: m.bodyMarkdown ?? '',
-            style: textStyle,
-          ),
-        if (m.attachments.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          AttachmentsView(attachments: m.attachments),
-        ],
-      ],
-    );
-
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width * 0.78,
-        ),
-        child: Column(
-          crossAxisAlignment: mine
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
-          children: [
-            if (showAuthor)
-              Padding(
-                padding: const EdgeInsets.only(left: 12, top: 6, bottom: 2),
-                child: Text(m.authorName, style: theme.textTheme.labelSmall),
-              ),
-            Container(
-              margin: const EdgeInsets.symmetric(vertical: 2),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: mine ? scheme.primary : scheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: content,
-            ),
-            if (m.reactions.counts.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: ReactionBar(reactions: m.reactions),
-              ),
-          ],
         ),
       ),
     );
