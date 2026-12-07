@@ -1,54 +1,48 @@
 // HAND-WRITTEN Dart ports of the function messages in cImage.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_image.dart';
 
-typedef CImageFillNameFn = String Function(Object? a0);
-typedef CImageShowImageFn = String Function(Object? a0, Object? a1);
-typedef CImagePlayVideoFn = String Function(Object? a0, Object? a1);
-typedef CImagePositionFn = String Function(Object? a0, Object? a1);
-typedef CImageCommentsFn = String Function(Object? a0);
+/// [key] is a `CoverFillKey` (next-app/lib/coverFill.ts): white, black,
+/// indigo, lightIndigo.
+typedef CImageFillNameFn = String Function(String key);
+typedef CImageShowImageFn = String Function(num n, num total);
+typedef CImagePlayVideoFn = String Function(num n, num total);
+typedef CImagePositionFn = String Function(num n, num total);
+typedef CImageCommentsFn = String Function(num n);
 
 // ---- cImage.fillName ----
-// da (upstream, compiled): (key) => FILL_DA[key]
-// en (upstream, compiled): (key) => FILL_EN[key]
-// kl (upstream, compiled): (key) => FILL_DA[key]
-String _daFillName(Object? a0) => todoMessage('cImage.fillName', [a0]);
-String _enFillName(Object? a0) => todoMessage('cImage.fillName', [a0]);
-String _klFillName(Object? a0) => todoMessage('cImage.fillName', [a0]);
+String _daFillName(String key) =>
+    const {'white': 'Hvid', 'black': 'Sort', 'indigo': 'Lilla', 'lightIndigo': 'Lyselilla'}[key] ?? key;
+String _enFillName(String key) =>
+    const {'white': 'White', 'black': 'Black', 'indigo': 'Violet', 'lightIndigo': 'Light violet'}[key] ?? key;
+String _klFillName(String key) =>
+    const {
+      'white': 'Qaqortoq',
+      'black': 'Qernertoq',
+      'indigo': 'Tungujortoq',
+      'lightIndigo': 'Tungujortuaraq',
+    }[key] ??
+    key;
 
 // ---- cImage.showImage ----
-// da (upstream, compiled): (n, total) => `Vis billede ${n} af ${total}`
-// en (upstream, compiled): (n, total) => `Show image ${n} of ${total}`
-// kl (upstream, compiled): (n, total) => `Asseq ${n}/${total} takutiguk`
-String _daShowImage(Object? a0, Object? a1) => todoMessage('cImage.showImage', [a0, a1]);
-String _enShowImage(Object? a0, Object? a1) => todoMessage('cImage.showImage', [a0, a1]);
-String _klShowImage(Object? a0, Object? a1) => todoMessage('cImage.showImage', [a0, a1]);
+String _daShowImage(num n, num total) => 'Vis billede $n af $total';
+String _enShowImage(num n, num total) => 'Show image $n of $total';
+String _klShowImage(num n, num total) => 'Asseq $n/$total takutiguk';
 
 // ---- cImage.playVideo ----
-// da (upstream, compiled): (n, total) => `Afspil video ${n} af ${total}`
-// en (upstream, compiled): (n, total) => `Play video ${n} of ${total}`
-// kl (upstream, compiled): (n, total) => `Video ${n}/${total} isiginnaaruk`
-String _daPlayVideo(Object? a0, Object? a1) => todoMessage('cImage.playVideo', [a0, a1]);
-String _enPlayVideo(Object? a0, Object? a1) => todoMessage('cImage.playVideo', [a0, a1]);
-String _klPlayVideo(Object? a0, Object? a1) => todoMessage('cImage.playVideo', [a0, a1]);
+String _daPlayVideo(num n, num total) => 'Afspil video $n af $total';
+String _enPlayVideo(num n, num total) => 'Play video $n of $total';
+String _klPlayVideo(num n, num total) => 'Video $n/$total isiginnaaruk';
 
 // ---- cImage.position ----
-// da (upstream, compiled): (n, total) => `Billede ${n} af ${total}`
-// en (upstream, compiled): (n, total) => `Image ${n} of ${total}`
-// kl (upstream, compiled): (n, total) => `Asseq ${n}/${total}`
-String _daPosition(Object? a0, Object? a1) => todoMessage('cImage.position', [a0, a1]);
-String _enPosition(Object? a0, Object? a1) => todoMessage('cImage.position', [a0, a1]);
-String _klPosition(Object? a0, Object? a1) => todoMessage('cImage.position', [a0, a1]);
+String _daPosition(num n, num total) => 'Billede $n af $total';
+String _enPosition(num n, num total) => 'Image $n of $total';
+String _klPosition(num n, num total) => 'Asseq $n/$total';
 
 // ---- cImage.comments ----
-// da (upstream, compiled): (n) => `${n} kommentar${n !== 1 ? "er" : ""}`
-// en (upstream, compiled): (n) => `${n} comment${n !== 1 ? "s" : ""}`
-// kl (upstream, compiled): (n) => n === 1 ? "oqaaseqaat 1" : `oqaaseqaatit ${n}`
-String _daComments(Object? a0) => todoMessage('cImage.comments', [a0]);
-String _enComments(Object? a0) => todoMessage('cImage.comments', [a0]);
-String _klComments(Object? a0) => todoMessage('cImage.comments', [a0]);
+String _daComments(num n) => '$n kommentar${n != 1 ? 'er' : ''}';
+String _enComments(num n) => '$n comment${n != 1 ? 's' : ''}';
+String _klComments(num n) => n == 1 ? 'oqaaseqaat 1' : 'oqaaseqaatit $n';

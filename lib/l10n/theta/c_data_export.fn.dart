@@ -1,27 +1,20 @@
 // HAND-WRITTEN Dart ports of the function messages in cDataExport.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_data_export.dart';
 
-typedef CDataExportReadyFn = String Function(Object? a0, Object? a1);
-typedef CDataExportSizeMbFn = String Function(Object? a0);
+/// [size] is `sizeMb(...)` or empty.
+typedef CDataExportReadyFn = String Function(String size, String until);
+typedef CDataExportSizeMbFn = String Function(String mb);
 
 // ---- cDataExport.ready ----
-// da (upstream, compiled): (size, until) => `Din eksport er klar${size}. Den kan hentes indtil ${until}.`
-// en (upstream, compiled): (size, until) => `Your export is ready${size}. You can download it until ${until}.`
-// kl (upstream, compiled): (size, until) => `Zip-filit piareerpoq${size}. ${until} tikillugu aaneqarsinnaavoq.`
-String _daReady(Object? a0, Object? a1) => todoMessage('cDataExport.ready', [a0, a1]);
-String _enReady(Object? a0, Object? a1) => todoMessage('cDataExport.ready', [a0, a1]);
-String _klReady(Object? a0, Object? a1) => todoMessage('cDataExport.ready', [a0, a1]);
+String _daReady(String size, String until) => 'Din eksport er klar$size. Den kan hentes indtil $until.';
+String _enReady(String size, String until) => 'Your export is ready$size. You can download it until $until.';
+String _klReady(String size, String until) => 'Zip-filit piareerpoq$size. $until tikillugu aaneqarsinnaavoq.';
 
 // ---- cDataExport.sizeMb ----
-// da (upstream, compiled): (mb) => ` (${mb} MB)`
-// en (upstream, compiled): (mb) => ` (${mb} MB)`
-// kl (upstream, compiled): (mb) => ` (${mb} MB)`
-String _daSizeMb(Object? a0) => todoMessage('cDataExport.sizeMb', [a0]);
-String _enSizeMb(Object? a0) => todoMessage('cDataExport.sizeMb', [a0]);
-String _klSizeMb(Object? a0) => todoMessage('cDataExport.sizeMb', [a0]);
+String _daSizeMb(String mb) => ' ($mb MB)';
+String _enSizeMb(String mb) => ' ($mb MB)';
+String _klSizeMb(String mb) => ' ($mb MB)';

@@ -1,18 +1,51 @@
 // HAND-WRITTEN Dart ports of the function messages in cEmoji.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_emoji.dart';
 
-typedef CEmojiCategoryFn = String Function(Object? a0);
+/// [key] is an `EmojiCategory` (next-app/lib/emoji/categories.ts): smileys,
+/// people, nature, food, travel, activities, objects, symbols, flags.
+typedef CEmojiCategoryFn = String Function(String key);
 
 // ---- cEmoji.category ----
-// da (upstream, compiled): (key) => CATEGORIES_DA[key]
-// en (upstream, compiled): (key) => CATEGORIES_EN[key]
-// kl (upstream, compiled): (key) => CATEGORIES_KL[key]
-String _daCategory(Object? a0) => todoMessage('cEmoji.category', [a0]);
-String _enCategory(Object? a0) => todoMessage('cEmoji.category', [a0]);
-String _klCategory(Object? a0) => todoMessage('cEmoji.category', [a0]);
+String _daCategory(String key) =>
+    const {
+      'smileys': 'Smileys',
+      'people': 'Mennesker',
+      'nature': 'Natur',
+      'food': 'Mad & drikke',
+      'travel': 'Rejser & steder',
+      'activities': 'Aktiviteter',
+      'objects': 'Objekter',
+      'symbols': 'Symboler',
+      'flags': 'Flag',
+    }[key] ??
+    key;
+String _enCategory(String key) =>
+    const {
+      'smileys': 'Smileys',
+      'people': 'People',
+      'nature': 'Nature',
+      'food': 'Food & drink',
+      'travel': 'Travel & places',
+      'activities': 'Activities',
+      'objects': 'Objects',
+      'symbols': 'Symbols',
+      'flags': 'Flags',
+    }[key] ??
+    key;
+String _klCategory(String key) =>
+    const {
+      'smileys': 'Kiinnat',
+      'people': 'Inuit',
+      'nature': 'Pinngortitaq',
+      'food': 'Nerisassat imigassallu',
+      'travel': 'Angalaneq sumiiffiillu',
+      'activities': 'Sammisassat',
+      'objects': 'Atortut',
+      'symbols': 'Ilisarnaatit',
+      'flags': 'Erfalasut',
+    }[key] ??
+    key;

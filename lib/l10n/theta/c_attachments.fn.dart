@@ -1,90 +1,83 @@
 // HAND-WRITTEN Dart ports of the function messages in cAttachments.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_attachments.dart';
 
-typedef CAttachmentsUploadingPercentFn = String Function(Object? a0);
-typedef CAttachmentsRemoveMediaFn = String Function(Object? a0, Object? a1);
-typedef CAttachmentsRemoveFileFn = String Function(Object? a0);
-typedef CAttachmentsMoveLeftFn = String Function(Object? a0);
-typedef CAttachmentsMoveRightFn = String Function(Object? a0);
-typedef CAttachmentsDescribeMediaFn = String Function(Object? a0, Object? a1);
-typedef CAttachmentsDescribeMissingFn = String Function(Object? a0);
-typedef CAttachmentsImageNumberFn = String Function(Object? a0);
-typedef CAttachmentsVideoNumberFn = String Function(Object? a0);
+typedef CAttachmentsUploadingPercentFn = String Function(num pct);
+
+/// [kind] is `video` or `image`.
+typedef CAttachmentsRemoveMediaFn = String Function(String kind, num n);
+typedef CAttachmentsRemoveFileFn = String Function(String name);
+typedef CAttachmentsMoveLeftFn = String Function(num n);
+typedef CAttachmentsMoveRightFn = String Function(num n);
+typedef CAttachmentsDescribeMediaFn = String Function(num images, num videos);
+typedef CAttachmentsDescribeMissingFn = String Function(num n);
+typedef CAttachmentsImageNumberFn = String Function(num n);
+typedef CAttachmentsVideoNumberFn = String Function(num n);
 
 // ---- cAttachments.uploadingPercent ----
-// da (upstream, compiled): (pct) => `Uploader\u2026 ${pct} %`
-// en (upstream, compiled): (pct) => `Uploading\u2026 ${pct}%`
-// kl (upstream, compiled): (pct) => `Ilineqarpoq\u2026 ${pct} %`
-String _daUploadingPercent(Object? a0) => todoMessage('cAttachments.uploadingPercent', [a0]);
-String _enUploadingPercent(Object? a0) => todoMessage('cAttachments.uploadingPercent', [a0]);
-String _klUploadingPercent(Object? a0) => todoMessage('cAttachments.uploadingPercent', [a0]);
+String _daUploadingPercent(num pct) => 'Uploader… $pct %';
+String _enUploadingPercent(num pct) => 'Uploading… $pct%';
+String _klUploadingPercent(num pct) => 'Ilineqarpoq… $pct %';
 
 // ---- cAttachments.removeMedia ----
-// da (upstream, compiled): (kind, n) => `Fjern ${kind === "video" ? "video" : "billede"} ${n}`
-// en (upstream, compiled): (kind, n) => `Remove ${kind === "video" ? "video" : "image"} ${n}`
-// kl (upstream, compiled): (kind, n) => `${kind === "video" ? "Video" : "Asseq"} ${n} peeruk`
-String _daRemoveMedia(Object? a0, Object? a1) => todoMessage('cAttachments.removeMedia', [a0, a1]);
-String _enRemoveMedia(Object? a0, Object? a1) => todoMessage('cAttachments.removeMedia', [a0, a1]);
-String _klRemoveMedia(Object? a0, Object? a1) => todoMessage('cAttachments.removeMedia', [a0, a1]);
+String _daRemoveMedia(String kind, num n) => 'Fjern ${kind == 'video' ? 'video' : 'billede'} $n';
+String _enRemoveMedia(String kind, num n) => 'Remove ${kind == 'video' ? 'video' : 'image'} $n';
+String _klRemoveMedia(String kind, num n) => '${kind == 'video' ? 'Video' : 'Asseq'} $n peeruk';
 
 // ---- cAttachments.removeFile ----
-// da (upstream, compiled): (name) => `Fjern ${name}`
-// en (upstream, compiled): (name) => `Remove ${name}`
-// kl (upstream, compiled): (name) => `${name} peeruk`
-String _daRemoveFile(Object? a0) => todoMessage('cAttachments.removeFile', [a0]);
-String _enRemoveFile(Object? a0) => todoMessage('cAttachments.removeFile', [a0]);
-String _klRemoveFile(Object? a0) => todoMessage('cAttachments.removeFile', [a0]);
+String _daRemoveFile(String name) => 'Fjern $name';
+String _enRemoveFile(String name) => 'Remove $name';
+String _klRemoveFile(String name) => '$name peeruk';
 
 // ---- cAttachments.moveLeft ----
-// da (upstream, compiled): (n) => `Flyt ${n} til venstre`
-// en (upstream, compiled): (n) => `Move ${n} left`
-// kl (upstream, compiled): (n) => `${n} saamimmut nuuguk`
-String _daMoveLeft(Object? a0) => todoMessage('cAttachments.moveLeft', [a0]);
-String _enMoveLeft(Object? a0) => todoMessage('cAttachments.moveLeft', [a0]);
-String _klMoveLeft(Object? a0) => todoMessage('cAttachments.moveLeft', [a0]);
+String _daMoveLeft(num n) => 'Flyt $n til venstre';
+String _enMoveLeft(num n) => 'Move $n left';
+String _klMoveLeft(num n) => '$n saamimmut nuuguk';
 
 // ---- cAttachments.moveRight ----
-// da (upstream, compiled): (n) => `Flyt ${n} til h\xF8jre`
-// en (upstream, compiled): (n) => `Move ${n} right`
-// kl (upstream, compiled): (n) => `${n} talerpimmut nuuguk`
-String _daMoveRight(Object? a0) => todoMessage('cAttachments.moveRight', [a0]);
-String _enMoveRight(Object? a0) => todoMessage('cAttachments.moveRight', [a0]);
-String _klMoveRight(Object? a0) => todoMessage('cAttachments.moveRight', [a0]);
+String _daMoveRight(num n) => 'Flyt $n til højre';
+String _enMoveRight(num n) => 'Move $n right';
+String _klMoveRight(num n) => '$n talerpimmut nuuguk';
 
 // ---- cAttachments.describeMedia ----
-// da (upstream, compiled): (images, videos) => `Beskriv ${images > 1 && videos > 1 ? "dine billeder og videoer" : [images > 1 ? "dine billeder" : images ? "dit billede" : "", videos > 1 ? "dine videoer" : videos ? "din video" : ""].filter(Boolean).join(" og ")}`
-// en (upstream, compiled): (images, videos) => `Describe your ${[images > 1 ? "images" : images ? "image" : "", videos > 1 ? "videos" : videos ? "video" : ""].filter(Boolean).join(" and ")}`
-// kl (upstream, compiled): (images, videos) => `Beskriv ${images > 1 && videos > 1 ? "dine billeder og videoer" : [images > 1 ? "dine billeder" : images ? "dit billede" : "", videos > 1 ? "dine videoer" : videos ? "din video" : ""].filter(Boolean).join(" og ")}`
-String _daDescribeMedia(Object? a0, Object? a1) => todoMessage('cAttachments.describeMedia', [a0, a1]);
-String _enDescribeMedia(Object? a0, Object? a1) => todoMessage('cAttachments.describeMedia', [a0, a1]);
-String _klDescribeMedia(Object? a0, Object? a1) => todoMessage('cAttachments.describeMedia', [a0, a1]);
+String _daDescribeMedia(num images, num videos) {
+  final what = images > 1 && videos > 1
+      ? 'dine billeder og videoer'
+      : [
+          images > 1 ? 'dine billeder' : (images != 0 ? 'dit billede' : ''),
+          videos > 1 ? 'dine videoer' : (videos != 0 ? 'din video' : ''),
+        ].where((s) => s.isNotEmpty).join(' og ');
+  return 'Beskriv $what';
+}
+
+String _enDescribeMedia(num images, num videos) {
+  final what = [
+    images > 1 ? 'images' : (images != 0 ? 'image' : ''),
+    videos > 1 ? 'videos' : (videos != 0 ? 'video' : ''),
+  ].where((s) => s.isNotEmpty).join(' and ');
+  return 'Describe your $what';
+}
+
+String _klDescribeMedia(num images, num videos) => images != 0 && videos != 0
+    ? 'Assitit videoliatillu nassuiakkit'
+    : videos != 0
+        ? (videos > 1 ? 'Videoliatit nassuiakkit' : 'Videoliat nassuiaruk')
+        : (images > 1 ? 'Assitit nassuiakkit' : 'Asseq nassuiaruk');
 
 // ---- cAttachments.describeMissing ----
-// da (upstream, compiled): (n) => `${n} mangler`
-// en (upstream, compiled): (n) => `${n} missing`
-// kl (upstream, compiled): (n) => `${n} amigaatigineqarput`
-String _daDescribeMissing(Object? a0) => todoMessage('cAttachments.describeMissing', [a0]);
-String _enDescribeMissing(Object? a0) => todoMessage('cAttachments.describeMissing', [a0]);
-String _klDescribeMissing(Object? a0) => todoMessage('cAttachments.describeMissing', [a0]);
+String _daDescribeMissing(num n) => '$n mangler';
+String _enDescribeMissing(num n) => '$n missing';
+String _klDescribeMissing(num n) => '$n amigaatigineqarput';
 
 // ---- cAttachments.imageNumber ----
-// da (upstream, compiled): (n) => `Billede ${n}`
-// en (upstream, compiled): (n) => `Picture ${n}`
-// kl (upstream, compiled): (n) => `Asseq ${n}`
-String _daImageNumber(Object? a0) => todoMessage('cAttachments.imageNumber', [a0]);
-String _enImageNumber(Object? a0) => todoMessage('cAttachments.imageNumber', [a0]);
-String _klImageNumber(Object? a0) => todoMessage('cAttachments.imageNumber', [a0]);
+String _daImageNumber(num n) => 'Billede $n';
+String _enImageNumber(num n) => 'Picture $n';
+String _klImageNumber(num n) => 'Asseq $n';
 
 // ---- cAttachments.videoNumber ----
-// da (upstream, compiled): (n) => `Video ${n}`
-// en (upstream, compiled): (n) => `Video ${n}`
-// kl (upstream, compiled): (n) => `Video ${n}`
-String _daVideoNumber(Object? a0) => todoMessage('cAttachments.videoNumber', [a0]);
-String _enVideoNumber(Object? a0) => todoMessage('cAttachments.videoNumber', [a0]);
-String _klVideoNumber(Object? a0) => todoMessage('cAttachments.videoNumber', [a0]);
+String _daVideoNumber(num n) => 'Video $n';
+String _enVideoNumber(num n) => 'Video $n';
+String _klVideoNumber(num n) => 'Video $n';

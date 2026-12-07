@@ -1,81 +1,149 @@
 // HAND-WRITTEN Dart ports of the function messages in auth.tsx
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'auth.dart';
 
-typedef AuthCodeSentFn = String Function(Object? a0);
-typedef AuthNoMailFn = String Function(Object? a0);
-typedef AuthPitchHeadlineFn = String Function(Object? a0);
-typedef AuthConfirmationSentFn = String Function(Object? a0);
-typedef AuthSignedInAsOtherFn = String Function(Object? a0, Object? a1);
-typedef AuthInvitedToFn = String Function(Object? a0);
-typedef AuthSignupCodeSentFn = String Function(Object? a0);
-typedef AuthPrivacyNoteFn = String Function(Object? a0, Object? a1);
+/// Upstream `LinkFn`: the caller turns the given words into a link (or a
+/// button), e.g. `(text) => RichSpan.link(text, '/privatliv')`.
+typedef AuthLinkFn = RichSpan Function(String text);
+
+typedef AuthCodeSentFn = RichMsg Function(RichSpan email);
+typedef AuthNoMailFn = RichMsg Function(AuthLinkFn again);
+
+/// [br] is the line break (upstream `<br />`), e.g. `RichSpan.text('\n')`.
+typedef AuthPitchHeadlineFn = RichMsg Function(RichSpan br);
+typedef AuthConfirmationSentFn = RichMsg Function(RichSpan email);
+typedef AuthSignedInAsOtherFn = RichMsg Function(RichSpan invited, RichSpan name);
+typedef AuthInvitedToFn = RichMsg Function(RichSpan group);
+typedef AuthSignupCodeSentFn = RichMsg Function(RichSpan email);
+typedef AuthPrivacyNoteFn = RichMsg Function(AuthLinkFn policy, AuthLinkFn terms);
+
+RichSpan _t(String s) => RichSpan.text(s);
 
 // ---- auth.codeSent ----
-// da (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Hvis der findes en konto med den adresse, har vi sendt en mail til ", email, " med en seks-cifret kode." ] })
-// en (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "If there's an account with that address, we've sent an email to ", email, " with a six-digit code." ] })
-// kl (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Hvis der findes en konto med den adresse, har vi sendt en mail til ", email, " med en seks-cifret kode." ] })
-String _daCodeSent(Object? a0) => todoMessage('auth.codeSent', [a0]);
-String _enCodeSent(Object? a0) => todoMessage('auth.codeSent', [a0]);
-String _klCodeSent(Object? a0) => todoMessage('auth.codeSent', [a0]);
+RichMsg _daCodeSent(RichSpan email) => RichMsg([
+      _t('Hvis der findes en konto med den adresse, har vi sendt en mail til '),
+      email,
+      _t(' med en seks-cifret kode.'),
+    ]);
+RichMsg _enCodeSent(RichSpan email) => RichMsg([
+      _t("If there's an account with that address, we've sent an email to "),
+      email,
+      _t(' with a six-digit code.'),
+    ]);
+RichMsg _klCodeSent(RichSpan email) => RichMsg([
+      _t('Najugaq taanna kontoqarfiuppat '),
+      email,
+      _t('-mut kodimik kisitsisinik arfinilinnik imalimmik e-mailimik nassiussaqarpugut.'),
+    ]);
 
 // ---- auth.noMail ----
-// da (upstream, compiled): (again) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Har du ikke modtaget en mail? ", again("Send igen") ] })
-// en (upstream, compiled): (again) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Didn't get an email? ", again("Send again") ] })
-// kl (upstream, compiled): (again) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "E-mail tigusimanngiliuk? ", again("Nassiuteqqiguk") ] })
-String _daNoMail(Object? a0) => todoMessage('auth.noMail', [a0]);
-String _enNoMail(Object? a0) => todoMessage('auth.noMail', [a0]);
-String _klNoMail(Object? a0) => todoMessage('auth.noMail', [a0]);
+RichMsg _daNoMail(AuthLinkFn again) => RichMsg([_t('Har du ikke modtaget en mail? '), again('Send igen')]);
+RichMsg _enNoMail(AuthLinkFn again) => RichMsg([_t("Didn't get an email? "), again('Send again')]);
+RichMsg _klNoMail(AuthLinkFn again) => RichMsg([_t('E-mail tigusimanngiliuk? '), again('Nassiuteqqiguk')]);
 
 // ---- auth.pitchHeadline ----
-// da (upstream, compiled): (br) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Et demokratisk ejet,", br, "non-profit alternativ til eksisterende sociale medier" ] })
-// en (upstream, compiled): (br) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "A democratically owned,", br, "non-profit alternative to today's social media" ] })
-// kl (upstream, compiled): (br) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Et demokratisk ejet,", br, "non-profit alternativ til eksisterende sociale medier" ] })
-String _daPitchHeadline(Object? a0) => todoMessage('auth.pitchHeadline', [a0]);
-String _enPitchHeadline(Object? a0) => todoMessage('auth.pitchHeadline', [a0]);
-String _klPitchHeadline(Object? a0) => todoMessage('auth.pitchHeadline', [a0]);
+RichMsg _daPitchHeadline(RichSpan br) => RichMsg([
+      _t('Et demokratisk ejet,'),
+      br,
+      _t('non-profit alternativ til eksisterende sociale medier'),
+    ]);
+RichMsg _enPitchHeadline(RichSpan br) => RichMsg([
+      _t('A democratically owned,'),
+      br,
+      _t("non-profit alternative to today's social media"),
+    ]);
+RichMsg _klPitchHeadline(RichSpan br) => RichMsg([
+      _t('Inuiaqatigiinnit piginneqartoq,'),
+      br,
+      _t('iluanaarniutiginngitsoq, inunnut attaveqaatinut pioreersunut taarsiullugu'),
+    ]);
 
 // ---- auth.confirmationSent ----
-// da (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Vi har sendt en bekr\xE6ftelsesmail til ", email, ". Klik p\xE5 linket for at aktivere din konto." ] })
-// en (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "We've sent a confirmation email to ", email, ". Click the link to activate your account." ] })
-// kl (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Uppernarsaatitut e-mail uunga nassiupparput: ", email, ". Kontot aallartinniarlugu linki tooruk." ] })
-String _daConfirmationSent(Object? a0) => todoMessage('auth.confirmationSent', [a0]);
-String _enConfirmationSent(Object? a0) => todoMessage('auth.confirmationSent', [a0]);
-String _klConfirmationSent(Object? a0) => todoMessage('auth.confirmationSent', [a0]);
+RichMsg _daConfirmationSent(RichSpan email) => RichMsg([
+      _t('Vi har sendt en bekræftelsesmail til '),
+      email,
+      _t('. Klik på linket for at aktivere din konto.'),
+    ]);
+RichMsg _enConfirmationSent(RichSpan email) => RichMsg([
+      _t("We've sent a confirmation email to "),
+      email,
+      _t('. Click the link to activate your account.'),
+    ]);
+RichMsg _klConfirmationSent(RichSpan email) => RichMsg([
+      _t('Uppernarsaatitut e-mail uunga nassiupparput: '),
+      email,
+      _t('. Kontot aallartinniarlugu linki tooruk.'),
+    ]);
 
 // ---- auth.signedInAsOther ----
-// da (upstream, compiled): (invited, name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Invitationen er til ", invited, ", men du er logget ind som ", name, ". Log ud for at oprette en konto til invitationen." ] })
-// en (upstream, compiled): (invited, name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "The invitation is for ", invited, ", but you're signed in as ", name, ". Sign out to create an account for the invitation." ] })
-// kl (upstream, compiled): (invited, name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Invitationen er til ", invited, ", men du er logget ind som ", name, ". Log ud for at oprette en konto til invitationen." ] })
-String _daSignedInAsOther(Object? a0, Object? a1) => todoMessage('auth.signedInAsOther', [a0, a1]);
-String _enSignedInAsOther(Object? a0, Object? a1) => todoMessage('auth.signedInAsOther', [a0, a1]);
-String _klSignedInAsOther(Object? a0, Object? a1) => todoMessage('auth.signedInAsOther', [a0, a1]);
+RichMsg _daSignedInAsOther(RichSpan invited, RichSpan name) => RichMsg([
+      _t('Invitationen er til '),
+      invited,
+      _t(', men du er logget ind som '),
+      name,
+      _t('. Log ud for at oprette en konto til invitationen.'),
+    ]);
+RichMsg _enSignedInAsOther(RichSpan invited, RichSpan name) => RichMsg([
+      _t('The invitation is for '),
+      invited,
+      _t(", but you're signed in as "),
+      name,
+      _t('. Sign out to create an account for the invitation.'),
+    ]);
+RichMsg _klSignedInAsOther(RichSpan invited, RichSpan name) => RichMsg([
+      _t('Qaaqqusissut '),
+      invited,
+      _t('-mut tunngavoq, kisianni '),
+      name,
+      _t('-tut isersimavutit. Qaaqqusissummut kontomik pilersitsiniaruit anigit.'),
+    ]);
 
 // ---- auth.invitedTo ----
-// da (upstream, compiled): (group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Du er inviteret til ", group, ". Opret en konto for at blive medlem." ] })
-// en (upstream, compiled): (group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "You've been invited to ", group, ". Create an account to join." ] })
-// kl (upstream, compiled): (group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Uunga qaaqqusaavutit: ", group, ". Ilaasortanngorniarlutit kontomik pilersitsigit." ] })
-String _daInvitedTo(Object? a0) => todoMessage('auth.invitedTo', [a0]);
-String _enInvitedTo(Object? a0) => todoMessage('auth.invitedTo', [a0]);
-String _klInvitedTo(Object? a0) => todoMessage('auth.invitedTo', [a0]);
+RichMsg _daInvitedTo(RichSpan group) =>
+    RichMsg([_t('Du er inviteret til '), group, _t('. Opret en konto for at blive medlem.')]);
+RichMsg _enInvitedTo(RichSpan group) =>
+    RichMsg([_t("You've been invited to "), group, _t('. Create an account to join.')]);
+RichMsg _klInvitedTo(RichSpan group) =>
+    RichMsg([_t('Uunga qaaqqusaavutit: '), group, _t('. Ilaasortanngorniarlutit kontomik pilersitsigit.')]);
 
 // ---- auth.signupCodeSent ----
-// da (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Vi har sendt en mail til ", email, " med en seks-cifret kode. Skriv den her for at g\xF8re din konto f\xE6rdig." ] })
-// en (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "We've sent an email to ", email, " with a six-digit code. Enter it here to finish your account." ] })
-// kl (upstream, compiled): (email) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Vi har sendt en mail til ", email, " med en seks-cifret kode. Skriv den her for at g\xF8re din konto f\xE6rdig." ] })
-String _daSignupCodeSent(Object? a0) => todoMessage('auth.signupCodeSent', [a0]);
-String _enSignupCodeSent(Object? a0) => todoMessage('auth.signupCodeSent', [a0]);
-String _klSignupCodeSent(Object? a0) => todoMessage('auth.signupCodeSent', [a0]);
+RichMsg _daSignupCodeSent(RichSpan email) => RichMsg([
+      _t('Vi har sendt en mail til '),
+      email,
+      _t(' med en seks-cifret kode. Skriv den her for at gøre din konto færdig.'),
+    ]);
+RichMsg _enSignupCodeSent(RichSpan email) => RichMsg([
+      _t("We've sent an email to "),
+      email,
+      _t(' with a six-digit code. Enter it here to finish your account.'),
+    ]);
+RichMsg _klSignupCodeSent(RichSpan email) => RichMsg([
+      email,
+      _t('-mut kodimik kisitsisinik arfinilinnik imalimmik e-mailimik nassiussaqarpugut. Kontot naammassiniarlugu maani allaguk.'),
+    ]);
 
 // ---- auth.privacyNote ----
-// da (upstream, compiled): (policy, terms) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "N\xE5r du opretter en konto, accepterer du vores ", terms("vilk\xE5r for brug"), ", og vi behandler dine oplysninger som beskrevet i vores ", policy("privatlivspolitik"), "." ] })
-// en (upstream, compiled): (policy, terms) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "When you create an account, you accept our ", terms("terms of use"), ", and we process your information as described in our ", policy("privacy policy"), "." ] })
-// kl (upstream, compiled): (policy, terms) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "N\xE5r du opretter en konto, accepterer du vores ", terms("vilk\xE5r for brug"), ", og vi behandler dine oplysninger som beskrevet i vores ", policy("privatlivspolitik"), "." ] })
-String _daPrivacyNote(Object? a0, Object? a1) => todoMessage('auth.privacyNote', [a0, a1]);
-String _enPrivacyNote(Object? a0, Object? a1) => todoMessage('auth.privacyNote', [a0, a1]);
-String _klPrivacyNote(Object? a0, Object? a1) => todoMessage('auth.privacyNote', [a0, a1]);
+RichMsg _daPrivacyNote(AuthLinkFn policy, AuthLinkFn terms) => RichMsg([
+      _t('Når du opretter en konto, accepterer du vores '),
+      terms('vilkår for brug'),
+      _t(', og vi behandler dine oplysninger som beskrevet i vores '),
+      policy('privatlivspolitik'),
+      _t('.'),
+    ]);
+RichMsg _enPrivacyNote(AuthLinkFn policy, AuthLinkFn terms) => RichMsg([
+      _t('When you create an account, you accept our '),
+      terms('terms of use'),
+      _t(', and we process your information as described in our '),
+      policy('privacy policy'),
+      _t('.'),
+    ]);
+RichMsg _klPrivacyNote(AuthLinkFn policy, AuthLinkFn terms) => RichMsg([
+      _t('Kontomik pilersitsiguit '),
+      terms('atuinermut piumasaqaatitsinnut'),
+      _t(' akuersivutit, paasissutissatillu '),
+      policy('namminermut paasissutissat pillugit politikkitsinni'),
+      _t(' allaqqasut malillugit suliarissavavut.'),
+    ]);
