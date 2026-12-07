@@ -170,6 +170,14 @@ List<AdminSection> adminSectionsFor(
   ].where((s) => s.items.isNotEmpty).toList();
 }
 
+/// WHAT IS WAITING, ADDED UP (upstream `adminWaitingFor`): requests, flags
+/// and spam reports on the pages this viewer may open. For the groups area's
+/// "Administrér" button badge.
+int adminWaitingFor(Group group) => [
+  for (final s in adminSectionsFor(group))
+    for (final i in s.items) _countFor(i.path, group.pendingCounts) ?? 0,
+].fold(0, (a, b) => a + b);
+
 /// `/grupper/:slug/admin`: every admin page this viewer may open, with what
 /// is waiting behind each.
 class AdminOverviewScreen extends StatelessWidget {

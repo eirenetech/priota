@@ -652,6 +652,15 @@ void main() {
       });
     });
 
+    test('adminWaitingFor counts only the queues the viewer may open', () {
+      final admin = Group.fromJson(groupJson());
+      expect(adminWaitingFor(admin), 3);
+      final none = Group.fromJson(
+        groupJson(can: groupCan(moderate: false, administer: false)),
+      );
+      expect(adminWaitingFor(none), 0);
+    });
+
     test('withListCards keeps list cards in place', () {
       final saved = [
         {'kind': 'text', 'title': 'A', 'body': 'a'},
