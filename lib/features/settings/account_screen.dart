@@ -1,6 +1,5 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/upload.dart';
@@ -12,7 +11,6 @@ import 'package:priota/features/settings/settings_api.dart';
 import 'package:priota/features/settings/settings_frame.dart';
 import 'package:priota/l10n/app/settings.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/profile.dart';
 import 'package:priota/l10n/theta/settings_account.dart';

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/info/info_api.dart';
@@ -151,7 +150,7 @@ class _RecommendedScreenState extends State<RecommendedScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.weight(e.key)),
+                        Text(t.weight(e.key) ?? e.key),
                         Text(e.key, style: theme.textTheme.bodySmall),
                       ],
                     ),

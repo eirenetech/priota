@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -13,7 +12,6 @@ import 'package:priota/features/settings/privacy_models.dart';
 import 'package:priota/features/settings/settings_frame.dart';
 import 'package:priota/l10n/app/settings.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/c_data_export.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/dms_menu.dart';

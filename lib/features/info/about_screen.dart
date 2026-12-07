@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -8,7 +7,6 @@ import 'package:priota/features/info/models.dart';
 import 'package:priota/features/info/widgets.dart';
 import 'package:priota/features/reports/widgets.dart' show MsgText;
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/about.dart';
 import 'package:priota/l10n/theta/about_faq.dart';
 import 'package:priota/l10n/theta/get_the_app.dart';

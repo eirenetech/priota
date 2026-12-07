@@ -252,7 +252,7 @@ class _NotificationRow extends StatelessWidget {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      t.quoted(n.excerpt),
+                                      t.quoted(n.excerpt ?? ''),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: meta,

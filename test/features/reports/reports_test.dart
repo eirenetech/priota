@@ -407,7 +407,7 @@ void main() {
       expect(find.text('Det jeg skrev'), findsOneWidget);
       expect(find.text('Det, der blev fjernet'), findsOneWidget);
       expect(find.text('Se gruppens regler'), findsOneWidget);
-      expect(find.textContaining('decisions.seeInThread'), findsOneWidget);
+      expect(find.textContaining(RegExp('Se (kommentaren|opslaget) i tråden')), findsOneWidget);
     });
 
     testWidgets('not found', (tester) async {

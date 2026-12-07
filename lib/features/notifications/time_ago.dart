@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/c_time.dart';

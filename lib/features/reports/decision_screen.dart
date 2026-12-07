@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/app/nav.dart';
@@ -9,7 +8,6 @@ import 'package:priota/features/reports/models.dart';
 import 'package:priota/features/reports/reports_api.dart';
 import 'package:priota/features/reports/widgets.dart';
 import 'package:priota/l10n/l10n.dart';
-import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/decisions.dart';
 import 'package:priota/l10n/theta/illegal_report.dart';
 import 'package:priota/ui/states.dart';

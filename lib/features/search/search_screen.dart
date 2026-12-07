@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/core/api/api_client.dart';
@@ -210,7 +209,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     prefixIcon: const Icon(Icons.search),
                     border: const OutlineInputBorder(),
                     labelText: _scopeName != null
-                        ? t.scopedTo(_scopeName)
+                        ? t.scopedTo(_scopeName!)
                         : t.fieldLabel,
                     hintText: _scoped ? t.scopedPlaceholder : t.fieldLabel,
                     floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -223,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               visualDensity: VisualDensity.compact,
                               onDeleted: _removeScope,
                               deleteButtonTooltipMessage: t.removeScope(
-                                _scopeName,
+                                _scopeName!,
                               ),
                             ),
                           ),
@@ -515,8 +514,8 @@ class _MetaLine extends StatelessWidget {
           dot,
           TextSpan(
             text: tf.count(
-              NumberFormat.decimalPattern(tag).format(r.memberCount),
-              tf.member(r.memberCount),
+              NumberFormat.decimalPattern(tag).format(r.memberCount ?? 0),
+              tf.member(r.memberCount ?? 0),
             ),
           ),
         ],

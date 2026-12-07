@@ -254,11 +254,11 @@ void main() {
       expect(find.text('Bekræft FF'), findsOneWidget);
       expect(find.text('Bekræft DN-medlemskab'), findsNothing);
       // The arrival notice names the provider (a function message).
-      expect(find.textContaining('verification.verifiedAs'), findsOneWidget);
+      expect(find.textContaining('Du er nu verificeret som'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Luk besked'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('verification.verifiedAs'), findsNothing);
+      expect(find.textContaining('Du er nu verificeret som'), findsNothing);
     });
 
     testWidgets('a cancelled provider sign-in says so', (tester) async {

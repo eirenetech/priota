@@ -484,7 +484,7 @@ class _EmailChangeDialogState extends State<EmailChangeDialog> {
         if (_done)
           _Notice(t.changed)
         else if (_sentTo != null) ...[
-          MsgText(t.codeSent(_sentTo), style: muted),
+          MsgText(t.codeSent(_sentTo!), style: muted),
           TextField(
             controller: _code,
             autofocus: true,
