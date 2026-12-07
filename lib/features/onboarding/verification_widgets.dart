@@ -11,6 +11,8 @@ import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/c_mitid.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/invitations.dart';
+import 'package:priota/l10n/theta/verification.dart';
+import 'package:priota/l10n/theta/verification_explained.dart';
 import 'package:priota/l10n/theta/verification_gate.dart';
 
 /// The verification rule as this reader meets it (upstream
@@ -316,4 +318,54 @@ class _KeptJoinBuilderState extends State<KeptJoinBuilder> {
 
   @override
   Widget build(BuildContext context) => widget.builder(context, _kept);
+}
+
+/// "Hvorfor skal jeg verificere mig?" (upstream `VerificationWhy`), in a
+/// dialog over the page that asked.
+Future<void> showVerificationWhyDialog(BuildContext context) {
+  final t = VerificationExplainedMessages.of(context);
+  final items = [
+    (t.why1Title, t.why1Body),
+    (t.why2Title, t.why2Body),
+    (t.why3Title, t.why3Body),
+    (t.why4Title, t.why4Body),
+  ];
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(t.whyHeading),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(t.whyIntro),
+              for (final (title, body) in items) ...[
+                gap12,
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Text(body),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(CommonMessages.of(ctx).close),
+        ),
+      ],
+    ),
+  );
+}
+
+/// "a, b og c": names joined as a sentence lists them.
+String joinNames(BuildContext context, List<String> names) {
+  if (names.length < 2) return names.join();
+  final and = VerificationMessages.of(context).and;
+  return '${names.sublist(0, names.length - 1).join(', ')} $and ${names.last}';
 }
