@@ -40,7 +40,9 @@ class _InviterScreenState extends State<InviterScreen> {
       AppScope.api(context).myInviteLinks();
 
   Future<void> _reload() async {
-    setState(() => _links = _load());
+    setState(() {
+      _links = _load();
+    });
     try {
       await _links;
     } catch (_) {}
@@ -454,7 +456,9 @@ class _NewInviteLinkScreenState extends State<NewInviteLinkScreen> {
                 children: [
                   Expanded(child: Text(tm.groupsFailed)),
                   TextButton(
-                    onPressed: () => setState(() => _groups = _loadGroups()),
+                    onPressed: () => setState(() {
+                      _groups = _loadGroups();
+                    }),
                     child: Text(tc.tryAgain),
                   ),
                 ],

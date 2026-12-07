@@ -207,7 +207,9 @@ class _VerifyScreenState extends State<VerifyScreen> {
       _notYet = false;
     });
     final next = auth.api.myVerification();
-    setState(() => _mine = next);
+    setState(() {
+      _mine = next;
+    });
     try {
       final v = await next;
       if (v.isVerified) {
