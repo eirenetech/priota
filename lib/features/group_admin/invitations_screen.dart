@@ -485,9 +485,12 @@ class _SentInvitationsState extends State<SentInvitations> {
                         const SizedBox(width: 8),
                         Expanded(child: Text(name)),
                         if (invite.createdAt != null)
-                          Text(
-                            t.sentOn(shortDate(context, invite.createdAt!)),
-                            style: Theme.of(context).textTheme.bodySmall,
+                          Flexible(
+                            child: Text(
+                              t.sentOn(shortDate(context, invite.createdAt!)),
+                              style: Theme.of(context).textTheme.bodySmall,
+                              textAlign: TextAlign.end,
+                            ),
                           ),
                       ],
                     ),

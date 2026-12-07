@@ -261,9 +261,12 @@ class _MembersBodyState extends State<MembersBody> {
               ),
             ),
             if (key == 'active' && _q.isEmpty)
-              Text(
-                memberCountLabel(context, widget.scope.group.memberCount),
-                style: theme.textTheme.labelMedium,
+              Flexible(
+                child: Text(
+                  memberCountLabel(context, widget.scope.group.memberCount),
+                  style: theme.textTheme.labelMedium,
+                  textAlign: TextAlign.end,
+                ),
               ),
           ],
         ),
