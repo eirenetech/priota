@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:priota/l10n/theta/c_time.dart';
+import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/util/format.dart';
 import 'package:priota/ui/rich_content.dart';
@@ -17,6 +19,7 @@ class PostCardView extends StatelessWidget {
     this.onTap,
     this.onGroupTap,
     this.onReact,
+    this.onMore,
   });
 
   final PostCard post;
@@ -25,6 +28,9 @@ class PostCardView extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onGroupTap;
   final void Function(String emoji, bool mine)? onReact;
+
+  /// The post's "…" menu (`showPostActions` from the posts area).
+  final VoidCallback? onMore;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +75,9 @@ class PostCardView extends StatelessWidget {
                           ],
                           TextSpan(text: relativeTime(post.createdAt)),
                           if (post.editedAt != null)
-                            const TextSpan(text: ' · redigeret'),
+                            TextSpan(
+                              text: ' · ${CTimeMessages.of(context).edited}',
+                            ),
                         ],
                       ),
                       style: muted,
@@ -87,7 +95,9 @@ class PostCardView extends StatelessWidget {
                 ),
               if (showGroup && onGroupTap != null)
                 IconButton(
-                  tooltip: 'Gå til ${post.group.name}',
+                  tooltip: CoreAppMessages.of(
+                    context,
+                  ).goToGroup(post.group.name),
                   icon: const Icon(Icons.groups_outlined),
                   onPressed: onGroupTap,
                 ),
@@ -96,6 +106,12 @@ class PostCardView extends StatelessWidget {
           if (post.title != null && post.title!.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(post.title!, style: theme.textTheme.titleMedium),
+            if (onMore != null)
+              IconButton(
+                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+                icon: const Icon(Icons.more_horiz),
+                onPressed: onMore,
+              ),
           ],
           const SizedBox(height: 8),
           if (full)
@@ -140,7 +156,13 @@ class PostCardView extends StatelessWidget {
                 Text('${post.replyCount}', style: muted),
                 if (post.unreadCommentCount > 0) ...[
                   const SizedBox(width: 6),
-                  Badge(label: Text('${post.unreadCommentCount} nye')),
+                  Badge(
+                    label: Text(
+                      CoreAppMessages.of(
+                        context,
+                      ).newCount(post.unreadCommentCount),
+                    ),
+                  ),
                 ],
               ],
             ],

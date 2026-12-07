@@ -10,6 +10,7 @@ import 'package:uuid/uuid.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/config.dart';
+import 'package:priota/l10n/app/core.dart';
 
 /// An uploaded file (`Upload` in the API). Attach it by [id] (`uploadId`).
 class Upload {
@@ -142,25 +143,29 @@ extension Uploads on ApiClient {
     final http.Response res;
     try {
       res = await http.Response.fromStream(
-        await req.send().timeout(const Duration(minutes: 5)),
+        await httpClient.send(req).timeout(const Duration(minutes: 5)),
       );
     } on TimeoutException {
-      throw ApiException(0, 'network', 'Upload tog for lang tid.');
+      throw ApiException(0, 'network', CoreAppMessages.active.uploadTooSlow);
     } catch (_) {
-      throw ApiException(0, 'network', 'Kunne ikke få forbindelse til Theta.');
+      throw ApiException(0, 'network', CoreAppMessages.active.cannotReachTheta);
     }
     onProgress?.call(1);
 
-    final body = res.body.isEmpty
-        ? null
-        : jsonDecode(utf8.decode(res.bodyBytes));
+    dynamic body;
+    try {
+      body = res.body.isEmpty ? null : jsonDecode(utf8.decode(res.bodyBytes));
+    } on FormatException {
+      body = null;
+    }
+    if (res.statusCode == 401 && token != null) onUnauthorized?.call();
     if (res.statusCode >= 400) {
       final err = body is Map ? body['error'] : null;
       throw ApiException(
         res.statusCode,
         (err is Map ? err['code'] as String? : null) ?? 'http${res.statusCode}',
         (err is Map ? err['message'] as String? : null) ??
-            'Upload fejlede (${res.statusCode}).',
+            CoreAppMessages.active.uploadFailedStatus(res.statusCode),
       );
     }
     return Upload.fromJson((body as Json)['data'] as Json);

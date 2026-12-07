@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:priota/l10n/theta/common.dart';
+import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/util/desktop.dart';
 
@@ -14,7 +16,7 @@ class PagedListView<T> extends StatefulWidget {
     required this.load,
     required this.itemBuilder,
     this.header,
-    this.emptyText = 'Her er ingenting endnu.',
+    this.emptyText,
     this.separated = true,
     this.padding,
   });
@@ -22,7 +24,9 @@ class PagedListView<T> extends StatefulWidget {
   final PageLoader<T> load;
   final Widget Function(BuildContext context, T item, int index) itemBuilder;
   final Widget? header;
-  final String emptyText;
+
+  /// What would be here; defaults to "Nothing here yet".
+  final String? emptyText;
   final bool separated;
   final EdgeInsets? padding;
 
@@ -129,11 +133,17 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                 text: _error!.message,
                 action: TextButton(
                   onPressed: _loadMore,
-                  child: const Text('Prøv igen'),
+                  child: Text(CommonMessages.of(context).tryAgain),
                 ),
               );
             }
-            if (showEmpty) return _Message(text: widget.emptyText);
+            if (showEmpty) {
+              return _Message(
+                text:
+                    widget.emptyText ??
+                    CoreAppMessages.of(context).nothingHereYet,
+              );
+            }
             return const Padding(
               padding: EdgeInsets.all(24),
               child: Center(child: CircularProgressIndicator()),

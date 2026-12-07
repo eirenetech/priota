@@ -258,11 +258,7 @@ void main() {
     test('an image goes through POST /uploads', () async {
       final fake = FakeTheta({
         'GET /meta': (_) => jsonResponse(envelope({'uploads': _limits()})),
-      });
-      final uploads = <http.BaseRequest>[];
-      final uploadClient = MockClient((req) async {
-        uploads.add(req);
-        return jsonResponse(
+        'POST /uploads': (_) => jsonResponse(
           envelope({
             'id': 501,
             'filename': 'kat.png',
@@ -272,27 +268,23 @@ void main() {
             'status': 'ready',
           }),
           201,
-        );
+        ),
       });
-      await http.runWithClient(() async {
-        final c = AttachmentsController(
-          api: fake.api(),
-          scope: const GroupUploadScope(7),
-        );
-        await c.addBytes('kat.png', _png);
-        while (c.isUploading) {
-          await Future<void>.delayed(Duration.zero);
-        }
-        expect(c.items.single.uploadId, 501);
-        expect(c.items.single.kind, 'image');
-        c.setAltText(c.items.single, 'En kat');
-        expect(c.inputs.single.toJson(), {
-          'uploadId': 501,
-          'altText': 'En kat',
-        });
-      }, () => uploadClient);
-      expect(uploads.single.url.path, '/api/v1/uploads');
-      expect(uploads.single.headers['Idempotency-Key'], isNotEmpty);
+      final c = AttachmentsController(
+        api: fake.api(),
+        scope: const GroupUploadScope(7),
+      );
+      await c.addBytes('kat.png', _png);
+      while (c.isUploading) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(c.items.single.uploadId, 501);
+      expect(c.items.single.kind, 'image');
+      c.setAltText(c.items.single, 'En kat');
+      expect(c.inputs.single.toJson(), {'uploadId': 501, 'altText': 'En kat'});
+      final upload = fake.calls('POST', '/uploads').single;
+      expect(upload.headers['Idempotency-Key'], isNotEmpty);
+      expect(upload.headers['Authorization'], 'Bearer tok');
     });
 
     test('a video goes through a TUS ticket when meta says so', () async {

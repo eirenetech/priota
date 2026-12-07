@@ -27,6 +27,8 @@ const publicPathPrefixes = <String>[
   '/tilgaengelighed',
   '/boernesikkerhed',
   '/hent-appen',
+  // An event page and its sign-up work signed out (anonymous sign-up).
+  '/begivenheder/',
 ];
 
 /// The query string to carry on a redirect (`/login/kode?next=…`).

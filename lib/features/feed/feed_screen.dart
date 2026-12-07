@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:priota/features/posts/post_actions.dart';
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -341,6 +342,20 @@ class _GroupsFeedState extends State<GroupsFeed> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
+  Future<void> _more(PostCard post) async {
+    final changed = await showPostActions(context, post);
+    if (changed == null || !mounted) return;
+    final i = _entries.indexWhere((e) => e.post.id == post.id);
+    if (i < 0) return;
+    setState(() {
+      if (changed.wasRemoved) {
+        _entries.removeAt(i);
+      } else {
+        _entries[i] = FeedEntry(sortedAt: _entries[i].sortedAt, post: changed);
+      }
+    });
+  }
+
   Future<void> _react(PostCard post, String emoji, bool mine) async {
     try {
       final r = await _api.toggleReaction(post.id, emoji, mine: mine);
@@ -450,14 +465,13 @@ class _GroupsFeedState extends State<GroupsFeed> {
   Widget _postTile(BuildContext context, PostCard post) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      // TODO(integration): showPostActions — the post's "…" menu
-      // (lib/features/posts/post_actions.dart, after the posts merge).
       PostCardView(
         post: post,
         onTap: () => openPost(context, post.id, initial: post),
         onGroupTap: () =>
             openGroup(context, post.group.slug, title: post.group.name),
         onReact: (emoji, mine) => _react(post, emoji, mine),
+        onMore: () => _more(post),
       ),
       const Divider(height: 1),
     ],

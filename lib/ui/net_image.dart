@@ -67,9 +67,8 @@ class UserAvatar extends StatelessWidget {
     final url = size > 48
         ? (avatar?.large ?? avatar?.medium)
         : (avatar?.medium ?? avatar?.small);
-    final initial = (name ?? '?').trim().isEmpty
-        ? '?'
-        : name!.trim()[0].toUpperCase();
+    final trimmed = (name ?? '').trim();
+    final initial = trimmed.isEmpty ? '?' : trimmed[0].toUpperCase();
     return ClipOval(
       child: SizedBox.square(
         dimension: size,

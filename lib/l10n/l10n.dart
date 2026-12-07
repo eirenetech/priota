@@ -49,6 +49,11 @@ enum AppLocale {
 
 const supportedLocales = [Locale('da'), Locale('en'), Locale('kl')];
 
+/// The UI language right now, for code without a BuildContext (models'
+/// fallback labels, the API client's own error texts). LocaleController
+/// keeps it in step; widgets use [appLocaleOf].
+AppLocale activeLocale = AppLocale.da;
+
 AppLocale appLocaleOf(BuildContext context) =>
     AppLocale.tryParse(Localizations.maybeLocaleOf(context)?.languageCode) ??
     AppLocale.da;

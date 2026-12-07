@@ -4,17 +4,43 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:priota/core/config.dart';
+import 'package:priota/l10n/app/core.dart';
 
 /// An error from the Theta API. [code] is the API's `error.code` (an open
 /// enum: switch on the ones you know, show [message] for the rest), or
 /// `network` when the server could not be reached.
 class ApiException implements Exception {
-  ApiException(this.status, this.code, this.message, {this.retryAfter});
+  ApiException(
+    this.status,
+    this.code,
+    this.message, {
+    this.retryAfter,
+    this.fields = const [],
+    this.detail = const {},
+  });
 
   final int status;
   final String code;
   final String message;
   final int? retryAfter;
+
+  /// Per-field problems (`error.fields`: `{path, code, message}`), to show
+  /// under the field they concern.
+  final List<Map<String, dynamic>> fields;
+
+  /// The whole `error` object (`provider`, `takeover`, `callId`, …).
+  final Map<String, dynamic> detail;
+
+  /// The message for one field (`fields[].path` joined with dots, or its
+  /// last segment), or null.
+  String? fieldMessage(String name) {
+    for (final f in fields) {
+      final path = f['path'];
+      final p = path is List ? path.join('.') : '$path';
+      if (p == name || p.endsWith('.$name')) return f['message'] as String?;
+    }
+    return null;
+  }
 
   bool get isUnauthenticated => status == 401 || code == 'unauthenticated';
   bool get isNetwork => code == 'network';
@@ -69,6 +95,10 @@ class ApiClient {
   ApiClient({http.Client? httpClient}) : _http = httpClient ?? http.Client();
 
   final http.Client _http;
+
+  /// The HTTP client every request goes through (uploads too), so tests can
+  /// mock it.
+  http.Client get httpClient => _http;
 
   String? token;
 
@@ -158,9 +188,13 @@ class ApiClient {
         await _http.send(req).timeout(const Duration(seconds: 30)),
       );
     } on TimeoutException {
-      throw ApiException(0, 'network', 'Theta svarede ikke. Prøv igen.');
+      throw ApiException(
+        0,
+        'network',
+        CoreAppMessages.active.thetaNotAnswering,
+      );
     } catch (_) {
-      throw ApiException(0, 'network', 'Kunne ikke få forbindelse til Theta.');
+      throw ApiException(0, 'network', CoreAppMessages.active.cannotReachTheta);
     }
 
     dynamic json;
@@ -179,8 +213,12 @@ class ApiClient {
         res.statusCode,
         (err is Map ? err['code'] as String? : null) ?? 'http${res.statusCode}',
         (err is Map ? err['message'] as String? : null) ??
-            'Noget gik galt (${res.statusCode}).',
+            CoreAppMessages.active.somethingWentWrongStatus(res.statusCode),
         retryAfter: err is Map ? err['retryAfter'] as int? : null,
+        fields: err is Map && err['fields'] is List
+            ? (err['fields'] as List).whereType<Map<String, dynamic>>().toList()
+            : const [],
+        detail: err is Map<String, dynamic> ? err : const {},
       );
       // Only a request that carried the current token can end the session.
       if (ex.isUnauthenticated && sentToken != null && sentToken == token) {

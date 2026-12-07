@@ -458,7 +458,6 @@ class LanguageQuestionCard extends StatefulWidget {
   const LanguageQuestionCard({super.key});
 
   /// "Not now" for this run of the app.
-  static bool dismissed = false;
 
   @override
   State<LanguageQuestionCard> createState() => _LanguageQuestionCardState();
@@ -470,7 +469,7 @@ class _LanguageQuestionCardState extends State<LanguageQuestionCard> {
     final controller = _localeOf(context);
     if (controller == null ||
         controller.answered ||
-        LanguageQuestionCard.dismissed) {
+        controller.questionDismissed) {
       return const SizedBox.shrink();
     }
     final c = CommonMessages.of(context);
@@ -492,8 +491,7 @@ class _LanguageQuestionCardState extends State<LanguageQuestionCard> {
                 IconButton(
                   tooltip: c.close,
                   icon: const Icon(Icons.close),
-                  onPressed: () =>
-                      setState(() => LanguageQuestionCard.dismissed = true),
+                  onPressed: () => controller.dismissQuestion(),
                 ),
               ],
             ),

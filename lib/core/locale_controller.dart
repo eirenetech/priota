@@ -23,9 +23,25 @@ class LocaleController extends ChangeNotifier {
 
   bool _syncedForUser = false;
 
+  static const _dismissedKey = 'priota_locale_question_dismissed';
+
+  /// ✕ on the first-start language card: "not now on this device". Danish
+  /// stays, nothing is written to the account, and the card stays away.
+  bool questionDismissed = false;
+
+  Future<void> dismissQuestion() async {
+    questionDismissed = true;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_dismissedKey, true);
+    } catch (_) {}
+  }
+
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      questionDismissed = prefs.getBool(_dismissedKey) ?? false;
       final saved = AppLocale.tryParse(prefs.getString(_key));
       if (saved != null) {
         locale = saved;
@@ -33,6 +49,7 @@ class LocaleController extends ChangeNotifier {
       }
     } catch (_) {}
     auth.api.locale = locale.name;
+    activeLocale = locale;
     auth.addListener(_onAuth);
     _onAuth();
     notifyListeners();
@@ -70,6 +87,7 @@ class LocaleController extends ChangeNotifier {
   void _apply(AppLocale l) {
     locale = l;
     answered = true;
+    activeLocale = l;
     auth.api.locale = l.name;
     SharedPreferences.getInstance()
         .then((p) => p.setString(_key, l.name))

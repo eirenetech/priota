@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:priota/l10n/theta/c_polls.dart';
+import 'package:priota/l10n/theta/c_composer.dart';
+import 'package:priota/l10n/theta/c_attachments.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/util/format.dart';
 import 'package:priota/ui/rich_content.dart';
@@ -149,7 +152,7 @@ class AttachmentsView extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: f.status == 'processing'
-                ? const Text('Behandles…')
+                ? Text('${CAttachmentsMessages.of(context).processing}…')
                 : null,
             onTap: f.url == null ? null : () => openLink(f.url!),
           ),
@@ -283,7 +286,9 @@ class PollsView extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          p.name.isEmpty ? 'Afstemning' : p.name,
+                          p.name.isEmpty
+                              ? CComposerMessages.of(context).poll
+                              : p.name,
                           style: theme.textTheme.titleSmall,
                         ),
                       ),
@@ -306,7 +311,7 @@ class PollsView extends StatelessWidget {
                     ),
                   if (p.voterCount != null)
                     Text(
-                      plural(p.voterCount!, 'stemme', 'stemmer'),
+                      CPollsMessages.of(context).votes(p.voterCount!),
                       style: theme.textTheme.labelSmall,
                     ),
                 ],
@@ -341,7 +346,8 @@ class EventBox extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(event.title, style: theme.textTheme.titleSmall),
-                if (event.startsAt != null) Text(eventTime(event.startsAt!)),
+                if (event.startsAt != null)
+                  Text(formatEventTime(event.startsAt!)),
                 if (event.location != null)
                   Text(event.location!, style: theme.textTheme.bodySmall),
               ],

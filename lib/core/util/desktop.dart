@@ -1,3 +1,4 @@
+import 'package:priota/l10n/app/core.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -33,7 +34,7 @@ class DesktopRefreshButton extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isDesktop) return const SizedBox.shrink();
     return IconButton(
-      tooltip: 'Opdatér',
+      tooltip: CoreAppMessages.of(context).refresh,
       icon: const Icon(Icons.refresh),
       onPressed: onPressed,
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 
@@ -86,11 +87,7 @@ class AuthController extends ChangeNotifier {
     final token = data['token'] as String?;
     final user = data['user'];
     if (token == null || user is! Json) {
-      throw ApiException(
-        0,
-        'noToken',
-        'Serveren sendte ikke et login-token tilbage.',
-      );
+      throw ApiException(0, 'noToken', CoreAppMessages.active.noLoginToken);
     }
     try {
       await _storage.write(key: _tokenKey, value: token);
@@ -131,7 +128,7 @@ class AuthController extends ChangeNotifier {
 
   void _sessionEnded() {
     if (status != AuthStatus.loggedIn) return;
-    notice = 'Du er blevet logget ud. Log ind igen.';
+    notice = CoreAppMessages.active.signedOutAgain;
     _clear().then((_) => notifyListeners());
   }
 

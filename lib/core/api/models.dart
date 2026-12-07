@@ -2,6 +2,13 @@
 // source of truth is backend/openapi.json in osogdata/theta; every field here
 // is parsed defensively so an additive API change never breaks a screen.
 
+import 'package:priota/l10n/app/core.dart';
+import 'package:priota/l10n/l10n.dart';
+import 'package:priota/l10n/theta/c_comments.dart';
+import 'package:priota/l10n/theta/c_group_header.dart';
+import 'package:priota/l10n/theta/c_reactions.dart';
+import 'package:priota/l10n/theta/dms.dart';
+
 typedef Json = Map<String, dynamic>;
 
 DateTime? _date(Object? v) =>
@@ -67,7 +74,8 @@ class UserSummary {
   final Avatar avatar;
   final bool isBot;
 
-  String get displayName => name ?? 'Slettet bruger';
+  String get displayName =>
+      name ?? DmsMessages.forLocale(activeLocale).deletedPerson;
 }
 
 class GroupSummary {
@@ -371,8 +379,10 @@ class PostCard {
   final bool canReact;
   final String? permalink;
 
-  String get authorName =>
-      isAnonymous ? 'Anonym' : (author?.displayName ?? 'Ukendt');
+  String get authorName => isAnonymous
+      ? CCommentsMessages.forLocale(activeLocale).anonymous
+      : (author?.displayName ??
+            CReactionsMessages.forLocale(activeLocale).unknownName);
 
   PostCard withReactions(ReactionSummary r) => PostCard(
     raw: raw,
@@ -471,8 +481,10 @@ class Comment {
   final bool canReply;
   final bool canReact;
 
-  String get authorName =>
-      isAnonymous ? 'Anonym' : (author?.displayName ?? 'Ukendt');
+  String get authorName => isAnonymous
+      ? CCommentsMessages.forLocale(activeLocale).anonymous
+      : (author?.displayName ??
+            CReactionsMessages.forLocale(activeLocale).unknownName);
 }
 
 class Group {
@@ -549,11 +561,10 @@ class Group {
   final bool canLeave;
   final bool canWithdraw;
 
-  String get privacyLabel => switch (privacyLevel) {
-    'private_group' => 'Privat gruppe',
-    'secret_group' => 'Skjult gruppe',
-    _ => 'Offentlig gruppe',
-  };
+  /// "Offentlig", "Privat", "Skjult" (Theta's group header words).
+  String get privacyLabel =>
+      CGroupHeaderMessages.forLocale(activeLocale).privacy(privacyLevel) ??
+      privacyLevel;
 }
 
 class ConversationLastMessage {
@@ -650,8 +661,10 @@ class Conversation {
   String get title {
     if (name != null && name!.isNotEmpty) return name!;
     if (group != null) return group!.name;
-    if (isSelfConversation) return 'Noter til mig selv';
-    if (others.isEmpty) return 'Samtale';
+    if (isSelfConversation) return CoreAppMessages.active.notesToSelf;
+    if (others.isEmpty) {
+      return DmsMessages.forLocale(activeLocale).conversationTitle;
+    }
     return others.map((u) => u.displayName).join(', ');
   }
 
@@ -738,7 +751,9 @@ class Message {
   final bool isMine;
 
   String get authorName =>
-      author?.displayName ?? importedAuthorName ?? 'Ukendt';
+      author?.displayName ??
+      importedAuthorName ??
+      CReactionsMessages.forLocale(activeLocale).unknownName;
 }
 
 class AppNotification {

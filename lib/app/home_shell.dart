@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/l10n/theta/feed.dart';
+import 'package:priota/l10n/theta/c_site_header.dart';
+import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
 
@@ -35,12 +38,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !AppScope.read(context).tokenNotSaved) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          duration: Duration(seconds: 8),
-          content: Text(
-            'Dit login kunne ikke gemmes i systemets nøglering, '
-            'så du skal logge ind igen næste gang.',
-          ),
+        SnackBar(
+          duration: const Duration(seconds: 8),
+          content: Text(CoreAppMessages.of(context).tokenNotSaved),
         ),
       );
     });
@@ -71,6 +71,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final badges = AppScope.of(context).me?.badges;
+    final header = CSiteHeaderMessages.of(context);
     final dms = badges?.unreadConversationCount ?? 0;
     final dmDot = badges?.hasUnseenDmActivity ?? false;
     final notes = badges?.unreadNotificationCount ?? 0;
@@ -83,22 +84,22 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
 
     final tabs = [
       (
-        label: 'Feed',
+        label: FeedMessages.of(context).title,
         icon: const Icon(Icons.home_outlined),
         selected: const Icon(Icons.home),
       ),
       (
-        label: 'Grupper',
+        label: header.groups,
         icon: const Icon(Icons.groups_outlined),
         selected: const Icon(Icons.groups),
       ),
       (
-        label: 'Beskeder',
+        label: header.messages,
         icon: badged(Icons.chat_bubble_outline, dms, dot: dmDot),
         selected: badged(Icons.chat_bubble, dms, dot: dmDot),
       ),
       (
-        label: 'Notifikationer',
+        label: header.notifications,
         icon: badged(Icons.notifications_outlined, notes),
         selected: badged(Icons.notifications, notes),
       ),
