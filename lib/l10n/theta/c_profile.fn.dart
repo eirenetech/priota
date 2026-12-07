@@ -1,36 +1,25 @@
 // HAND-WRITTEN Dart ports of the function messages in cProfile.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_profile.dart';
 
-typedef CProfileProfileCardForFn = String Function(Object? a0);
-typedef CProfileMemberSinceFn = String Function(Object? a0);
-typedef CProfileGroupMemberSinceFn = String Function(Object? a0);
+typedef CProfileProfileCardForFn = String Function(String name);
+typedef CProfileMemberSinceFn = String Function(String date);
+typedef CProfileGroupMemberSinceFn = String Function(String date);
 
 // ---- cProfile.profileCardFor ----
-// da (upstream, compiled): (name) => `Profilkort for ${name}`
-// en (upstream, compiled): (name) => `Profile card for ${name}`
-// kl (upstream, compiled): (name) => `Profilip allagartaa: ${name}`
-String _daProfileCardFor(Object? a0) => todoMessage('cProfile.profileCardFor', [a0]);
-String _enProfileCardFor(Object? a0) => todoMessage('cProfile.profileCardFor', [a0]);
-String _klProfileCardFor(Object? a0) => todoMessage('cProfile.profileCardFor', [a0]);
+String _daProfileCardFor(String name) => 'Profilkort for $name';
+String _enProfileCardFor(String name) => 'Profile card for $name';
+String _klProfileCardFor(String name) => 'Profilip allagartaa: $name';
 
 // ---- cProfile.memberSince ----
-// da (upstream, compiled): (date) => `Medlem siden ${date}`
-// en (upstream, compiled): (date) => `Member since ${date}`
-// kl (upstream, compiled): (date) => `Ilaasortaalerpoq ${date}`
-String _daMemberSince(Object? a0) => todoMessage('cProfile.memberSince', [a0]);
-String _enMemberSince(Object? a0) => todoMessage('cProfile.memberSince', [a0]);
-String _klMemberSince(Object? a0) => todoMessage('cProfile.memberSince', [a0]);
+String _daMemberSince(String date) => 'Medlem siden $date';
+String _enMemberSince(String date) => 'Member since $date';
+String _klMemberSince(String date) => 'Ilaasortaalerpoq $date';
 
 // ---- cProfile.groupMemberSince ----
-// da (upstream, compiled): (date) => `Medlem af gruppen siden ${date}`
-// en (upstream, compiled): (date) => `Member of the group since ${date}`
-// kl (upstream, compiled): (date) => `Eqimattani ilaasortaalerpoq ${date}`
-String _daGroupMemberSince(Object? a0) => todoMessage('cProfile.groupMemberSince', [a0]);
-String _enGroupMemberSince(Object? a0) => todoMessage('cProfile.groupMemberSince', [a0]);
-String _klGroupMemberSince(Object? a0) => todoMessage('cProfile.groupMemberSince', [a0]);
+String _daGroupMemberSince(String date) => 'Medlem af gruppen siden $date';
+String _enGroupMemberSince(String date) => 'Member of the group since $date';
+String _klGroupMemberSince(String date) => 'Eqimattani ilaasortaalerpoq $date';

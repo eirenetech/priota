@@ -1,81 +1,59 @@
 // HAND-WRITTEN Dart ports of the function messages in connectedApps.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'connected_apps.dart';
 
-typedef ConnectedAppsViaFn = String Function(Object? a0);
-typedef ConnectedAppsViaTitleFn = String Function(Object? a0);
-typedef ConnectedAppsPostedByAppFn = String Function(Object? a0);
-typedef ConnectedAppsCommentedByAppFn = String Function(Object? a0);
-typedef ConnectedAppsCardLabelFn = String Function(Object? a0);
-typedef ConnectedAppsGrantedOnFn = String Function(Object? a0);
-typedef ConnectedAppsRemoveConfirmTitleFn = String Function(Object? a0);
-typedef ConnectedAppsRemoveConfirmBodyFn = String Function(Object? a0);
+typedef ConnectedAppsViaFn = String Function(String app);
+typedef ConnectedAppsViaTitleFn = String Function(String app);
+typedef ConnectedAppsPostedByAppFn = String Function(String app);
+typedef ConnectedAppsCommentedByAppFn = String Function(String app);
+typedef ConnectedAppsCardLabelFn = String Function(String app);
+typedef ConnectedAppsGrantedOnFn = String Function(String date);
+typedef ConnectedAppsRemoveConfirmTitleFn = String Function(String app);
+typedef ConnectedAppsRemoveConfirmBodyFn = String Function(String app);
 
 // ---- connectedApps.via ----
-// da (upstream, compiled): (app) => `via ${app}`
-// en (upstream, compiled): (app) => `via ${app}`
-// kl (upstream, compiled): (app) => `via ${app}`
-String _daVia(Object? a0) => todoMessage('connectedApps.via', [a0]);
-String _enVia(Object? a0) => todoMessage('connectedApps.via', [a0]);
-String _klVia(Object? a0) => todoMessage('connectedApps.via', [a0]);
+String _daVia(String app) => 'via $app';
+String _enVia(String app) => 'via $app';
+String _klVia(String app) => '$app aqqutigalugu';
 
 // ---- connectedApps.viaTitle ----
-// da (upstream, compiled): (app) => `Skrevet via ${app}`
-// en (upstream, compiled): (app) => `Written via ${app}`
-// kl (upstream, compiled): (app) => `Skrevet via ${app}`
-String _daViaTitle(Object? a0) => todoMessage('connectedApps.viaTitle', [a0]);
-String _enViaTitle(Object? a0) => todoMessage('connectedApps.viaTitle', [a0]);
-String _klViaTitle(Object? a0) => todoMessage('connectedApps.viaTitle', [a0]);
+String _daViaTitle(String app) => 'Skrevet via $app';
+String _enViaTitle(String app) => 'Written via $app';
+String _klViaTitle(String app) => '$app aqqutigalugu allanneqarpoq';
 
 // ---- connectedApps.postedByApp ----
-// da (upstream, compiled): (app) => `Opslaget er skrevet af ${app}`
-// en (upstream, compiled): (app) => `This post was written by ${app}`
-// kl (upstream, compiled): (app) => `Opslaget er skrevet af ${app}`
-String _daPostedByApp(Object? a0) => todoMessage('connectedApps.postedByApp', [a0]);
-String _enPostedByApp(Object? a0) => todoMessage('connectedApps.postedByApp', [a0]);
-String _klPostedByApp(Object? a0) => todoMessage('connectedApps.postedByApp', [a0]);
+String _daPostedByApp(String app) => 'Opslaget er skrevet af $app';
+String _enPostedByApp(String app) => 'This post was written by $app';
+String _klPostedByApp(String app) => 'Allakkat $app-mit allanneqarpoq';
 
 // ---- connectedApps.commentedByApp ----
-// da (upstream, compiled): (app) => `Kommentaren er skrevet af ${app}`
-// en (upstream, compiled): (app) => `This comment was written by ${app}`
-// kl (upstream, compiled): (app) => `Kommentaren er skrevet af ${app}`
-String _daCommentedByApp(Object? a0) => todoMessage('connectedApps.commentedByApp', [a0]);
-String _enCommentedByApp(Object? a0) => todoMessage('connectedApps.commentedByApp', [a0]);
-String _klCommentedByApp(Object? a0) => todoMessage('connectedApps.commentedByApp', [a0]);
+String _daCommentedByApp(String app) => 'Kommentaren er skrevet af $app';
+String _enCommentedByApp(String app) => 'This comment was written by $app';
+String _klCommentedByApp(String app) => 'Oqaaseqaat $app-mit allanneqarpoq';
 
 // ---- connectedApps.cardLabel ----
-// da (upstream, compiled): (app) => `Handlingsboks fra ${app}`
-// en (upstream, compiled): (app) => `Card from ${app}`
-// kl (upstream, compiled): (app) => `Handlingsboks fra ${app}`
-String _daCardLabel(Object? a0) => todoMessage('connectedApps.cardLabel', [a0]);
-String _enCardLabel(Object? a0) => todoMessage('connectedApps.cardLabel', [a0]);
-String _klCardLabel(Object? a0) => todoMessage('connectedApps.cardLabel', [a0]);
+String _daCardLabel(String app) => 'Handlingsboks fra $app';
+String _enCardLabel(String app) => 'Card from $app';
+String _klCardLabel(String app) => '$app-mit kort';
 
 // ---- connectedApps.grantedOn ----
-// da (upstream, compiled): (date) => `Forbundet ${date}`
-// en (upstream, compiled): (date) => `Connected ${date}`
-// kl (upstream, compiled): (date) => `Forbundet ${date}`
-String _daGrantedOn(Object? a0) => todoMessage('connectedApps.grantedOn', [a0]);
-String _enGrantedOn(Object? a0) => todoMessage('connectedApps.grantedOn', [a0]);
-String _klGrantedOn(Object? a0) => todoMessage('connectedApps.grantedOn', [a0]);
+String _daGrantedOn(String date) => 'Forbundet $date';
+String _enGrantedOn(String date) => 'Connected $date';
+String _klGrantedOn(String date) => 'Atassusiivoq $date';
 
 // ---- connectedApps.removeConfirmTitle ----
-// da (upstream, compiled): (app) => `Fjern adgangen for ${app}?`
-// en (upstream, compiled): (app) => `Remove ${app}'s access?`
-// kl (upstream, compiled): (app) => `Fjern adgangen for ${app}?`
-String _daRemoveConfirmTitle(Object? a0) => todoMessage('connectedApps.removeConfirmTitle', [a0]);
-String _enRemoveConfirmTitle(Object? a0) => todoMessage('connectedApps.removeConfirmTitle', [a0]);
-String _klRemoveConfirmTitle(Object? a0) => todoMessage('connectedApps.removeConfirmTitle', [a0]);
+String _daRemoveConfirmTitle(String app) => 'Fjern adgangen for $app?';
+String _enRemoveConfirmTitle(String app) => "Remove $app's access?";
+String _klRemoveConfirmTitle(String app) =>
+    '$app-ip akuersissutaa peerniarpiuk?';
 
 // ---- connectedApps.removeConfirmBody ----
-// da (upstream, compiled): (app) => `${app} kan ikke l\xE6ngere logge dig ind uden at sp\xF8rge f\xF8rst, og kan ikke skrive opslag og kommentarer i dit navn. Det, du allerede har skrevet, bliver st\xE5ende.`
-// en (upstream, compiled): (app) => `${app} will no longer be able to sign you in without asking first, and cannot write posts or comments in your name. What you have already written stays.`
-// kl (upstream, compiled): (app) => `${app} kan ikke l\xE6ngere logge dig ind uden at sp\xF8rge f\xF8rst, og kan ikke skrive opslag og kommentarer i dit navn. Det, du allerede har skrevet, bliver st\xE5ende.`
-String _daRemoveConfirmBody(Object? a0) => todoMessage('connectedApps.removeConfirmBody', [a0]);
-String _enRemoveConfirmBody(Object? a0) => todoMessage('connectedApps.removeConfirmBody', [a0]);
-String _klRemoveConfirmBody(Object? a0) => todoMessage('connectedApps.removeConfirmBody', [a0]);
+String _daRemoveConfirmBody(String app) =>
+    '$app kan ikke længere logge dig ind uden at spørge først, og kan ikke skrive opslag og kommentarer i dit navn. Det, du allerede har skrevet, bliver stående.';
+String _enRemoveConfirmBody(String app) =>
+    '$app will no longer be able to sign you in without asking first, and cannot write posts or comments in your name. What you have already written stays.';
+String _klRemoveConfirmBody(String app) =>
+    '$app apeqqueqqaarani iserfigisinnaajunnaassavaatit, atinnillu allagarsiussanik oqaaseqaatinillu allassinnaajunnaassalluni. Allareersimasatit sinneqassapput.';

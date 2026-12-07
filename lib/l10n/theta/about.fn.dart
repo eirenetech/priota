@@ -1,90 +1,152 @@
 // HAND-WRITTEN Dart ports of the function messages in about.tsx
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'about.dart';
 
-typedef AboutLastUpdatedFn = String Function(Object? a0);
-typedef AboutQuestionCountFn = String Function(Object? a0);
-typedef AboutUpdatedFn = String Function(Object? a0);
-typedef AboutHelpBulbFn = String Function(Object? a0);
-typedef AboutDayHeadingFn = String Function(Object? a0, Object? a1, Object? a2);
-typedef AboutCategoryFn = String Function(Object? a0);
-typedef AboutTallyFn = String Function(Object? a0);
-typedef AboutShowOlderFn = String Function(Object? a0);
-typedef AboutBuiltAtFn = String Function(Object? a0);
+/// `CategoryCounts` (next-app/lib/changelogCategories.ts): lines per category.
+typedef AboutCategoryCounts = ({num tilfoejet, num aendret, num fikset});
+
+typedef AboutLastUpdatedFn = String Function(String when);
+typedef AboutQuestionCountFn = String Function(num n);
+typedef AboutUpdatedFn = String Function(String when);
+typedef AboutHelpBulbFn = RichMsg Function(RichSpan bulb);
+typedef AboutDayHeadingFn = String Function(num day, String month, num year);
+
+/// [c] is a changelog category: `tilfoejet`, `aendret` or `fikset`.
+typedef AboutCategoryFn = String Function(String c);
+typedef AboutTallyFn = String Function(AboutCategoryCounts counts);
+typedef AboutShowOlderFn = String Function(num days);
+typedef AboutBuiltAtFn = String Function(String when);
+
+const _categories = ['tilfoejet', 'aendret', 'fikset'];
+
+num _count(AboutCategoryCounts c, String key) => switch (key) {
+  'tilfoejet' => c.tilfoejet,
+  'aendret' => c.aendret,
+  _ => c.fikset,
+};
+
+/// `joinList` (next-app/lib/joinList.ts).
+String _joinList(List<String> items, String and) {
+  if (items.length <= 1) return items.isEmpty ? '' : items[0];
+  return '${items.sublist(0, items.length - 1).join(', ')} $and ${items.last}';
+}
+
+/// kl `unknown`, which `builtAt` turns into its own sentence.
+const _klUnknown = 'ilisimaneqanngitsoq';
 
 // ---- about.lastUpdated ----
-// da (upstream, compiled): (when) => `Senest opdateret ${when}`
-// en (upstream, compiled): (when) => `Last updated ${when}`
-// kl (upstream, compiled): (when) => `Senest opdateret ${when}`
-String _daLastUpdated(Object? a0) => todoMessage('about.lastUpdated', [a0]);
-String _enLastUpdated(Object? a0) => todoMessage('about.lastUpdated', [a0]);
-String _klLastUpdated(Object? a0) => todoMessage('about.lastUpdated', [a0]);
+String _daLastUpdated(String when) => 'Senest opdateret $when';
+String _enLastUpdated(String when) => 'Last updated $when';
+String _klLastUpdated(String when) => 'Kingullermik nutarterneqarpoq $when';
 
 // ---- about.questionCount ----
-// da (upstream, compiled): (n) => `${n} sp\xF8rgsm\xE5l`
-// en (upstream, compiled): (n) => `${n} ${n === 1 ? "question" : "questions"}`
-// kl (upstream, compiled): (n) => `${n} sp\xF8rgsm\xE5l`
-String _daQuestionCount(Object? a0) => todoMessage('about.questionCount', [a0]);
-String _enQuestionCount(Object? a0) => todoMessage('about.questionCount', [a0]);
-String _klQuestionCount(Object? a0) => todoMessage('about.questionCount', [a0]);
+String _daQuestionCount(num n) => '$n spørgsmål';
+String _enQuestionCount(num n) => '$n ${n == 1 ? 'question' : 'questions'}';
+String _klQuestionCount(num n) => 'apeqqutit $n';
 
 // ---- about.updated ----
-// da (upstream, compiled): (when) => `opdateret ${when}`
-// en (upstream, compiled): (when) => `updated ${when}`
-// kl (upstream, compiled): (when) => `opdateret ${when}`
-String _daUpdated(Object? a0) => todoMessage('about.updated', [a0]);
-String _enUpdated(Object? a0) => todoMessage('about.updated', [a0]);
-String _klUpdated(Object? a0) => todoMessage('about.updated', [a0]);
+String _daUpdated(String when) => 'opdateret $when';
+String _enUpdated(String when) => 'updated $when';
+String _klUpdated(String when) => '$when nutarterneqarpoq';
 
 // ---- about.helpBulb ----
-// da (upstream, compiled): (bulb) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Er der noget, der ikke virker? Tryk p\xE5 lampen ", bulb, " \xF8verst til h\xF8jre, og skriv, hvad der gik galt. S\xE5 lander det direkte hos holdet, der bygger Theta." ] })
-// en (upstream, compiled): (bulb) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Is something not working? Tap the lamp ", bulb, " in the top right and tell us what went wrong. It goes straight to the team building Theta." ] })
-// kl (upstream, compiled): (bulb) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Er der noget, der ikke virker? Tryk p\xE5 lampen ", bulb, " \xF8verst til h\xF8jre, og skriv, hvad der gik galt. S\xE5 lander det direkte hos holdet, der bygger Theta." ] })
-String _daHelpBulb(Object? a0) => todoMessage('about.helpBulb', [a0]);
-String _enHelpBulb(Object? a0) => todoMessage('about.helpBulb', [a0]);
-String _klHelpBulb(Object? a0) => todoMessage('about.helpBulb', [a0]);
+RichMsg _daHelpBulb(RichSpan bulb) => RichMsg([
+  const RichSpan.text('Er der noget, der ikke virker? Tryk på lampen '),
+  bulb,
+  const RichSpan.text(
+    ' øverst til højre, og skriv, hvad der gik galt. Så lander det direkte hos holdet, der bygger Theta.',
+  ),
+]);
+RichMsg _enHelpBulb(RichSpan bulb) => RichMsg([
+  const RichSpan.text('Is something not working? Tap the lamp '),
+  bulb,
+  const RichSpan.text(
+    ' in the top right and tell us what went wrong. It goes straight to the team building Theta.',
+  ),
+]);
+RichMsg _klHelpBulb(RichSpan bulb) => RichMsg([
+  const RichSpan.text('Suna sulinngilaa? Qulaani talerpiatungaani qullertaq '),
+  bulb,
+  const RichSpan.text(
+    ' tooruk, sulilu suna kukkunersoq allaguk. Taava Theta-mik sanaartortunut toqqaannartumik apuussaaq.',
+  ),
+]);
 
 // ---- about.dayHeading ----
-// da (upstream, compiled): (day, month, year) => `${day}. ${month} ${year}`
-// en (upstream, compiled): (day, month, year) => `${day} ${month} ${year}`
-// kl (upstream, compiled): (day, month, year) => `${day}. ${month} ${year}`
-String _daDayHeading(Object? a0, Object? a1, Object? a2) => todoMessage('about.dayHeading', [a0, a1, a2]);
-String _enDayHeading(Object? a0, Object? a1, Object? a2) => todoMessage('about.dayHeading', [a0, a1, a2]);
-String _klDayHeading(Object? a0, Object? a1, Object? a2) => todoMessage('about.dayHeading', [a0, a1, a2]);
+String _daDayHeading(num day, String month, num year) => '$day. $month $year';
+String _enDayHeading(num day, String month, num year) => '$day $month $year';
+String _klDayHeading(num day, String month, num year) => '$day. $month $year';
 
 // ---- about.category ----
-// da (upstream, compiled): (c) => ({ tilfoejet: "Tilf\xF8jet", aendret: "\xC6ndret", fikset: "Fikset" })[c]
-// en (upstream, compiled): (c) => ({ tilfoejet: "Added", aendret: "Changed", fikset: "Fixed" })[c]
-// kl (upstream, compiled): (c) => ({ tilfoejet: "Ilanngussat", aendret: "Allanngortitat", fikset: "Aaqqitat" })[c]
-String _daCategory(Object? a0) => todoMessage('about.category', [a0]);
-String _enCategory(Object? a0) => todoMessage('about.category', [a0]);
-String _klCategory(Object? a0) => todoMessage('about.category', [a0]);
+String _daCategory(String c) =>
+    const {
+      'tilfoejet': 'Tilføjet',
+      'aendret': 'Ændret',
+      'fikset': 'Fikset',
+    }[c] ??
+    c;
+String _enCategory(String c) =>
+    const {'tilfoejet': 'Added', 'aendret': 'Changed', 'fikset': 'Fixed'}[c] ??
+    c;
+String _klCategory(String c) =>
+    const {
+      'tilfoejet': 'Ilanngussat',
+      'aendret': 'Allanngortitat',
+      'fikset': 'Aaqqitat',
+    }[c] ??
+    c;
 
 // ---- about.tally ----
-// da (upstream, compiled): (counts) => (0, import_changelogCategories.tallySentence)(counts)
-// en (upstream, compiled): (counts) => { const parts = Object.keys(TALLY_WORD_EN).filter((c) => counts[c] > 0).map((c) => `${counts[c]} ${TALLY_WORD_EN[c]}`); if (parts.length <= 1) return parts[0] ?? ""; return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`; }
-// kl (upstream, compiled): (counts) => { const word = { tilfoejet: ["ilanngussaq", "ilanngussat"], aendret: ["allanngortitaq", "allanngortitat"], fikset: ["aaqqitaq", "aaqqitat"] }; const parts = Object.keys(word).filter((c) => counts[c] > 0).map((c) => `${word[c][counts[c] === 1 ? 0 : 1]} ${counts[c]}`); if (parts.length <= 1) return parts[0] ?? ""; return `${parts.slice(0, -1).join(", ")} aamma ${parts[parts.length - 1]}`; }
-String _daTally(Object? a0) => todoMessage('about.tally', [a0]);
-String _enTally(Object? a0) => todoMessage('about.tally', [a0]);
-String _klTally(Object? a0) => todoMessage('about.tally', [a0]);
+// da is `tallySentence` (next-app/lib/changelogCategories.ts).
+String _daTally(AboutCategoryCounts counts) {
+  const label = {
+    'tilfoejet': 'tilføjet',
+    'aendret': 'ændret',
+    'fikset': 'fikset',
+  };
+  final parts = [
+    for (final c in _categories)
+      if (_count(counts, c) > 0) '${_count(counts, c)} ting ${label[c]}',
+  ];
+  return _joinList(parts, 'og');
+}
+
+String _enTally(AboutCategoryCounts counts) {
+  const word = {'tilfoejet': 'added', 'aendret': 'changed', 'fikset': 'fixed'};
+  final parts = [
+    for (final c in _categories)
+      if (_count(counts, c) > 0) '${_count(counts, c)} ${word[c]}',
+  ];
+  return _joinList(parts, 'and');
+}
+
+String _klTally(AboutCategoryCounts counts) {
+  const word = {
+    'tilfoejet': ['ilanngussaq', 'ilanngussat'],
+    'aendret': ['allanngortitaq', 'allanngortitat'],
+    'fikset': ['aaqqitaq', 'aaqqitat'],
+  };
+  final parts = [
+    for (final c in _categories)
+      if (_count(counts, c) > 0)
+        '${word[c]![_count(counts, c) == 1 ? 0 : 1]} ${_count(counts, c)}',
+  ];
+  return _joinList(parts, 'aamma');
+}
 
 // ---- about.showOlder ----
-// da (upstream, compiled): (days) => `Vis \xE6ldre \xE6ndringer (${days} ${days === 1 ? "dag" : "dage"})`
-// en (upstream, compiled): (days) => `Show older changes (${days} ${days === 1 ? "day" : "days"})`
-// kl (upstream, compiled): (days) => `Allannguutit pisoqaanerusut takukkit (${days === 1 ? "ulloq 1" : `ullut ${days}`})`
-String _daShowOlder(Object? a0) => todoMessage('about.showOlder', [a0]);
-String _enShowOlder(Object? a0) => todoMessage('about.showOlder', [a0]);
-String _klShowOlder(Object? a0) => todoMessage('about.showOlder', [a0]);
+String _daShowOlder(num days) =>
+    'Vis ældre ændringer ($days ${days == 1 ? 'dag' : 'dage'})';
+String _enShowOlder(num days) =>
+    'Show older changes ($days ${days == 1 ? 'day' : 'days'})';
+String _klShowOlder(num days) =>
+    'Allannguutit pisoqaanerusut takukkit (${days == 1 ? 'ulloq 1' : 'ullut $days'})';
 
 // ---- about.builtAt ----
-// da (upstream, compiled): (when) => `Bygget ${when}`
-// en (upstream, compiled): (when) => `Built ${when}`
-// kl (upstream, compiled): (when) => when === KL_UNKNOWN ? "Ilisimaneqanngitsumik sanaaq" : `${when} sananeqarpoq`
-String _daBuiltAt(Object? a0) => todoMessage('about.builtAt', [a0]);
-String _enBuiltAt(Object? a0) => todoMessage('about.builtAt', [a0]);
-String _klBuiltAt(Object? a0) => todoMessage('about.builtAt', [a0]);
+String _daBuiltAt(String when) => 'Bygget $when';
+String _enBuiltAt(String when) => 'Built $when';
+String _klBuiltAt(String when) =>
+    when == _klUnknown ? 'Ilisimaneqanngitsumik sanaaq' : '$when sananeqarpoq';

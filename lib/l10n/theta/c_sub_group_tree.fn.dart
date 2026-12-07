@@ -1,234 +1,229 @@
 // HAND-WRITTEN Dart ports of the function messages in cSubGroupTree.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_sub_group_tree.dart';
 
-typedef CSubGroupTreeWhoMembersFn = String Function(Object? a0);
-typedef CSubGroupTreeWhoMembersApprovalFn = String Function(Object? a0);
-typedef CSubGroupTreeWhoSavedFn = String Function(Object? a0);
-typedef CSubGroupTreePrivacyWarningPublicMembersOnlyFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipTitleFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipBodyFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipMoreFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipWithdrawnFn = String Function(Object? a0, Object? a1);
-typedef CSubGroupTreeFlipDescendantsFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipActorRemovedFn = String Function(Object? a0);
-typedef CSubGroupTreeFlipConfirmFn = String Function(Object? a0);
-typedef CSubGroupTreeAlsoLeavesFn = String Function(Object? a0);
-typedef CSubGroupTreeRemovalAlsoFn = String Function(Object? a0, Object? a1);
-typedef CSubGroupTreeRemovalUnknownFn = String Function(Object? a0);
-typedef CSubGroupTreeAlsoJoinsFn = String Function(Object? a0);
-typedef CSubGroupTreeNowMemberOfAllFn = String Function(Object? a0);
-typedef CSubGroupTreeGoToFn = String Function(Object? a0);
-typedef CSubGroupTreeInviteeAlsoJoinsFn = String Function(Object? a0, Object? a1);
-typedef CSubGroupTreeLinkAlsoJoinsFn = String Function(Object? a0);
-typedef CSubGroupTreePlacedUnderFn = String Function(Object? a0);
-typedef CSubGroupTreeAttachPickFn = String Function(Object? a0);
-typedef CSubGroupTreeAttachTitleFn = String Function(Object? a0);
-typedef CSubGroupTreePreviewMembersOnlyFn = String Function(Object? a0);
-typedef CSubGroupTreePreviewRemovedFn = String Function(Object? a0);
-typedef CSubGroupTreeMembersOnlyMarkerFn = String Function(Object? a0);
+typedef CSubGroupTreeWhoMembersFn = String Function(String? parent);
+typedef CSubGroupTreeWhoMembersApprovalFn = String Function(String? parent);
+typedef CSubGroupTreeWhoSavedFn = String Function(String answer);
+typedef CSubGroupTreePrivacyWarningPublicMembersOnlyFn =
+    String Function(String parent);
+typedef CSubGroupTreeFlipTitleFn = String Function(String parent);
+typedef CSubGroupTreeFlipBodyFn = String Function(String parent);
+typedef CSubGroupTreeFlipMoreFn = String Function(num n);
+typedef CSubGroupTreeFlipWithdrawnFn =
+    String Function(num requests, num invitations);
+typedef CSubGroupTreeFlipDescendantsFn = String Function(num n);
+typedef CSubGroupTreeFlipActorRemovedFn = String Function(String parent);
+typedef CSubGroupTreeFlipConfirmFn = String Function(num n);
+typedef CSubGroupTreeAlsoLeavesFn = String Function(List<String> names);
+typedef CSubGroupTreeRemovalAlsoFn =
+    String Function(String name, List<String> groups);
+typedef CSubGroupTreeRemovalUnknownFn = String Function(String name);
+typedef CSubGroupTreeAlsoJoinsFn = String Function(List<String> names);
+typedef CSubGroupTreeNowMemberOfAllFn = String Function(List<String> names);
+typedef CSubGroupTreeGoToFn = String Function(String name);
+typedef CSubGroupTreeInviteeAlsoJoinsFn =
+    String Function(String who, List<String> names);
+typedef CSubGroupTreeLinkAlsoJoinsFn = String Function(List<String> names);
+typedef CSubGroupTreePlacedUnderFn = String Function(String path);
+typedef CSubGroupTreeAttachPickFn = String Function(String name);
+typedef CSubGroupTreeAttachTitleFn = String Function(String name);
+typedef CSubGroupTreePreviewMembersOnlyFn = String Function(String parent);
+typedef CSubGroupTreePreviewRemovedFn = String Function(num n);
+typedef CSubGroupTreeMembersOnlyMarkerFn = String Function(String parent);
+
+/// "A, B og C".
+String _list(List<String> items, String and) => items.length < 2
+    ? (items.isEmpty ? '' : items[0])
+    : '${items.sublist(0, items.length - 1).join(', ')} $and ${items.last}';
+
+/// "1 ansøgning", "2 ansøgninger".
+String _n2(num n, String one, String many) => '$n ${n == 1 ? one : many}';
+
+bool _has(String? s) => s != null && s.isNotEmpty;
 
 // ---- cSubGroupTree.whoMembers ----
-// da (upstream, compiled): (parent) => `Medlemmer af ${parent ?? "overgruppen"}`
-// en (upstream, compiled): (parent) => `Members of ${parent ?? "the parent group"}`
-// kl (upstream, compiled): (parent) => `Medlemmer af ${parent ?? "overgruppen"}`
-String _daWhoMembers(Object? a0) => todoMessage('cSubGroupTree.whoMembers', [a0]);
-String _enWhoMembers(Object? a0) => todoMessage('cSubGroupTree.whoMembers', [a0]);
-String _klWhoMembers(Object? a0) => todoMessage('cSubGroupTree.whoMembers', [a0]);
+String _daWhoMembers(String? parent) =>
+    'Medlemmer af ${parent ?? 'overgruppen'}';
+String _enWhoMembers(String? parent) =>
+    'Members of ${parent ?? 'the parent group'}';
+String _klWhoMembers(String? parent) =>
+    '${_has(parent) ? klCase(parent!, '-mi', '-imi') : 'Eqimattani pingaarnerni'} ilaasortat';
 
 // ---- cSubGroupTree.whoMembersApproval ----
-// da (upstream, compiled): (parent) => `Medlemmer af ${parent ?? "overgruppen"}, efter godkendelse`
-// en (upstream, compiled): (parent) => `Members of ${parent ?? "the parent group"}, after approval`
-// kl (upstream, compiled): (parent) => `Medlemmer af ${parent ?? "overgruppen"}, efter godkendelse`
-String _daWhoMembersApproval(Object? a0) => todoMessage('cSubGroupTree.whoMembersApproval', [a0]);
-String _enWhoMembersApproval(Object? a0) => todoMessage('cSubGroupTree.whoMembersApproval', [a0]);
-String _klWhoMembersApproval(Object? a0) => todoMessage('cSubGroupTree.whoMembersApproval', [a0]);
+String _daWhoMembersApproval(String? parent) =>
+    'Medlemmer af ${parent ?? 'overgruppen'}, efter godkendelse';
+String _enWhoMembersApproval(String? parent) =>
+    'Members of ${parent ?? 'the parent group'}, after approval';
+String _klWhoMembersApproval(String? parent) =>
+    '${_has(parent) ? klCase(parent!, '-mi', '-imi') : 'Eqimattani pingaarnerni'} ilaasortat, akuerineqareerunik';
 
 // ---- cSubGroupTree.whoSaved ----
-// da (upstream, compiled): (answer) => `Gemt: ${answer}.`
-// en (upstream, compiled): (answer) => `Saved: ${answer}.`
-// kl (upstream, compiled): (answer) => `Gemt: ${answer}.`
-String _daWhoSaved(Object? a0) => todoMessage('cSubGroupTree.whoSaved', [a0]);
-String _enWhoSaved(Object? a0) => todoMessage('cSubGroupTree.whoSaved', [a0]);
-String _klWhoSaved(Object? a0) => todoMessage('cSubGroupTree.whoSaved', [a0]);
+String _daWhoSaved(String answer) => 'Gemt: $answer.';
+String _enWhoSaved(String answer) => 'Saved: $answer.';
+String _klWhoSaved(String answer) => 'Toqqorneqareerpoq: $answer.';
 
 // ---- cSubGroupTree.privacyWarningPublicMembersOnly ----
-// da (upstream, compiled): (parent) => `Gruppen bliver offentlig for medlemmer af ${parent}. De kan nu se og deltage i gruppen uden godkendelse.`
-// en (upstream, compiled): (parent) => `The group will be public to members of ${parent}. They can see it and join without approval.`
-// kl (upstream, compiled): (parent) => `Gruppen bliver offentlig for medlemmer af ${parent}. De kan nu se og deltage i gruppen uden godkendelse.`
-String _daPrivacyWarningPublicMembersOnly(Object? a0) => todoMessage('cSubGroupTree.privacyWarningPublicMembersOnly', [a0]);
-String _enPrivacyWarningPublicMembersOnly(Object? a0) => todoMessage('cSubGroupTree.privacyWarningPublicMembersOnly', [a0]);
-String _klPrivacyWarningPublicMembersOnly(Object? a0) => todoMessage('cSubGroupTree.privacyWarningPublicMembersOnly', [a0]);
+String _daPrivacyWarningPublicMembersOnly(String parent) =>
+    'Gruppen bliver offentlig for medlemmer af $parent. De kan nu se og deltage i gruppen uden godkendelse.';
+String _enPrivacyWarningPublicMembersOnly(String parent) =>
+    'The group will be public to members of $parent. They can see it and join without approval.';
+String _klPrivacyWarningPublicMembersOnly(String parent) =>
+    'Eqimattaq ${klCase(parent, '-mi', '-imi')} ilaasortanut ammasuuvoq. Taakku akuerineqaqqaaratik eqimattaq takusinnaallugulu peqataaffigisinnaavaat.';
 
 // ---- cSubGroupTree.flipTitle ----
-// da (upstream, compiled): (parent) => `Skift til kun medlemmer af ${parent}?`
-// en (upstream, compiled): (parent) => `Switch to only members of ${parent}?`
-// kl (upstream, compiled): (parent) => `Skift til kun medlemmer af ${parent}?`
-String _daFlipTitle(Object? a0) => todoMessage('cSubGroupTree.flipTitle', [a0]);
-String _enFlipTitle(Object? a0) => todoMessage('cSubGroupTree.flipTitle', [a0]);
-String _klFlipTitle(Object? a0) => todoMessage('cSubGroupTree.flipTitle', [a0]);
+String _daFlipTitle(String parent) => 'Skift til kun medlemmer af $parent?';
+String _enFlipTitle(String parent) => 'Switch to only members of $parent?';
+String _klFlipTitle(String parent) =>
+    '$parent: ilaasortanut kisimi atuutilersinniarpiuk?';
 
 // ---- cSubGroupTree.flipBody ----
-// da (upstream, compiled): (parent) => `Disse medlemmer er ikke med i ${parent} og bliver fjernet fra gruppen:`
-// en (upstream, compiled): (parent) => `These members are not in ${parent} and will be removed from the group:`
-// kl (upstream, compiled): (parent) => `Disse medlemmer er ikke med i ${parent} og bliver fjernet fra gruppen:`
-String _daFlipBody(Object? a0) => todoMessage('cSubGroupTree.flipBody', [a0]);
-String _enFlipBody(Object? a0) => todoMessage('cSubGroupTree.flipBody', [a0]);
-String _klFlipBody(Object? a0) => todoMessage('cSubGroupTree.flipBody', [a0]);
+String _daFlipBody(String parent) =>
+    'Disse medlemmer er ikke med i $parent og bliver fjernet fra gruppen:';
+String _enFlipBody(String parent) =>
+    'These members are not in $parent and will be removed from the group:';
+String _klFlipBody(String parent) =>
+    'Ilaasortat makku ${klCase(parent, '-mi', '-imi')} ilaasortaanngillat, eqimattamillu piiarneqassapput:';
 
 // ---- cSubGroupTree.flipMore ----
-// da (upstream, compiled): (n) => n === 1 ? "og 1 mere" : `og ${n} mere`
-// en (upstream, compiled): (n) => n === 1 ? "and 1 more" : `and ${n} more`
-// kl (upstream, compiled): (n) => n === 1 ? "og 1 mere" : `og ${n} mere`
-String _daFlipMore(Object? a0) => todoMessage('cSubGroupTree.flipMore', [a0]);
-String _enFlipMore(Object? a0) => todoMessage('cSubGroupTree.flipMore', [a0]);
-String _klFlipMore(Object? a0) => todoMessage('cSubGroupTree.flipMore', [a0]);
+String _daFlipMore(num n) => n == 1 ? 'og 1 mere' : 'og $n mere';
+String _enFlipMore(num n) => n == 1 ? 'and 1 more' : 'and $n more';
+String _klFlipMore(num n) => 'allat ${klNum(n, '-t', '-it')}';
 
 // ---- cSubGroupTree.flipWithdrawn ----
-// da (upstream, compiled): (requests, invitations) => `${list([...requests > 0 ? [n2(requests, "ans\xF8gning", "ans\xF8gninger")] : [], ...invitations > 0 ? [n2(invitations, "invitation", "invitationer")] : []], "og")} tr\xE6kkes ogs\xE5 tilbage.`
-// en (upstream, compiled): (requests, invitations) => `${list([...requests > 0 ? [n2(requests, "request", "requests")] : [], ...invitations > 0 ? [n2(invitations, "invitation", "invitations")] : []], "and")} will also be withdrawn.`
-// kl (upstream, compiled): (requests, invitations) => `${list([...requests > 0 ? [n2(requests, "ans\xF8gning", "ans\xF8gninger")] : [], ...invitations > 0 ? [n2(invitations, "invitation", "invitationer")] : []], "og")} tr\xE6kkes ogs\xE5 tilbage.`
-String _daFlipWithdrawn(Object? a0, Object? a1) => todoMessage('cSubGroupTree.flipWithdrawn', [a0, a1]);
-String _enFlipWithdrawn(Object? a0, Object? a1) => todoMessage('cSubGroupTree.flipWithdrawn', [a0, a1]);
-String _klFlipWithdrawn(Object? a0, Object? a1) => todoMessage('cSubGroupTree.flipWithdrawn', [a0, a1]);
+String _daFlipWithdrawn(num requests, num invitations) =>
+    '${_list([if (requests > 0) _n2(requests, 'ansøgning', 'ansøgninger'), if (invitations > 0) _n2(invitations, 'invitation', 'invitationer')], 'og')} trækkes også tilbage.';
+String _enFlipWithdrawn(num requests, num invitations) =>
+    '${_list([if (requests > 0) _n2(requests, 'request', 'requests'), if (invitations > 0) _n2(invitations, 'invitation', 'invitations')], 'and')} will also be withdrawn.';
+String _klFlipWithdrawn(num requests, num invitations) =>
+    'Aamma peerneqassapput: ${_list([if (requests > 0) 'qinnuteqaatit ${klNum(requests, '-t', '-it')}', if (invitations > 0) 'qaaqqusissutit ${klNum(invitations, '-t', '-it')}'], 'aamma')}.';
 
 // ---- cSubGroupTree.flipDescendants ----
-// da (upstream, compiled): (n) => n === 1 ? "1 medlemskab i en undergruppe fjernes ogs\xE5." : `${n} medlemskaber i undergrupper fjernes ogs\xE5.`
-// en (upstream, compiled): (n) => n === 1 ? "1 membership in a subgroup is also removed." : `${n} memberships in subgroups are also removed.`
-// kl (upstream, compiled): (n) => n === 1 ? "1 medlemskab i en undergruppe fjernes ogs\xE5." : `${n} medlemskaber i undergrupper fjernes ogs\xE5.`
-String _daFlipDescendants(Object? a0) => todoMessage('cSubGroupTree.flipDescendants', [a0]);
-String _enFlipDescendants(Object? a0) => todoMessage('cSubGroupTree.flipDescendants', [a0]);
-String _klFlipDescendants(Object? a0) => todoMessage('cSubGroupTree.flipDescendants', [a0]);
+String _daFlipDescendants(num n) => n == 1
+    ? '1 medlemskab i en undergruppe fjernes også.'
+    : '$n medlemskaber i undergrupper fjernes også.';
+String _enFlipDescendants(num n) => n == 1
+    ? '1 membership in a subgroup is also removed.'
+    : '$n memberships in subgroups are also removed.';
+String _klFlipDescendants(num n) =>
+    'Eqimattani ataaniittuni ilaasortaanerit ${klNum(n, '-t', '-it')} aamma peerneqassapput.';
 
 // ---- cSubGroupTree.flipActorRemoved ----
-// da (upstream, compiled): (parent) => `Du er ikke medlem af ${parent}, s\xE5 du kan ikke g\xF8re gruppen kun for dens medlemmer.`
-// en (upstream, compiled): (parent) => `You are not a member of ${parent}, so you cannot make the group members-only.`
-// kl (upstream, compiled): (parent) => `Du er ikke medlem af ${parent}, s\xE5 du kan ikke g\xF8re gruppen kun for dens medlemmer.`
-String _daFlipActorRemoved(Object? a0) => todoMessage('cSubGroupTree.flipActorRemoved', [a0]);
-String _enFlipActorRemoved(Object? a0) => todoMessage('cSubGroupTree.flipActorRemoved', [a0]);
-String _klFlipActorRemoved(Object? a0) => todoMessage('cSubGroupTree.flipActorRemoved', [a0]);
+String _daFlipActorRemoved(String parent) =>
+    'Du er ikke medlem af $parent, så du kan ikke gøre gruppen kun for dens medlemmer.';
+String _enFlipActorRemoved(String parent) =>
+    'You are not a member of $parent, so you cannot make the group members-only.';
+String _klFlipActorRemoved(String parent) =>
+    '${klCase(parent, '-mi', '-imi')} ilaasortaanngilatit, taamaattumik eqimattaq ilaasortanut kisimi atuuttussanngortissinnaanngilat.';
 
 // ---- cSubGroupTree.flipConfirm ----
-// da (upstream, compiled): (n) => n === 0 ? "Skift" : `Skift og fjern ${n}`
-// en (upstream, compiled): (n) => n === 0 ? "Switch" : `Switch and remove ${n}`
-// kl (upstream, compiled): (n) => n === 0 ? "Skift" : `Skift og fjern ${n}`
-String _daFlipConfirm(Object? a0) => todoMessage('cSubGroupTree.flipConfirm', [a0]);
-String _enFlipConfirm(Object? a0) => todoMessage('cSubGroupTree.flipConfirm', [a0]);
-String _klFlipConfirm(Object? a0) => todoMessage('cSubGroupTree.flipConfirm', [a0]);
+String _daFlipConfirm(num n) => n == 0 ? 'Skift' : 'Skift og fjern $n';
+String _enFlipConfirm(num n) => n == 0 ? 'Switch' : 'Switch and remove $n';
+String _klFlipConfirm(num n) => n == 0
+    ? 'Allanngortiguk'
+    : 'Allanngortiguk ${klNum(n, '-llu', '-illu')} piiarlugit';
 
 // ---- cSubGroupTree.alsoLeaves ----
-// da (upstream, compiled): (names) => `Du forlader ogs\xE5 ${list(names, "og")}.`
-// en (upstream, compiled): (names) => `You also leave ${list(names, "and")}.`
-// kl (upstream, compiled): (names) => `Du forlader ogs\xE5 ${list(names, "og")}.`
-String _daAlsoLeaves(Object? a0) => todoMessage('cSubGroupTree.alsoLeaves', [a0]);
-String _enAlsoLeaves(Object? a0) => todoMessage('cSubGroupTree.alsoLeaves', [a0]);
-String _klAlsoLeaves(Object? a0) => todoMessage('cSubGroupTree.alsoLeaves', [a0]);
+String _daAlsoLeaves(List<String> names) =>
+    'Du forlader også ${_list(names, 'og')}.';
+String _enAlsoLeaves(List<String> names) =>
+    'You also leave ${_list(names, 'and')}.';
+String _klAlsoLeaves(List<String> names) =>
+    'Aamma qimassavatit: ${_list(names, 'aamma')}.';
 
 // ---- cSubGroupTree.removalAlso ----
-// da (upstream, compiled): (name, groups) => `${name} fjernes ogs\xE5 fra ${list(groups, "og")}.`
-// en (upstream, compiled): (name, groups) => `${name} is also removed from ${list(groups, "and")}.`
-// kl (upstream, compiled): (name, groups) => `${name} fjernes ogs\xE5 fra ${list(groups, "og")}.`
-String _daRemovalAlso(Object? a0, Object? a1) => todoMessage('cSubGroupTree.removalAlso', [a0, a1]);
-String _enRemovalAlso(Object? a0, Object? a1) => todoMessage('cSubGroupTree.removalAlso', [a0, a1]);
-String _klRemovalAlso(Object? a0, Object? a1) => todoMessage('cSubGroupTree.removalAlso', [a0, a1]);
+String _daRemovalAlso(String name, List<String> groups) =>
+    '$name fjernes også fra ${_list(groups, 'og')}.';
+String _enRemovalAlso(String name, List<String> groups) =>
+    '$name is also removed from ${_list(groups, 'and')}.';
+String _klRemovalAlso(String name, List<String> groups) =>
+    '$name aamma peerneqassaaq makkunannga: ${_list(groups, 'aamma')}.';
 
 // ---- cSubGroupTree.removalUnknown ----
-// da (upstream, compiled): (name) => `Vi kunne ikke se, om ${name} ogs\xE5 fjernes fra undergrupper.`
-// en (upstream, compiled): (name) => `We could not check whether ${name} is also removed from subgroups.`
-// kl (upstream, compiled): (name) => `Vi kunne ikke se, om ${name} ogs\xE5 fjernes fra undergrupper.`
-String _daRemovalUnknown(Object? a0) => todoMessage('cSubGroupTree.removalUnknown', [a0]);
-String _enRemovalUnknown(Object? a0) => todoMessage('cSubGroupTree.removalUnknown', [a0]);
-String _klRemovalUnknown(Object? a0) => todoMessage('cSubGroupTree.removalUnknown', [a0]);
+String _daRemovalUnknown(String name) =>
+    'Vi kunne ikke se, om $name også fjernes fra undergrupper.';
+String _enRemovalUnknown(String name) =>
+    'We could not check whether $name is also removed from subgroups.';
+String _klRemovalUnknown(String name) =>
+    'Takusinnaanngilarput $name eqimattanit ataaniittunit aamma peerneqassanersoq.';
 
 // ---- cSubGroupTree.alsoJoins ----
-// da (upstream, compiled): (names) => `Du bliver ogs\xE5 medlem af ${list(names, "og")}.`
-// en (upstream, compiled): (names) => `You will also become a member of ${list(names, "and")}.`
-// kl (upstream, compiled): (names) => `Du bliver ogs\xE5 medlem af ${list(names, "og")}.`
-String _daAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.alsoJoins', [a0]);
-String _enAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.alsoJoins', [a0]);
-String _klAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.alsoJoins', [a0]);
+String _daAlsoJoins(List<String> names) =>
+    'Du bliver også medlem af ${_list(names, 'og')}.';
+String _enAlsoJoins(List<String> names) =>
+    'You will also become a member of ${_list(names, 'and')}.';
+String _klAlsoJoins(List<String> names) =>
+    'Aamma ilaasortanngussaatit: ${_list(names, 'aamma')}.';
 
 // ---- cSubGroupTree.nowMemberOfAll ----
-// da (upstream, compiled): (names) => `Du er nu medlem af ${list(names, "og")}.`
-// en (upstream, compiled): (names) => `You are now a member of ${list(names, "and")}.`
-// kl (upstream, compiled): (names) => `Du er nu medlem af ${list(names, "og")}.`
-String _daNowMemberOfAll(Object? a0) => todoMessage('cSubGroupTree.nowMemberOfAll', [a0]);
-String _enNowMemberOfAll(Object? a0) => todoMessage('cSubGroupTree.nowMemberOfAll', [a0]);
-String _klNowMemberOfAll(Object? a0) => todoMessage('cSubGroupTree.nowMemberOfAll', [a0]);
+String _daNowMemberOfAll(List<String> names) =>
+    'Du er nu medlem af ${_list(names, 'og')}.';
+String _enNowMemberOfAll(List<String> names) =>
+    'You are now a member of ${_list(names, 'and')}.';
+String _klNowMemberOfAll(List<String> names) =>
+    'Maanna ilaasortaavutit: ${_list(names, 'aamma')}.';
 
 // ---- cSubGroupTree.goTo ----
-// da (upstream, compiled): (name) => `G\xE5 til ${name}`
-// en (upstream, compiled): (name) => `Go to ${name}`
-// kl (upstream, compiled): (name) => `G\xE5 til ${name}`
-String _daGoTo(Object? a0) => todoMessage('cSubGroupTree.goTo', [a0]);
-String _enGoTo(Object? a0) => todoMessage('cSubGroupTree.goTo', [a0]);
-String _klGoTo(Object? a0) => todoMessage('cSubGroupTree.goTo', [a0]);
+String _daGoTo(String name) => 'Gå til $name';
+String _enGoTo(String name) => 'Go to $name';
+String _klGoTo(String name) => '$name takuuk';
 
 // ---- cSubGroupTree.inviteeAlsoJoins ----
-// da (upstream, compiled): (who, names) => `${who} er ikke medlem af ${list(names, "og")} endnu og bliver ogs\xE5 medlem ved at takke ja.`
-// en (upstream, compiled): (who, names) => `${who} is not a member of ${list(names, "and")} yet and will also become one by accepting.`
-// kl (upstream, compiled): (who, names) => `${who} er ikke medlem af ${list(names, "og")} endnu og bliver ogs\xE5 medlem ved at takke ja.`
-String _daInviteeAlsoJoins(Object? a0, Object? a1) => todoMessage('cSubGroupTree.inviteeAlsoJoins', [a0, a1]);
-String _enInviteeAlsoJoins(Object? a0, Object? a1) => todoMessage('cSubGroupTree.inviteeAlsoJoins', [a0, a1]);
-String _klInviteeAlsoJoins(Object? a0, Object? a1) => todoMessage('cSubGroupTree.inviteeAlsoJoins', [a0, a1]);
+String _daInviteeAlsoJoins(String who, List<String> names) =>
+    '$who er ikke medlem af ${_list(names, 'og')} endnu og bliver også medlem ved at takke ja.';
+String _enInviteeAlsoJoins(String who, List<String> names) =>
+    '$who is not a member of ${_list(names, 'and')} yet and will also become one by accepting.';
+String _klInviteeAlsoJoins(String who, List<String> names) =>
+    '$who suli ilaasortaanngilaq: ${_list(names, 'aamma')}. Akuerinnikkuni aamma ilaasortanngussaaq.';
 
 // ---- cSubGroupTree.linkAlsoJoins ----
-// da (upstream, compiled): (names) => `Linket giver ogs\xE5 adgang til ${list(names, "og")}.`
-// en (upstream, compiled): (names) => `The link also gives access to ${list(names, "and")}.`
-// kl (upstream, compiled): (names) => `Linket giver ogs\xE5 adgang til ${list(names, "og")}.`
-String _daLinkAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.linkAlsoJoins', [a0]);
-String _enLinkAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.linkAlsoJoins', [a0]);
-String _klLinkAlsoJoins(Object? a0) => todoMessage('cSubGroupTree.linkAlsoJoins', [a0]);
+String _daLinkAlsoJoins(List<String> names) =>
+    'Linket giver også adgang til ${_list(names, 'og')}.';
+String _enLinkAlsoJoins(List<String> names) =>
+    'The link also gives access to ${_list(names, 'and')}.';
+String _klLinkAlsoJoins(List<String> names) =>
+    'Linki aamma iserfiuvoq: ${_list(names, 'aamma')}.';
 
 // ---- cSubGroupTree.placedUnder ----
-// da (upstream, compiled): (path) => `Gruppen ligger under ${path}.`
-// en (upstream, compiled): (path) => `The group sits under ${path}.`
-// kl (upstream, compiled): (path) => `Gruppen ligger under ${path}.`
-String _daPlacedUnder(Object? a0) => todoMessage('cSubGroupTree.placedUnder', [a0]);
-String _enPlacedUnder(Object? a0) => todoMessage('cSubGroupTree.placedUnder', [a0]);
-String _klPlacedUnder(Object? a0) => todoMessage('cSubGroupTree.placedUnder', [a0]);
+String _daPlacedUnder(String path) => 'Gruppen ligger under $path.';
+String _enPlacedUnder(String path) => 'The group sits under $path.';
+String _klPlacedUnder(String path) =>
+    'Eqimattaq ${klCase(path, '-p', '-ip')} ataaniippoq.';
 
 // ---- cSubGroupTree.attachPick ----
-// da (upstream, compiled): (name) => `Flyt under ${name}`
-// en (upstream, compiled): (name) => `Move under ${name}`
-// kl (upstream, compiled): (name) => `Flyt under ${name}`
-String _daAttachPick(Object? a0) => todoMessage('cSubGroupTree.attachPick', [a0]);
-String _enAttachPick(Object? a0) => todoMessage('cSubGroupTree.attachPick', [a0]);
-String _klAttachPick(Object? a0) => todoMessage('cSubGroupTree.attachPick', [a0]);
+String _daAttachPick(String name) => 'Flyt under $name';
+String _enAttachPick(String name) => 'Move under $name';
+String _klAttachPick(String name) =>
+    '${klCase(name, '-p', '-ip')} ataanut nuuguk';
 
 // ---- cSubGroupTree.attachTitle ----
-// da (upstream, compiled): (name) => `Flyt gruppen under ${name}?`
-// en (upstream, compiled): (name) => `Move the group under ${name}?`
-// kl (upstream, compiled): (name) => `Flyt gruppen under ${name}?`
-String _daAttachTitle(Object? a0) => todoMessage('cSubGroupTree.attachTitle', [a0]);
-String _enAttachTitle(Object? a0) => todoMessage('cSubGroupTree.attachTitle', [a0]);
-String _klAttachTitle(Object? a0) => todoMessage('cSubGroupTree.attachTitle', [a0]);
+String _daAttachTitle(String name) => 'Flyt gruppen under $name?';
+String _enAttachTitle(String name) => 'Move the group under $name?';
+String _klAttachTitle(String name) =>
+    'Eqimattaq ${klCase(name, '-p', '-ip')} ataanut nuunniarpiuk?';
 
 // ---- cSubGroupTree.previewMembersOnly ----
-// da (upstream, compiled): (parent) => `Gruppen bliver kun for medlemmer af ${parent}.`
-// en (upstream, compiled): (parent) => `The group becomes only for members of ${parent}.`
-// kl (upstream, compiled): (parent) => `Gruppen bliver kun for medlemmer af ${parent}.`
-String _daPreviewMembersOnly(Object? a0) => todoMessage('cSubGroupTree.previewMembersOnly', [a0]);
-String _enPreviewMembersOnly(Object? a0) => todoMessage('cSubGroupTree.previewMembersOnly', [a0]);
-String _klPreviewMembersOnly(Object? a0) => todoMessage('cSubGroupTree.previewMembersOnly', [a0]);
+String _daPreviewMembersOnly(String parent) =>
+    'Gruppen bliver kun for medlemmer af $parent.';
+String _enPreviewMembersOnly(String parent) =>
+    'The group becomes only for members of $parent.';
+String _klPreviewMembersOnly(String parent) =>
+    'Eqimattaq ${klCase(parent, '-mi', '-imi')} ilaasortanut kisimi atuutilissaaq.';
 
 // ---- cSubGroupTree.previewRemoved ----
-// da (upstream, compiled): (n) => n === 1 ? "1 medlemskab i en undergruppe fjernes." : `${n} medlemskaber i undergrupper fjernes.`
-// en (upstream, compiled): (n) => n === 1 ? "1 membership in a subgroup is removed." : `${n} memberships in subgroups are removed.`
-// kl (upstream, compiled): (n) => n === 1 ? "1 medlemskab i en undergruppe fjernes." : `${n} medlemskaber i undergrupper fjernes.`
-String _daPreviewRemoved(Object? a0) => todoMessage('cSubGroupTree.previewRemoved', [a0]);
-String _enPreviewRemoved(Object? a0) => todoMessage('cSubGroupTree.previewRemoved', [a0]);
-String _klPreviewRemoved(Object? a0) => todoMessage('cSubGroupTree.previewRemoved', [a0]);
+String _daPreviewRemoved(num n) => n == 1
+    ? '1 medlemskab i en undergruppe fjernes.'
+    : '$n medlemskaber i undergrupper fjernes.';
+String _enPreviewRemoved(num n) => n == 1
+    ? '1 membership in a subgroup is removed.'
+    : '$n memberships in subgroups are removed.';
+String _klPreviewRemoved(num n) =>
+    'Eqimattani ataaniittuni ilaasortaanerit ${klNum(n, '-t', '-it')} peerneqassapput.';
 
 // ---- cSubGroupTree.membersOnlyMarker ----
-// da (upstream, compiled): (parent) => `Kun for medlemmer af ${parent}`
-// en (upstream, compiled): (parent) => `Only for members of ${parent}`
-// kl (upstream, compiled): (parent) => `Kun for medlemmer af ${parent}`
-String _daMembersOnlyMarker(Object? a0) => todoMessage('cSubGroupTree.membersOnlyMarker', [a0]);
-String _enMembersOnlyMarker(Object? a0) => todoMessage('cSubGroupTree.membersOnlyMarker', [a0]);
-String _klMembersOnlyMarker(Object? a0) => todoMessage('cSubGroupTree.membersOnlyMarker', [a0]);
+String _daMembersOnlyMarker(String parent) => 'Kun for medlemmer af $parent';
+String _enMembersOnlyMarker(String parent) => 'Only for members of $parent';
+String _klMembersOnlyMarker(String parent) => '$parent: ilaasortanut kisimi';

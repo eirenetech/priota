@@ -1,63 +1,79 @@
 // HAND-WRITTEN Dart ports of the function messages in cGroupHeader.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_group_header.dart';
 
-typedef CGroupHeaderPrivacyFn = String Function(Object? a0);
-typedef CGroupHeaderGroupChatUnreadFn = String Function(Object? a0);
-typedef CGroupHeaderSeeAllMembersFn = String Function(Object? a0);
-typedef CGroupHeaderWaitingFn = String Function(Object? a0);
-typedef CGroupHeaderWithdrawBodyFn = String Function(Object? a0);
-typedef CGroupHeaderLeaveBodyFn = String Function(Object? a0);
+/// [level] is a privacy level (`public`, `public_group`, `private`, …); null
+/// for one it does not know.
+typedef CGroupHeaderPrivacyFn = String? Function(String level);
+typedef CGroupHeaderGroupChatUnreadFn = String Function(num n);
+typedef CGroupHeaderSeeAllMembersFn = String Function(String more);
+typedef CGroupHeaderWaitingFn = String Function(num n);
+typedef CGroupHeaderWithdrawBodyFn = String Function(String group);
+typedef CGroupHeaderLeaveBodyFn = String Function(String group);
 
 // ---- cGroupHeader.privacy ----
-// da (upstream, compiled): (level) => PRIVACY_DA[level]
-// en (upstream, compiled): (level) => PRIVACY_EN[level]
-// kl (upstream, compiled): (level) => PRIVACY_KL[level]
-String _daPrivacy(Object? a0) => todoMessage('cGroupHeader.privacy', [a0]);
-String _enPrivacy(Object? a0) => todoMessage('cGroupHeader.privacy', [a0]);
-String _klPrivacy(Object? a0) => todoMessage('cGroupHeader.privacy', [a0]);
+String? _daPrivacy(String level) => const {
+  'public': 'Offentlig',
+  'public_group': 'Offentlig',
+  'private': 'Privat',
+  'private_group': 'Privat',
+  'restricted': 'Begrænset',
+  'restricted_group': 'Begrænset',
+  'secret_group': 'Skjult',
+}[level];
+String? _enPrivacy(String level) => const {
+  'public': 'Public',
+  'public_group': 'Public',
+  'private': 'Private',
+  'private_group': 'Private',
+  'restricted': 'Restricted',
+  'restricted_group': 'Restricted',
+  'secret_group': 'Hidden',
+}[level];
+String? _klPrivacy(String level) => const {
+  'public': 'Tamanut ammasoq',
+  'public_group': 'Tamanut ammasoq',
+  'private': 'Matoqqasoq',
+  'private_group': 'Matoqqasoq',
+  'restricted': 'Killilik',
+  'restricted_group': 'Killilik',
+  'secret_group': 'Toqqortaq',
+}[level];
 
 // ---- cGroupHeader.groupChatUnread ----
-// da (upstream, compiled): (n) => n === 1 ? "1 ul\xE6st besked" : `${n} ul\xE6ste beskeder`
-// en (upstream, compiled): (n) => n === 1 ? "1 unread message" : `${n} unread messages`
-// kl (upstream, compiled): (n) => n === 1 ? "Oqariartuut atuarneqarsimanngitsoq 1" : `Oqariartuutit atuarneqarsimanngitsut ${n}`
-String _daGroupChatUnread(Object? a0) => todoMessage('cGroupHeader.groupChatUnread', [a0]);
-String _enGroupChatUnread(Object? a0) => todoMessage('cGroupHeader.groupChatUnread', [a0]);
-String _klGroupChatUnread(Object? a0) => todoMessage('cGroupHeader.groupChatUnread', [a0]);
+String _daGroupChatUnread(num n) =>
+    n == 1 ? '1 ulæst besked' : '$n ulæste beskeder';
+String _enGroupChatUnread(num n) =>
+    n == 1 ? '1 unread message' : '$n unread messages';
+String _klGroupChatUnread(num n) => n == 1
+    ? 'Oqariartuut atuarneqarsimanngitsoq 1'
+    : 'Oqariartuutit atuarneqarsimanngitsut $n';
 
 // ---- cGroupHeader.seeAllMembers ----
-// da (upstream, compiled): (more) => `${more} \u2014 se alle medlemmer`
-// en (upstream, compiled): (more) => `${more} \u2014 see all members`
-// kl (upstream, compiled): (more) => `${more} \u2014 ilaasortat tamaasa takukkit`
-String _daSeeAllMembers(Object? a0) => todoMessage('cGroupHeader.seeAllMembers', [a0]);
-String _enSeeAllMembers(Object? a0) => todoMessage('cGroupHeader.seeAllMembers', [a0]);
-String _klSeeAllMembers(Object? a0) => todoMessage('cGroupHeader.seeAllMembers', [a0]);
+String _daSeeAllMembers(String more) => '$more — se alle medlemmer';
+String _enSeeAllMembers(String more) => '$more — see all members';
+String _klSeeAllMembers(String more) => '$more — ilaasortat tamaasa takukkit';
 
 // ---- cGroupHeader.waiting ----
-// da (upstream, compiled): (n) => `${n} venter`
-// en (upstream, compiled): (n) => `${n} waiting`
-// kl (upstream, compiled): (n) => `Utaqqisut ${n}`
-String _daWaiting(Object? a0) => todoMessage('cGroupHeader.waiting', [a0]);
-String _enWaiting(Object? a0) => todoMessage('cGroupHeader.waiting', [a0]);
-String _klWaiting(Object? a0) => todoMessage('cGroupHeader.waiting', [a0]);
+String _daWaiting(num n) => '$n venter';
+String _enWaiting(num n) => '$n waiting';
+String _klWaiting(num n) => 'Utaqqisut $n';
 
 // ---- cGroupHeader.withdrawBody ----
-// da (upstream, compiled): (group) => `Din anmodning om at blive medlem af ${group} bliver slettet, og administratorerne ser den ikke l\xE6ngere. Du kan altid anmode igen.`
-// en (upstream, compiled): (group) => `Your request to join ${group} will be deleted, and the admins won't see it any more. You can always ask again.`
-// kl (upstream, compiled): (group) => `${group}: ilaasortanngornissamut qinnuteqaatit peerneqassaaq, aqutsisullu takujunnaassavaat. Qinnuteqaqqissinnaajuarputit.`
-String _daWithdrawBody(Object? a0) => todoMessage('cGroupHeader.withdrawBody', [a0]);
-String _enWithdrawBody(Object? a0) => todoMessage('cGroupHeader.withdrawBody', [a0]);
-String _klWithdrawBody(Object? a0) => todoMessage('cGroupHeader.withdrawBody', [a0]);
+String _daWithdrawBody(String group) =>
+    'Din anmodning om at blive medlem af $group bliver slettet, og administratorerne ser den ikke længere. Du kan altid anmode igen.';
+String _enWithdrawBody(String group) =>
+    "Your request to join $group will be deleted, and the admins won't see it any more. You can always ask again.";
+String _klWithdrawBody(String group) =>
+    '$group: ilaasortanngornissamut qinnuteqaatit peerneqassaaq, aqutsisullu takujunnaassavaat. Qinnuteqaqqissinnaajuarputit.';
 
 // ---- cGroupHeader.leaveBody ----
-// da (upstream, compiled): (group) => `Du vil ikke l\xE6ngere v\xE6re medlem af ${group}, og du kan ikke skrive i gruppen. Du kan bede om at blive medlem igen senere.`
-// en (upstream, compiled): (group) => `You'll no longer be a member of ${group}, and you won't be able to post in the group. You can ask to join again later.`
-// kl (upstream, compiled): (group) => `${group}: ilaasortaajunnaassaatit, eqimattanilu allassinnaajunnaassaatit. Kingusinnerusukkut ilaasortanngoqqinnissamut qinnuteqarsinnaavutit.`
-String _daLeaveBody(Object? a0) => todoMessage('cGroupHeader.leaveBody', [a0]);
-String _enLeaveBody(Object? a0) => todoMessage('cGroupHeader.leaveBody', [a0]);
-String _klLeaveBody(Object? a0) => todoMessage('cGroupHeader.leaveBody', [a0]);
+String _daLeaveBody(String group) =>
+    'Du vil ikke længere være medlem af $group, og du kan ikke skrive i gruppen. Du kan bede om at blive medlem igen senere.';
+String _enLeaveBody(String group) =>
+    "You'll no longer be a member of $group, and you won't be able to post in the group. You can ask to join again later.";
+String _klLeaveBody(String group) =>
+    '$group: ilaasortaajunnaassaatit, eqimattanilu allassinnaajunnaassaatit. Kingusinnerusukkut ilaasortanngoqqinnissamut qinnuteqarsinnaavutit.';

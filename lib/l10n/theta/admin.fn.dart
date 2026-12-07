@@ -1,99 +1,80 @@
 // HAND-WRITTEN Dart ports of the function messages in admin.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'admin.dart';
 
-typedef AdminWaitingFn = String Function(Object? a0);
-typedef AdminStrangersRevokedHintFn = String Function(Object? a0);
-typedef AdminStrangersRevokedToggleFn = String Function(Object? a0);
-typedef AdminLastDaysFn = String Function(Object? a0);
-typedef AdminMembersFn = String Function(Object? a0);
-typedef AdminGroupPostsFn = String Function(Object? a0);
-typedef AdminInvitedByFn = String Function(Object? a0);
-typedef AdminInvitedCountFn = String Function(Object? a0);
-typedef AdminCanInviteToggleFn = String Function(Object? a0);
-typedef AdminReviewAccountToggleFn = String Function(Object? a0);
+typedef AdminWaitingFn = String Function(num n);
+typedef AdminStrangersRevokedHintFn = String Function(String name);
+typedef AdminStrangersRevokedToggleFn = String Function(bool on);
+typedef AdminLastDaysFn = String Function(num days);
+typedef AdminMembersFn = String Function(num n);
+typedef AdminGroupPostsFn = String Function(num n);
+typedef AdminInvitedByFn = String Function(String name);
+typedef AdminInvitedCountFn = String Function(num n);
+typedef AdminCanInviteToggleFn = String Function(bool on);
+typedef AdminReviewAccountToggleFn = String Function(bool on);
 
 // ---- admin.waiting ----
-// da (upstream, compiled): (n) => `${n} venter`
-// en (upstream, compiled): (n) => `${n} waiting`
-// kl (upstream, compiled): (n) => `Utaqqisut ${n}`
-String _daWaiting(Object? a0) => todoMessage('admin.waiting', [a0]);
-String _enWaiting(Object? a0) => todoMessage('admin.waiting', [a0]);
-String _klWaiting(Object? a0) => todoMessage('admin.waiting', [a0]);
+String _daWaiting(num n) => '$n venter';
+String _enWaiting(num n) => '$n waiting';
+String _klWaiting(num n) => 'Utaqqisut $n';
 
 // ---- admin.strangersRevokedHint ----
-// da (upstream, compiled): (name) => `Sl\xE5et til kan ${name} kun starte samtaler med folk, de deler en gruppe med.`
-// en (upstream, compiled): (name) => `When on, ${name} can only start conversations with people they share a group with.`
-// kl (upstream, compiled): (name) => `Ikkussigukku ${name} inunnut eqimattami peqatiminut kisimi oqaloqatigiilersinnaavoq.`
-String _daStrangersRevokedHint(Object? a0) => todoMessage('admin.strangersRevokedHint', [a0]);
-String _enStrangersRevokedHint(Object? a0) => todoMessage('admin.strangersRevokedHint', [a0]);
-String _klStrangersRevokedHint(Object? a0) => todoMessage('admin.strangersRevokedHint', [a0]);
+String _daStrangersRevokedHint(String name) =>
+    'Slået til kan $name kun starte samtaler med folk, de deler en gruppe med.';
+String _enStrangersRevokedHint(String name) =>
+    'When on, $name can only start conversations with people they share a group with.';
+String _klStrangersRevokedHint(String name) =>
+    'Ikkussigukku $name inunnut eqimattami peqatiminut kisimi oqaloqatigiilersinnaavoq.';
 
 // ---- admin.strangersRevokedToggle ----
-// da (upstream, compiled): (on) => `M\xE5 ikke skrive til fremmede: ${on ? "Sl\xE5 fra" : "Sl\xE5 til"}`
-// en (upstream, compiled): (on) => `May not write to strangers: ${on ? "Turn off" : "Turn on"}`
-// kl (upstream, compiled): (on) => `Ilisarisimanngisaminut allassanngilaq: ${on ? "Qamikkiuk" : "Ikikkiuk"}`
-String _daStrangersRevokedToggle(Object? a0) => todoMessage('admin.strangersRevokedToggle', [a0]);
-String _enStrangersRevokedToggle(Object? a0) => todoMessage('admin.strangersRevokedToggle', [a0]);
-String _klStrangersRevokedToggle(Object? a0) => todoMessage('admin.strangersRevokedToggle', [a0]);
+String _daStrangersRevokedToggle(bool on) =>
+    'Må ikke skrive til fremmede: ${on ? 'Slå fra' : 'Slå til'}';
+String _enStrangersRevokedToggle(bool on) =>
+    'May not write to strangers: ${on ? 'Turn off' : 'Turn on'}';
+String _klStrangersRevokedToggle(bool on) =>
+    'Ilisarisimanngisaminut allassanngilaq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
 
 // ---- admin.lastDays ----
-// da (upstream, compiled): (days) => `Seneste ${days} dage`
-// en (upstream, compiled): (days) => `Last ${days} days`
-// kl (upstream, compiled): (days) => `Ullut ${days} kingulliit`
-String _daLastDays(Object? a0) => todoMessage('admin.lastDays', [a0]);
-String _enLastDays(Object? a0) => todoMessage('admin.lastDays', [a0]);
-String _klLastDays(Object? a0) => todoMessage('admin.lastDays', [a0]);
+String _daLastDays(num days) => 'Seneste $days dage';
+String _enLastDays(num days) => 'Last $days days';
+String _klLastDays(num days) => 'Ullut $days kingulliit';
 
 // ---- admin.members ----
-// da (upstream, compiled): (n) => `${n} medlemmer`
-// en (upstream, compiled): (n) => n === 1 ? "1 member" : `${n} members`
-// kl (upstream, compiled): (n) => n === 1 ? "ilaasortaq 1" : `ilaasortat ${n}`
-String _daMembers(Object? a0) => todoMessage('admin.members', [a0]);
-String _enMembers(Object? a0) => todoMessage('admin.members', [a0]);
-String _klMembers(Object? a0) => todoMessage('admin.members', [a0]);
+String _daMembers(num n) => '$n medlemmer';
+String _enMembers(num n) => n == 1 ? '1 member' : '$n members';
+String _klMembers(num n) => n == 1 ? 'ilaasortaq 1' : 'ilaasortat $n';
 
 // ---- admin.groupPosts ----
-// da (upstream, compiled): (n) => `${n} opslag`
-// en (upstream, compiled): (n) => n === 1 ? "1 post" : `${n} posts`
-// kl (upstream, compiled): (n) => n === 1 ? "allagarsiussaq 1" : `allagarsiussat ${n}`
-String _daGroupPosts(Object? a0) => todoMessage('admin.groupPosts', [a0]);
-String _enGroupPosts(Object? a0) => todoMessage('admin.groupPosts', [a0]);
-String _klGroupPosts(Object? a0) => todoMessage('admin.groupPosts', [a0]);
+String _daGroupPosts(num n) => '$n opslag';
+String _enGroupPosts(num n) => n == 1 ? '1 post' : '$n posts';
+String _klGroupPosts(num n) =>
+    n == 1 ? 'allagarsiussaq 1' : 'allagarsiussat $n';
 
 // ---- admin.invitedBy ----
-// da (upstream, compiled): (name) => `Inviteret af ${name}`
-// en (upstream, compiled): (name) => `Invited by ${name}`
-// kl (upstream, compiled): (name) => `${klCase(name, "-p", "-ip")} qaaqquaa`
-String _daInvitedBy(Object? a0) => todoMessage('admin.invitedBy', [a0]);
-String _enInvitedBy(Object? a0) => todoMessage('admin.invitedBy', [a0]);
-String _klInvitedBy(Object? a0) => todoMessage('admin.invitedBy', [a0]);
+String _daInvitedBy(String name) => 'Inviteret af $name';
+String _enInvitedBy(String name) => 'Invited by $name';
+String _klInvitedBy(String name) => '${klCase(name, '-p', '-ip')} qaaqquaa';
 
 // ---- admin.invitedCount ----
-// da (upstream, compiled): (n) => `Har inviteret ${n}`
-// en (upstream, compiled): (n) => `Has invited ${n}`
-// kl (upstream, compiled): (n) => `Qaaqqusisimavoq: ${n}`
-String _daInvitedCount(Object? a0) => todoMessage('admin.invitedCount', [a0]);
-String _enInvitedCount(Object? a0) => todoMessage('admin.invitedCount', [a0]);
-String _klInvitedCount(Object? a0) => todoMessage('admin.invitedCount', [a0]);
+String _daInvitedCount(num n) => 'Har inviteret $n';
+String _enInvitedCount(num n) => 'Has invited $n';
+String _klInvitedCount(num n) => 'Qaaqqusisimavoq: $n';
 
 // ---- admin.canInviteToggle ----
-// da (upstream, compiled): (on) => `Kan invitere: ${on ? "Sl\xE5 fra" : "Sl\xE5 til"}`
-// en (upstream, compiled): (on) => `Can invite: ${on ? "Turn off" : "Turn on"}`
-// kl (upstream, compiled): (on) => `Qaaqqusisinnaavoq: ${on ? "Qamikkiuk" : "Ikikkiuk"}`
-String _daCanInviteToggle(Object? a0) => todoMessage('admin.canInviteToggle', [a0]);
-String _enCanInviteToggle(Object? a0) => todoMessage('admin.canInviteToggle', [a0]);
-String _klCanInviteToggle(Object? a0) => todoMessage('admin.canInviteToggle', [a0]);
+String _daCanInviteToggle(bool on) =>
+    'Kan invitere: ${on ? 'Slå fra' : 'Slå til'}';
+String _enCanInviteToggle(bool on) =>
+    'Can invite: ${on ? 'Turn off' : 'Turn on'}';
+String _klCanInviteToggle(bool on) =>
+    'Qaaqqusisinnaavoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
 
 // ---- admin.reviewAccountToggle ----
-// da (upstream, compiled): (on) => `App-review-konto: ${on ? "Sl\xE5 fra" : "Sl\xE5 til"}`
-// en (upstream, compiled): (on) => `App review account: ${on ? "Turn off" : "Turn on"}`
-// kl (upstream, compiled): (on) => `App-review-kontoq: ${on ? "Qamikkiuk" : "Ikikkiuk"}`
-String _daReviewAccountToggle(Object? a0) => todoMessage('admin.reviewAccountToggle', [a0]);
-String _enReviewAccountToggle(Object? a0) => todoMessage('admin.reviewAccountToggle', [a0]);
-String _klReviewAccountToggle(Object? a0) => todoMessage('admin.reviewAccountToggle', [a0]);
+String _daReviewAccountToggle(bool on) =>
+    'App-review-konto: ${on ? 'Slå fra' : 'Slå til'}';
+String _enReviewAccountToggle(bool on) =>
+    'App review account: ${on ? 'Turn off' : 'Turn on'}';
+String _klReviewAccountToggle(bool on) =>
+    'App-review-kontoq: ${on ? 'Qamikkiuk' : 'Ikikkiuk'}';
