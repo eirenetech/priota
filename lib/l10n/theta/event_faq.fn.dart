@@ -7,48 +7,48 @@
 
 part of 'event_faq.dart';
 
-typedef EventFaqQuestionOfFn = String Function(Object? a0);
-typedef EventFaqAnswerOfFn = String Function(Object? a0);
-typedef EventFaqMoveUpFn = String Function(Object? a0);
-typedef EventFaqMoveDownFn = String Function(Object? a0);
-typedef EventFaqRemoveFn = String Function(Object? a0);
+typedef EventFaqQuestionOfFn = String Function(num n);
+typedef EventFaqAnswerOfFn = String Function(num n);
+typedef EventFaqMoveUpFn = String Function(num n);
+typedef EventFaqMoveDownFn = String Function(num n);
+typedef EventFaqRemoveFn = String Function(num n);
 
 // ---- eventFaq.questionOf ----
 // da (upstream, compiled): (n) => `Sp\xF8rgsm\xE5l ${n}`
 // en (upstream, compiled): (n) => `Question ${n}`
 // kl (upstream, compiled): (n) => `Apeqqut ${n}`
-String _daQuestionOf(Object? a0) => todoMessage('eventFaq.questionOf', [a0]);
-String _enQuestionOf(Object? a0) => todoMessage('eventFaq.questionOf', [a0]);
-String _klQuestionOf(Object? a0) => todoMessage('eventFaq.questionOf', [a0]);
+String _daQuestionOf(num n) => "Spørgsmål $n";
+String _enQuestionOf(num n) => "Question $n";
+String _klQuestionOf(num n) => "Apeqqut $n";
 
 // ---- eventFaq.answerOf ----
 // da (upstream, compiled): (n) => `Svar p\xE5 sp\xF8rgsm\xE5l ${n}`
 // en (upstream, compiled): (n) => `Answer to question ${n}`
 // kl (upstream, compiled): (n) => `Svar p\xE5 sp\xF8rgsm\xE5l ${n}`
-String _daAnswerOf(Object? a0) => todoMessage('eventFaq.answerOf', [a0]);
-String _enAnswerOf(Object? a0) => todoMessage('eventFaq.answerOf', [a0]);
-String _klAnswerOf(Object? a0) => todoMessage('eventFaq.answerOf', [a0]);
+String _daAnswerOf(num n) => "Svar på spørgsmål $n";
+String _enAnswerOf(num n) => "Answer to question $n";
+String _klAnswerOf(num n) => "Apeqqummut $n-mut akissut";
 
 // ---- eventFaq.moveUp ----
 // da (upstream, compiled): (n) => `Flyt sp\xF8rgsm\xE5l ${n} op`
 // en (upstream, compiled): (n) => `Move question ${n} up`
 // kl (upstream, compiled): (n) => `Flyt sp\xF8rgsm\xE5l ${n} op`
-String _daMoveUp(Object? a0) => todoMessage('eventFaq.moveUp', [a0]);
-String _enMoveUp(Object? a0) => todoMessage('eventFaq.moveUp', [a0]);
-String _klMoveUp(Object? a0) => todoMessage('eventFaq.moveUp', [a0]);
+String _daMoveUp(num n) => "Flyt spørgsmål $n op";
+String _enMoveUp(num n) => "Move question $n up";
+String _klMoveUp(num n) => "Apeqqut $n qummut nuuguk";
 
 // ---- eventFaq.moveDown ----
 // da (upstream, compiled): (n) => `Flyt sp\xF8rgsm\xE5l ${n} ned`
 // en (upstream, compiled): (n) => `Move question ${n} down`
 // kl (upstream, compiled): (n) => `Flyt sp\xF8rgsm\xE5l ${n} ned`
-String _daMoveDown(Object? a0) => todoMessage('eventFaq.moveDown', [a0]);
-String _enMoveDown(Object? a0) => todoMessage('eventFaq.moveDown', [a0]);
-String _klMoveDown(Object? a0) => todoMessage('eventFaq.moveDown', [a0]);
+String _daMoveDown(num n) => "Flyt spørgsmål $n ned";
+String _enMoveDown(num n) => "Move question $n down";
+String _klMoveDown(num n) => "Apeqqut $n ammut nuuguk";
 
 // ---- eventFaq.remove ----
 // da (upstream, compiled): (n) => `Fjern sp\xF8rgsm\xE5l ${n}`
 // en (upstream, compiled): (n) => `Remove question ${n}`
 // kl (upstream, compiled): (n) => `Apeqqut ${n} peeruk`
-String _daRemove(Object? a0) => todoMessage('eventFaq.remove', [a0]);
-String _enRemove(Object? a0) => todoMessage('eventFaq.remove', [a0]);
-String _klRemove(Object? a0) => todoMessage('eventFaq.remove', [a0]);
+String _daRemove(num n) => "Fjern spørgsmål $n";
+String _enRemove(num n) => "Remove question $n";
+String _klRemove(num n) => "Apeqqut $n peeruk";

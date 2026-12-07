@@ -7,21 +7,33 @@
 
 part of 'inviter.dart';
 
-typedef InviterSignupsFn = String Function(Object? a0);
-typedef InviterCreatedOnFn = String Function(Object? a0);
+typedef InviterSignupsFn = String Function(num n);
+typedef InviterCreatedOnFn = String Function(String date);
 
 // ---- inviter.signups ----
 // da (upstream, compiled): (n) => n === 0 ? "Ingen er kommet med endnu" : n === 1 ? "1 er kommet med" : `${n} er kommet med`
 // en (upstream, compiled): (n) => n === 0 ? "Nobody has joined yet" : n === 1 ? "1 has joined" : `${n} have joined`
 // kl (upstream, compiled): (n) => n === 0 ? "Suli kinaluunniit isersimanngilaq" : n === 1 ? "Inuk 1 isersimavoq" : `Inuit ${n} isersimapput`
-String _daSignups(Object? a0) => todoMessage('inviter.signups', [a0]);
-String _enSignups(Object? a0) => todoMessage('inviter.signups', [a0]);
-String _klSignups(Object? a0) => todoMessage('inviter.signups', [a0]);
+String _daSignups(num n) => n == 0
+    ? 'Ingen er kommet med endnu'
+    : n == 1
+    ? '1 er kommet med'
+    : '$n er kommet med';
+String _enSignups(num n) => n == 0
+    ? 'Nobody has joined yet'
+    : n == 1
+    ? '1 has joined'
+    : '$n have joined';
+String _klSignups(num n) => n == 0
+    ? 'Suli kinaluunniit isersimanngilaq'
+    : n == 1
+    ? 'Inuk 1 isersimavoq'
+    : 'Inuit $n isersimapput';
 
 // ---- inviter.createdOn ----
 // da (upstream, compiled): (date) => `Lavet ${date}`
 // en (upstream, compiled): (date) => `Made ${date}`
 // kl (upstream, compiled): (date) => `Pilersinneqarpoq ${date}`
-String _daCreatedOn(Object? a0) => todoMessage('inviter.createdOn', [a0]);
-String _enCreatedOn(Object? a0) => todoMessage('inviter.createdOn', [a0]);
-String _klCreatedOn(Object? a0) => todoMessage('inviter.createdOn', [a0]);
+String _daCreatedOn(String date) => 'Lavet $date';
+String _enCreatedOn(String date) => 'Made $date';
+String _klCreatedOn(String date) => 'Pilersinneqarpoq $date';

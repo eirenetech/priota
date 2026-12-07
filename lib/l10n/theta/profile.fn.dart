@@ -7,12 +7,12 @@
 
 part of 'profile.dart';
 
-typedef ProfileMoreGroupsFn = String Function(Object? a0);
+typedef ProfileMoreGroupsFn = String Function(num n);
 
 // ---- profile.moreGroups ----
 // da (upstream, compiled): (n) => `+${n} flere`
 // en (upstream, compiled): (n) => `+${n} more`
 // kl (upstream, compiled): (n) => `+${n} allat`
-String _daMoreGroups(Object? a0) => todoMessage('profile.moreGroups', [a0]);
-String _enMoreGroups(Object? a0) => todoMessage('profile.moreGroups', [a0]);
-String _klMoreGroups(Object? a0) => todoMessage('profile.moreGroups', [a0]);
+String _daMoreGroups(num n) => '+$n flere';
+String _enMoreGroups(num n) => '+$n more';
+String _klMoreGroups(num n) => '+$n allat';

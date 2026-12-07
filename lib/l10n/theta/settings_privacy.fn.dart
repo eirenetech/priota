@@ -7,12 +7,24 @@
 
 part of 'settings_privacy.dart';
 
-typedef SettingsPrivacyIntroFn = String Function(Object? a0);
+typedef SettingsPrivacyIntroFn = RichMsg Function(RichSpan Function(String text) link);
 
 // ---- settingsPrivacy.intro ----
 // da (upstream, compiled): (link) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "L\xE6s hvordan vi behandler dine oplysninger i ", link("Thetas privatlivspolitik"), "." ] })
 // en (upstream, compiled): (link) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Read how we handle your information in ", link("Theta's privacy policy"), "." ] })
 // kl (upstream, compiled): (link) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Paasissutissat ilinnut tunngasut qanoq suliarisarnerivut ", link("Theta-p namminermut paasissutissat pillugit politikkiani"), " atuakkit." ] })
-String _daIntro(Object? a0) => todoMessage('settingsPrivacy.intro', [a0]);
-String _enIntro(Object? a0) => todoMessage('settingsPrivacy.intro', [a0]);
-String _klIntro(Object? a0) => todoMessage('settingsPrivacy.intro', [a0]);
+RichMsg _daIntro(RichSpan Function(String text) link) => RichMsg([
+  const RichSpan.text('Læs hvordan vi behandler dine oplysninger i '),
+  link('Thetas privatlivspolitik'),
+  const RichSpan.text('.'),
+]);
+RichMsg _enIntro(RichSpan Function(String text) link) => RichMsg([
+  const RichSpan.text('Read how we handle your information in '),
+  link("Theta's privacy policy"),
+  const RichSpan.text('.'),
+]);
+RichMsg _klIntro(RichSpan Function(String text) link) => RichMsg([
+  const RichSpan.text('Paasissutissat ilinnut tunngasut qanoq suliarisarnerivut '),
+  link('Theta-p namminermut paasissutissat pillugit politikkiani'),
+  const RichSpan.text(' atuakkit.'),
+]);

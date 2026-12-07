@@ -7,12 +7,12 @@
 
 part of 'notifications.dart';
 
-typedef NotificationsQuotedFn = String Function(Object? a0);
+typedef NotificationsQuotedFn = String Function(String text);
 
 // ---- notifications.quoted ----
 // da (upstream, compiled): (text) => `\u201C${text}\u201D`
 // en (upstream, compiled): (text) => `\u201C${text}\u201D`
 // kl (upstream, compiled): (text) => `\u201C${text}\u201D`
-String _daQuoted(Object? a0) => todoMessage('notifications.quoted', [a0]);
-String _enQuoted(Object? a0) => todoMessage('notifications.quoted', [a0]);
-String _klQuoted(Object? a0) => todoMessage('notifications.quoted', [a0]);
+String _daQuoted(String text) => '“$text”';
+String _enQuoted(String text) => '“$text”';
+String _klQuoted(String text) => '“$text”';

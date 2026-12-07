@@ -7,21 +7,21 @@
 
 part of 'welcome.dart';
 
-typedef WelcomeInvitedByFn = String Function(Object? a0);
-typedef WelcomeRecommendsFn = String Function(Object? a0);
+typedef WelcomeInvitedByFn = String Function(String name);
+typedef WelcomeRecommendsFn = String Function(String name);
 
 // ---- welcome.invitedBy ----
 // da (upstream, compiled): (name) => `${name} inviterede dig`
 // en (upstream, compiled): (name) => `${name} invited you`
 // kl (upstream, compiled): (name) => `${klCase(name, "-p", "-ip")} qaaqquaatit`
-String _daInvitedBy(Object? a0) => todoMessage('welcome.invitedBy', [a0]);
-String _enInvitedBy(Object? a0) => todoMessage('welcome.invitedBy', [a0]);
-String _klInvitedBy(Object? a0) => todoMessage('welcome.invitedBy', [a0]);
+String _daInvitedBy(String name) => '$name inviterede dig';
+String _enInvitedBy(String name) => '$name invited you';
+String _klInvitedBy(String name) => '${klCase(name, '-p', '-ip')} qaaqquaatit';
 
 // ---- welcome.recommends ----
 // da (upstream, compiled): (name) => `${name} anbefaler disse grupper`
 // en (upstream, compiled): (name) => `${name} recommends these groups`
 // kl (upstream, compiled): (name) => `${klCase(name, "-p", "-ip")} eqimattat makku inassutigai`
-String _daRecommends(Object? a0) => todoMessage('welcome.recommends', [a0]);
-String _enRecommends(Object? a0) => todoMessage('welcome.recommends', [a0]);
-String _klRecommends(Object? a0) => todoMessage('welcome.recommends', [a0]);
+String _daRecommends(String name) => '$name anbefaler disse grupper';
+String _enRecommends(String name) => '$name recommends these groups';
+String _klRecommends(String name) => '${klCase(name, '-p', '-ip')} eqimattat makku inassutigai';

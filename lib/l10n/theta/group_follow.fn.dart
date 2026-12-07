@@ -7,12 +7,12 @@
 
 part of 'group_follow.dart';
 
-typedef GroupFollowFollowingGroupFn = String Function(Object? a0);
+typedef GroupFollowFollowingGroupFn = String Function(String group);
 
 // ---- groupFollow.followingGroup ----
 // da (upstream, compiled): (group) => `${group}, f\xF8lger`
 // en (upstream, compiled): (group) => `${group}, following`
 // kl (upstream, compiled): (group) => `${group}, malinnaaffigisat`
-String _daFollowingGroup(Object? a0) => todoMessage('groupFollow.followingGroup', [a0]);
-String _enFollowingGroup(Object? a0) => todoMessage('groupFollow.followingGroup', [a0]);
-String _klFollowingGroup(Object? a0) => todoMessage('groupFollow.followingGroup', [a0]);
+String _daFollowingGroup(String group) => '$group, følger';
+String _enFollowingGroup(String group) => '$group, following';
+String _klFollowingGroup(String group) => '$group, malinnaaffigisat';
