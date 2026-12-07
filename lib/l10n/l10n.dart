@@ -14,6 +14,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+export 'package:intl/intl.dart' show DateFormat, NumberFormat;
+export 'rich.dart';
+
 enum AppLocale {
   da,
   en,
