@@ -258,7 +258,12 @@ class _PostScreenState extends State<PostScreen> {
       appBar: AppBar(
         title: Text(post?.group.name ?? _group?.name ?? ''),
         actions: [
-          DesktopRefreshButton(onPressed: _refresh),
+          if (isDesktop)
+            IconButton(
+              tooltip: app.refresh,
+              icon: const Icon(Icons.refresh),
+              onPressed: _refresh,
+            ),
           if (post?.permalink != null)
             IconButton(
               tooltip: app.openInBrowser,
