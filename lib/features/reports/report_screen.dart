@@ -98,8 +98,11 @@ class GroupReportPage extends StatefulWidget {
 class _GroupReportPageState extends State<GroupReportPage> {
   late Future<String> _group = _load();
 
-  Future<String> _load() async =>
-      (await AppScope.api(context).group('${widget.groupId}')).name;
+  /// A retry's future fails before the builder listens: marked handled here,
+  /// the builder still gets the error.
+  Future<String> _load() =>
+      AppScope.api(context).group('${widget.groupId}').then((g) => g.name)
+        ..ignore();
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +118,11 @@ class _GroupReportPageState extends State<GroupReportPage> {
             return NoteText(CReportMessages.of(context).cannotReport);
           }
           if (error != null) {
-            return _Failed(onRetry: () => setState(() => _group = _load()));
+            return _Failed(
+              onRetry: () => setState(() {
+                _group = _load();
+              }),
+            );
           }
           if (!snap.hasData) return const LoadingView();
           return GroupReportForm(
@@ -717,7 +724,7 @@ class _PersonReportPageState extends State<PersonReportPage> {
 
   Future<ReportTargets> _load() => AppScope.api(
     context,
-  ).reportTargets(widget.conversationId, userId: widget.userId);
+  ).reportTargets(widget.conversationId, userId: widget.userId)..ignore();
 
   @override
   void dispose() {
@@ -781,7 +788,9 @@ class _PersonReportPageState extends State<PersonReportPage> {
                 NoteText(gone ? t.gone : t.prepareFailed, error: !gone),
                 if (!gone)
                   TextButton(
-                    onPressed: () => setState(() => _targets = _load()),
+                    onPressed: () => setState(() {
+                      _targets = _load();
+                    }),
                     child: Text(CommonMessages.of(context).tryAgain),
                   ),
               ],

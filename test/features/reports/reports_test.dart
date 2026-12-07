@@ -182,8 +182,9 @@ void main() {
         final theta = FakeTheta((req, path) {
           if (path == '/posts/5') return ok(postWith(5));
           if (path == '/groups/2/rules') return ok([], page: pageInfo());
-          if (path == '/posts/5/reports')
+          if (path == '/posts/5/reports') {
             return ok({'id': 1, 'status': 'pending'});
+          }
           return null;
         });
         await pumpRoutes(
@@ -312,8 +313,9 @@ void main() {
         if (path == '/groups/2') {
           return ok({'id': 2, 'slug': 'naboer', 'name': 'Naboerne'});
         }
-        if (path == '/groups/2/reports')
+        if (path == '/groups/2/reports') {
           return ok({'id': 1, 'status': 'pending'});
+        }
         return null;
       });
       await pumpRoutes(
@@ -478,8 +480,9 @@ void main() {
 
     testWidgets('the server refusing says why', (tester) async {
       final theta = FakeTheta((req, path) {
-        if (path == '/feedback')
+        if (path == '/feedback') {
           return apiError('rateLimited', 'For mange', 429);
+        }
         return null;
       });
       await pumpRoutes(

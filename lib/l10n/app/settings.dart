@@ -54,4 +54,32 @@ class SettingsAppMessages {
       _t('Åbn i browseren', 'Open in the browser');
 
   // ---- reports, info ----
+
+  /// The legal and static pages show a short intro here and the full text
+  /// on the web (their text is not in Theta's message modules).
+  String get infoFullTextOnWeb => _t(
+    'Den fulde tekst står på Thetas hjemmeside.',
+    'The full text is on Theta\'s website.',
+  );
+
+  String get termsTitle => _t('Vilkår for brug', 'Terms of use');
+  String get termsIntro =>
+      _t('Vilkårene for at bruge Theta.', 'The terms for using Theta.');
+  String get privacyIntro => _t(
+    'Hvordan Theta behandler dine oplysninger.',
+    'How Theta handles your information.',
+  );
+  String get accessibilityTitle => _t('Tilgængelighed', 'Accessibility');
+  String get accessibilityIntro => _t(
+    'Hvordan Theta kan bruges med skærmlæser, tastatur, større tekst og høj '
+        'kontrast, og hvor langt Theta er med hvert krav i WCAG 2.1.',
+    'How Theta can be used with a screen reader, keyboard, larger text and '
+        'high contrast, and how far Theta has come with each requirement in '
+        'WCAG 2.1.',
+  );
+  String get childSafetyTitle => _t('Børnesikkerhed', 'Child safety');
+  String get childSafetyIntro => _t(
+    'Thetas standarder mod seksuelt misbrug og udnyttelse af børn.',
+    'Theta\'s standards against child sexual abuse and exploitation.',
+  );
 }
