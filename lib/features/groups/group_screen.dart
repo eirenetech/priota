@@ -1,236 +1,433 @@
-import 'package:flutter/material.dart';
+// `/grupper/[slug]`: the group's posts (upstream (diskussion)/page.tsx and
+// GroupFeedClient), under the group header, with the info column beside them
+// in wide windows.
 
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/theta_api.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
-import 'package:priota/core/util/format.dart';
-import 'package:priota/ui/rich_content.dart';
-import 'package:priota/ui/net_image.dart';
-import 'package:priota/ui/paged_list.dart';
+import 'package:priota/features/groups/group_frame.dart';
+import 'package:priota/features/groups/group_sidebar.dart';
+import 'package:priota/features/groups/groups_api.dart';
+import 'package:priota/features/groups/models.dart';
+import 'package:priota/features/groups/widgets.dart';
+import 'package:priota/l10n/rich.dart';
+import 'package:priota/l10n/theta/c_group.dart';
+import 'package:priota/l10n/theta/group_share.dart';
+import 'package:priota/l10n/theta/groups.dart';
+import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/post_card.dart';
-import 'package:priota/app/nav.dart';
+import 'package:priota/ui/states.dart';
 
-/// A group: cover, description, membership, and its posts.
-class GroupScreen extends StatefulWidget {
-  const GroupScreen({super.key, required this.groupRef, this.title});
+/// From this width the info column stands beside the posts.
+const double kGroupSidebarBreakpoint = 1100;
 
-  /// Group id or slug.
+class GroupScreen extends StatelessWidget {
+  const GroupScreen({super.key, required this.groupRef, this.initial});
+
+  /// The slug (or id) from the path.
   final String groupRef;
-  final String? title;
+  final Group? initial;
 
   @override
-  State<GroupScreen> createState() => _GroupScreenState();
+  Widget build(BuildContext context) => GroupFrame(
+    slug: groupRef,
+    initial: initial,
+    tab: GroupTab.discussion,
+    builder: (context, group, header) => LayoutBuilder(
+      builder: (context, c) {
+        final body = group.canReadContent
+            ? GroupFeed(group: group, header: header)
+            : GroupTabListView(
+                header: header,
+                children: [
+                  _LockCard(group: group),
+                  if (c.maxWidth < kGroupSidebarBreakpoint)
+                    GroupInfoSidebar(group: group),
+                ],
+              );
+        if (c.maxWidth < kGroupSidebarBreakpoint) return body;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: body),
+            SizedBox(
+              width: 340,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(0, 8, 16, 16),
+                children: [GroupInfoSidebar(group: group)],
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
-class _GroupScreenState extends State<GroupScreen> {
-  Group? _group;
+/// "Privat gruppe": what a non-member sees instead of the posts.
+class _LockCard extends StatelessWidget {
+  const _LockCard({required this.group});
+
+  final Group group;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = GroupsMessages.of(context);
+    return SectionCard(
+      children: [
+        const Icon(Icons.lock_outline, size: 32),
+        const SizedBox(height: 8),
+        Text(
+          m.privateGroup,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          group.isPending ? m.requestPending : m.requestToSee,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+}
+
+/// The group's posts: sort, pinned first (the server's order), infinite
+/// scroll, and the welcome card after the last page.
+class GroupFeed extends StatefulWidget {
+  const GroupFeed({super.key, required this.group, required this.header});
+
+  final Group group;
+  final Widget header;
+
+  @override
+  State<GroupFeed> createState() => _GroupFeedState();
+}
+
+/// The orders the web offers (`popular` exists in the API, not in the menu).
+const groupFeedSorts = ['newest', 'recent_comments'];
+
+class _GroupFeedState extends State<GroupFeed> {
+  String _sort = 'newest';
+  final _posts = <PostCard>[];
+  String? _cursor;
+  bool _hasMore = true;
+  bool _loading = false;
   ApiException? _error;
-  bool _busy = false;
-  final _list = GlobalKey<PagedListViewState<PostCard>>();
+  int _generation = 0;
+  bool _inviteCardHidden = true;
 
   ApiClient get _api => AppScope.api(context);
+  Group get g => widget.group;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadMore();
+      _readInviteCard();
+    });
   }
 
-  Future<void> _load() async {
-    try {
-      final g = await _api.group(widget.groupRef);
-      if (mounted) setState(() => _group = g);
-    } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e);
+  String get _inviteKey => 'invite_people_card_hidden:${g.id}';
+
+  Future<void> _readInviteCard() async {
+    if (!g.canAdminister || g.memberCount >= 5) return;
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) {
+      setState(() => _inviteCardHidden = prefs.getBool(_inviteKey) ?? false);
     }
   }
 
-  Future<void> _join() async {
-    setState(() => _busy = true);
-    try {
-      await _api.joinGroup(widget.groupRef);
-      await _load();
-      _list.currentState?.refresh();
-    } on ApiException catch (e) {
-      _toast(e.message);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+  Future<void> _hideInviteCard() async {
+    setState(() => _inviteCardHidden = true);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_inviteKey, true);
   }
 
-  Future<void> _leave() async {
-    final g = _group!;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          g.canWithdraw ? 'Træk ansøgning tilbage?' : 'Forlad ${g.name}?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Annullér'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(g.canWithdraw ? 'Træk tilbage' : 'Forlad'),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    setState(() => _busy = true);
+  Future<void> _refresh() async {
+    _generation++;
+    setState(() {
+      _posts.clear();
+      _cursor = null;
+      _hasMore = true;
+      _loading = false;
+      _error = null;
+    });
+    await _loadMore();
+  }
+
+  Future<void> _loadMore() async {
+    if (_loading || !_hasMore) return;
+    final gen = _generation;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
-      await _api.leaveGroup(widget.groupRef);
-      await _load();
+      final page = await _api.fetchGroupPosts(
+        g.slug,
+        cursor: _cursor,
+        sort: _sort,
+      );
+      if (!mounted || gen != _generation) return;
+      setState(() {
+        final seen = {for (final p in _posts) p.id};
+        _posts.addAll(page.items.where((p) => !seen.contains(p.id)));
+        _cursor = page.nextCursor;
+        _hasMore = page.hasMore && page.nextCursor != null;
+        _loading = false;
+      });
     } on ApiException catch (e) {
-      _toast(e.message);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+      if (!mounted || gen != _generation) return;
+      setState(() {
+        _error = e;
+        _loading = false;
+      });
     }
   }
 
   Future<void> _react(PostCard post, String emoji, bool mine) async {
     try {
       final r = await _api.toggleReaction(post.id, emoji, mine: mine);
-      _list.currentState?.replaceWhere(
-        (p) => p.id == post.id,
-        post.withReactions(r),
-      );
+      final i = _posts.indexWhere((p) => p.id == post.id);
+      if (i >= 0 && mounted) setState(() => _posts[i] = post.withReactions(r));
     } on ApiException catch (e) {
-      _toast(e.message);
+      if (mounted) showError(context, e);
     }
   }
 
-  void _toast(String msg) {
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-    }
+  void _setSort(String s) {
+    if (s == _sort) return;
+    _sort = s;
+    _refresh();
   }
 
   @override
   Widget build(BuildContext context) {
-    final g = _group;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(g?.name ?? widget.title ?? 'Gruppe'),
-        actions: [
-          DesktopRefreshButton(
-            onPressed: () {
-              _load();
-              _list.currentState?.refresh();
-            },
-          ),
-        ],
+    final items = <Widget Function(BuildContext)>[
+      (_) => widget.header,
+      (_) => _top(context),
+      for (final p in _posts) (ctx) => _postTile(ctx, p),
+      (ctx) => _footer(ctx),
+    ];
+    return LayoutBuilder(
+      builder: (context, c) => RefreshIndicator(
+        onRefresh: () async {
+          await context.findAncestorStateOfType<GroupFrameState>()?.reload();
+          await _refresh();
+        },
+        child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: readablePadding(c.maxWidth),
+          itemCount: items.length,
+          itemBuilder: (context, i) {
+            if (i >= items.length - 4 &&
+                _hasMore &&
+                !_loading &&
+                _error == null) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _loadMore();
+              });
+            }
+            return items[i](context);
+          },
+        ),
       ),
-      body: g == null
-          ? Center(
-              child: _error == null
-                  ? const CircularProgressIndicator()
-                  : Text(
-                      _error!.code == 'notFound'
-                          ? 'Gruppen findes ikke, eller du har ikke adgang.'
-                          : _error!.message,
-                    ),
-            )
-          : g.canReadContent
-          ? PagedListView<PostCard>(
-              key: _list,
-              header: _header(g),
-              load: (cursor) =>
-                  _api.groupPosts(widget.groupRef, cursor: cursor),
-              emptyText: 'Der er ingen opslag i gruppen endnu.',
-              itemBuilder: (context, post, _) => PostCardView(
-                post: post,
-                showGroup: false,
-                onTap: () => openPost(context, post.id, initial: post),
-                onReact: (emoji, mine) => _react(post, emoji, mine),
-              ),
-            )
-          : ListView(
-              padding: readablePadding(MediaQuery.sizeOf(context).width),
-              children: [
-                _header(g),
-                const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Text(
-                    'Bliv medlem for at se gruppens opslag.',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ],
-            ),
     );
   }
 
-  Widget _header(Group g) {
-    final theme = Theme.of(context);
-    final status = g.membershipStatus;
-    String? statusText = switch (status) {
-      'active' => switch (g.membershipRole) {
-        'admin' => 'Du er administrator',
-        'moderator' => 'Du er moderator',
-        _ => 'Du er medlem',
-      },
-      'pending' => 'Din ansøgning venter på godkendelse',
-      'invited' => 'Du er inviteret',
-      'banned' => 'Du er udelukket fra gruppen',
-      _ => null,
-    };
+  Widget _postTile(BuildContext context, PostCard post) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      // TODO(integration): showPostActions — the post's "…" menu
+      // (lib/features/posts/post_actions.dart, after the posts merge).
+      PostCardView(
+        post: post,
+        showGroup: false,
+        onTap: () => openPost(context, post.id, initial: post),
+        onReact: (emoji, mine) => _react(post, emoji, mine),
+      ),
+      const Divider(height: 1),
+    ],
+  );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (g.coverImageUrl != null)
-          AspectRatio(aspectRatio: 3, child: NetImage(g.coverImageUrl)),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(g.name, style: theme.textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text(
-                '${g.privacyLabel} · ${plural(g.memberCount, 'medlem', 'medlemmer')}',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+  Widget _top(BuildContext context) {
+    final m = GroupsMessages.of(context);
+    final share = GroupShareMessages.of(context);
+    final canPost = g.can['createPost'] == true;
+    final sortLabel = _sort == 'recent_comments'
+        ? m.sortRecentComments
+        : m.sortNewest;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!_inviteCardHidden)
+            SectionCard(
+              title: share.title,
+              children: [
+                Text(share.cardBody),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    FilledButton(
+                      onPressed: () =>
+                          context.push('/grupper/${g.slug}/inviter'),
+                      child: Text(share.share),
+                    ),
+                    TextButton(
+                      onPressed: _hideInviteCard,
+                      child: Text(share.cardHide),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          if (canPost)
+            Card(
+              margin: const EdgeInsets.symmetric(vertical: 6),
+              child: ListTile(
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(m.writePostTitle),
+                onTap: () => context.push('/grupper/${g.slug}/skriv'),
+              ),
+            ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: PopupMenuButton<String>(
+              tooltip: m.sortPostsBy(sortLabel),
+              initialValue: _sort,
+              onSelected: _setSort,
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'newest', child: Text(m.sortNewest)),
+                PopupMenuItem(
+                  value: 'recent_comments',
+                  child: Text(m.sortRecentComments),
+                ),
+              ],
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.sort, size: 18),
+                    const SizedBox(width: 6),
+                    Text(sortLabel),
+                  ],
                 ),
               ),
-              if (statusText != null) ...[
-                const SizedBox(height: 4),
-                Text(statusText, style: theme.textTheme.labelLarge),
-              ],
-              if (g.descriptionBlocks != null ||
-                  (g.description?.isNotEmpty ?? false)) ...[
-                const SizedBox(height: 12),
-                BodyBlocksView(
-                  blocks: g.descriptionBlocks,
-                  fallbackText: g.description ?? '',
-                  maxBlocks: 4,
-                ),
-              ],
-              const SizedBox(height: 12),
-              if (g.canJoin)
-                FilledButton(
-                  onPressed: _busy ? null : _join,
-                  child: Text(
-                    g.requiresApproval ? 'Ansøg om medlemskab' : 'Bliv medlem',
-                  ),
-                )
-              else if (g.canLeave || g.canWithdraw)
-                OutlinedButton(
-                  onPressed: _busy ? null : _leave,
-                  child: Text(
-                    g.canWithdraw ? 'Træk ansøgning tilbage' : 'Forlad gruppen',
-                  ),
-                ),
-            ],
+            ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _footer(BuildContext context) {
+    final m = GroupsMessages.of(context);
+    if (_error != null) {
+      return ErrorView(error: _error!, onRetry: _loadMore);
+    }
+    if (_loading || _hasMore) {
+      return Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            const CircularProgressIndicator(),
+            if (_posts.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(m.loadingMorePosts),
+            ],
+          ],
         ),
-        const Divider(height: 1),
-      ],
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: GroupWelcomeCard(group: g),
+    );
+  }
+}
+
+/// The group's welcome card, after the last post (upstream GroupWelcomeCard).
+class GroupWelcomeCard extends StatelessWidget {
+  const GroupWelcomeCard({super.key, required this.group});
+
+  final Group group;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = group;
+    final m = CGroupMessages.of(context);
+    final theme = Theme.of(context);
+    final description = groupDescriptionText(g);
+    Widget body;
+    if (g.welcomeGreeting == null) {
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(m.defaultGreeting),
+          if (g.canAdminister) ...[
+            const SizedBox(height: 8),
+            messageText(
+              m.noDescriptionYet(
+                (String label) => RichSpan.link(
+                  label,
+                  '/grupper/${g.slug}/admin/indstillinger',
+                ),
+              ),
+            ),
+          ],
+        ],
+      );
+    } else if (description.isNotEmpty) {
+      body = Text(description);
+    } else {
+      body = Text(g.welcomeGreeting!);
+    }
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                GroupSquare(
+                  id: g.id,
+                  name: g.name,
+                  url: g.coverSquareUrl ?? g.coverImageUrl,
+                  size: 36,
+                  round: true,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(g.name, style: theme.textTheme.titleSmall),
+                ),
+                Chip(
+                  label: Text(m.welcomeGreeting),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(m.welcomeTo(g.name), style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            body,
+          ],
+        ),
+      ),
     );
   }
 }
