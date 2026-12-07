@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
 
-import 'package:priota/core/api/api_client.dart';
+import 'package:priota/app/links.dart';
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/models.dart';
-import 'package:priota/core/api/theta_api.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
-import 'package:priota/core/util/format.dart';
-import 'package:priota/ui/rich_content.dart';
+import 'package:priota/features/notifications/models.dart';
+import 'package:priota/features/notifications/mute_dialog.dart';
+import 'package:priota/features/notifications/notifications_api.dart';
+import 'package:priota/features/notifications/time_ago.dart';
+import 'package:priota/l10n/theta/c_unread.dart';
+import 'package:priota/l10n/theta/common.dart';
+import 'package:priota/l10n/theta/notification_menu.dart';
+import 'package:priota/l10n/theta/notifications.dart';
+import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/paged_list.dart';
-import 'package:priota/app/nav.dart';
 
+/// `/notifikationer`, the tab (upstream `NotificationsView`): the server's
+/// own sentence per row, Alle / Ulæste, a ⋯ per row (mark read or unread,
+/// "Vis mig mindre som dette", delete) and "Marker alle som læst".
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 
@@ -18,110 +27,378 @@ class NotificationsScreen extends StatefulWidget {
   State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
+enum _RowAction { markRead, markUnread, showLess, delete }
+
 class _NotificationsScreenState extends State<NotificationsScreen> {
-  final _list = GlobalKey<PagedListViewState<AppNotification>>();
-  final _readHere = <int>{};
+  // One list per filter: the server filters, so each pages on its own.
+  final _all = GlobalKey<PagedListViewState<AppNotification>>();
+  final _unread = GlobalKey<PagedListViewState<AppNotification>>();
+  bool _unreadOnly = false;
+
+  GlobalKey<PagedListViewState<AppNotification>> get _list =>
+      _unreadOnly ? _unread : _all;
+
+  /// Read state flipped here since the page loaded, by id.
+  final _read = <int, bool>{};
+
+  /// Rows deleted here since the page loaded.
+  final _gone = <int>{};
+
+  bool _isRead(AppNotification n) => _read[n.id] ?? n.isRead;
+
+  Future<void> _refresh() async {
+    await _list.currentState?.refresh();
+    if (mounted) {
+      setState(() {
+        _read.clear();
+        _gone.clear();
+      });
+    }
+  }
 
   Future<void> _markAll() async {
     final auth = AppScope.read(context);
     try {
-      await auth.api.markAllNotificationsRead();
-      _readHere.clear();
-      await _list.currentState?.refresh();
-      auth.refreshMe();
-    } on ApiException catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(e.message)));
+      await auth.api.readAllNotifications();
+      await _refresh();
+      await auth.refreshMe();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    }
+  }
+
+  Future<void> _setRead(AppNotification n, bool read) async {
+    final auth = AppScope.read(context);
+    setState(() => _read[n.id] = read);
+    try {
+      if (read) {
+        await auth.api.readNotifications(n.groupedIds);
+      } else {
+        await auth.api.unreadNotifications(n.groupedIds);
       }
+      await auth.refreshMe();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _read.remove(n.id));
+      showError(context, e);
+    }
+  }
+
+  Future<void> _delete(AppNotification n) async {
+    final auth = AppScope.read(context);
+    final t = NotificationMenuMessages.of(context);
+    setState(() => _gone.add(n.id));
+    try {
+      await auth.api.deleteNotifications(n.groupedIds);
+      if (mounted) showToast(context, t.deleted);
+      await auth.refreshMe();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _gone.remove(n.id));
+      showToast(context, t.deleteFailed);
     }
   }
 
   Future<void> _open(AppNotification n) async {
-    final auth = AppScope.read(context);
-    if (!n.isRead && !_readHere.contains(n.id)) {
-      setState(() => _readHere.add(n.id));
-      auth.api
-          .markNotificationsRead(n.groupedIds)
-          .then((_) => auth.refreshMe())
-          .catchError((_) {});
-    }
-    if (n.postId != null) {
+    // `can.markRead` is the server's own predicate: a row it says no to is
+    // not written to.
+    if (!_isRead(n) && n.canMarkRead) _setRead(n, true);
+    if (n.href.isNotEmpty) {
+      await openHref(context, n.href);
+    } else if (n.postId != null) {
       await openPost(context, n.postId!);
-    } else if (n.group != null) {
-      await openGroup(context, n.group!.slug, title: n.group!.name);
-    } else if (n.href.isNotEmpty) {
-      await openLink(n.href);
+    }
+  }
+
+  Future<void> _onAction(AppNotification n, _RowAction a) async {
+    switch (a) {
+      case _RowAction.markRead:
+        await _setRead(n, true);
+      case _RowAction.markUnread:
+        await _setRead(n, false);
+      case _RowAction.showLess:
+        await showNotificationMuteDialog(context, n.id);
+      case _RowAction.delete:
+        await _delete(n);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final api = AppScope.api(context);
+    final t = NotificationsMessages.of(context);
+    final tu = CUnreadMessages.of(context);
+    final auth = AppScope.of(context);
+    final unreadCount = auth.me?.badges.unreadNotificationCount ?? 0;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifikationer'),
+        title: Text(t.title),
         actions: [
-          DesktopRefreshButton(onPressed: () => _list.currentState?.refresh()),
-          IconButton(
-            tooltip: 'Markér alle som læst',
-            icon: const Icon(Icons.done_all),
-            onPressed: _markAll,
-          ),
+          DesktopRefreshButton(onPressed: _refresh),
+          if (unreadCount > 0)
+            // In words where there is room, as an icon on a phone.
+            MediaQuery.sizeOf(context).width >= 600
+                ? TextButton(onPressed: _markAll, child: Text(t.markAllRead))
+                : IconButton(
+                    tooltip: t.markAllRead,
+                    onPressed: _markAll,
+                    icon: const Icon(Icons.done_all),
+                  ),
           const ProfileButton(),
         ],
       ),
       body: PagedListView<AppNotification>(
         key: _list,
-        load: (cursor) => api.notifications(cursor: cursor),
-        emptyText: 'Ingen notifikationer.',
-        itemBuilder: (context, n, _) {
-          final theme = Theme.of(context);
-          final unread = !n.isRead && !_readHere.contains(n.id);
-          return Material(
-            color: unread
-                ? theme.colorScheme.primaryContainer.withValues(alpha: 0.35)
-                : Colors.transparent,
-            child: ListTile(
-              leading: UserAvatar(
-                avatar: n.actor?.avatar,
-                name: n.actor?.displayName ?? n.group?.name,
-                size: 40,
-              ),
-              title: Text(
-                n.text,
-                style: unread
-                    ? const TextStyle(fontWeight: FontWeight.w600)
-                    : null,
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (n.excerpt != null && n.excerpt!.isNotEmpty)
-                    Text(
-                      n.excerpt!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  Text(
-                    relativeTime(n.createdAt),
-                    style: theme.textTheme.labelSmall,
-                  ),
+        load: (cursor) => AppScope.api(
+          context,
+        ).notificationPage(cursor: cursor, unreadOnly: _unreadOnly),
+        emptyText: _unreadOnly ? t.noUnread : t.empty,
+        separated: false,
+        header: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Semantics(
+              label: t.showLabel,
+              child: SegmentedButton<bool>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: false, label: Text(tu.showAll)),
+                  ButtonSegment(value: true, label: Text(tu.showUnread)),
                 ],
+                selected: {_unreadOnly},
+                onSelectionChanged: (s) => setState(() {
+                  _unreadOnly = s.first;
+                  _read.clear();
+                  _gone.clear();
+                }),
               ),
-              trailing: unread
-                  ? Icon(
-                      Icons.circle,
-                      size: 10,
-                      color: theme.colorScheme.primary,
-                    )
-                  : null,
-              onTap: () => _open(n),
             ),
+          ),
+        ),
+        itemBuilder: (context, n, _) {
+          if (_gone.contains(n.id)) return const SizedBox.shrink();
+          return _NotificationRow(
+            n: n,
+            isRead: _isRead(n),
+            onTap: () => _open(n),
+            onAction: (a) => _onAction(n, a),
           );
         },
       ),
     );
   }
+}
+
+/// One row: the face, the server's sentence, the time beside the quote, the
+/// unread dot and the ⋯.
+class _NotificationRow extends StatelessWidget {
+  const _NotificationRow({
+    required this.n,
+    required this.isRead,
+    required this.onTap,
+    required this.onAction,
+  });
+
+  final AppNotification n;
+  final bool isRead;
+  final VoidCallback onTap;
+  final void Function(_RowAction) onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = NotificationsMessages.of(context);
+    final tm = NotificationMenuMessages.of(context);
+    final tu = CUnreadMessages.of(context);
+    final tc = CommonMessages.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final meta = theme.textTheme.labelSmall?.copyWith(
+      fontWeight: isRead ? null : FontWeight.w600,
+      color: scheme.onSurfaceVariant,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      child: Material(
+        color: isRead
+            ? Colors.transparent
+            : scheme.primaryContainer.withValues(alpha: 0.35),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Row(
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                  child: Row(
+                    children: [
+                      NotificationFace(n: n),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(n.text, style: theme.textTheme.bodyMedium),
+                            const SizedBox(height: 2),
+                            Row(
+                              children: [
+                                TimeAgo(n.createdAt, style: meta),
+                                if (n.excerpt != null &&
+                                    n.excerpt!.isNotEmpty) ...[
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      t.quoted(n.excerpt),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: meta,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 14,
+              child: isRead
+                  ? null
+                  : Semantics(
+                      label: tu.unread,
+                      child: Icon(
+                        Icons.circle,
+                        size: 10,
+                        color: scheme.primary,
+                      ),
+                    ),
+            ),
+            PopupMenuButton<_RowAction>(
+              tooltip: tm.actions(n.text),
+              icon: const Icon(Icons.more_horiz),
+              onSelected: onAction,
+              itemBuilder: (_) => [
+                if (isRead)
+                  PopupMenuItem(
+                    value: _RowAction.markUnread,
+                    child: Text(tu.markUnread),
+                  )
+                else if (n.canMarkRead)
+                  PopupMenuItem(
+                    value: _RowAction.markRead,
+                    child: Text(tu.markRead),
+                  ),
+                if (n.canMuteOptions)
+                  PopupMenuItem(
+                    value: _RowAction.showLess,
+                    child: Text(tm.showLess),
+                  ),
+                if (n.canDelete)
+                  PopupMenuItem(
+                    value: _RowAction.delete,
+                    child: Text(
+                      tc.delete,
+                      style: TextStyle(color: scheme.error),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A row's picture (upstream `NotificationFace`): a connected app's logo, the
+/// group's square when no person is named, or the actor's face with what was
+/// reacted with at its corner.
+class NotificationFace extends StatelessWidget {
+  const NotificationFace({super.key, required this.n});
+
+  final AppNotification n;
+
+  static const double size = 40;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final app = n.app;
+    if (app != null) {
+      return _square(
+        context,
+        app.logoUrl != null
+            ? NetImage(app.logoUrl, width: size, height: size)
+            : _initial(context, app.name),
+      );
+    }
+    final nobody = n.actor == null && n.otherActors.isEmpty;
+    if (nobody && n.group != null) {
+      return _square(
+        context,
+        n.groupCoverImageUrl != null
+            ? NetImage(n.groupCoverImageUrl, width: size, height: size)
+            : _initial(context, n.group!.name),
+      );
+    }
+    final face = UserAvatar(
+      avatar: n.actor?.avatar ?? n.otherActors.firstOrNull?.avatar,
+      name: n.actor?.name ?? n.otherActors.firstOrNull?.name,
+      size: size,
+    );
+    final emojis = n.reactionEmojis.take(3).toList();
+    if (emojis.isEmpty) return face;
+    return SizedBox.square(
+      dimension: size + 6,
+      child: Stack(
+        children: [
+          face,
+          Positioned(
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              decoration: BoxDecoration(
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final e in emojis)
+                    e.url != null
+                        ? NetImage(e.url, width: 14, height: 14)
+                        : Text(e.emoji, style: const TextStyle(fontSize: 12)),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _square(BuildContext context, Widget child) => ClipRRect(
+    borderRadius: BorderRadius.circular(8),
+    child: SizedBox.square(dimension: size, child: child),
+  );
+
+  Widget _initial(BuildContext context, String name) => ColoredBox(
+    color: Theme.of(context).colorScheme.primaryContainer,
+    child: Center(
+      child: Text(
+        name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase(),
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+  );
 }
