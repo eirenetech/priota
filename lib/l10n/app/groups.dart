@@ -69,3 +69,77 @@ class GroupsAppMessages {
   static GroupsAppMessages of(BuildContext context) =>
       forLocale(appLocaleOf(context));
 }
+
+class GroupsExploreAppMessages {
+  const GroupsExploreAppMessages._({
+    required this.approx,
+    required this.groupsHere,
+    required this.dragToMove,
+  });
+
+  /// Before an approximate distance: "ca. 3,2 km".
+  final String approx;
+
+  /// The map's place marker, for screen readers: "N grupper".
+  final String groupsHere;
+
+  /// Tooltip on the reorder handle.
+  final String dragToMove;
+
+  static const da = GroupsExploreAppMessages._(
+    approx: 'ca.',
+    groupsHere: 'Grupper her',
+    dragToMove: 'Træk for at flytte',
+  );
+
+  static const en = GroupsExploreAppMessages._(
+    approx: 'approx.',
+    groupsHere: 'Groups here',
+    dragToMove: 'Drag to move',
+  );
+
+  // Greenlandic not translated yet: Danish, as Theta does for pending texts
+  // (upstream's APPROX also uses "ca." for kl).
+  static const kl = da;
+
+  static GroupsExploreAppMessages forLocale(AppLocale l) => switch (l) {
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
+
+  static GroupsExploreAppMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
+}
+
+class GroupsCreateAppMessages {
+  const GroupsCreateAppMessages._({
+    required this.setPin,
+    required this.moveOrRemovePin,
+  });
+
+  final String setPin;
+  final String moveOrRemovePin;
+
+  static const da = GroupsCreateAppMessages._(
+    setPin: 'Sæt en nål på kortet',
+    moveOrRemovePin: 'Flyt nålen',
+  );
+
+  static const en = GroupsCreateAppMessages._(
+    setPin: 'Set a pin on the map',
+    moveOrRemovePin: 'Move the pin',
+  );
+
+  // Greenlandic not translated yet: Danish, as Theta does for pending texts.
+  static const kl = da;
+
+  static GroupsCreateAppMessages forLocale(AppLocale l) => switch (l) {
+    AppLocale.da => da,
+    AppLocale.en => en,
+    AppLocale.kl => kl,
+  };
+
+  static GroupsCreateAppMessages of(BuildContext context) =>
+      forLocale(appLocaleOf(context));
+}
