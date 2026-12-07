@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import 'package:priota/ui/rich_content.dart' show openLink;
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -45,9 +46,11 @@ Widget osmTileLayer() => debugDisableMapTiles
       );
 
 /// "© OpenStreetMap" in the corner.
-Widget osmAttribution(BuildContext context) => SimpleAttributionWidget(
-  source: Text(GroupsAppMessages.of(context).mapAttribution),
-);
+Widget osmAttribution(BuildContext context) =>
+    SimpleAttributionLayer.singleLink(
+      text: GroupsAppMessages.of(context).mapAttribution,
+      onTap: () => openLink('https://www.openstreetmap.org/copyright'),
+    );
 
 /// Zoom buttons for mouse users (the map's own zoom is the wheel or pinch).
 class MapZoomButtons extends StatelessWidget {
