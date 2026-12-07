@@ -255,7 +255,6 @@ void main() {
   });
 
   group('AttachmentsController', () {
-    setUp(resetUploadLimits);
     test('an image goes through POST /uploads', () async {
       final fake = FakeTheta({
         'GET /meta': (_) => jsonResponse(envelope({'uploads': _limits()})),

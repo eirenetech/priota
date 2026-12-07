@@ -11,6 +11,7 @@ import 'package:priota/core/api/upload.dart';
 import 'package:priota/features/posts/composer/tus.dart';
 import 'package:priota/features/posts/models.dart';
 import 'package:priota/features/posts/posts_api.dart';
+import 'package:priota/features/posts/session_cache.dart';
 
 /// One row in the composer's tray (Theta's tray `Attachment`).
 class TrayItem {
@@ -52,13 +53,6 @@ class TooLarge implements Exception {
   final int size;
   final num limitMb;
 }
-
-/// Limits from `GET /meta`, read once per session.
-Future<UploadLimits?>? _limits;
-
-/// Forgets the limits read from `GET /meta` (tests; another instance).
-@visibleForTesting
-void resetUploadLimits() => _limits = null;
 
 /// The composer's attachments (Theta's `useAttachments`): picks files,
 /// uploads them one at a time (`POST /uploads`, or a TUS video ticket when
@@ -128,11 +122,11 @@ class AttachmentsController extends ChangeNotifier {
   String get signature =>
       _ordered.map((i) => i.uploading ? '…' : '${i.uploadId}').join(',');
 
-  Future<UploadLimits?> _loadLimits() =>
-      _limits ??= api.uploadLimits().catchError((Object _) {
-        _limits = null;
-        return null;
-      });
+  Future<UploadLimits?> _loadLimits() => sessionCached(
+    api,
+    'meta.uploads',
+    api.uploadLimits,
+  ).then<UploadLimits?>((v) => v, onError: (Object _) => null);
 
   /// Opens the file picker: photos and videos, or any file.
   Future<void> pick({required bool media}) async {

@@ -5,6 +5,7 @@ import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/posts/models.dart';
 import 'package:priota/features/posts/posts_api.dart';
+import 'package:priota/features/posts/session_cache.dart';
 import 'package:priota/l10n/theta/c_emoji.dart';
 import 'package:priota/l10n/theta/c_reactions.dart';
 import 'package:priota/l10n/theta/common.dart';
@@ -25,17 +26,13 @@ const kStandardEmoji = [
   '☀️', '🌧️', '❄️', '🌈', '🌳', '🌻', '🐶', '🐱', '☕', '🍰', //
 ];
 
-/// Groups' custom emoji, cached per group for the session.
-final _emojiCache = <String, Future<List<CustomEmoji>>>{};
-
+/// A group's custom emoji, read once per session.
 Future<List<CustomEmoji>> cachedGroupEmojis(ApiClient api, String groupRef) =>
-    _emojiCache.putIfAbsent(
-      groupRef,
-      () => api.groupEmojis(groupRef).catchError((Object _) {
-        _emojiCache.remove(groupRef);
-        return <CustomEmoji>[];
-      }),
-    );
+    sessionCached(
+      api,
+      'emojis:$groupRef',
+      () => api.groupEmojis(groupRef),
+    ).then((v) => v, onError: (Object _) => <CustomEmoji>[]);
 
 /// The emoji a picker returns: a Unicode character, or a custom emoji's
 /// bare shortcode with its image [url].

@@ -9,6 +9,7 @@ import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/posts/composer/composer_controller.dart';
 import 'package:priota/features/posts/models.dart';
 import 'package:priota/features/posts/posts_api.dart';
+import 'package:priota/features/posts/session_cache.dart';
 import 'package:priota/features/posts/widgets/reactions.dart';
 import 'package:priota/l10n/rich.dart';
 import 'package:priota/core/api/models.dart';
@@ -16,10 +17,6 @@ import 'package:priota/l10n/theta/c_composer.dart';
 import 'package:priota/l10n/theta/c_emoji.dart';
 import 'package:priota/l10n/theta/c_mentions.dart';
 import 'package:priota/ui/net_image.dart';
-
-/// People in a group, loaded once per group for the session when the whole
-/// list fits in one page (`page.hasMore == false`).
-final _memberCache = <String, Future<Paged<MentionCandidate>>>{};
 
 /// One row in the suggestion list.
 class _Suggestion {
@@ -154,12 +151,12 @@ class _ComposerFieldState extends State<ComposerField> {
     final seq = ++_searchSeq;
     Paged<MentionCandidate> all;
     try {
-      all = await _memberCache.putIfAbsent(
-        ref,
-        () => api.mentionCandidates(ref).catchError((Object e) {
-          _memberCache.remove(ref);
-          throw e;
-        }),
+      // The group's people, once per session; filtered here when they all
+      // fit in one page (`page.hasMore == false`).
+      all = await sessionCached(
+        api,
+        'members:$ref',
+        () => api.mentionCandidates(ref),
       );
     } on ApiException {
       return;

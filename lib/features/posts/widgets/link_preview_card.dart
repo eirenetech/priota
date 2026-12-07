@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:priota/app/links.dart';
-import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/posts/models.dart';
 import 'package:priota/features/posts/posts_api.dart';
+import 'package:priota/features/posts/session_cache.dart';
 import 'package:priota/l10n/theta/c_link_preview.dart';
 import 'package:priota/ui/net_image.dart';
 
@@ -57,8 +57,6 @@ bool sameLinkTarget(String a, String b) {
   return norm(a) == norm(b);
 }
 
-final _previewCache = <String, Future<LinkPreviewData?>>{};
-
 /// A preview card for [url], or nothing when the server has none.
 /// [onDismiss] adds the composer's ✕.
 class LinkPreviewCard extends StatefulWidget {
@@ -88,14 +86,11 @@ class _LinkPreviewCardState extends State<LinkPreviewCard> {
 
   Future<LinkPreviewData?> _load(String url) {
     final api = AppScope.api(context);
-    return _previewCache.putIfAbsent(
-      url,
-      () => api.linkPreview(url).catchError((Object e) {
-        _previewCache.remove(url);
-        if (e is ApiException) return null;
-        throw e;
-      }),
-    );
+    return sessionCached(
+      api,
+      'preview:$url',
+      () => api.linkPreview(url),
+    ).then((v) => v, onError: (Object _) => null);
   }
 
   @override
