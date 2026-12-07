@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+
+import '../api/models.dart';
+import '../util/format.dart';
+import 'body_blocks.dart';
+import 'net_image.dart';
+import 'post_parts.dart';
+
+/// A post: author, group, title, body, media, polls, event and reactions.
+/// [full] shows the whole body (post screen); otherwise a preview (feed).
+class PostCardView extends StatelessWidget {
+  const PostCardView({
+    super.key,
+    required this.post,
+    this.full = false,
+    this.showGroup = true,
+    this.onTap,
+    this.onGroupTap,
+    this.onReact,
+  });
+
+  final PostCard post;
+  final bool full;
+  final bool showGroup;
+  final VoidCallback? onTap;
+  final VoidCallback? onGroupTap;
+  final void Function(String emoji, bool mine)? onReact;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+
+    final content = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              UserAvatar(
+                avatar: post.isAnonymous ? null : post.author?.avatar,
+                name: post.authorName,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      post.authorName,
+                      style: theme.textTheme.titleSmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          if (showGroup) ...[
+                            TextSpan(
+                              text: post.group.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const TextSpan(text: ' · '),
+                          ],
+                          TextSpan(text: relativeTime(post.createdAt)),
+                          if (post.editedAt != null)
+                            const TextSpan(text: ' · redigeret'),
+                        ],
+                      ),
+                      style: muted,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              if (post.isPinned)
+                Icon(
+                  Icons.push_pin_outlined,
+                  size: 18,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              if (showGroup && onGroupTap != null)
+                IconButton(
+                  tooltip: 'Gå til ${post.group.name}',
+                  icon: const Icon(Icons.groups_outlined),
+                  onPressed: onGroupTap,
+                ),
+            ],
+          ),
+          if (post.title != null && post.title!.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(post.title!, style: theme.textTheme.titleMedium),
+          ],
+          const SizedBox(height: 8),
+          if (full)
+            BodyBlocksView(
+              blocks: post.bodyBlocks,
+              fallbackText: post.excerpt,
+              style: theme.textTheme.bodyLarge,
+            )
+          else if (post.excerpt.isNotEmpty)
+            Text(
+              post.excerpt,
+              maxLines: 6,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium,
+            ),
+          if (post.event != null) ...[
+            const SizedBox(height: 10),
+            EventBox(event: post.event!),
+          ],
+          if (post.attachments.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            AttachmentsView(attachments: post.attachments),
+          ],
+          if (post.polls.isNotEmpty) PollsView(polls: post.polls),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: ReactionBar(
+                  reactions: post.reactions,
+                  onToggle: post.canReact ? onReact : null,
+                ),
+              ),
+              if (!full) ...[
+                Icon(
+                  Icons.mode_comment_outlined,
+                  size: 16,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 4),
+                Text('${post.replyCount}', style: muted),
+                if (post.unreadCommentCount > 0) ...[
+                  const SizedBox(width: 6),
+                  Badge(label: Text('${post.unreadCommentCount} nye')),
+                ],
+              ],
+            ],
+          ),
+        ],
+      ),
+    );
+
+    return onTap == null ? content : InkWell(onTap: onTap, child: content);
+  }
+}

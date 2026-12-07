@@ -1,0 +1,116 @@
+# Priota
+
+En Flutter-klient til [Theta](https://app.theta.dk) til iOS, Android, macOS
+og Linux. Den taler direkte med Thetas JSON-API (`/api/v1`) og bruger ingen
+WebViews.
+Den er ikke udgivet af og ikke tilknyttet Os & Data.
+
+## Kør
+
+```sh
+flutter pub get
+flutter run                                                  # vælg enhed: iPhone, Android, macos, linux
+flutter run -d macos
+flutter run --dart-define=THETA_URL=https://stage.theta.dk   # mod en anden instans
+flutter test
+```
+
+Flutter web virker ikke, fordi serveren kun sender login-tokenet til
+klienter, der ikke sender en `Origin`-header.
+
+## Test på macOS, udgiv til Linux
+
+Priota **testes som macOS-app** og **udgives til Linux**.
+
+**Test på Mac:**
+
+```sh
+flutter run -d macos          # med hot reload
+flutter build macos --debug   # → build/macos/Build/Products/Debug/Priota.app
+```
+
+Et debug-build er nok til test. (Et universelt release-build til Mac
+kræver Flutter 3.50+ med Xcode 27, men det har vi ikke brug for.)
+
+**Linux-udgivelse:** Den bygges på GitHub, fordi Linux ikke kan bygges på en
+Mac. [.github/workflows/linux-release.yml](.github/workflows/linux-release.yml):
+
+- ved hvert push og pull request: analyse, tests og en Linux-pakke under
+  kørslens *Artifacts*
+- ved et versionstag: det samme, plus en GitHub Release med pakken
+
+```sh
+# husk at hæve version i pubspec.yaml først
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+**Pakken** (`priota-v0.2.0-linux-x64.tar.gz`) indeholder appen, et ikon,
+en menu-genvej og `install.sh`. Brugeren installerer uden sudo:
+
+```sh
+tar xzf priota-v0.2.0-linux-x64.tar.gz
+cd priota-v0.2.0-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
+```
+
+Den kræver GTK 3 og libsecret (`libsecret-1-0`), som de fleste Linux-desktops
+har i forvejen. Login gemmes i systemets nøglering (GNOME Keyring eller
+KWallet). Uden nøglering virker appen stadig, men man skal logge ind ved hver
+start, og appen siger det.
+
+Byg selv på Linux (Ubuntu/Debian):
+
+```sh
+sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
+flutter build linux --release   # → build/linux/x64/release/bundle/priota
+```
+
+## Desktop-tilpasninger
+
+- I vinduer over 720 px står fanerne i en sidemenu i stedet for i bunden, og
+  over 1100 px med tekst. Fanerne beholder deres indhold, når vinduet
+  ændrer størrelse.
+- Opslag og beskeder holdes i en læsbar bredde (760 px), centreret.
+- Opdatér-knap i topbjælken, da træk-for-at-opdatere kræver touch.
+- Enter sender kommentarer og beskeder, Shift+Enter giver ny linje.
+- På macOS bruges den klassiske nøglering, så appen kører uden
+  keychain-entitlement og provisioning-profil.
+
+## Hvad den kan (v1)
+
+- **Login** med e-mail og adgangskode (`POST /sessions`). Tokenet gemmes i
+  Keychain/Keystore og sendes som `Authorization: Bearer`.
+- **Feed** med sortering, pull-to-refresh, uendelig scroll og reaktioner.
+- **Opslag** med hele kommentartråden, svar på kommentarer og reaktioner.
+- **Grupper**: dine grupper, udforsk og søg, gruppeside, bliv medlem og forlad.
+- **Beskeder**: indbakken og samtaler, der henter nyt hvert 5. sekund
+  (`?after=`), send beskeder, markér som læst, og acceptér eller afvis
+  beskedanmodninger.
+- **Notifikationer**: listen, markér som læst og åbn det opslag eller den
+  gruppe, notifikationen handler om.
+
+Endnu ikke med: at skrive opslag, upload af billeder og filer, push,
+MitID, afstemninger (kun visning), begivenheder (kun visning) og redigering.
+
+## Opbygning
+
+| Sti | Indhold |
+|---|---|
+| `lib/config.dart` | Instans-URL, `X-Theta-Client` og URL-opløsning |
+| `lib/api/api_client.dart` | HTTP, svar-format (`data`/`page`/`meta`), fejl (`error.code`) |
+| `lib/api/theta_api.dart` | Typede kald til de endpoints, skærmene bruger |
+| `lib/api/models.dart` | Modeller, håndskrevet ud fra `backend/openapi.json` i osogdata/theta |
+| `lib/auth/auth_controller.dart` | Session, token-lagring, `/me` og badges |
+| `lib/widgets/body_blocks.dart` | Visning af Thetas strukturerede tekst (`bodyBlocks`) |
+| `lib/ui/` | Skærmene |
+
+API-kontrakten er `backend/openapi.json` i
+[osogdata/theta](https://github.com/osogdata/theta). Modellerne læser
+felterne defensivt, så nye felter i API'et ikke får skærmene til at gå i
+stykker.
+
+## Navn og logo
+
+Appen hedder Priota. Navnet og logoet Theta tilhører Os & Data FMBA (se
+`TRADEMARKS.md` i deres repo), så Priota bruger ikke deres logo og kalder sig
+ikke Theta; det er sandt og i orden at sige, at den er en klient *til*
+Theta. Appen mangler stadig sit eget ikon (den har Flutters standardikon).

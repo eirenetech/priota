@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+
+import '../api/api_client.dart';
+import '../util/desktop.dart';
+
+typedef PageLoader<T> = Future<Paged<T>> Function(String? cursor);
+
+/// A cursor-paged list with pull-to-refresh, infinite scroll, and empty and
+/// error states. Call [PagedListViewState.refresh] through a GlobalKey to
+/// reload from the first page.
+class PagedListView<T> extends StatefulWidget {
+  const PagedListView({
+    super.key,
+    required this.load,
+    required this.itemBuilder,
+    this.header,
+    this.emptyText = 'Her er ingenting endnu.',
+    this.separated = true,
+    this.padding,
+  });
+
+  final PageLoader<T> load;
+  final Widget Function(BuildContext context, T item, int index) itemBuilder;
+  final Widget? header;
+  final String emptyText;
+  final bool separated;
+  final EdgeInsets? padding;
+
+  @override
+  State<PagedListView<T>> createState() => PagedListViewState<T>();
+}
+
+class PagedListViewState<T> extends State<PagedListView<T>> {
+  final items = <T>[];
+  String? _cursor;
+  bool _hasMore = true;
+  bool _loading = false;
+  ApiException? _error;
+  int _generation = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMore();
+  }
+
+  Future<void> refresh() async {
+    _generation++;
+    setState(() {
+      _cursor = null;
+      _hasMore = true;
+      _loading = false;
+      _error = null;
+    });
+    await _loadMore(replace: true);
+  }
+
+  /// Replaces one item in place, e.g. after a reaction.
+  void replaceWhere(bool Function(T) test, T item) {
+    final i = items.indexWhere(test);
+    if (i >= 0) setState(() => items[i] = item);
+  }
+
+  Future<void> _loadMore({bool replace = false}) async {
+    if (_loading || !_hasMore) return;
+    final gen = _generation;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final page = await widget.load(_cursor);
+      if (!mounted || gen != _generation) return;
+      setState(() {
+        if (replace) items.clear();
+        items.addAll(page.items);
+        _cursor = page.nextCursor;
+        _hasMore = page.hasMore && page.nextCursor != null;
+        _loading = false;
+      });
+    } on ApiException catch (e) {
+      if (!mounted || gen != _generation) return;
+      setState(() {
+        _error = e;
+        _loading = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final header = widget.header;
+    final headerCount = header == null ? 0 : 1;
+    final showEmpty = items.isEmpty && !_loading && !_hasMore && _error == null;
+    final showFooter =
+        _loading ||
+        _error != null ||
+        showEmpty ||
+        (_hasMore && items.isNotEmpty);
+
+    return LayoutBuilder(
+      builder: (context, constraints) => RefreshIndicator(
+        onRefresh: refresh,
+        child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: widget.padding ?? readablePadding(constraints.maxWidth),
+          itemCount: headerCount + items.length + (showFooter ? 1 : 0),
+          itemBuilder: (context, index) {
+            if (header != null && index == 0) return header;
+            final i = index - headerCount;
+            if (i < items.length) {
+              if (i >= items.length - 3 &&
+                  _hasMore &&
+                  !_loading &&
+                  _error == null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) _loadMore();
+                });
+              }
+              final child = widget.itemBuilder(context, items[i], i);
+              if (!widget.separated || i == items.length - 1) return child;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [child, const Divider(height: 1)],
+              );
+            }
+            if (_error != null) {
+              return _Message(
+                text: _error!.message,
+                action: TextButton(
+                  onPressed: _loadMore,
+                  child: const Text('Prøv igen'),
+                ),
+              );
+            }
+            if (showEmpty) return _Message(text: widget.emptyText);
+            return const Padding(
+              padding: EdgeInsets.all(24),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _Message extends StatelessWidget {
+  const _Message({required this.text, this.action});
+
+  final String text;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+      child: Column(
+        children: [
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          ?action,
+        ],
+      ),
+    );
+  }
+}

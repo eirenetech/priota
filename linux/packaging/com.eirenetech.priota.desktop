@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Priota
+GenericName=Fællesskaber og debat
+Comment=Uofficiel klient til Theta
+Comment[en]=Unofficial client for Theta
+Exec=priota
+Icon=priota
+Terminal=false
+Categories=Network;Chat;InstantMessaging;
+Keywords=Theta;grupper;beskeder;groups;messages;
+StartupNotify=true
+StartupWMClass=com.eirenetech.priota
