@@ -28,7 +28,8 @@ class InvitationShell extends StatelessWidget {
     back: '/feed',
     maxWidth: 420,
     actions: askLanguage ? const [LanguageMenuButton()] : null,
-    children: [if (askLanguage) const LanguageQuestionCard(), ...children],
+    askLanguage: askLanguage,
+    children: children,
   );
 }
 

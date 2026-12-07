@@ -210,8 +210,8 @@ class _LoginScreenState extends State<LoginScreen> {
         back: back,
         onBack: _history.isEmpty ? null : _back,
         actions: const [LanguageMenuButton()],
+        askLanguage: !widget.fromPage,
         children: [
-          if (!widget.fromPage) const LanguageQuestionCard(),
           ...switch (_step) {
             LoginStep.start => _start(context, t),
             LoginStep.askCode => _askCode(t),

@@ -31,9 +31,15 @@ class AuthPage extends StatelessWidget {
     this.onBack,
     this.actions,
     this.maxWidth = 402,
+    this.askLanguage = false,
   });
 
   final List<Widget> children;
+
+  /// Float the language question over the page (the sign-up pages a
+  /// newcomer meets signed out), as upstream's card: on top of a narrow
+  /// window, bottom right on a wide one, never pushing the form down.
+  final bool askLanguage;
 
   /// Where "Tilbage" goes when there is no page to pop to; null: no back.
   final String? back;
@@ -68,17 +74,43 @@ class AuthPage extends StatelessWidget {
         actions: actions,
       ),
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxWidth),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final page = Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
               ),
-            ),
-          ),
+            );
+            if (!askLanguage) return page;
+            final wide = constraints.maxWidth >= 1024;
+            return Stack(
+              children: [
+                page,
+                Positioned(
+                  top: wide ? null : 8,
+                  bottom: wide ? 16 : null,
+                  right: 16,
+                  left: wide ? null : 16,
+                  child: Align(
+                    alignment: wide
+                        ? Alignment.bottomRight
+                        : Alignment.topCenter,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 384),
+                      child: const LanguageQuestionCard(),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -443,47 +475,45 @@ class _LanguageQuestionCardState extends State<LanguageQuestionCard> {
       return const SizedBox.shrink();
     }
     final c = CommonMessages.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      c.languageHeading,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
+    return Card(
+      elevation: 6,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    c.languageHeading,
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
-                  IconButton(
-                    tooltip: c.close,
-                    icon: const Icon(Icons.close),
-                    onPressed: () =>
-                        setState(() => LanguageQuestionCard.dismissed = true),
+                ),
+                IconButton(
+                  tooltip: c.close,
+                  icon: const Icon(Icons.close),
+                  onPressed: () =>
+                      setState(() => LanguageQuestionCard.dismissed = true),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final l in const [
+                  AppLocale.da,
+                  AppLocale.kl,
+                  AppLocale.en,
+                ])
+                  OutlinedButton(
+                    onPressed: () => controller.setLocale(l),
+                    child: Text(languageName(l)),
                   ),
-                ],
-              ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final l in const [
-                    AppLocale.da,
-                    AppLocale.kl,
-                    AppLocale.en,
-                  ])
-                    OutlinedButton(
-                      onPressed: () => controller.setLocale(l),
-                      child: Text(languageName(l)),
-                    ),
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
     );

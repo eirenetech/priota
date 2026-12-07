@@ -61,8 +61,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return AuthPage(
       back: '/login',
       actions: const [LanguageMenuButton()],
+      askLanguage: true,
       children: [
-        const LanguageQuestionCard(),
         AuthHeading(t.resetPasswordHeading),
         AuthIntro(t.resetIntro),
         gap24,

@@ -410,8 +410,8 @@ class _SignupScreenState extends State<SignupScreen> {
     return AuthPage(
       back: _back,
       actions: const [LanguageMenuButton()],
+      askLanguage: invite == null,
       children: [
-        if (invite == null) const LanguageQuestionCard(),
         AuthHeading(t.createAccount),
         AuthIntro(
           invite != null

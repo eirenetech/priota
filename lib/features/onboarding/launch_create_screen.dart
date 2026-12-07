@@ -222,8 +222,9 @@ class _LaunchCreateScreenState extends State<LaunchCreateScreen> {
         _code.text.trim(),
       );
       await adoptSession(auth, session);
-      if (mounted)
+      if (mounted) {
         goAfterSignIn(context, safeRedirect(session['redirect'] as String?));
+      }
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -339,8 +340,8 @@ class _LaunchCreateScreenState extends State<LaunchCreateScreen> {
       back: signedIn ? '/feed' : '/login',
       maxWidth: 520,
       actions: signedIn ? null : const [LanguageMenuButton()],
+      askLanguage: !signedIn,
       children: [
-        if (!signedIn) const LanguageQuestionCard(),
         Text(
           t.title,
           textAlign: TextAlign.center,
