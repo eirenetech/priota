@@ -35,6 +35,41 @@ class SettingsAppMessages {
 
   // ---- settings ----
 
+  // /indstillinger/konto: the devices signed in (`GET /sessions`). Theta's
+  // web has no such list; Priota shows it on the account page.
+  String get accountSessionsHeading => _t('Aktive logins', 'Active sign-ins');
+  String get accountSessionsIntro => _t(
+    'Enheder og browsere, der er logget ind på din konto. Log en enhed ud, '
+        'hvis du ikke kender den.',
+    'Devices and browsers signed in to your account. Sign out a device you '
+        'don\'t recognise.',
+  );
+  String get accountSessionThisDevice => _t('Denne enhed', 'This device');
+  String get accountSessionUnknownDevice =>
+      _t('Ukendt enhed', 'Unknown device');
+  String accountSessionLastSeen(String when) =>
+      _t('Sidst brugt $when', 'Last used $when');
+  String accountSessionSignedIn(String when) =>
+      _t('Logget ind $when', 'Signed in $when');
+  String get accountSessionSignOutTitle =>
+      _t('Log enheden ud?', 'Sign the device out?');
+  String get accountSessionSignOutBody => _t(
+    'Enheden skal logge ind igen for at bruge din konto.',
+    'The device will have to sign in again to use your account.',
+  );
+  String get accountSessionSignedOut =>
+      _t('Enheden er logget ud.', 'The device is signed out.');
+
+  // /indstillinger/eksperimentelt: the calls card (upstream keeps these in
+  // experiments/calls/messages.ts, which the i18n import does not read).
+  String get experimentCallsTitle => _t('Opkald', 'Calls');
+  String get experimentCallsIntro => _t(
+    'Ring op med lyd eller video til dem, du skriver med. Begge skal have '
+        'eksperimentet slået til.',
+    'Call the people you write with, by voice or video. Both of you need the '
+        'experiment switched on.',
+  );
+
   // /indstillinger/notifikationer: the devices that get push. Theta's web
   // page has no such list (a browser only knows its own subscription).
   String get notifDevicesHeading =>
