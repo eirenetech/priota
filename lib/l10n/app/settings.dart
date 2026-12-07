@@ -39,5 +39,19 @@ class SettingsAppMessages {
 
   // ---- notifications, profile, search ----
 
+  /// The ⋯ in a profile's app bar (block / unblock).
+  String get profileMoreActions => _t('Flere handlinger', 'More actions');
+
+  /// `/forbind/{uid}`: the consent runs in the browser that started it.
+  String get connectInBrowserIntro => _t(
+    'En app vil forbinde sig til din Theta-konto. Godkend det i browseren, '
+        'hvor du startede.',
+    'An app wants to connect to your Theta account. Approve it in the '
+        'browser where you started.',
+  );
+
+  String get connectOpenInBrowser =>
+      _t('Åbn i browseren', 'Open in the browser');
+
   // ---- reports, info ----
 }
