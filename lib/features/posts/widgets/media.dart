@@ -338,7 +338,7 @@ class _AudioTileState extends State<AudioTile> {
           },
           child: Text(
             '${_speeds[_speed]}×',
-            semanticsLabel: m.speed(_speeds[_speed]),
+            semanticsLabel: m.speed(_speeds[_speed].toString()),
           ),
         ),
       ],
