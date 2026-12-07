@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -229,9 +229,8 @@ class _LinkRowState extends State<_LinkRow> {
       _notifyError = false;
     });
     try {
-      final saved = await AppScope.api(
-        context,
-      ).setInviteLinkNotify(_link.id, value);
+      final saved = await AppScope.api(context)
+          .setInviteLinkNotify(_link.id, value);
       if (mounted) setState(() => _link = saved);
     } on ApiException catch (e) {
       if (!mounted) return;

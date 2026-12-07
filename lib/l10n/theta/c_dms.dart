@@ -144,8 +144,7 @@ class CDmsMessages {
     statusDismissed: 'Itigartinneqarsimavoq',
     statusAll: 'Tamarmik',
     noteHandled: 'Kissaatigineqarpat iliuuseq pillugu allagaq.',
-    noteDismissed:
-        'Kissaatigineqarpat suna pillugu nalunaarutiginninnerup itigartitaaneranik allanneq.',
+    noteDismissed: 'Kissaatigineqarpat suna pillugu nalunaarutiginninnerup itigartitaaneranik allanneq.',
     updateFailed:
         'Nalunaarutiginninneq nutarterneqarsinnaanngilaq. Misileeqqigit.',
     loadingDots: 'Utaqqilaarit...',

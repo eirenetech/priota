@@ -119,7 +119,9 @@ Text(m.matchCount(n, query));          // a function message
 
 ## UI rules (function first)
 
-- Plain Material 3. Use `lib/ui/` widgets before writing your own; a widget
+- Plain Material 3 from `package:material_ui/material_ui.dart` (never
+  `package:flutter/material.dart`, deprecated since Flutter 3.47; Cupertino from
+  `package:cupertino_ui`). Use `lib/ui/` widgets before writing your own; a widget
   only your area needs lives in your area.
 - **Desktop first** (Linux): mouse, keyboard, wide windows. Use
   `readablePadding(width)` for content columns, `DesktopRefreshButton` in app

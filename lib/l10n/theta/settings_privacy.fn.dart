@@ -7,8 +7,9 @@
 
 part of 'settings_privacy.dart';
 
-typedef SettingsPrivacyIntroFn =
-    RichMsg Function(RichSpan Function(String text) link);
+typedef SettingsPrivacyIntroFn = RichMsg Function(
+  RichSpan Function(String text) link,
+);
 
 // ---- settingsPrivacy.intro ----
 // da (upstream, compiled): (link) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "L\xE6s hvordan vi behandler dine oplysninger i ", link("Thetas privatlivspolitik"), "." ] })

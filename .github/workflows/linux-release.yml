@@ -18,9 +18,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          # The version we develop and test with; newer stable deprecates
-          # package:flutter/material.dart (material_ui), a later migration.
-          flutter-version: 3.38.9
+          # The version we develop and test with locally.
+          flutter-version: 3.50.2
           cache: true
       - run: flutter pub get
       - run: flutter analyze
@@ -33,16 +32,16 @@ jobs:
       contents: write # to publish the release on a tag
     steps:
       - uses: actions/checkout@v4
-      - name: Build dependencies (GTK, libsecret for the login keyring)
+      - name: Build dependencies (GTK, libsecret for the login keyring, GStreamer for audio)
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          # The version we develop and test with; newer stable deprecates
-          # package:flutter/material.dart (material_ui), a later migration.
-          flutter-version: 3.38.9
+          # The version we develop and test with locally.
+          flutter-version: 3.50.2
           cache: true
       - run: flutter pub get
       - run: flutter build linux --release

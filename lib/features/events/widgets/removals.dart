@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -66,9 +66,8 @@ class _RemoveDialogState extends State<_RemoveDialog> {
       _error = null;
     });
     try {
-      await AppScope.api(
-        context,
-      ).setEventRemoval(widget.eventId, widget.user.id, removed: true);
+      await AppScope.api(context)
+          .setEventRemoval(widget.eventId, widget.user.id, removed: true);
       if (!mounted) return;
       Navigator.pop(context);
       widget.onRemoved();
@@ -160,9 +159,8 @@ class _EventRemovedListState extends State<EventRemovedList> {
       _undoError = null;
     });
     try {
-      await AppScope.api(
-        context,
-      ).setEventRemoval(widget.eventId, user.id, removed: false);
+      await AppScope.api(context)
+          .setEventRemoval(widget.eventId, user.id, removed: false);
       if (!mounted) return;
       setState(() => _undoing = false);
       widget.onChanged();

@@ -248,16 +248,14 @@ class CPostMessages {
     publicBadge: 'Offentligt',
     publicBadgeHint: 'Alle med linket kan se dette opslag',
     confirmPublicTitle: 'Gør opslaget offentligt?',
-    confirmPublicBody:
-        'Alle med linket kan så læse opslaget — også folk uden for gruppen, og uden at logge ind. Navne, billeder og personer, der er nævnt i opslaget, bliver synlige for alle. Kommentarerne er stadig kun for medlemmer.',
+    confirmPublicBody: 'Alle med linket kan så læse opslaget — også folk uden for gruppen, og uden at logge ind. Navne, billeder og personer, der er nævnt i opslaget, bliver synlige for alle. Kommentarerne er stadig kun for medlemmer.',
     makePublicFailed: 'Opslaget kunne ikke gøres offentligt. Prøv igen.',
     makePrivateFailed: 'Opslaget kunne ikke gøres privat. Prøv igen.',
     joinToReadComments: 'Bliv medlem for at læse kommentarerne',
     deletePost: 'Slet opslaget',
     removeVideo: 'Fjern video',
     pendingVideo: 'Udgives, når videoen er klar',
-    videoFailedNothingElse:
-        'Videoen kunne ikke behandles, og der er ikke andet i opslaget end den.',
+    videoFailedNothingElse: 'Videoen kunne ikke behandles, og der er ikke andet i opslaget end den.',
     videoFailedRemoveIt:
         'Videoen kunne ikke behandles. Fjern den, så bliver opslaget slået op.',
     postActions: _daPostActions,
@@ -299,8 +297,7 @@ class CPostMessages {
     nowCanReact: 'Du kan nu reagere på opslag i gruppen.',
     nowAMemberOfGroup: 'Du er nu medlem af gruppen.',
     notAboutMembership: 'Det handler ikke om dit medlemskab.',
-    requestWillBeAnswered:
-        'Gruppens administratorer får din anmodning og svarer, når de har set den.',
+    requestWillBeAnswered: 'Gruppens administratorer får din anmodning og svarer, når de har set den.',
     cantJoinGroup: 'Du kan ikke blive medlem af den her gruppe.',
     sendingRequest: 'Sender anmodning...',
     joining: 'Tilmelder...',
@@ -349,18 +346,15 @@ class CPostMessages {
     publicBadge: 'Public',
     publicBadgeHint: 'Anyone with the link can see this post',
     confirmPublicTitle: 'Make the post public?',
-    confirmPublicBody:
-        'Anyone with the link can then read the post — including people outside the group, without signing in. Names, pictures and people mentioned in the post become visible to everyone. The comments stay members-only.',
+    confirmPublicBody: 'Anyone with the link can then read the post — including people outside the group, without signing in. Names, pictures and people mentioned in the post become visible to everyone. The comments stay members-only.',
     makePublicFailed: 'Couldn\'t make the post public. Please try again.',
     makePrivateFailed: 'Couldn\'t make the post private. Please try again.',
     joinToReadComments: 'Join to read the comments',
     deletePost: 'Delete post',
     removeVideo: 'Remove video',
     pendingVideo: 'Will be posted when the video is ready',
-    videoFailedNothingElse:
-        'The video couldn\'t be processed, and there\'s nothing else in the post.',
-    videoFailedRemoveIt:
-        'The video couldn\'t be processed. Remove it and the post will be published.',
+    videoFailedNothingElse: 'The video couldn\'t be processed, and there\'s nothing else in the post.',
+    videoFailedRemoveIt: 'The video couldn\'t be processed. Remove it and the post will be published.',
     postActions: _enPostActions,
     whatIsTheProblem: 'What\'s the problem?',
     optionalReason: 'Optional reason...',
@@ -400,8 +394,7 @@ class CPostMessages {
     nowCanReact: 'You can now react to posts in the group.',
     nowAMemberOfGroup: 'You\'re now a member of the group.',
     notAboutMembership: 'It\'s not about your membership.',
-    requestWillBeAnswered:
-        'The group\'s admins will get your request and reply once they\'ve seen it.',
+    requestWillBeAnswered: 'The group\'s admins will get your request and reply once they\'ve seen it.',
     cantJoinGroup: 'You can\'t join this group.',
     sendingRequest: 'Sending request...',
     joining: 'Joining...',
@@ -444,28 +437,23 @@ class CPostMessages {
     sharedInChat:
         'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarpoq',
     alreadyInChat: 'Allagarsiussaq eqimattat oqallittarfianeereerpoq',
-    shareInChatFailed:
-        'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarsinnaanngilaq. Misileeqqigit.',
+    shareInChatFailed: 'Allagarsiussaq eqimattami oqaloqatigiinnermi siammarneqarsinnaanngilaq. Misileeqqigit.',
     makePublic: 'Tamanut ammasunngortiguk',
     makePrivate: 'Matoqqasunngorteqqiguk',
     publicBadge: 'Tamanut ammasoq',
     publicBadgeHint:
         'Linkimik pigisaqartut tamarmik allagarsiussaq una takusinnaavaat',
     confirmPublicTitle: 'Allagarsiussaq tamanut ammasunngortinniarpiuk?',
-    confirmPublicBody:
-        'Linkimik pigisaqartut tamarmik allagarsiussaq atuarsinnaalissavaat — aamma eqimattanut ilaasortaanngitsut. Allagarsiussami aqqit, assit inuillu taaneqartut tamanut takussaalissapput. Oqaaseqaatit ilaasortanut kisimik takussaapput.',
-    makePublicFailed:
-        'Allagarsiussaq tamanut ammasunngortinneqarsinnaanngilaq. Misileeqqigit.',
+    confirmPublicBody: 'Linkimik pigisaqartut tamarmik allagarsiussaq atuarsinnaalissavaat — aamma eqimattanut ilaasortaanngitsut. Allagarsiussami aqqit, assit inuillu taaneqartut tamanut takussaalissapput. Oqaaseqaatit ilaasortanut kisimik takussaapput.',
+    makePublicFailed: 'Allagarsiussaq tamanut ammasunngortinneqarsinnaanngilaq. Misileeqqigit.',
     makePrivateFailed:
         'Allagarsiussaq matoqqasunngortinneqarsinnaanngilaq. Misileeqqigit.',
     joinToReadComments: 'Oqaaseqaatit atuarniarukkit ilaasortanngorit',
     deletePost: 'Allagarsiussaq peeruk',
     removeVideo: 'Video peeruk',
     pendingVideo: 'Video piareerpat saqqummiunneqassaaq',
-    videoFailedNothingElse:
-        'Video suliarineqarsinnaanngilaq allagarsiussarlu allamik imaqanngilaq.',
-    videoFailedRemoveIt:
-        'Video suliarineqarsinnaanngilaq. Peeruk, taava allagarsiussaq saqqummiunneqassaaq.',
+    videoFailedNothingElse: 'Video suliarineqarsinnaanngilaq allagarsiussarlu allamik imaqanngilaq.',
+    videoFailedRemoveIt: 'Video suliarineqarsinnaanngilaq. Peeruk, taava allagarsiussaq saqqummiunneqassaaq.',
     postActions: _klPostActions,
     whatIsTheProblem: 'Suna ajornartorsiutaava?',
     optionalReason: 'Pissutaa (piumagaanni)...',
@@ -500,16 +488,14 @@ class CPostMessages {
     nowAMember: 'Maanna ilaasortaavutit',
     membersOnly: 'Ilaasortat kisimik allassinnaapput',
     cantPostInGroup: 'Eqimattami allassinnaanngilatit',
-    nowCanCommentAndReact:
-        'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit qisuariarfigalugillu.',
+    nowCanCommentAndReact: 'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit qisuariarfigalugillu.',
     nowCanComment:
         'Maanna eqimattami allagarsiussat oqaaseqarfigisinnaanngorpatit.',
     nowCanReact:
         'Maanna eqimattami allagarsiussat qisuariarfigisinnaanngorpatit.',
     nowAMemberOfGroup: 'Maanna eqimattamut ilaasortanngorputit.',
     notAboutMembership: 'Ilaasortaanerit pineqanngilaq',
-    requestWillBeAnswered:
-        'Eqimattap aqutsisuisa qinnuteqaatit tigussavaat takoreerunikkulu akillugu.',
+    requestWillBeAnswered: 'Eqimattap aqutsisuisa qinnuteqaatit tigussavaat takoreerunikkulu akillugu.',
     cantJoinGroup: 'Eqimattamut uunga ilaasortanngorsinnaanngilatit',
     sendingRequest: 'Qinnuteqaat nassiunneqarpoq...',
     joining: 'Ilanngunneqarpoq...',

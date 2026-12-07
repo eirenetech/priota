@@ -289,33 +289,24 @@ class GroupsAdminMessages {
     tabSubGroups: 'Undergrupper',
     tabSubGroupsDescription: 'Liste over gruppens undergrupper',
     tabEmojis: 'Emojis',
-    tabEmojisDescription:
-        'Gruppens egne emojis, som medlemmerne kan bruge i opslag og kommentarer',
+    tabEmojisDescription: 'Gruppens egne emojis, som medlemmerne kan bruge i opslag og kommentarer',
     groupChatTitle: _daGroupChatTitle,
-    groupChatMemberOnly:
-        'Kun en administrator, der selv er medlem af gruppen, kan slå gruppechatten til.',
+    groupChatMemberOnly: 'Kun en administrator, der selv er medlem af gruppen, kan slå gruppechatten til.',
     shareHeading: 'Opslag og begivenheder i gruppechatten',
-    shareIntro:
-        'Et opslag eller en begivenhed, der deles i gruppechatten, vises som et kort i chatten, som man kan åbne derfra. Det hjælper i en gruppe, hvor mange mest bruger chatten, så de også ser det nye i gruppen.',
+    shareIntro: 'Et opslag eller en begivenhed, der deles i gruppechatten, vises som et kort i chatten, som man kan åbne derfra. Det hjælper i en gruppe, hvor mange mest bruger chatten, så de også ser det nye i gruppen.',
     sharePostsInChat: 'Del alle nye opslag i gruppechatten',
-    sharePostsInChatDescription:
-        'Hvert nyt opslag i gruppen kommer også i chatten. Medlemmer, der ikke allerede får besked om nye opslag i gruppen, får en notifikation fra chatten. Slår du det fra, bliver de opslag, der allerede er delt, i chatten.',
+    sharePostsInChatDescription: 'Hvert nyt opslag i gruppen kommer også i chatten. Medlemmer, der ikke allerede får besked om nye opslag i gruppen, får en notifikation fra chatten. Slår du det fra, bliver de opslag, der allerede er delt, i chatten.',
     shareEventsInChat: 'Del alle nye begivenheder i gruppechatten',
-    shareEventsInChatDescription:
-        'Hver ny begivenhed i gruppen kommer også i chatten, med en notifikation til de medlemmer, der ikke allerede får besked om nye begivenheder i gruppen.',
-    shareByHandNote:
-        'Uanset hvad du vælger her, kan alle i gruppechatten dele et enkelt opslag i den med "Del i gruppechatten" i opslagets menu (⋮).',
+    shareEventsInChatDescription: 'Hver ny begivenhed i gruppen kommer også i chatten, med en notifikation til de medlemmer, der ikke allerede får besked om nye begivenheder i gruppen.',
+    shareByHandNote: 'Uanset hvad du vælger her, kan alle i gruppechatten dele et enkelt opslag i den med "Del i gruppechatten" i opslagets menu (⋮).',
     groupChat: 'Gruppechat',
-    groupChatDescription:
-        'En chat for alle gruppens medlemmer, som en fane efter Opslag. Slår du den fra, bliver den slettet.',
+    groupChatDescription: 'En chat for alle gruppens medlemmer, som en fane efter Opslag. Slår du den fra, bliver den slettet.',
     groupChatOnTitle: 'Slå gruppechat til?',
-    groupChatOnBody:
-        'Alle gruppens medlemmer kommer med i chatten, og nye medlemmer kommer med, når de bliver optaget.',
+    groupChatOnBody: 'Alle gruppens medlemmer kommer med i chatten, og nye medlemmer kommer med, når de bliver optaget.',
     groupChatOn: 'Slå til',
     groupChatFailed: 'Gruppechatten kunne ikke slås til. Prøv igen.',
     groupChatDeleteTitle: 'Slet gruppechatten?',
-    groupChatDeleteEmpty:
-        'Gruppechatten forsvinder for alle gruppens medlemmer. Du kan slå en ny til senere.',
+    groupChatDeleteEmpty: 'Gruppechatten forsvinder for alle gruppens medlemmer. Du kan slå en ny til senere.',
     groupChatDeleteFull: _daGroupChatDeleteFull,
     groupChatDeleteTypeName: _daGroupChatDeleteTypeName,
     groupChatDelete: 'Slet gruppechat',
@@ -325,10 +316,8 @@ class GroupsAdminMessages {
     moderationTitle: _daModerationTitle,
     moderationHeading: 'Indhold & moderering',
     moderationMode: 'Modereringstilstand',
-    flagModeHelp:
-        'Opslag og kommentarer vises med det samme. Indeholder de et ord fra ordlisten, kommer de i køen herunder til gennemgang.',
-    approvalModeHelp:
-        'Medlemmernes opslag og kommentarer er skjult for de andre, indtil en admin eller moderator har godkendt dem.',
+    flagModeHelp: 'Opslag og kommentarer vises med det samme. Indeholder de et ord fra ordlisten, kommer de i køen herunder til gennemgang.',
+    approvalModeHelp: 'Medlemmernes opslag og kommentarer er skjult for de andre, indtil en admin eller moderator har godkendt dem.',
     flagMode: 'Markering',
     approvalMode: 'Godkendelse',
     moderationModeFailed: 'Modereringstilstanden kunne ikke ændres. Prøv igen.',
@@ -337,8 +326,7 @@ class GroupsAdminMessages {
     notifyOnFlags: 'Notifikationer ved markeret indhold',
     notifyOnFlagsHelp:
         'Modtag en notifikation når indhold markeres til gennemgang',
-    notifyOnFlagsNoMembership:
-        'Indstillingen hører til dit eget medlemskab af gruppen. Du modererer denne gruppe uden at være medlem af den, så der er ingen postkasse at slå til.',
+    notifyOnFlagsNoMembership: 'Indstillingen hører til dit eget medlemskab af gruppen. Du modererer denne gruppe uden at være medlem af den, så der er ingen postkasse at slå til.',
     settingSaveFailed: 'Indstillingen kunne ikke gemmes. Prøv igen.',
     wordlist: 'Ordliste',
     statsTitle: _daStatsTitle,
@@ -359,12 +347,9 @@ class GroupsAdminMessages {
     privacyPublic: 'Offentlig',
     privacyPrivate: 'Privat',
     privacySecret: 'Skjult',
-    privacyWarningPublic:
-        'Gruppen bliver offentlig. Alle kan nu se og deltage i gruppen uden godkendelse.',
-    privacyWarningPrivate:
-        'Gruppen bliver privat. Nye medlemmer kræver godkendelse, men gruppen er stadig synlig i gruppelisten.',
-    privacyWarningSecret:
-        'Gruppen bliver skjult. Den vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
+    privacyWarningPublic: 'Gruppen bliver offentlig. Alle kan nu se og deltage i gruppen uden godkendelse.',
+    privacyWarningPrivate: 'Gruppen bliver privat. Nye medlemmer kræver godkendelse, men gruppen er stadig synlig i gruppelisten.',
+    privacyWarningSecret: 'Gruppen bliver skjult. Den vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
     changePrivacy: 'Skift synlighed',
     changingPrivacy: 'Skifter...',
     deleteGroup: 'Slet gruppe',
@@ -382,11 +367,9 @@ class GroupsAdminMessages {
     allowAnonymous: 'Tillad anonyme opslag',
     allowAnonymousHelp: 'Medlemmer kan vælge at skjule deres navn på opslag',
     allowPublicPosts: 'Tillad offentlige opslag og begivenheder',
-    allowPublicPostsHelp:
-        'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere. Slår du det fra, bliver alle offentlige opslag og begivenheder private igen.',
+    allowPublicPostsHelp: 'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere. Slår du det fra, bliver alle offentlige opslag og begivenheder private igen.',
     membersMayUpload: 'Medlemmer må lægge filer op',
-    membersMayUploadHelp:
-        'Er den slået fra, er det kun moderatorer og administratorer, der kan lægge filer i gruppens dokumenter',
+    membersMayUploadHelp: 'Er den slået fra, er det kun moderatorer og administratorer, der kan lægge filer i gruppens dokumenter',
     sectionGroupInfo: 'Gruppens oplysninger',
     sectionVisibility: 'Synlighed og medlemskab',
     sectionPostsAndFiles: 'Opslag og filer',
@@ -400,8 +383,7 @@ class GroupsAdminMessages {
     settingsSaved: 'Indstillinger gemt',
     settingsSaveFailed: 'Kunne ikke gemme indstillinger',
     dangerZone: 'Slet gruppen',
-    deleteGroupHelp:
-        'Sletter gruppen permanent sammen med alle opslag, medlemskaber og indhold. Kan ikke fortrydes.',
+    deleteGroupHelp: 'Sletter gruppen permanent sammen med alle opslag, medlemskaber og indhold. Kan ikke fortrydes.',
   );
 
   static const en = GroupsAdminMessages._(
@@ -427,30 +409,22 @@ class GroupsAdminMessages {
     tabEmojisDescription:
         'The group\'s own emojis, for members to use in posts and comments',
     groupChatTitle: _enGroupChatTitle,
-    groupChatMemberOnly:
-        'Only an admin who is a member of the group can turn on the group chat.',
+    groupChatMemberOnly: 'Only an admin who is a member of the group can turn on the group chat.',
     shareHeading: 'Posts and events in the group chat',
-    shareIntro:
-        'A post or event shared in the group chat shows up as a card in the chat, which people can open from there. It helps in a group where many people mostly use the chat, so they see what is new in the group too.',
+    shareIntro: 'A post or event shared in the group chat shows up as a card in the chat, which people can open from there. It helps in a group where many people mostly use the chat, so they see what is new in the group too.',
     sharePostsInChat: 'Share all new posts in the group chat',
-    sharePostsInChatDescription:
-        'Every new post in the group also goes in the chat. Members who aren\'t already told about new posts in the group get a notification from the chat. If you turn it off, posts already shared stay in the chat.',
+    sharePostsInChatDescription: 'Every new post in the group also goes in the chat. Members who aren\'t already told about new posts in the group get a notification from the chat. If you turn it off, posts already shared stay in the chat.',
     shareEventsInChat: 'Share all new events in the group chat',
-    shareEventsInChatDescription:
-        'Every new event in the group also goes in the chat, with a notification to the members who aren\'t already told about new events in the group.',
-    shareByHandNote:
-        'Whatever you choose here, anyone in the group chat can share a single post in it with "Share in the group chat" in the post\'s menu (⋮).',
+    shareEventsInChatDescription: 'Every new event in the group also goes in the chat, with a notification to the members who aren\'t already told about new events in the group.',
+    shareByHandNote: 'Whatever you choose here, anyone in the group chat can share a single post in it with "Share in the group chat" in the post\'s menu (⋮).',
     groupChat: 'Group chat',
-    groupChatDescription:
-        'A chat for every member of the group, as a tab after Posts. Turning it off deletes it.',
+    groupChatDescription: 'A chat for every member of the group, as a tab after Posts. Turning it off deletes it.',
     groupChatOnTitle: 'Turn on the group chat?',
-    groupChatOnBody:
-        'Every member of the group joins the chat, and new members join it when they are admitted.',
+    groupChatOnBody: 'Every member of the group joins the chat, and new members join it when they are admitted.',
     groupChatOn: 'Turn on',
     groupChatFailed: 'The group chat couldn\'t be turned on. Try again.',
     groupChatDeleteTitle: 'Delete the group chat?',
-    groupChatDeleteEmpty:
-        'The group chat disappears for every member of the group. You can turn on a new one later.',
+    groupChatDeleteEmpty: 'The group chat disappears for every member of the group. You can turn on a new one later.',
     groupChatDeleteFull: _enGroupChatDeleteFull,
     groupChatDeleteTypeName: _enGroupChatDeleteTypeName,
     groupChatDelete: 'Delete group chat',
@@ -460,10 +434,8 @@ class GroupsAdminMessages {
     moderationTitle: _enModerationTitle,
     moderationHeading: 'Content & moderation',
     moderationMode: 'Moderation mode',
-    flagModeHelp:
-        'Posts and comments appear straight away. If one contains a word from the word list, it goes into the queue below for review.',
-    approvalModeHelp:
-        'Members\' posts and comments are hidden from the others until an admin or moderator approves them.',
+    flagModeHelp: 'Posts and comments appear straight away. If one contains a word from the word list, it goes into the queue below for review.',
+    approvalModeHelp: 'Members\' posts and comments are hidden from the others until an admin or moderator approves them.',
     flagMode: 'Flagging',
     approvalMode: 'Approval',
     moderationModeFailed:
@@ -472,8 +444,7 @@ class GroupsAdminMessages {
     switchTo: 'Switch',
     notifyOnFlags: 'Notifications about flagged content',
     notifyOnFlagsHelp: 'Get a notification when content is flagged for review',
-    notifyOnFlagsNoMembership:
-        'This setting belongs to your own membership of the group. You moderate this group without being a member, so there\'s no inbox to switch on.',
+    notifyOnFlagsNoMembership: 'This setting belongs to your own membership of the group. You moderate this group without being a member, so there\'s no inbox to switch on.',
     settingSaveFailed: 'Couldn\'t save the setting. Please try again.',
     wordlist: 'Word list',
     statsTitle: _enStatsTitle,
@@ -494,12 +465,9 @@ class GroupsAdminMessages {
     privacyPublic: 'Public',
     privacyPrivate: 'Private',
     privacySecret: 'Hidden',
-    privacyWarningPublic:
-        'The group will be public. Anyone can see it and join without approval.',
-    privacyWarningPrivate:
-        'The group will be private. New members need approval, but the group is still visible in the group list.',
-    privacyWarningSecret:
-        'The group will be hidden. It isn\'t shown in search or suggestions. Only people with the link can find it.',
+    privacyWarningPublic: 'The group will be public. Anyone can see it and join without approval.',
+    privacyWarningPrivate: 'The group will be private. New members need approval, but the group is still visible in the group list.',
+    privacyWarningSecret: 'The group will be hidden. It isn\'t shown in search or suggestions. Only people with the link can find it.',
     changePrivacy: 'Change visibility',
     changingPrivacy: 'Changing...',
     deleteGroup: 'Delete group',
@@ -517,11 +485,9 @@ class GroupsAdminMessages {
     allowAnonymous: 'Allow anonymous posts',
     allowAnonymousHelp: 'Members can choose to hide their name on posts',
     allowPublicPosts: 'Allow public posts and events',
-    allowPublicPostsHelp:
-        'Whoever writes a post or creates an event can make that one visible to anyone with the link. The comments stay for members only, and for an event\'s attendees. Turning this off makes every public post and event private again.',
+    allowPublicPostsHelp: 'Whoever writes a post or creates an event can make that one visible to anyone with the link. The comments stay for members only, and for an event\'s attendees. Turning this off makes every public post and event private again.',
     membersMayUpload: 'Members can upload files',
-    membersMayUploadHelp:
-        'When it\'s off, only moderators and admins can add files to the group\'s documents',
+    membersMayUploadHelp: 'When it\'s off, only moderators and admins can add files to the group\'s documents',
     sectionGroupInfo: 'About the group',
     sectionVisibility: 'Visibility and membership',
     sectionPostsAndFiles: 'Posts and files',
@@ -536,8 +502,7 @@ class GroupsAdminMessages {
     settingsSaved: 'Settings saved',
     settingsSaveFailed: 'Couldn\'t save the settings',
     dangerZone: 'Delete the group',
-    deleteGroupHelp:
-        'Permanently deletes the group along with all posts, memberships and content. This can\'t be undone.',
+    deleteGroupHelp: 'Permanently deletes the group along with all posts, memberships and content. This can\'t be undone.',
   );
 
   static const kl = GroupsAdminMessages._(
@@ -560,58 +525,44 @@ class GroupsAdminMessages {
     tabSubGroups: 'Eqimattat ataaniittut',
     tabSubGroupsDescription: 'Eqimattat ataaniittut allattorsimaffiat',
     tabEmojis: 'Emojit',
-    tabEmojisDescription:
-        'Gruppens egne emojis, som medlemmerne kan bruge i opslag og kommentarer',
+    tabEmojisDescription: 'Gruppens egne emojis, som medlemmerne kan bruge i opslag og kommentarer',
     groupChatTitle: _daGroupChatTitle,
-    groupChatMemberOnly:
-        'Kun en administrator, der selv er medlem af gruppen, kan slå gruppechatten til.',
+    groupChatMemberOnly: 'Kun en administrator, der selv er medlem af gruppen, kan slå gruppechatten til.',
     shareHeading: 'Opslag og begivenheder i gruppechatten',
-    shareIntro:
-        'Et opslag eller en begivenhed, der deles i gruppechatten, vises som et kort i chatten, som man kan åbne derfra. Det hjælper i en gruppe, hvor mange mest bruger chatten, så de også ser det nye i gruppen.',
+    shareIntro: 'Et opslag eller en begivenhed, der deles i gruppechatten, vises som et kort i chatten, som man kan åbne derfra. Det hjælper i en gruppe, hvor mange mest bruger chatten, så de også ser det nye i gruppen.',
     sharePostsInChat: 'Del alle nye opslag i gruppechatten',
-    sharePostsInChatDescription:
-        'Hvert nyt opslag i gruppen kommer også i chatten. Medlemmer, der ikke allerede får besked om nye opslag i gruppen, får en notifikation fra chatten. Slår du det fra, bliver de opslag, der allerede er delt, i chatten.',
+    sharePostsInChatDescription: 'Hvert nyt opslag i gruppen kommer også i chatten. Medlemmer, der ikke allerede får besked om nye opslag i gruppen, får en notifikation fra chatten. Slår du det fra, bliver de opslag, der allerede er delt, i chatten.',
     shareEventsInChat: 'Del alle nye begivenheder i gruppechatten',
-    shareEventsInChatDescription:
-        'Hver ny begivenhed i gruppen kommer også i chatten, med en notifikation til de medlemmer, der ikke allerede får besked om nye begivenheder i gruppen.',
-    shareByHandNote:
-        'Uanset hvad du vælger her, kan alle i gruppechatten dele et enkelt opslag i den med "Del i gruppechatten" i opslagets menu (⋮).',
+    shareEventsInChatDescription: 'Hver ny begivenhed i gruppen kommer også i chatten, med en notifikation til de medlemmer, der ikke allerede får besked om nye begivenheder i gruppen.',
+    shareByHandNote: 'Uanset hvad du vælger her, kan alle i gruppechatten dele et enkelt opslag i den med "Del i gruppechatten" i opslagets menu (⋮).',
     groupChat: 'Eqimattami oqaloqatigiinneq',
-    groupChatDescription:
-        'En chat for alle gruppens medlemmer, som en fane efter Opslag. Slår du den fra, bliver den slettet.',
+    groupChatDescription: 'En chat for alle gruppens medlemmer, som en fane efter Opslag. Slår du den fra, bliver den slettet.',
     groupChatOnTitle: 'Eqimattami oqallinnermut nuussaviuk?',
-    groupChatOnBody:
-        'Alle gruppens medlemmer kommer med i chatten, og nye medlemmer kommer med, når de bliver optaget.',
+    groupChatOnBody: 'Alle gruppens medlemmer kommer med i chatten, og nye medlemmer kommer med, når de bliver optaget.',
     groupChatOn: 'Ikiguk',
     groupChatFailed:
         'Eqimattani oqaloqatigiinneq matuneqarsinnaanngilaq. Misileeqqigit',
     groupChatDeleteTitle: 'Slet gruppechatten?',
-    groupChatDeleteEmpty:
-        'Gruppechatten forsvinder for alle gruppens medlemmer. Du kan slå en ny til senere.',
+    groupChatDeleteEmpty: 'Gruppechatten forsvinder for alle gruppens medlemmer. Du kan slå en ny til senere.',
     groupChatDeleteFull: _daGroupChatDeleteFull,
     groupChatDeleteTypeName: _daGroupChatDeleteTypeName,
     groupChatDelete: 'Slet gruppechat',
     groupChatDeleteFailed: 'Gruppechatten kunne ikke slettes. Prøv igen.',
-    tabsFootnote:
-        'Fanet isertukkat kimulluunniit takutinneqanngillat. Allagarsiussat isertorneqarsinnaanngillat.',
+    tabsFootnote: 'Fanet isertukkat kimulluunniit takutinneqanngillat. Allagarsiussat isertorneqarsinnaanngillat.',
     moderationTitle: _daModerationTitle,
     moderationHeading: 'Imarisaq & nakkutilliineq',
     moderationMode: 'Nakkutilliinerup ilusaa',
-    flagModeHelp:
-        'Opslag og kommentarer vises med det samme. Indeholder de et ord fra ordlisten, kommer de i køen herunder til gennemgang.',
-    approvalModeHelp:
-        'Medlemmernes opslag og kommentarer er skjult for de andre, indtil en admin eller moderator har godkendt dem.',
+    flagModeHelp: 'Opslag og kommentarer vises med det samme. Indeholder de et ord fra ordlisten, kommer de i køen herunder til gennemgang.',
+    approvalModeHelp: 'Medlemmernes opslag og kommentarer er skjult for de andre, indtil en admin eller moderator har godkendt dem.',
     flagMode: 'Nalunaaqutsiineq',
     approvalMode: 'Akuersineq',
-    moderationModeFailed:
-        'Nakkutilliinerup ilusaa allanngortinneqarsinnaanngilaq. Misileeqqigit.',
+    moderationModeFailed: 'Nakkutilliinerup ilusaa allanngortinneqarsinnaanngilaq. Misileeqqigit.',
     switchToTitle: _klSwitchToTitle,
     switchTo: 'Allanngortiguk',
     notifyOnFlags: 'Imarisaq nalunaaqutserneqaraangat nalunaarutit',
     notifyOnFlagsHelp:
         'Imarisaq misissorneqartussanngorpat nalunaarfigineqarit.',
-    notifyOnFlagsNoMembership:
-        'Inissiiffik una eqimattami ilaasortaaninnut tunngavoq. Eqimattaq una nakkutiginiarpat ilaasortaanak, taamaammat allakkanut ikisiffissaqanngilaq.',
+    notifyOnFlagsNoMembership: 'Inissiiffik una eqimattami ilaasortaaninnut tunngavoq. Eqimattaq una nakkutiginiarpat ilaasortaanak, taamaammat allakkanut ikisiffissaqanngilaq.',
     settingSaveFailed: 'Inissiiffik toqqorneqarsinnaanngilaq. Misileeqqigit.',
     wordlist: 'Oqaatsit allattorsimaffiat',
     statsTitle: _daStatsTitle,
@@ -632,12 +583,9 @@ class GroupsAdminMessages {
     privacyPublic: 'Tamanut ammasoq',
     privacyPrivate: 'Matoqqasoq',
     privacySecret: 'Toqqortaq',
-    privacyWarningPublic:
-        'Eqimattaq tamanut ammasuuvoq. Kikkut tamarmik akuerineqaqqaaratik eqimattaq takusinnaallugulu peqataaffigisinnaavaat.',
-    privacyWarningPrivate:
-        'Eqimattat matoqqasunngussapput. Ilaasortat nutaat akuerineqartariaqassapput, eqimattalli eqimattat allattorsimaffianni suli takussaassapput.',
-    privacyWarningSecret:
-        'Gruppen bliver skjult. Den vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
+    privacyWarningPublic: 'Eqimattaq tamanut ammasuuvoq. Kikkut tamarmik akuerineqaqqaaratik eqimattaq takusinnaallugulu peqataaffigisinnaavaat.',
+    privacyWarningPrivate: 'Eqimattat matoqqasunngussapput. Ilaasortat nutaat akuerineqartariaqassapput, eqimattalli eqimattat allattorsimaffianni suli takussaassapput.',
+    privacyWarningSecret: 'Gruppen bliver skjult. Den vises ikke i søgning og forslag. Kun dem med linket kan finde den.',
     changePrivacy: 'Takussaaneq allanngortiguk',
     changingPrivacy: 'Allanngortinneqarpoq...',
     deleteGroup: 'Eqimattaq peeruk',
@@ -659,11 +607,9 @@ class GroupsAdminMessages {
     allowAnonymousHelp:
         'Ilaasortat allagarsiussaminni atertik isertorsinnaavaat',
     allowPublicPosts: 'Tillad offentlige opslag og begivenheder',
-    allowPublicPostsHelp:
-        'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere. Slår du det fra, bliver alle offentlige opslag og begivenheder private igen.',
+    allowPublicPostsHelp: 'Den, der skriver et opslag eller opretter en begivenhed, kan gøre netop det synligt for alle med linket. Kommentarerne er stadig kun for medlemmer og for en begivenheds deltagere. Slår du det fra, bliver alle offentlige opslag og begivenheder private igen.',
     membersMayUpload: 'Ilaasortat filinik ilisisinnaapput',
-    membersMayUploadHelp:
-        'Qamippat nakkutilliisut aqutsisullu kisimik eqimattat allakkiaannut filinik ilisisinnaapput',
+    membersMayUploadHelp: 'Qamippat nakkutilliisut aqutsisullu kisimik eqimattat allakkiaannut filinik ilisisinnaapput',
     sectionGroupInfo: 'Gruppens oplysninger',
     sectionVisibility: 'Synlighed og medlemskab',
     sectionPostsAndFiles: 'Opslag og filer',
@@ -678,8 +624,7 @@ class GroupsAdminMessages {
     settingsSaved: 'Inissiiffiit toqqorneqarput',
     settingsSaveFailed: 'Inissiiffiit toqqorneqarsinnaanngillat',
     dangerZone: 'Slet gruppen',
-    deleteGroupHelp:
-        'Eqimattaq atuuttuartussamik peerneqassaaq, ilanngullugit ilanngussat, ilaasortat imarisaalu tamaasa. Peqqissimisoqarsinnaanngilaq.',
+    deleteGroupHelp: 'Eqimattaq atuuttuartussamik peerneqassaaq, ilanngullugit ilanngussat, ilaasortat imarisaalu tamaasa. Peqqissimisoqarsinnaanngilaq.',
   );
 
   static GroupsAdminMessages forLocale(AppLocale locale) => switch (locale) {

@@ -113,8 +113,7 @@ class CGroupAdminMessages {
     descMessenger: 'Hent en Messenger-samtale ind i gruppens chat.',
     descSubgroups: 'Opret og organisér grupper under denne.',
     descTabs: 'Vælg hvilke faner gruppen viser, fx begivenheder og dokumenter.',
-    descGroupChat:
-        'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
+    descGroupChat: 'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
     descBroadcast: 'Send ét opslag til alle undergrupper på én gang.',
     administration: 'Administration',
     overview: 'Oversigt',
@@ -154,8 +153,7 @@ class CGroupAdminMessages {
     descSubgroups: 'Create and organise groups under this one.',
     descTabs:
         'Choose which tabs the group shows, such as events and documents.',
-    descGroupChat:
-        'Turn on the group\'s chat, and choose whether new posts and events are shared in it.',
+    descGroupChat: 'Turn on the group\'s chat, and choose whether new posts and events are shared in it.',
     descBroadcast: 'Send one post to every subgroup at once.',
     administration: 'Admin',
     overview: 'Overview',
@@ -194,8 +192,7 @@ class CGroupAdminMessages {
     descMessenger: 'Hent en Messenger-samtale ind i gruppens chat.',
     descSubgroups: 'Opret og organisér grupper under denne.',
     descTabs: 'Vælg hvilke faner gruppen viser, fx begivenheder og dokumenter.',
-    descGroupChat:
-        'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
+    descGroupChat: 'Slå gruppens chat til, og vælg om nye opslag og begivenheder deles i den.',
     descBroadcast: 'Send ét opslag til alle undergrupper på én gang.',
     administration: 'Aqutsineq',
     overview: 'Oversigt',

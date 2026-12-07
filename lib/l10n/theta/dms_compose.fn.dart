@@ -91,8 +91,7 @@ String _enSearchFailed(String why) => switch (why) {
 };
 String _klSearchFailed(String why) => switch (why) {
   'offline' => 'Internettimut attaveqanngilaq',
-  'theta' =>
-    'Kukkuneq Thetameersuuvoq ajuusaarutigaarpullu. Kingusinnerusukkut misileeqqikkina.',
+  'theta' => 'Kukkuneq Thetameersuuvoq ajuusaarutigaarpullu. Kingusinnerusukkut misileeqqikkina.',
   'noAccess' => 'Eqimattamut isersinnaajunnaarputit.',
   'signedOut' => 'Theta-mit anivutit',
   _ => why,

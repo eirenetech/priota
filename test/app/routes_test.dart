@@ -30,7 +30,10 @@ const pages = [
   ('/grupper/[slug]/admin/bot', '/grupper/naboer/admin/bot'),
   ('/grupper/[slug]/admin/faner', '/grupper/naboer/admin/faner'),
   ('/grupper/[slug]/admin/gruppechat', '/grupper/naboer/admin/gruppechat'),
-  ('/grupper/[slug]/admin/indstillinger', '/grupper/naboer/admin/indstillinger'),
+  (
+    '/grupper/[slug]/admin/indstillinger',
+    '/grupper/naboer/admin/indstillinger',
+  ),
   ('/grupper/[slug]/admin/invitationer', '/grupper/naboer/admin/invitationer'),
   ('/grupper/[slug]/admin/massepost', '/grupper/naboer/admin/massepost'),
   ('/grupper/[slug]/admin/medlemmer', '/grupper/naboer/admin/medlemmer'),

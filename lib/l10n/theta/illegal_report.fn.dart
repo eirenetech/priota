@@ -8,10 +8,14 @@
 part of 'illegal_report.dart';
 
 typedef IllegalReportCategoryFn = String Function(String category);
-typedef IllegalReportReportedPostFn =
-    String Function(String reporter, String group);
-typedef IllegalReportReportedCommentFn =
-    String Function(String reporter, String group);
+typedef IllegalReportReportedPostFn = String Function(
+  String reporter,
+  String group,
+);
+typedef IllegalReportReportedCommentFn = String Function(
+  String reporter,
+  String group,
+);
 typedef IllegalReportIllegalLabelFn = String Function(String category);
 
 // ---- illegalReport.category ----

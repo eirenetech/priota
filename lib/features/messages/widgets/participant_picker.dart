@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';

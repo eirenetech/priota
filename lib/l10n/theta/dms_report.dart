@@ -68,8 +68,7 @@ class DmsReportMessages {
     title: 'Anmeld',
     sendFailed: 'Anmeldelsen kunne ikke sendes. Prøv igen.',
     fetching: 'Henter…',
-    gone:
-        'Samtalen eller personen findes ikke længere, så der er ikke noget at anmelde.',
+    gone: 'Samtalen eller personen findes ikke længere, så der er ikke noget at anmelde.',
     prepareFailed: 'Anmeldelsen kunne ikke forberedes. Prøv igen.',
     alreadyReported: _daAlreadyReported,
     aboutToReport: _daAboutToReport,
@@ -77,8 +76,7 @@ class DmsReportMessages {
     sendTo: 'Send anmeldelsen til administratorerne i',
     chooseGroup: 'Vælg en gruppe',
     sendToStaff: 'Anmeldelsen går til Theta',
-    staffNote:
-        'I deler ingen grupper, så Thetas medarbejdere ser på den i stedet for en gruppes administratorer.',
+    staffNote: 'I deler ingen grupper, så Thetas medarbejdere ser på den i stedet for en gruppes administratorer.',
     reason: 'Begrundelse',
     reasonPlaceholder: 'Valgfri begrundelse...',
     blockAndHide: 'Blokér afsenderen og skjul samtalen',
@@ -93,8 +91,7 @@ class DmsReportMessages {
     title: 'Report',
     sendFailed: 'Couldn\'t send the report. Please try again.',
     fetching: 'Loading…',
-    gone:
-        'The conversation or the person is no longer here, so there is nothing to report.',
+    gone: 'The conversation or the person is no longer here, so there is nothing to report.',
     prepareFailed: 'Couldn\'t prepare the report. Please try again.',
     alreadyReported: _enAlreadyReported,
     aboutToReport: _enAboutToReport,
@@ -102,8 +99,7 @@ class DmsReportMessages {
     sendTo: 'Send the report to the admins of',
     chooseGroup: 'Choose a group',
     sendToStaff: 'The report goes to Theta',
-    staffNote:
-        'You share no groups, so Theta\'s staff will look at it instead of a group\'s admins.',
+    staffNote: 'You share no groups, so Theta\'s staff will look at it instead of a group\'s admins.',
     reason: 'Reason',
     reasonPlaceholder: 'Optional reason...',
     blockAndHide: 'Block the sender and hide the conversation',
@@ -119,8 +115,7 @@ class DmsReportMessages {
     sendFailed:
         'Nalunaarutiginninneq nassiunneqarsinnaanngilaq. Misileeqqigit.',
     fetching: 'Utaqqilaarit…',
-    gone:
-        'Oqaloqatigiinneq inulluunniit piujunnaarpoq, taamaattumik nalunaarutigisassaqanngilaq.',
+    gone: 'Oqaloqatigiinneq inulluunniit piujunnaarpoq, taamaattumik nalunaarutigisassaqanngilaq.',
     prepareFailed:
         'Nalunaarutiginninneq piareersarneqarsinnaanngilaq. Misileeqqigit.',
     alreadyReported: _klAlreadyReported,
@@ -129,8 +124,7 @@ class DmsReportMessages {
     sendTo: 'Nalunaarutiginninneq aqutsisunut nassiuguk, eqimattat:',
     chooseGroup: 'Eqimattamik toqqaagit',
     sendToStaff: 'Nalunaarutiginninneq Theta-mut ingerlavoq',
-    staffNote:
-        'I deler ingen grupper, så Thetas medarbejdere ser på den i stedet for en gruppes administratorer.',
+    staffNote: 'I deler ingen grupper, så Thetas medarbejdere ser på den i stedet for en gruppes administratorer.',
     reason: 'Pissutaasoq',
     reasonPlaceholder: 'Pissutaasoq, kissaatigigukku...',
     blockAndHide: 'Nassiussisoq assersoruk oqaloqatigiinnerlu isertoruk',

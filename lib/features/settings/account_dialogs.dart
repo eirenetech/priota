@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
@@ -548,9 +548,8 @@ class DeleteAccountDialog extends StatefulWidget {
 }
 
 class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
-  late final Future<DeletionPreview> _preview = AppScope.api(
-    context,
-  ).deletionPreview();
+  late final Future<DeletionPreview> _preview = AppScope.api(context)
+      .deletionPreview();
   final _password = TextEditingController();
   final _code = TextEditingController();
   bool _pending = false;

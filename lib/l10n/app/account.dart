@@ -53,11 +53,9 @@ class AccountTexts {
 
   static const da = AccountTexts._(
     productName: 'Priota',
-    unofficialClient:
-        'Priota er en uofficiel klient til Theta. Den er ikke lavet af Os & Data.',
+    unofficialClient: 'Priota er en uofficiel klient til Theta. Den er ikke lavet af Os & Data.',
     useAccountFrom: _daUseAccountFrom,
-    mitidInBrowser:
-        'MitID kører på Thetas hjemmeside. Vi åbner den i din browser: log ind dér med den samme konto, bekræft med MitID, og kom så tilbage hertil.',
+    mitidInBrowser: 'MitID kører på Thetas hjemmeside. Vi åbner den i din browser: log ind dér med den samme konto, bekræft med MitID, og kom så tilbage hertil.',
     mitidOpenBrowser: 'Åbn MitID i browseren',
     mitidCheckAgain: 'Jeg er færdig: tjek igen',
     mitidNotYet: 'Du er ikke verificeret endnu.',
@@ -66,18 +64,15 @@ class AccountTexts {
     claimBody: _daClaimBody,
     claimButton: 'Bliv medlem og få beskederne',
     claimGone: 'Linket er allerede brugt, eller importen er fortrudt.',
-    claimGoneHint:
-        'Har du selv brugt det, ligger gruppens chat under dine beskeder. Ellers så bed den, der sendte dig linket, om et nyt.',
+    claimGoneHint: 'Har du selv brugt det, ligger gruppens chat under dine beskeder. Ellers så bed den, der sendte dig linket, om et nyt.',
     goToMessages: 'Gå til dine beskeder',
   );
 
   static const en = AccountTexts._(
     productName: 'Priota',
-    unofficialClient:
-        'Priota is an unofficial client for Theta. It is not made by Os & Data.',
+    unofficialClient: 'Priota is an unofficial client for Theta. It is not made by Os & Data.',
     useAccountFrom: _enUseAccountFrom,
-    mitidInBrowser:
-        "MitID runs on Theta's website. We open it in your browser: sign in there with the same account, confirm with MitID, then come back here.",
+    mitidInBrowser: "MitID runs on Theta's website. We open it in your browser: sign in there with the same account, confirm with MitID, then come back here.",
     mitidOpenBrowser: 'Open MitID in the browser',
     mitidCheckAgain: "I'm done: check again",
     mitidNotYet: "You're not verified yet.",
@@ -86,8 +81,7 @@ class AccountTexts {
     claimBody: _enClaimBody,
     claimButton: 'Join and get the messages',
     claimGone: 'The link has already been used, or the import was undone.',
-    claimGoneHint:
-        "If you used it yourself, the group's chat is in your messages. Otherwise, ask whoever sent you the link for a new one.",
+    claimGoneHint: "If you used it yourself, the group's chat is in your messages. Otherwise, ask whoever sent you the link for a new one.",
     goToMessages: 'Go to your messages',
   );
 

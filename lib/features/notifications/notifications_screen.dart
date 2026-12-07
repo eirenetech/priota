@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/app/nav.dart';
@@ -148,9 +148,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       ),
       body: PagedListView<AppNotification>(
         key: _list,
-        load: (cursor) => AppScope.api(
-          context,
-        ).notificationPage(cursor: cursor, unreadOnly: _unreadOnly),
+        load: (cursor) =>
+            AppScope.api(context)
+                .notificationPage(cursor: cursor, unreadOnly: _unreadOnly),
         emptyText: _unreadOnly ? t.noUnread : t.empty,
         separated: false,
         header: Padding(

@@ -10,11 +10,15 @@
 //
 // No UI text inline in a widget: see docs/dev/CONVENTIONS.md.
 
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+// Only the widgets' delegate comes from here now; Material's and
+// Cupertino's moved to material_ui and cupertino_ui (Flutter 3.47+).
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
 
 export 'package:intl/intl.dart' show DateFormat, NumberFormat;
+
 export 'rich.dart';
 
 enum AppLocale {

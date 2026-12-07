@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/features/posts/composer/composer_controller.dart';
 import 'package:priota/l10n/theta/c_composer.dart';

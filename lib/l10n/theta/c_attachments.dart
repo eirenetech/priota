@@ -83,10 +83,8 @@ class CAttachmentsMessages {
     describeMedia: _daDescribeMedia,
     describeMissing: _daDescribeMissing,
     describeDone: 'alle beskrevet',
-    describeWhoImages:
-        'Tilføj en beskrivelse til personer med synshandicap og alle med dårlig internetforbindelse.',
-    describeWhoVideos:
-        'Tilføj en beskrivelse til personer med synshandicap eller høretab, døve og alle med dårlig internetforbindelse.',
+    describeWhoImages: 'Tilføj en beskrivelse til personer med synshandicap og alle med dårlig internetforbindelse.',
+    describeWhoVideos: 'Tilføj en beskrivelse til personer med synshandicap eller høretab, døve og alle med dårlig internetforbindelse.',
     imageNumber: _daImageNumber,
     videoNumber: _daVideoNumber,
   );
@@ -106,10 +104,8 @@ class CAttachmentsMessages {
     describeMedia: _enDescribeMedia,
     describeMissing: _enDescribeMissing,
     describeDone: 'all described',
-    describeWhoImages:
-        'Add a description for visually impaired people and anyone with a bad internet connection.',
-    describeWhoVideos:
-        'Add a description for visually impaired people, deaf and hard of hearing people, and anyone with a bad internet connection.',
+    describeWhoImages: 'Add a description for visually impaired people and anyone with a bad internet connection.',
+    describeWhoVideos: 'Add a description for visually impaired people, deaf and hard of hearing people, and anyone with a bad internet connection.',
     imageNumber: _enImageNumber,
     videoNumber: _enVideoNumber,
   );
@@ -129,10 +125,8 @@ class CAttachmentsMessages {
     describeMedia: _daDescribeMedia,
     describeMissing: _klDescribeMissing,
     describeDone: 'tamarmik nassuiarneqarput',
-    describeWhoImages:
-        'Isigiarsuttunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
-    describeWhoVideos:
-        'Isigiarsuttunut imaluunniit tutsarluttunut, tusilartunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
+    describeWhoImages: 'Isigiarsuttunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
+    describeWhoVideos: 'Isigiarsuttunut imaluunniit tutsarluttunut, tusilartunut internettimullu attaviluttunut tamanut nassuiaammik ilanngussigit.',
     imageNumber: _klImageNumber,
     videoNumber: _klVideoNumber,
   );

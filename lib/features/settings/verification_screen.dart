@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -230,9 +230,8 @@ class _VerificationSettingsScreenState
   Widget _identityCard(BuildContext context, IdentityVerification v) {
     final t = SettingsVerificationMessages.of(context);
     final tg = VerificationGateMessages.of(context);
-    final muted = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final muted = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     final mitid = v.mitIdVerifiedAt;
     final theta = v.thetaVerifiedAt;
 
@@ -293,9 +292,8 @@ class _VerificationSettingsScreenState
               ? tg.enforcedBody
               : requiredFrom != null
               ? tg.announcedBody(
-                  DateFormat.yMMMMd(
-                    appLocaleOf(context).intlTag,
-                  ).format(requiredFrom.toUtc()),
+                  DateFormat.yMMMMd(appLocaleOf(context).intlTag)
+                      .format(requiredFrom.toUtc()),
                 )
               : t.notVerifiedHint,
         ),
@@ -311,9 +309,8 @@ class _VerificationSettingsScreenState
     final tg = VerificationGateMessages.of(context);
     final ti = DmInviteMessages.of(context);
     final api = AppScope.api(context);
-    final muted = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final muted = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     Widget row(
       String label,
       String tooltip,

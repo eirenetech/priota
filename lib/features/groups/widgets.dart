@@ -1,6 +1,6 @@
 // Small widgets and helpers shared by the groups pages.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/models.dart';

@@ -11,14 +11,18 @@ typedef DmInviteRemoveTitleFn = String Function(String name);
 typedef DmInviteRemoveBodyFn = String Function(String name);
 typedef DmInviteLinkStartsNewChatFn = String Function(String name);
 typedef DmInviteTheGroupChatFn = String Function(String name);
-typedef DmInviteInvitedToChatFn =
-    String Function(String? inviter, String? chat);
+typedef DmInviteInvitedToChatFn = String Function(
+  String? inviter,
+  String? chat,
+);
 typedef DmInvitePeopleInFn = String Function(num n);
 typedef DmInviteWithdrawConversationFn = String Function(String chat);
 
 /// [chats] is the conversations' names joined for display; [n] how many.
-typedef DmInviteSignupKeptConversationsFn =
-    String Function(String chats, num n);
+typedef DmInviteSignupKeptConversationsFn = String Function(
+  String chats,
+  num n,
+);
 
 bool _has(String? s) => s != null && s.isNotEmpty;
 

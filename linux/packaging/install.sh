@@ -26,6 +26,11 @@ if [[ ! -x "$here/bundle/priota" ]]; then
   exit 1
 fi
 
+if ! ldconfig -p 2>/dev/null | grep -q libgstreamer-1.0; then
+  echo "Bemærk: GStreamer mangler, så lyd kan ikke afspilles i Priota." >&2
+  echo "        Installér den med fx: sudo apt install gstreamer1.0-plugins-good" >&2
+fi
+
 if ! ldconfig -p 2>/dev/null | grep -q libsecret-1; then
   echo "Bemærk: libsecret mangler, så Priota kan ikke huske dit login." >&2
   echo "        Installér den med fx: sudo apt install libsecret-1-0" >&2

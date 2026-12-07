@@ -135,8 +135,7 @@ class DmsBubbleMessages {
     yourActions: 'Handlinger for din besked',
     actionsFor: _daActionsFor,
     deleteMessage: 'Slet beskeden',
-    videoFailed:
-        'Videoen kunne ikke behandles, så beskeden blev ikke sendt. Slet den, og send igen.',
+    videoFailed: 'Videoen kunne ikke behandles, så beskeden blev ikke sendt. Slet den, og send igen.',
     awaitingVideo: _daAwaitingVideo,
     deleteFailed: 'Beskeden kunne ikke slettes. Prøv igen.',
     sentAt: _daSentAt,
@@ -173,14 +172,12 @@ class DmsBubbleMessages {
     yourActions: 'Actions for your message',
     actionsFor: _enActionsFor,
     deleteMessage: 'Delete the message',
-    videoFailed:
-        'The video couldn\'t be processed, so the message wasn\'t sent. Delete it and send it again.',
+    videoFailed: 'The video couldn\'t be processed, so the message wasn\'t sent. Delete it and send it again.',
     awaitingVideo: _enAwaitingVideo,
     deleteFailed: 'Couldn\'t delete the message. Please try again.',
     sentAt: _enSentAt,
     deleteConfirmTitle: 'Delete the message?',
-    deleteConfirmBody:
-        'The message disappears for everyone in the conversation. This can\'t be undone.',
+    deleteConfirmBody: 'The message disappears for everyone in the conversation. This can\'t be undone.',
     deleting: 'Deleting…',
     showMedia: _enShowMedia,
   );
@@ -211,14 +208,12 @@ class DmsBubbleMessages {
     yourActions: 'Oqariartuutinnut iliuutsit',
     actionsFor: _klActionsFor,
     deleteMessage: 'Oqariartuut peeruk',
-    videoFailed:
-        'Video suliarineqarsinnaanngilaq, taamaattumik oqariartuut nassiunneqanngilaq. Peeruk, nassiuteqqillugulu.',
+    videoFailed: 'Video suliarineqarsinnaanngilaq, taamaattumik oqariartuut nassiunneqanngilaq. Peeruk, nassiuteqqillugulu.',
     awaitingVideo: _klAwaitingVideo,
     deleteFailed: 'Oqariartuut peerneqarsinnaanngilaq. Misileeqqigit.',
     sentAt: _klSentAt,
     deleteConfirmTitle: 'Oqariartuut peerniarpiuk?',
-    deleteConfirmBody:
-        'Oqariartuut oqaloqatigiinnermi tamanut peerneqassaq. Peqqissisoqarsinnaanngilaq.',
+    deleteConfirmBody: 'Oqariartuut oqaloqatigiinnermi tamanut peerneqassaq. Peqqissisoqarsinnaanngilaq.',
     deleting: 'Peerneqarpoq…',
     showMedia: _klShowMedia,
   );

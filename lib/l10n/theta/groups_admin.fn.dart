@@ -17,8 +17,11 @@ typedef GroupsAdminGroupChatDeleteTypeNameFn = String Function(String group);
 typedef GroupsAdminModerationTitleFn = String Function(String group);
 typedef GroupsAdminSwitchToTitleFn = String Function(String label);
 typedef GroupsAdminStatsTitleFn = String Function(String group);
-typedef GroupsAdminStatsParentIntroFn =
-    String Function(String group, String count, String subGroupWord);
+typedef GroupsAdminStatsParentIntroFn = String Function(
+  String group,
+  String count,
+  String subGroupWord,
+);
 typedef GroupsAdminStatsIntroFn = String Function(String group);
 typedef GroupsAdminSettingsTitleFn = String Function(String group);
 typedef GroupsAdminDeleteGroupWarningFn = RichMsg Function(String group);

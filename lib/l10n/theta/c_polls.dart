@@ -109,8 +109,7 @@ class CPollsMessages {
     resultsOnVote: 'Når man selv har stemt',
     resultsOnClose: 'Når afstemningen lukker',
     resultsStaffOnly: 'Kun administratorer',
-    issueCloseAtRequired:
-        'Vælg hvornår afstemningen lukker, når resultatet først må vises ved lukning.',
+    issueCloseAtRequired: 'Vælg hvornår afstemningen lukker, når resultatet først må vises ved lukning.',
     issueCloseAtPast: 'Afstemningen skal lukke på et tidspunkt i fremtiden.',
     closesAt: _daClosesAt,
     createPoll: 'Opret afstemning',
@@ -152,8 +151,7 @@ class CPollsMessages {
     resultsOnVote: 'Once they\'ve voted',
     resultsOnClose: 'When the poll closes',
     resultsStaffOnly: 'Admins only',
-    issueCloseAtRequired:
-        'Choose when the poll closes, since the result is only shown when it closes.',
+    issueCloseAtRequired: 'Choose when the poll closes, since the result is only shown when it closes.',
     issueCloseAtPast: 'The poll has to close at a time in the future.',
     closesAt: _enClosesAt,
     createPoll: 'Create poll',
@@ -195,8 +193,7 @@ class CPollsMessages {
     resultsOnVote: 'Nammineq taasereeraanni',
     resultsOnClose: 'Taasineq matuppat',
     resultsStaffOnly: 'Tamaallaat aqutsisut',
-    issueCloseAtRequired:
-        'Taasinerup inernera qaqugu matussanersoq toqqaruk, taasinerup inernera aatsaat matoreerpat takutinneqassappat.',
+    issueCloseAtRequired: 'Taasinerup inernera qaqugu matussanersoq toqqaruk, taasinerup inernera aatsaat matoreerpat takutinneqassappat.',
     issueCloseAtPast: 'Taasineq siunissami matussaaq.',
     closesAt: _klClosesAt,
     createPoll: 'Taasinermik pilersitsigit',

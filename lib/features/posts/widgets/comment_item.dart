@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -331,9 +331,8 @@ class _CommentItemState extends State<CommentItem> {
                         children: [
                           if (c.viaApp?.postedAsApp == true)
                             Tooltip(
-                              message: ConnectedAppsMessages.of(
-                                context,
-                              ).commentedByApp(c.viaApp!.name),
+                              message: ConnectedAppsMessages.of(context)
+                                  .commentedByApp(c.viaApp!.name),
                               child: Text(
                                 c.viaApp!.name,
                                 style: theme.textTheme.labelLarge,

@@ -60,16 +60,14 @@ const _weightsKl = <String, String>{
   'activePeopleWeight': 'Allattut oqimaassusaat',
   'joinsWeight': 'Ilaasortat nutaat oqimaassusaat',
   'windowDays': 'Ullut peqataaneq ilaasortallu nutaat naatsorsorneqartut',
-  'dormantDays':
-      'Ullut allaffiunngitsut, eqimattat nipaallisutut naatsorsorneqalersinnagit',
+  'dormantDays': 'Ullut allaffiunngitsut, eqimattat nipaallisutut naatsorsorneqalersinnagit',
   'dormantMultiplier': 'Eqimattat nipaallisut amerleqqutaat',
   'subgroupMultiplier': 'Eqimattat ataaniittut amerleqqutaat',
   'nearPostnummer': 'Postnormu assigiik ilassutaa',
   'nearKommune': 'Kommuuni assigiik ilassutaa',
   'nearRegion': 'Nunap immikkoortua assigiik ilassutaa',
   'peopleYouKnowWeight': 'Ilisarisimasatit oqimaassusaat',
-  'knownGroupMaxMembers':
-      'Eqimattat annerpaat, ilaasortaasa imminnut ilisimasutut naatsorsorneqarfiat',
+  'knownGroupMaxMembers': 'Eqimattat annerpaat, ilaasortaasa imminnut ilisimasutut naatsorsorneqarfiat',
 };
 
 // ---- recommended.liftActive ----

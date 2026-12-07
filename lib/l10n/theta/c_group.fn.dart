@@ -24,8 +24,9 @@ typedef CGroupWelcomeToFn = String Function(String group);
 
 /// Makes the link to the group settings from its label.
 typedef CGroupSettingsLinkFn = RichSpan Function(String label);
-typedef CGroupNoDescriptionYetFn =
-    RichMsg Function(CGroupSettingsLinkFn settingsLink);
+typedef CGroupNoDescriptionYetFn = RichMsg Function(
+  CGroupSettingsLinkFn settingsLink,
+);
 typedef CGroupShowAllGroupsFn = String Function(num n);
 typedef CGroupCreatedFn = String Function(String monthYear);
 

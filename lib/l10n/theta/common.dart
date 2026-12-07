@@ -127,12 +127,10 @@ class CommonMessages {
     signIn: 'Log ind',
     signOut: 'Log ud',
     signOutUnconfirmedTitle: 'Du er måske ikke logget ud',
-    signOutUnconfirmed:
-        'Vi kunne ikke bekræfte, at du er logget ud. Du kan stadig være logget ind på denne enhed. Prøv igen om lidt.',
+    signOutUnconfirmed: 'Vi kunne ikke bekræfte, at du er logget ud. Du kan stadig være logget ind på denne enhed. Prøv igen om lidt.',
     signOutStillUnconfirmed: 'Det lykkedes stadig ikke.',
     languageHeading: 'Sprog · Language',
-    languageIntro:
-        'Vælg sproget på Theta. Det indhold, der er skrevet af brugere, oversættes ikke. Grønlandsk er ikke færdigoversat endnu, så det, der mangler, står på dansk. Når du skifter sprog, genindlæses siden.',
+    languageIntro: 'Vælg sproget på Theta. Det indhold, der er skrevet af brugere, oversættes ikke. Grønlandsk er ikke færdigoversat endnu, så det, der mangler, står på dansk. Når du skifter sprog, genindlæses siden.',
     languageDanish: 'Dansk',
     languageEnglish: 'English',
     languageGreenlandic: 'Kalaallisut',
@@ -171,12 +169,10 @@ class CommonMessages {
     signIn: 'Sign in',
     signOut: 'Sign out',
     signOutUnconfirmedTitle: 'You may not be signed out',
-    signOutUnconfirmed:
-        'We could not confirm that you are signed out. You may still be signed in on this device. Try again in a moment.',
+    signOutUnconfirmed: 'We could not confirm that you are signed out. You may still be signed in on this device. Try again in a moment.',
     signOutStillUnconfirmed: 'It still did not work.',
     languageHeading: 'Language · Sprog',
-    languageIntro:
-        'Choose the language of Theta. Content written by users is not translated. Greenlandic is not fully translated yet, so what is missing is shown in Danish. When you change language, the page reloads.',
+    languageIntro: 'Choose the language of Theta. Content written by users is not translated. Greenlandic is not fully translated yet, so what is missing is shown in Danish. When you change language, the page reloads.',
     languageDanish: 'Dansk',
     languageEnglish: 'English',
     languageGreenlandic: 'Kalaallisut',
@@ -215,12 +211,10 @@ class CommonMessages {
     signIn: 'Iserit',
     signOut: 'Anigit',
     signOutUnconfirmedTitle: 'Imaassinnaavoq anisimanngitsutit',
-    signOutUnconfirmed:
-        'Vi kunne ikke bekræfte, at du er logget ud. Du kan stadig være logget ind på denne enhed. Prøv igen om lidt.',
+    signOutUnconfirmed: 'Vi kunne ikke bekræfte, at du er logget ud. Du kan stadig være logget ind på denne enhed. Prøv igen om lidt.',
     signOutStillUnconfirmed: 'Suli iluatsinngilaq.',
     languageHeading: 'Oqaatsit · Sprog · Language',
-    languageIntro:
-        'Theta-mi oqaatsinik toqqaagit. Imarisat atuisunit allagaasut nutserneqarneq ajorput. Kalaallisoortai suli naammassillugit nutserneqanngillat, taamaammat amigaataasut danskisut allassimapput. Oqaatsit atukkatit allanngortikkukkit qupperneq nutarterneqassaaq.',
+    languageIntro: 'Theta-mi oqaatsinik toqqaagit. Imarisat atuisunit allagaasut nutserneqarneq ajorput. Kalaallisoortai suli naammassillugit nutserneqanngillat, taamaammat amigaataasut danskisut allassimapput. Oqaatsit atukkatit allanngortikkukkit qupperneq nutarterneqassaaq.',
     languageDanish: 'Dansk',
     languageEnglish: 'English',
     languageGreenlandic: 'Kalaallisut',

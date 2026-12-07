@@ -138,18 +138,14 @@ class CComposerMessages {
 
   static const da = CComposerMessages._(
     discardPostTitle: 'Kassér opslag?',
-    discardPostBody:
-        'Dit opslag er ikke blevet delt endnu. Hvis du forlader nu, mister du det.',
-    discardPostWithPollBody:
-        'Dit opslag og den afstemning, du er i gang med, er ikke blevet delt endnu. Hvis du forlader nu, mister du det hele.',
+    discardPostBody: 'Dit opslag er ikke blevet delt endnu. Hvis du forlader nu, mister du det.',
+    discardPostWithPollBody: 'Dit opslag og den afstemning, du er i gang med, er ikke blevet delt endnu. Hvis du forlader nu, mister du det hele.',
     discard: 'Kassér',
     discardPollTitle: 'Kassér afstemning?',
-    discardPollBody:
-        'Du har ikke tilføjet afstemningen til opslaget endnu. Hvis du lukker den nu, mister du den.',
+    discardPollBody: 'Du har ikke tilføjet afstemningen til opslaget endnu. Hvis du lukker den nu, mister du den.',
     discardPoll: 'Kassér afstemning',
     unsavedPollTitle: 'Ugemt afstemning',
-    unsavedPollBody:
-        'Du har startet en afstemning, men ikke tilføjet den til opslaget endnu. Hvis du fortsætter nu, mister du afstemningen.',
+    unsavedPollBody: 'Du har startet en afstemning, men ikke tilføjet den til opslaget endnu. Hvis du fortsætter nu, mister du afstemningen.',
     submitWithoutPoll: 'Opret uden afstemning',
     keepEditing: 'Fortsæt redigering',
     createPost: 'Opret opslag',
@@ -207,16 +203,13 @@ class CComposerMessages {
     discardPostTitle: 'Discard post?',
     discardPostBody:
         'Your post hasn\'t been shared yet. If you leave now, you\'ll lose it.',
-    discardPostWithPollBody:
-        'Your post and the poll you\'re working on haven\'t been shared yet. If you leave now, you\'ll lose all of it.',
+    discardPostWithPollBody: 'Your post and the poll you\'re working on haven\'t been shared yet. If you leave now, you\'ll lose all of it.',
     discard: 'Discard',
     discardPollTitle: 'Discard poll?',
-    discardPollBody:
-        'You haven\'t added the poll to the post yet. If you close it now, you\'ll lose it.',
+    discardPollBody: 'You haven\'t added the poll to the post yet. If you close it now, you\'ll lose it.',
     discardPoll: 'Discard poll',
     unsavedPollTitle: 'Unsaved poll',
-    unsavedPollBody:
-        'You\'ve started a poll but haven\'t added it to the post yet. If you continue now, you\'ll lose the poll.',
+    unsavedPollBody: 'You\'ve started a poll but haven\'t added it to the post yet. If you continue now, you\'ll lose the poll.',
     submitWithoutPoll: 'Post without poll',
     keepEditing: 'Keep editing',
     createPost: 'Create post',
@@ -272,18 +265,14 @@ class CComposerMessages {
 
   static const kl = CComposerMessages._(
     discardPostTitle: 'Allagarsiussaq iginiarpiuk?',
-    discardPostBody:
-        'Allagarsiussat suli siammarneqanngilaq. Maanna qimassagukku, annaassavat.',
-    discardPostWithPollBody:
-        'Allagarsiussat taasinerlu aallartitatit suli siammarneqanngillat. Maanna qimakkukkit tamaassa annaassavatit.',
+    discardPostBody: 'Allagarsiussat suli siammarneqanngilaq. Maanna qimassagukku, annaassavat.',
+    discardPostWithPollBody: 'Allagarsiussat taasinerlu aallartitatit suli siammarneqanngillat. Maanna qimakkukkit tamaassa annaassavatit.',
     discard: 'Igiguk',
     discardPollTitle: 'Taasineq iginiarpiuk?',
-    discardPollBody:
-        'Taasineq suli allagarsiussamut ilanngutinngilat. Maanna matugukku annaassavat.',
+    discardPollBody: 'Taasineq suli allagarsiussamut ilanngutinngilat. Maanna matugukku annaassavat.',
     discardPoll: 'Taasineq igiguk',
     unsavedPollTitle: 'Taasineq toqqorneqanngitsoq',
-    unsavedPollBody:
-        'Taasinermik aallartitsisimavutit allagarsiussamulli suli ilanngutinngilat. Nangissagakku taasineq annaassavat.',
+    unsavedPollBody: 'Taasinermik aallartitsisimavutit allagarsiussamulli suli ilanngutinngilat. Nangissagakku taasineq annaassavat.',
     submitWithoutPoll: 'Taasinertaqanngitsumik saqqummiuguk',
     keepEditing: 'Allatat nangiguk',
     createPost: 'Nalunaarummik pilersitsigit',
@@ -314,12 +303,10 @@ class CComposerMessages {
     editAttachments: 'Kakkiussat aaqqissukkit',
     addPhotoOrVideo: 'Asseq imaluunniit video ilanngukkiuk',
     saveFailed: 'Allagarsiussaq toqqorneqarsinnaanngilaq. Misileeqqigit.',
-    heldAfterEdit:
-        'Allagarsiussat nakkutilliisumit allannguutip misissorneqarnissaata tungaanut isertorneqarpoq.',
+    heldAfterEdit: 'Allagarsiussat nakkutilliisumit allannguutip misissorneqarnissaata tungaanut isertorneqarpoq.',
     savingDots: 'Toqqorneqarpoq...',
     uploadingDots: 'Ilineqarpoq...',
-    textFormatting:
-        'Allakkat ilusilersorneri (erseqqissakkat, uingasut, allattorsimaffiit il.il.)',
+    textFormatting: 'Allakkat ilusilersorneri (erseqqissakkat, uingasut, allattorsimaffiit il.il.)',
     bold: 'Erseqqissagaq',
     boldShortcut: 'Erseqqissagaq (Ctrl+B)',
     italic: 'Uingasoq',

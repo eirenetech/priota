@@ -2,7 +2,7 @@
 // send with it (upstream inviter/page.tsx, GroupShareView). Full screen, no
 // group header. Admins only.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -181,9 +181,8 @@ class _InviteShareToolsState extends State<InviteShareTools> {
     setState(() {
       _url = url;
       _link.text = url;
-      _text.text = GroupShareMessages.of(
-        context,
-      ).draft(widget.group.name, url, signer);
+      _text.text = GroupShareMessages.of(context)
+          .draft(widget.group.name, url, signer);
       _state = _LinkState.ready;
     });
   }

@@ -71,29 +71,24 @@ class GrouplessEventsMessages {
     personal: 'Personlig',
     groupEvent: 'Gruppebegivenhed',
     eventTypeInfo: 'Hvad er forskellen?',
-    personalExplained:
-        'Personlig: Du er selv arrangør, og begivenheden hører ikke til en gruppe. Alle med linket kan se den og tilmelde sig, og du vælger, om den også vises på Theta.',
-    groupEventExplained:
-        'Gruppebegivenhed: Begivenheden hører til en af dine grupper, og gruppens medlemmer kan se den og tilmelde sig.',
+    personalExplained: 'Personlig: Du er selv arrangør, og begivenheden hører ikke til en gruppe. Alle med linket kan se den og tilmelde sig, og du vælger, om den også vises på Theta.',
+    groupEventExplained: 'Gruppebegivenhed: Begivenheden hører til en af dine grupper, og gruppens medlemmer kan se den og tilmelde sig.',
     groupSearch: 'Søg efter en gruppe',
     visibility: 'Hvem kan finde den?',
     linkOnly: 'Kun dem med linket',
     showOnTheta: 'Vis på Theta',
-    visibilityNote:
-        'Kun dem med linket kan finde begivenheden, medmindre du viser den på Theta.',
+    visibilityNote: 'Kun dem med linket kan finde begivenheden, medmindre du viser den på Theta.',
     removeFromEvent: 'Fjern fra begivenheden',
     removeNamed: _daRemoveNamed,
     removeTitle: _daRemoveTitle,
-    removeBody:
-        'Personen kan ikke tilmelde sig igen eller være med i diskussionen. Du kan fortryde det under Fjernet.',
+    removeBody: 'Personen kan ikke tilmelde sig igen eller være med i diskussionen. Du kan fortryde det under Fjernet.',
     removing: 'Fjerner...',
     removedTab: 'Fjernet',
     noneRemoved: 'Du har ikke fjernet nogen.',
     undo: 'Fortryd',
     undoNamed: _daUndoNamed,
     failed: 'Det lykkedes ikke. Prøv igen.',
-    youWereRemoved:
-        'Arrangørerne har fjernet dig fra begivenheden, så du kan ikke tilmelde dig.',
+    youWereRemoved: 'Arrangørerne har fjernet dig fra begivenheden, så du kan ikke tilmelde dig.',
     findAttendee: 'Find en deltager',
   );
 
@@ -102,29 +97,24 @@ class GrouplessEventsMessages {
     personal: 'Personal',
     groupEvent: 'Group event',
     eventTypeInfo: 'What\'s the difference?',
-    personalExplained:
-        'Personal: You are the organiser, and the event belongs to no group. Anyone with the link can see it and sign up, and you choose whether it is also shown on Theta.',
-    groupEventExplained:
-        'Group event: The event belongs to one of your groups, and the group\'s members can see it and sign up.',
+    personalExplained: 'Personal: You are the organiser, and the event belongs to no group. Anyone with the link can see it and sign up, and you choose whether it is also shown on Theta.',
+    groupEventExplained: 'Group event: The event belongs to one of your groups, and the group\'s members can see it and sign up.',
     groupSearch: 'Search for a group',
     visibility: 'Who can find it?',
     linkOnly: 'Only people with the link',
     showOnTheta: 'Show on Theta',
-    visibilityNote:
-        'Only people with the link can find the event, unless you show it on Theta.',
+    visibilityNote: 'Only people with the link can find the event, unless you show it on Theta.',
     removeFromEvent: 'Remove from event',
     removeNamed: _enRemoveNamed,
     removeTitle: _enRemoveTitle,
-    removeBody:
-        'They can\'t sign up again or take part in the discussion. You can undo this under Removed.',
+    removeBody: 'They can\'t sign up again or take part in the discussion. You can undo this under Removed.',
     removing: 'Removing...',
     removedTab: 'Removed',
     noneRemoved: 'You haven\'t removed anyone.',
     undo: 'Undo',
     undoNamed: _enUndoNamed,
     failed: 'That didn\'t work. Try again.',
-    youWereRemoved:
-        'The organisers have removed you from this event, so you can\'t sign up.',
+    youWereRemoved: 'The organisers have removed you from this event, so you can\'t sign up.',
     findAttendee: 'Find someone attending',
   );
 
@@ -133,29 +123,24 @@ class GrouplessEventsMessages {
     personal: 'Personlig',
     groupEvent: 'Gruppebegivenhed',
     eventTypeInfo: 'Hvad er forskellen?',
-    personalExplained:
-        'Personlig: Du er selv arrangør, og begivenheden hører ikke til en gruppe. Alle med linket kan se den og tilmelde sig, og du vælger, om den også vises på Theta.',
-    groupEventExplained:
-        'Gruppebegivenhed: Begivenheden hører til en af dine grupper, og gruppens medlemmer kan se den og tilmelde sig.',
+    personalExplained: 'Personlig: Du er selv arrangør, og begivenheden hører ikke til en gruppe. Alle med linket kan se den og tilmelde sig, og du vælger, om den også vises på Theta.',
+    groupEventExplained: 'Gruppebegivenhed: Begivenheden hører til en af dine grupper, og gruppens medlemmer kan se den og tilmelde sig.',
     groupSearch: 'Søg efter en gruppe',
     visibility: 'Hvem kan finde den?',
     linkOnly: 'Kun dem med linket',
     showOnTheta: 'Vis på Theta',
-    visibilityNote:
-        'Kun dem med linket kan finde begivenheden, medmindre du viser den på Theta.',
+    visibilityNote: 'Kun dem med linket kan finde begivenheden, medmindre du viser den på Theta.',
     removeFromEvent: 'Fjern fra begivenheden',
     removeNamed: _daRemoveNamed,
     removeTitle: _daRemoveTitle,
-    removeBody:
-        'Personen kan ikke tilmelde sig igen eller være med i diskussionen. Du kan fortryde det under Fjernet.',
+    removeBody: 'Personen kan ikke tilmelde sig igen eller være med i diskussionen. Du kan fortryde det under Fjernet.',
     removing: 'Fjerner...',
     removedTab: 'Fjernet',
     noneRemoved: 'Du har ikke fjernet nogen.',
     undo: 'Fortryd',
     undoNamed: _daUndoNamed,
     failed: 'Det lykkedes ikke. Prøv igen.',
-    youWereRemoved:
-        'Arrangørerne har fjernet dig fra begivenheden, så du kan ikke tilmelde dig.',
+    youWereRemoved: 'Arrangørerne har fjernet dig fra begivenheden, så du kan ikke tilmelde dig.',
     findAttendee: 'Find en deltager',
   );
 

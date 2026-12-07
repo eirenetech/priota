@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/features/events/models.dart';
@@ -68,10 +68,8 @@ class _Pill extends StatelessWidget {
           ],
           Text(
             text,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: foreground,
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(color: foreground, fontWeight: FontWeight.bold),
           ),
         ],
       ),

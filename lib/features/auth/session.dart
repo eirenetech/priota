@@ -65,9 +65,8 @@ String loginHref(String redirectTo) => Uri(
 String signUpHref(String pathname) {
   final link = RegExp(r'^/invitationer/link/([^/]+)/?$').firstMatch(pathname);
   if (link != null) return '/login/opret-konto?link=${link.group(1)}';
-  final chat = RegExp(
-    r'^/invitationer/samtale/([^/]+)/?$',
-  ).firstMatch(pathname);
+  final chat = RegExp(r'^/invitationer/samtale/([^/]+)/?$')
+      .firstMatch(pathname);
   if (chat != null) return '/login/opret-konto?samtale=${chat.group(1)}';
   final invite = RegExp(
     r'^/invitationer/(?!personlig/|messenger/|link/?$|samtale/?$)([^/]+)/?$',

@@ -51,8 +51,7 @@ class CoreAppMessages {
     uploadFailedStatus: _daUpload,
     noLoginToken: 'Serveren sendte ikke et login-token tilbage.',
     signedOutAgain: 'Du er blevet logget ud. Log ind igen.',
-    tokenNotSaved:
-        'Dit login kunne ikke gemmes i systemets nøglering, så du skal logge ind igen næste gang.',
+    tokenNotSaved: 'Dit login kunne ikke gemmes i systemets nøglering, så du skal logge ind igen næste gang.',
     goToGroup: _daGoToGroup,
     newCount: _daNew,
     notesToSelf: 'Noter til mig selv',
@@ -68,8 +67,7 @@ class CoreAppMessages {
     uploadFailedStatus: _enUpload,
     noLoginToken: 'The server did not send a login token back.',
     signedOutAgain: 'You have been signed out. Sign in again.',
-    tokenNotSaved:
-        "Your sign-in could not be saved in the system keyring, so you'll have to sign in again next time.",
+    tokenNotSaved: "Your sign-in could not be saved in the system keyring, so you'll have to sign in again next time.",
     goToGroup: _enGoToGroup,
     newCount: _enNew,
     notesToSelf: 'Notes to myself',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -79,9 +79,8 @@ class _ReportPersonDialogState extends State<ReportPersonDialog> {
 
   Future<void> _load() async {
     try {
-      final d = await AppScope.api(
-        context,
-      ).reportTargets(widget.conversationId, userId: widget.userId);
+      final d = await AppScope.api(context)
+          .reportTargets(widget.conversationId, userId: widget.userId);
       if (!mounted) return;
       setState(() {
         _data = d;

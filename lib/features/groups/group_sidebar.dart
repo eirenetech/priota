@@ -1,7 +1,7 @@
 // The group's info column (upstream GroupInfoSidebar): description, the
 // admins' info cards, the rules, and the facts.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';

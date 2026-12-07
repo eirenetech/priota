@@ -102,8 +102,7 @@ class ConnectedAppsMessages {
     failed: 'Det lykkedes ikke. Prøv igen.',
     dismiss: 'Luk besked',
     settingsTitle: 'Forbundne apps',
-    settingsIntro:
-        'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
+    settingsIntro: 'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
     empty: 'Du har ikke forbundet nogen apps endnu.',
     emptyHint:
         'Når du logger ind i en app med Theta, kommer den til at stå her.',
@@ -138,8 +137,7 @@ class ConnectedAppsMessages {
     failed: 'That didn\'t work. Try again.',
     dismiss: 'Dismiss message',
     settingsTitle: 'Connected apps',
-    settingsIntro:
-        'Apps you have allowed to sign you in with your Theta account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.',
+    settingsIntro: 'Apps you have allowed to sign you in with your Theta account. They can see what you gave them access to and, if you allowed it, write posts and comments in your name in the groups where they are installed.',
     empty: 'You haven\'t connected any apps yet.',
     emptyHint: 'When you sign in to an app with Theta, it will be listed here.',
     grantedOn: _enGrantedOn,
@@ -174,8 +172,7 @@ class ConnectedAppsMessages {
     failed: 'Iluatsinngilaq. Misileeqqigit.',
     dismiss: 'Luk besked',
     settingsTitle: 'Forbundne apps',
-    settingsIntro:
-        'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
+    settingsIntro: 'Apps, du har givet lov til at logge dig ind med din Theta-konto. De kan se det, du gav dem adgang til, og hvis du gav dem lov, skrive opslag og kommentarer i dit navn i de grupper, hvor de er installeret.',
     empty: 'Du har ikke forbundet nogen apps endnu.',
     emptyHint:
         'Når du logger ind i en app med Theta, kommer den til at stå her.',

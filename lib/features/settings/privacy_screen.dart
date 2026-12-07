@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -146,9 +146,8 @@ class _BlockedPeopleCardState extends State<BlockedPeopleCard> {
       _error = null;
     });
     try {
-      final page = await AppScope.api(
-        context,
-      ).blocks(cursor: more ? _cursor : null);
+      final page = await AppScope.api(context)
+          .blocks(cursor: more ? _cursor : null);
       if (!mounted) return;
       setState(() {
         if (!more) _blocks.clear();

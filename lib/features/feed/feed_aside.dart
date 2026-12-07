@@ -2,7 +2,7 @@
 // feedback card. The web's "Ændringer" chip reads Theta's changelog file on
 // its own server; there is no API for it, so it is left out here.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/l10n/theta/c_feed.dart';

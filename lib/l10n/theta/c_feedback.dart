@@ -135,8 +135,7 @@ class CFeedbackMessages {
     uploading: 'Uploading…',
     sendFeedback: 'Send feedback',
     discardTitle: 'Discard feedback?',
-    discardBody:
-        'Your feedback hasn\'t been sent yet. If you close now, you\'ll lose it.',
+    discardBody: 'Your feedback hasn\'t been sent yet. If you close now, you\'ll lose it.',
     discard: 'Discard',
     keepWriting: 'Keep writing',
     sendClientInfo: _enSendClientInfo,
@@ -147,8 +146,7 @@ class CFeedbackMessages {
     microphoneDenied:
         'Mikrofonimut isersinnaanngilaq. Browserimut inissiiffiit misissukkit.',
     voiceUploadFailed: 'Nipilimmik oqariartuut ikkunneqarsinnaanngilaq',
-    bodyEmpty:
-        'Nassiussinnginninni oqariartuummik allagit imaluunniit arlaannik ilanngussigit.',
+    bodyEmpty: 'Nassiussinnginninni oqariartuummik allagit imaluunniit arlaannik ilanngussigit.',
     attachmentNotOwned:
         'Kakkiussat ilaat atorneqarsinnaanngilaq. Ileqqinniaruk.',
     rateLimited: 'Nassiussuivallaarputit. Utaqqilaarit misileeqqillutillu.',
@@ -171,8 +169,7 @@ class CFeedbackMessages {
     uploading: 'Ilineqarpoq…',
     sendFeedback: 'Utertitsineq nassiuguk',
     discardTitle: 'Utertitsineq iginiarpiuk?',
-    discardBody:
-        'Utertitsinerit suli nassiunneqanngilaq. Maanna matukkukku, annaassavat.',
+    discardBody: 'Utertitsinerit suli nassiunneqanngilaq. Maanna matukkukku, annaassavat.',
     discard: 'Igiguk',
     keepWriting: 'Allannerit nangiguk',
     sendClientInfo: _klSendClientInfo,

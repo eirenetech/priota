@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -170,9 +170,8 @@ class _MessengerBodyState extends State<MessengerBody> {
                 Text(
                   t.messengerDoneSummary(
                     imp.importedCount ?? imp.messageCount,
-                    DateFormat.yMMMMd(
-                      appLocaleOf(context).intlTag,
-                    ).format(imp.committedAt!),
+                    DateFormat.yMMMMd(appLocaleOf(context).intlTag)
+                        .format(imp.committedAt!),
                   ),
                 ),
               const SizedBox(height: 12),

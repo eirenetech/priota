@@ -2,7 +2,7 @@
 // ProfileCompletionNudge): shown while the name or picture is missing, or the
 // reader is not verified; dismissed for good with its X.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

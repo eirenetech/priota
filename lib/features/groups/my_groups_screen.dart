@@ -3,7 +3,7 @@
 // upstream's side menu (SideMenu, FavouriteStar), which Priota has no room
 // for: they live here.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -80,9 +80,9 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
     }
   }
 
+  /// [to] is the index after removing [from] (`onReorderItem`'s contract).
   void _move(int from, int to) {
     final list = [..._groups!];
-    if (to > from) to--;
     list.insert(to, list.removeAt(from));
     setState(() => _groups = list);
     final ids = [for (final g in list) g.id];
@@ -229,7 +229,7 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
             padding: padding,
             buildDefaultDragHandles: false,
             itemCount: groups.length,
-            onReorder: _move,
+            onReorderItem: _move,
             itemBuilder: (context, i) {
               final g = groups[i];
               return GroupListTile(

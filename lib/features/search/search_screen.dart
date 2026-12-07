@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/core/api/api_client.dart';
@@ -277,9 +277,8 @@ class _SearchScreenState extends State<SearchScreen> {
   }) {
     final t = SearchMessages.of(context);
     final tRow = CSearchMessages.of(context);
-    final muted = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final muted = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     if (_failure != null) {
       return Padding(
         padding: const EdgeInsets.all(24),

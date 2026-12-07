@@ -238,14 +238,11 @@ class EventAttendanceAdminMessages {
     advanced: 'Avanceret',
     advancedIntro: 'Hvem kan se og tilmelde sig, og hvem arrangerer med',
     inviteOnly: 'Kun efter invitation',
-    inviteOnlyHelp:
-        'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
+    inviteOnlyHelp: 'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
     requestQuestionLabel: 'Spørgsmål til dem, der anmoder (valgfrit)',
-    requestQuestionHelp:
-        'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
+    requestQuestionHelp: 'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
     inviteListLabel: 'Inviterede e-mailadresser',
-    inviteListHelp:
-        'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
+    inviteListHelp: 'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
     preview: _daPreview,
     invalidEntries: 'Ugyldige:',
     lineN: _daLineN,
@@ -263,8 +260,7 @@ class EventAttendanceAdminMessages {
     savingList: 'Gemmer...',
     savedList: _daSavedList,
     listFailed: 'Listen kunne ikke gemmes. Prøv igen.',
-    listAfterCreateFailed:
-        'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
+    listAfterCreateFailed: 'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
     loadingList: 'Indlæser listen...',
     listUnreadable: 'Listen kunne ikke hentes.',
     statusHeading: 'Hvem har svaret',
@@ -317,8 +313,7 @@ class EventAttendanceAdminMessages {
     declining: 'Afviser...',
     removeAttendee: _daRemoveAttendee,
     removeTitle: _daRemoveTitle,
-    removeBody:
-        'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
+    removeBody: 'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
     remove: 'Fjern',
   );
 
@@ -326,14 +321,11 @@ class EventAttendanceAdminMessages {
     advanced: 'Advanced',
     advancedIntro: 'Who can see it and sign up, and who co-organizes',
     inviteOnly: 'By invitation only',
-    inviteOnlyHelp:
-        'Invited people get straight in; others can ask to attend, and you approve or decline.',
+    inviteOnlyHelp: 'Invited people get straight in; others can ask to attend, and you approve or decline.',
     requestQuestionLabel: 'Question for people who ask (optional)',
-    requestQuestionHelp:
-        'Shown above the message box when someone asks to attend. They don\'t have to answer.',
+    requestQuestionHelp: 'Shown above the message box when someone asks to attend. They don\'t have to answer.',
     inviteListLabel: 'Invited e-mail addresses',
-    inviteListHelp:
-        'Paste the addresses separated by commas, semicolons, spaces or line breaks. If the list is empty, everyone has to ask to attend.',
+    inviteListHelp: 'Paste the addresses separated by commas, semicolons, spaces or line breaks. If the list is empty, everyone has to ask to attend.',
     preview: _enPreview,
     invalidEntries: 'Invalid:',
     lineN: _enLineN,
@@ -351,8 +343,7 @@ class EventAttendanceAdminMessages {
     savingList: 'Saving...',
     savedList: _enSavedList,
     listFailed: 'The list could not be saved. Try again.',
-    listAfterCreateFailed:
-        'The event is saved, but the invitation list was not. Press again to save the list.',
+    listAfterCreateFailed: 'The event is saved, but the invitation list was not. Press again to save the list.',
     loadingList: 'Loading the list...',
     listUnreadable: 'The list could not be loaded.',
     statusHeading: 'Who has answered',
@@ -407,8 +398,7 @@ class EventAttendanceAdminMessages {
     declining: 'Declining...',
     removeAttendee: _enRemoveAttendee,
     removeTitle: _enRemoveTitle,
-    removeBody:
-        'They will be declined and cannot sign up again themselves. You can approve them again under Requests.',
+    removeBody: 'They will be declined and cannot sign up again themselves. You can approve them again under Requests.',
     remove: 'Remove',
   );
 
@@ -416,14 +406,11 @@ class EventAttendanceAdminMessages {
     advanced: 'Avanceret',
     advancedIntro: 'Hvem kan se og tilmelde sig, og hvem arrangerer med',
     inviteOnly: 'Kun efter invitation',
-    inviteOnlyHelp:
-        'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
+    inviteOnlyHelp: 'Inviterede kommer direkte ind; andre kan anmode om at deltage, og I godkender eller afviser.',
     requestQuestionLabel: 'Spørgsmål til dem, der anmoder (valgfrit)',
-    requestQuestionHelp:
-        'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
+    requestQuestionHelp: 'Vises over beskedfeltet, når nogen anmoder om at deltage. De behøver ikke svare.',
     inviteListLabel: 'Inviterede e-mailadresser',
-    inviteListHelp:
-        'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
+    inviteListHelp: 'Indsæt adresserne adskilt af komma, semikolon, mellemrum eller linjeskift. Er listen tom, skal alle anmode om at deltage.',
     preview: _daPreview,
     invalidEntries: 'Ugyldige:',
     lineN: _daLineN,
@@ -441,8 +428,7 @@ class EventAttendanceAdminMessages {
     savingList: 'Toqqorneqarpoq...',
     savedList: _daSavedList,
     listFailed: 'Listen kunne ikke gemmes. Prøv igen.',
-    listAfterCreateFailed:
-        'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
+    listAfterCreateFailed: 'Begivenheden er gemt, men invitationslisten blev ikke gemt. Tryk igen for at gemme listen.',
     loadingList: 'Indlæser listen...',
     listUnreadable: 'Listen kunne ikke hentes.',
     statusHeading: 'Hvem har svaret',
@@ -495,8 +481,7 @@ class EventAttendanceAdminMessages {
     declining: 'Afviser...',
     removeAttendee: _daRemoveAttendee,
     removeTitle: _daRemoveTitle,
-    removeBody:
-        'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
+    removeBody: 'Personen bliver afvist og kan ikke selv tilmelde sig igen. I kan godkende vedkommende igen under Anmodninger.',
     remove: 'Peeruk',
   );
 

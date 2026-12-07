@@ -10,8 +10,10 @@ part of 'dms_bubble.dart';
 typedef DmsBubbleSystemLeftFn = String Function(String name);
 typedef DmsBubbleSystemRejoinedFn = String Function(String name);
 typedef DmsBubbleSystemRemovedFn = String Function(String name);
-typedef DmsBubbleSystemRemovedByFn =
-    String Function(String name, String removed);
+typedef DmsBubbleSystemRemovedByFn = String Function(
+  String name,
+  String removed,
+);
 typedef DmsBubbleSystemJoinedViaLinkFn = String Function(String name);
 typedef DmsBubbleSystemAddedFn = String Function(String name);
 typedef DmsBubbleSystemRenamedFn = String Function(String name, String to);

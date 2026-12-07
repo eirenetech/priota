@@ -130,8 +130,7 @@ class CCommentsMessages {
     showAgain: 'Vis igen',
     publishedWhenVideoReady: 'Udgives, når videoen er klar',
     videoFailedOnly: 'Videoen kunne ikke behandles, og kommentaren er kun den.',
-    videoFailedRemove:
-        'Videoen kunne ikke behandles. Fjern den, så bliver kommentaren slået op.',
+    videoFailedRemove: 'Videoen kunne ikke behandles. Fjern den, så bliver kommentaren slået op.',
     react: 'Reagér',
     reply: 'Svar',
     report: 'Anmeld',
@@ -171,8 +170,7 @@ class CCommentsMessages {
     publishedWhenVideoReady: 'Will be published when the video is ready',
     videoFailedOnly:
         'The video couldn\'t be processed, and it\'s all the comment contains.',
-    videoFailedRemove:
-        'The video couldn\'t be processed. Remove it and the comment will be posted.',
+    videoFailedRemove: 'The video couldn\'t be processed. Remove it and the comment will be posted.',
     react: 'React',
     reply: 'Reply',
     report: 'Report',
@@ -196,8 +194,7 @@ class CCommentsMessages {
     replyNotSent: 'Akissut nassiunneqarsinnaanngilaq. Misileeqqigit.',
     addImageToReply: 'Akissummut asseq ilanngukkiuk',
     commentNotSaved: 'Oqaaseqaat toqqorneqarsinnaanngilaq. Misileeqqigit.',
-    heldAfterEdit:
-        'Oqaaseqaatit allanit takuneqarsinnaanngikkallarpoq allannguut nakkutilliisumit takuneqareernissaata tungaanut.',
+    heldAfterEdit: 'Oqaaseqaatit allanit takuneqarsinnaanngikkallarpoq allannguut nakkutilliisumit takuneqareernissaata tungaanut.',
     editComment: 'Oqaaseqaat aaqqissoruk',
     saveChanges: 'Allannguutit toqqukkit',
     savingDots: 'Toqqorneqarpoq...',
@@ -210,10 +207,8 @@ class CCommentsMessages {
     actionsFor: _klActionsFor,
     showAgain: 'Takuteqqiguk',
     publishedWhenVideoReady: 'Video piareerpat saqqummiunneqassaaq',
-    videoFailedOnly:
-        'Video suliarineqarsinnaanngilaq, oqaaseqaallu taannaannarmik imaqarpoq.',
-    videoFailedRemove:
-        'Video suliarineqarsinnaanngilaq. Peeruk, taava oqaaseqaat saqqummiunneqassaaq.',
+    videoFailedOnly: 'Video suliarineqarsinnaanngilaq, oqaaseqaallu taannaannarmik imaqarpoq.',
+    videoFailedRemove: 'Video suliarineqarsinnaanngilaq. Peeruk, taava oqaaseqaat saqqummiunneqassaaq.',
     react: 'Qisuariarit',
     reply: 'Akiguk',
     report: 'Nalunaarutigiuk',

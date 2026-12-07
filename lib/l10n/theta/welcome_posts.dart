@@ -46,8 +46,7 @@ class WelcomePostsMessages {
     team: 'Theta Teamet',
     welcomeTitle: 'Kom godt i gang',
     welcomeHello: _daWelcomeHello,
-    welcomeMitid:
-        'For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed uden at vi får at vide, hvem du er.',
+    welcomeMitid: 'For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed uden at vi får at vide, hvem du er.',
     profileAddBoth: 'Tilføj et billede og fortæl lidt om dig selv',
     profileAddPhoto: 'Tilføj et billede',
     profileAddBio: 'Fortæl lidt om dig selv',
@@ -63,8 +62,7 @@ class WelcomePostsMessages {
     team: 'The Theta Team',
     welcomeTitle: 'Get started',
     welcomeHello: _enWelcomeHello,
-    welcomeMitid:
-        'To take part in the groups, you need to confirm who you are with MitID. It means fewer fake profiles, one account per person, and peace of mind, without us learning who you are.',
+    welcomeMitid: 'To take part in the groups, you need to confirm who you are with MitID. It means fewer fake profiles, one account per person, and peace of mind, without us learning who you are.',
     profileAddBoth: 'Add a photo and tell people a little about yourself',
     profileAddPhoto: 'Add a photo',
     profileAddBio: 'Tell people a little about yourself',
@@ -80,8 +78,7 @@ class WelcomePostsMessages {
     team: 'Theta Teamet',
     welcomeTitle: 'Kom godt i gang',
     welcomeHello: _daWelcomeHello,
-    welcomeMitid:
-        'For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed uden at vi får at vide, hvem du er.',
+    welcomeMitid: 'For at deltage i grupperne, skal du bekræftes med MitID. Det giver færre falske profiler, én konto per person og tryghed uden at vi får at vide, hvem du er.',
     profileAddBoth: 'Tilføj et billede og fortæl lidt om dig selv',
     profileAddPhoto: 'Tilføj et billede',
     profileAddBio: 'Fortæl lidt om dig selv',

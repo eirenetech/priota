@@ -111,8 +111,7 @@ class LibMessages {
     unhideFailed: _klUnhideFailed,
     reportFailed:
         'Nalunaarutiginninneq nassiunneqarsinnaanngilaq. Misileeqqigit.',
-    dmSharedGroupOnly:
-        'Inuit eqimattameeqatigisatit taamaallaat oqariartuummik nassissinnaavatit.',
+    dmSharedGroupOnly: 'Inuit eqimattameeqatigisatit taamaallaat oqariartuummik nassissinnaavatit.',
     openConversationFailed:
         'Oqaloqatigiinneq ammarneqarsinnaanngilaq. Misileeqqigit.',
     emojiNotImage: 'Assit filii kisimik akuerineqarput (PNG,JPG, IF, WebP).',

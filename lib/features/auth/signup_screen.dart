@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -602,9 +602,8 @@ class _FinishSignupScreenState extends State<FinishSignupScreen> {
 
   Future<_FinishView> _status() async {
     try {
-      return switch (await AppScope.api(
-        context,
-      ).activationStatus(widget.token)) {
+      return switch (await AppScope.api(context)
+          .activationStatus(widget.token)) {
         ActivationLinkStatus.expired => _FinishView.expired,
         ActivationLinkStatus.spent => _FinishView.spent,
         ActivationLinkStatus.usable => _FinishView.form,
@@ -669,9 +668,8 @@ class _FinishSignupScreenState extends State<FinishSignupScreen> {
       _pending = true;
     });
     try {
-      await AppScope.api(
-        context,
-      ).resendActivation(widget.token, next: widget.next);
+      await AppScope.api(context)
+          .resendActivation(widget.token, next: widget.next);
       if (mounted) setState(() => _view = _FinishView.sent);
     } on ApiException catch (e) {
       if (!mounted) return;

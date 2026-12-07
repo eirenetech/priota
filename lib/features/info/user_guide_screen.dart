@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/features/info/widgets.dart';
 import 'package:priota/l10n/theta/user_guide.dart';

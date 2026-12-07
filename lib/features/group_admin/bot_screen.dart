@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -123,9 +123,8 @@ class _BotBodyState extends State<BotBody> {
     final bot = _bot!;
     setState(() => _toggling = true);
     try {
-      final next = await AppScope.api(
-        context,
-      ).setGroupBotEnabled(widget.scope.slug, !bot.enabled);
+      final next = await AppScope.api(context)
+          .setGroupBotEnabled(widget.scope.slug, !bot.enabled);
       if (mounted) setState(() => _bot = next);
     } catch (e) {
       if (mounted) showError(context, e);
@@ -138,9 +137,8 @@ class _BotBodyState extends State<BotBody> {
     setState(() => _tracesOpen = !_tracesOpen);
     if (!_tracesOpen) return;
     try {
-      final traces = await AppScope.api(
-        context,
-      ).groupBotTraces(widget.scope.slug);
+      final traces = await AppScope.api(context)
+          .groupBotTraces(widget.scope.slug);
       if (mounted) setState(() => _traces = traces);
     } catch (_) {
       if (mounted) setState(() => _traces = const []);
@@ -349,9 +347,8 @@ class BotTranscript extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = CBotMessages.of(context);
-    final mono = Theme.of(
-      context,
-    ).textTheme.bodySmall?.copyWith(fontFamily: 'monospace');
+    final mono = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(fontFamily: 'monospace');
     final turns = _turns(transcript);
     if (turns == null) {
       return SelectableText(

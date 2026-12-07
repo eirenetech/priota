@@ -5,8 +5,11 @@
 
 part of 'admin_feedback.dart';
 
-typedef AdminFeedbackSyncResultFn =
-    String Function(num checked, num moved, num skipped);
+typedef AdminFeedbackSyncResultFn = String Function(
+  num checked,
+  num moved,
+  num skipped,
+);
 typedef AdminFeedbackSummaryVoiceFn = String Function(String who);
 typedef AdminFeedbackSummaryImagesFn = String Function(String who, num n);
 typedef AdminFeedbackImagesFn = String Function(num n);
@@ -15,8 +18,11 @@ typedef AdminFeedbackMarkSolvedForFn = String Function(String name);
 typedef AdminFeedbackIgnoreForFn = String Function(String name);
 typedef AdminFeedbackReopenForFn = String Function(String name);
 typedef AdminFeedbackEmailToFn = String Function(String address);
-typedef AdminFeedbackReplySentFn =
-    String Function(String date, String? by, String? subject);
+typedef AdminFeedbackReplySentFn = String Function(
+  String date,
+  String? by,
+  String? subject,
+);
 typedef AdminFeedbackReplyToFn = String Function(String name, String? address);
 typedef AdminFeedbackFixedBannerFn = String Function(String date);
 typedef AdminFeedbackRepliesHeadingFn = String Function(num n);

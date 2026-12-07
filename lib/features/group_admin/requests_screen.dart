@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -40,9 +40,9 @@ class AdminQueue extends StatefulWidget {
 
 class _AdminQueueState extends State<AdminQueue> {
   late final PagedItems<Membership> _queue = PagedItems(
-    (cursor) => AppScope.api(
-      context,
-    ).groupMembers(widget.scope.slug, status: 'pending', cursor: cursor),
+    (cursor) =>
+        AppScope.api(context)
+            .groupMembers(widget.scope.slug, status: 'pending', cursor: cursor),
   );
   bool _askingAll = false;
   bool _approvingAll = false;

@@ -191,12 +191,10 @@ class InvitationsMessages {
     joinTitle: _daJoinTitle,
     invitingYou: _daInvitingYou,
     invalidLinkHeading: 'Ugyldigt link',
-    invalidLink:
-        'Linket virker ikke længere. Spørg den, der sendte det til dig, om et nyt.',
+    invalidLink: 'Linket virker ikke længere. Spørg den, der sendte det til dig, om et nyt.',
     linkGone: 'Linket virker ikke længere.',
     emailSent: _daEmailSent,
-    hadAccount:
-        'Havde du allerede en konto, står der i stedet, hvordan du bliver medlem med den.',
+    hadAccount: 'Havde du allerede en konto, står der i stedet, hvordan du bliver medlem med den.',
     alreadyMember: _daAlreadyMember,
     nothingMore: 'Du behøver ikke gøre mere.',
     goToGroup: 'Gå til gruppen',
@@ -209,8 +207,7 @@ class InvitationsMessages {
     invitedToTheta: _daInvitedToTheta,
     personalOgDescription: 'Følg linket for at komme med på Theta.',
     recommends: _daRecommends,
-    createAccountForTheta:
-        'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
+    createAccountForTheta: 'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
     emailSentTheta: _daEmailSentTheta,
     hadAccountTheta:
         'Havde du allerede en konto, står der i stedet, hvordan du logger ind.',
@@ -257,12 +254,10 @@ class InvitationsMessages {
     joinTitle: _enJoinTitle,
     invitingYou: _enInvitingYou,
     invalidLinkHeading: 'Invalid link',
-    invalidLink:
-        'This link no longer works. Ask the person who sent it to you for a new one.',
+    invalidLink: 'This link no longer works. Ask the person who sent it to you for a new one.',
     linkGone: 'This link no longer works.',
     emailSent: _enEmailSent,
-    hadAccount:
-        'If you already had an account, it tells you how to join with that instead.',
+    hadAccount: 'If you already had an account, it tells you how to join with that instead.',
     alreadyMember: _enAlreadyMember,
     nothingMore: 'There\'s nothing more you need to do.',
     goToGroup: 'Go to the group',
@@ -326,8 +321,7 @@ class InvitationsMessages {
     invalidLink: 'Linki atorsinnaajunnaarpoq. Nassiussisoq nutaamik aperiuk.',
     linkGone: 'Linki atorsinnaajunnaarpoq.',
     emailSent: _klEmailSent,
-    hadAccount:
-        'Kontoqareersimaguit, taakkunani allassimavoq taanna atorlugu qanoq ilaasortanngussanersutit.',
+    hadAccount: 'Kontoqareersimaguit, taakkunani allassimavoq taanna atorlugu qanoq ilaasortanngussanersutit.',
     alreadyMember: _klAlreadyMember,
     nothingMore: 'Allatut iliortariaqanngilatit.',
     goToGroup: 'Eqimattamukarit',
@@ -341,8 +335,7 @@ class InvitationsMessages {
     invitedToTheta: _klInvitedToTheta,
     personalOgDescription: 'Theta-mut ilanngunniarlutit linki tooruk.',
     recommends: _klRecommends,
-    createAccountForTheta:
-        'Ilanngunniarlutit kontomik pilersitsigit. Eqimattat sorliit ilaaffigerusunnerlugit nammineq toqqassavatit.',
+    createAccountForTheta: 'Ilanngunniarlutit kontomik pilersitsigit. Eqimattat sorliit ilaaffigerusunnerlugit nammineq toqqassavatit.',
     emailSentTheta: _klEmailSentTheta,
     hadAccountTheta:
         'Kontoqareersimaguit, taakkunani allassimavoq qanoq isissanersutit.',

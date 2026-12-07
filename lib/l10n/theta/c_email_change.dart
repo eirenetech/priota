@@ -48,8 +48,7 @@ class CEmailChangeMessages {
 
   static const da = CEmailChangeMessages._(
     title: 'Skift e-mailadresse',
-    intro:
-        'Vi sender en kode til den nye adresse. Adressen skiftes først, når du skriver koden her.',
+    intro: 'Vi sender en kode til den nye adresse. Adressen skiftes først, når du skriver koden her.',
     newEmail: 'Ny e-mailadresse',
     sendCode: 'Send kode',
     sending: 'Sender...',
@@ -66,8 +65,7 @@ class CEmailChangeMessages {
 
   static const en = CEmailChangeMessages._(
     title: 'Change email address',
-    intro:
-        'We\'ll send a code to the new address. The address only changes once you enter the code here.',
+    intro: 'We\'ll send a code to the new address. The address only changes once you enter the code here.',
     newEmail: 'New email address',
     sendCode: 'Send code',
     sending: 'Sending...',
@@ -84,8 +82,7 @@ class CEmailChangeMessages {
 
   static const kl = CEmailChangeMessages._(
     title: 'Najukkanni e-mailit taarseruk',
-    intro:
-        'Kodimik najukkamut nutaamut nassiussivugut. Kodi maani allakkukku najugaq taarserneqassaaq.',
+    intro: 'Kodimik najukkamut nutaamut nassiussivugut. Kodi maani allakkukku najugaq taarserneqassaaq.',
     newEmail: 'Najukkami e-maili nutaaq',
     sendCode: 'Kodi nassiuguk',
     sending: 'Nassiunneqarpoq...',

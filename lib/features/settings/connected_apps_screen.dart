@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -188,9 +188,8 @@ class _ConnectedAppsScreenState extends State<ConnectedAppsScreen> {
                                 const SizedBox(height: 8),
                                 Text(
                                   t.grantedOn(
-                                    DateFormat.yMMMd(
-                                      tag,
-                                    ).format(app.grantedAt!),
+                                    DateFormat.yMMMd(tag)
+                                        .format(app.grantedAt!),
                                   ),
                                   style: theme.textTheme.bodySmall,
                                 ),

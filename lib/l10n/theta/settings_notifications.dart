@@ -213,25 +213,19 @@ class SettingsNotificationsMessages {
     channelInheritOption: 'Følg mine indstillinger',
     channelOnOption: 'Altid til',
     channelOffOption: 'Altid fra',
-    nothingToSave:
-        'Alt følger dine egne indstillinger — der er ikke noget at gemme for gruppen endnu.',
+    nothingToSave: 'Alt følger dine egne indstillinger — der er ikke noget at gemme for gruppen endnu.',
     pushOn: 'Push-notifikationer er aktiveret',
     unsubscribe: 'Afmeld',
-    pushInactiveNote:
-        'Push er ikke aktivt på denne enhed, så indstillingerne i Push-kolonnen gælder kun dine øvrige tilmeldte enheder.',
+    pushInactiveNote: 'Push er ikke aktivt på denne enhed, så indstillingerne i Push-kolonnen gælder kun dine øvrige tilmeldte enheder.',
     enableOnThisDevice: 'Aktivér på denne enhed',
-    pushBlockedHow:
-        'De er blokeret – tillad dem i din browsers indstillinger for dette websted.',
-    pushUnsupportedHow:
-        'På iPhone og iPad skal du først føje Theta til hjemmeskærmen via Del-menuen i Safari.',
-    pushAppHow:
-        'Tjek, at Theta må sende notifikationer i telefonens indstillinger, og åbn så appen igen.',
+    pushBlockedHow: 'De er blokeret – tillad dem i din browsers indstillinger for dette websted.',
+    pushUnsupportedHow: 'På iPhone og iPad skal du først føje Theta til hjemmeskærmen via Del-menuen i Safari.',
+    pushAppHow: 'Tjek, at Theta må sende notifikationer i telefonens indstillinger, og åbn så appen igen.',
     columnPush: 'Push',
     columnEmail: 'Email',
     columnInApp: 'I appen',
     inAppFor: _daInAppFor,
-    pushMeans:
-        'En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Theta ikke er åben.',
+    pushMeans: 'En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Theta ikke er åben.',
     emailMeans: 'En mail i din indbakke.',
     inAppMeans: 'Klokken i Theta og tallet på den.',
     allOffNote:
@@ -253,8 +247,7 @@ class SettingsNotificationsMessages {
     messagesPush: 'Push for beskeder',
     messagesEmail: 'Email for beskeder',
     posts: 'Nyt indhold i dine grupper',
-    postsHint:
-        'Nye opslag og kommentarer — vælg pr. gruppe med klokken i gruppens hoved',
+    postsHint: 'Nye opslag og kommentarer — vælg pr. gruppe med klokken i gruppens hoved',
     postsPush: 'Push for nyt indhold i grupper',
     postsEmail: 'Email for nyt indhold i grupper',
     groups: 'Grupper',
@@ -262,8 +255,7 @@ class SettingsNotificationsMessages {
     groupsPush: 'Push for grupper',
     groupsEmail: 'Email for grupper',
     events: 'Begivenheder',
-    eventsHint:
-        'Ændringer og påmindelser for begivenheder. Nye begivenheder sender vi som udgangspunkt hverken push eller e-mail om — de står i dine notifikationer og i det daglige overblik. Sætter du »Altid til« for en gruppe nedenfor, får du dem også der.',
+    eventsHint: 'Ændringer og påmindelser for begivenheder. Nye begivenheder sender vi som udgangspunkt hverken push eller e-mail om — de står i dine notifikationer og i det daglige overblik. Sætter du »Altid til« for en gruppe nedenfor, får du dem også der.',
     eventsPush: 'Push for begivenheder',
     eventsEmail: 'Email for begivenheder',
     moderation: 'Moderering',
@@ -286,8 +278,7 @@ class SettingsNotificationsMessages {
     digestHint: 'En email med overblik over dagens aktivitet',
     newsHeading: 'Nyheder om Theta',
     newsToggle: 'Nyheder om Theta på email',
-    newsHint:
-        'Få en email, når vi lancerer nye versioner eller ændrer noget vigtigt i projektet. Højst et par gange om måneden. Du kan altid slå det fra igen.',
+    newsHint: 'Få en email, når vi lancerer nye versioner eller ændrer noget vigtigt i projektet. Højst et par gange om måneden. Du kan altid slå det fra igen.',
     overridesHeading: 'Grupper med egne indstillinger',
     overridesIntro:
         'Vil du ændre notifikationsindstillingerne for en enkelt gruppe?',
@@ -318,25 +309,19 @@ class SettingsNotificationsMessages {
     channelInheritOption: 'Follow my settings',
     channelOnOption: 'Always on',
     channelOffOption: 'Always off',
-    nothingToSave:
-        'Everything follows your own settings — there\'s nothing to save for the group yet.',
+    nothingToSave: 'Everything follows your own settings — there\'s nothing to save for the group yet.',
     pushOn: 'Push notifications are on',
     unsubscribe: 'Turn off',
-    pushInactiveNote:
-        'Push isn\'t active on this device, so the settings in the Push column only apply to your other signed-up devices.',
+    pushInactiveNote: 'Push isn\'t active on this device, so the settings in the Push column only apply to your other signed-up devices.',
     enableOnThisDevice: 'Turn on for this device',
-    pushBlockedHow:
-        'They\'re blocked – allow them in your browser\'s settings for this site.',
-    pushUnsupportedHow:
-        'On iPhone and iPad, first add Theta to your home screen from the Share menu in Safari.',
-    pushAppHow:
-        'Check that Theta is allowed to send notifications in your phone\'s settings, then open the app again.',
+    pushBlockedHow: 'They\'re blocked – allow them in your browser\'s settings for this site.',
+    pushUnsupportedHow: 'On iPhone and iPad, first add Theta to your home screen from the Share menu in Safari.',
+    pushAppHow: 'Check that Theta is allowed to send notifications in your phone\'s settings, then open the app again.',
     columnPush: 'Push',
     columnEmail: 'Email',
     columnInApp: 'In app',
     inAppFor: _enInAppFor,
-    pushMeans:
-        'A message on your screen from your browser or the Theta app on your phone, even when Theta isn\'t open.',
+    pushMeans: 'A message on your screen from your browser or the Theta app on your phone, even when Theta isn\'t open.',
     emailMeans: 'An email in your inbox.',
     inAppMeans: 'The bell in Theta and the number on it.',
     allOffNote: 'Switch all three off and you get none of that kind.',
@@ -357,8 +342,7 @@ class SettingsNotificationsMessages {
     messagesPush: 'Push for messages',
     messagesEmail: 'Email for messages',
     posts: 'New content in your groups',
-    postsHint:
-        'New posts and comments — choose per group with the bell in the group header',
+    postsHint: 'New posts and comments — choose per group with the bell in the group header',
     postsPush: 'Push for new content in groups',
     postsEmail: 'Email for new content in groups',
     groups: 'Groups',
@@ -366,8 +350,7 @@ class SettingsNotificationsMessages {
     groupsPush: 'Push for groups',
     groupsEmail: 'Email for groups',
     events: 'Events',
-    eventsHint:
-        'Changes and reminders for events. By default we don\'t send push or email about new events — they\'re in your notifications and in the daily summary. If you set “Always on” for a group below, you\'ll get them there too.',
+    eventsHint: 'Changes and reminders for events. By default we don\'t send push or email about new events — they\'re in your notifications and in the daily summary. If you set “Always on” for a group below, you\'ll get them there too.',
     eventsPush: 'Push for events',
     eventsEmail: 'Email for events',
     moderation: 'Moderation',
@@ -390,8 +373,7 @@ class SettingsNotificationsMessages {
     digestHint: 'An email with an overview of the day\'s activity',
     newsHeading: 'News about Theta',
     newsToggle: 'News about Theta by email',
-    newsHint:
-        'Get an email when we launch new versions or change something important in the project. At most a couple of times a month. You can always turn it off again.',
+    newsHint: 'Get an email when we launch new versions or change something important in the project. At most a couple of times a month. You can always turn it off again.',
     overridesHeading: 'Groups with their own settings',
     overridesIntro:
         'Want to change the notification settings for a single group?',
@@ -421,32 +403,25 @@ class SettingsNotificationsMessages {
     channelInheritOption: 'Inissiiffikka malikkit',
     channelOnOption: 'Tamatigut ikeqqassaaq',
     channelOffOption: 'Tamatigut qaminngassaaq',
-    nothingToSave:
-        'Inissiiffitit tamanit malinneqarput - eqimattamut toqqortugassaqanngikkallarpoq.',
+    nothingToSave: 'Inissiiffitit tamanit malinneqarput - eqimattamut toqqortugassaqanngikkallarpoq.',
     pushOn: 'Push-nalunaarutit ikisimapput',
     unsubscribe: 'Taamaatiguk',
-    pushInactiveNote:
-        'Push attaveqaammi uani ikissimanngilaq, taamaammat Push-imut attataasani quleriinni attaveqaatinut allanut nalunaarsimanitit kisimik atuupput.',
+    pushInactiveNote: 'Push attaveqaammi uani ikissimanngilaq, taamaammat Push-imut attataasani quleriinni attaveqaatinut allanut nalunaarsimanitit kisimik atuupput.',
     enableOnThisDevice: 'Uani ikeqqatiguk',
-    pushBlockedHow:
-        'Mattussaavutit - nittartakkavit browseriata inissiiffiini akuerissavatit.',
-    pushUnsupportedHow:
-        'iPhone-mi iPad-imilu angerlarsimaffinnit Theta aatsaat ilanngussinnaavat Safarimi Del-menu aqqutigalugu.',
-    pushAppHow:
-        'Theta oqarasuaatip inissiiffiini nalunaarutinik nassiussisinnaatitaanersoq misissoruk, app-ilu ammaqqillugu.',
+    pushBlockedHow: 'Mattussaavutit - nittartakkavit browseriata inissiiffiini akuerissavatit.',
+    pushUnsupportedHow: 'iPhone-mi iPad-imilu angerlarsimaffinnit Theta aatsaat ilanngussinnaavat Safarimi Del-menu aqqutigalugu.',
+    pushAppHow: 'Theta oqarasuaatip inissiiffiini nalunaarutinik nassiussisinnaatitaanersoq misissoruk, app-ilu ammaqqillugu.',
     columnPush: 'Push',
     columnEmail: 'E-mail',
     columnInApp: 'App-imi',
     inAppFor: _klInAppFor,
-    pushMeans:
-        'En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Theta ikke er åben.',
+    pushMeans: 'En besked på skærmen fra din browser eller Theta-appen på telefonen, også når Theta ikke er åben.',
     emailMeans: 'En mail i din indbakke.',
     inAppMeans: 'Klokken i Theta og tallet på den.',
     allOffNote:
         'Slår du alle tre fra, får du slet ikke den slags notifikation.',
     activity: 'Allagarsiussatinni pisut',
-    activityHint:
-        'Allagarsiussanut oqaaseqaatigisimasannut akissutit oqaaseqaatillu nutaat',
+    activityHint: 'Allagarsiussanut oqaaseqaatigisimasannut akissutit oqaaseqaatillu nutaat',
     activityPush: 'Pisunut push',
     activityEmail: 'Pisunut e-mail',
     reactions: 'Qisuariarnerit',
@@ -463,8 +438,7 @@ class SettingsNotificationsMessages {
     messagesPush: 'Oqariartuutinut push',
     messagesEmail: 'Oqariartuutinut e-mail',
     posts: 'Eqimattani peqataaffigisanni imarisaq nutaaq',
-    postsHint:
-        'Allagarsiussat oqaaseqaatillu nutaat - eqimattat qulequtaanni sianerlutit eqimattanik ataasiakkaanik toqqaagit',
+    postsHint: 'Allagarsiussat oqaaseqaatillu nutaat - eqimattat qulequtaanni sianerlutit eqimattanik ataasiakkaanik toqqaagit',
     postsPush: 'Eqimattat imaannut nutaanut push',
     postsEmail: 'Eqimattat imaannut nutaanut e-maili',
     groups: 'Eqimattat',
@@ -472,8 +446,7 @@ class SettingsNotificationsMessages {
     groupsPush: 'Eqimattanut push',
     groupsEmail: 'Eqimattanut e-mail',
     events: 'Pisussat',
-    eventsHint:
-        '"Tamatigut ikeqqasoq" eqimattat ataaniittoq toqqarukku tassani aamma pigilissavatit.',
+    eventsHint: '"Tamatigut ikeqqasoq" eqimattat ataaniittoq toqqarukku tassani aamma pigilissavatit.',
     eventsPush: 'Pisussanut push',
     eventsEmail: 'Pisussanut e-mail',
     moderation: 'Nakkutilliineq',
@@ -496,11 +469,9 @@ class SettingsNotificationsMessages {
     digestHint: 'E-mail ullup pisuinik tamakkiisumik takutitsisoq',
     newsHeading: 'Nyheder om Theta',
     newsToggle: 'Nyheder om Theta på email',
-    newsHint:
-        'Få en email, når vi lancerer nye versioner eller ændrer noget vigtigt i projektet. Højst et par gange om måneden. Du kan altid slå det fra igen.',
+    newsHint: 'Få en email, når vi lancerer nye versioner eller ændrer noget vigtigt i projektet. Højst et par gange om måneden. Du kan altid slå det fra igen.',
     overridesHeading: 'Eqimattat namminneq inissiiffillit',
-    overridesIntro:
-        'Eqimattanut ataatsinut nalunaarutinut inissiiffiit allanngortikkusuppigit?',
+    overridesIntro: 'Eqimattanut ataatsinut nalunaarutinut inissiiffiit allanngortikkusuppigit?',
     unknownGroup: 'Eqimattaq ilisimaneqanngitsoq',
     channelInherit: 'Inissiiffikka malillugit',
     channelOn: 'Ikeqqasoq',

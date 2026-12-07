@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -145,10 +145,8 @@ class _NotificationSettingsScreenState
     if (before == null) return;
     setState(() {
       _allEmailsOffDone = false;
-      _prefs = NotificationPreferences.fromJson({
-        ...before.raw,
-        ...changes,
-      }).withOverridesOf(before);
+      _prefs = NotificationPreferences.fromJson({...before.raw, ...changes})
+          .withOverridesOf(before);
     });
     try {
       final next = await _api.updateNotificationPreferences(changes);

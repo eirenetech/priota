@@ -32,8 +32,7 @@ class CInstallMessages {
 
   static const kl = CInstallMessages._(
     title: 'Theta ikkussoruk',
-    addToHomeScreen:
-        'Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.',
+    addToHomeScreen: 'Theta PC-ippit saqqaanut ilanngukkiuk, sukkanerusumik iserfiginnaaniarlugu.',
     install: 'Ikkussoruk',
   );
 

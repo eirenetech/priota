@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -47,9 +47,8 @@ class _EventPostScreenState extends State<EventPostScreen> {
   Future<void> _load() async {
     setState(() => _error = null);
     try {
-      final p = await AppScope.api(
-        context,
-      ).eventPost(widget.eventId, widget.postId);
+      final p = await AppScope.api(context)
+          .eventPost(widget.eventId, widget.postId);
       if (mounted) setState(() => _post = p);
     } catch (e) {
       if (mounted) setState(() => _error = e);

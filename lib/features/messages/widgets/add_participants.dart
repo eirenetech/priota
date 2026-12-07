@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -82,9 +82,8 @@ class _AddParticipantsDialogState extends State<AddParticipantsDialog> {
   Future<void> _add() async {
     setState(() => _adding = true);
     try {
-      final updated = await AppScope.api(
-        context,
-      ).addParticipants(c.id, _picked.map((u) => u.id).toList());
+      final updated = await AppScope.api(context)
+          .addParticipants(c.id, _picked.map((u) => u.id).toList());
       if (mounted) Navigator.pop(context, updated);
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -269,9 +268,8 @@ class _PickGroupState extends State<_PickGroup> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
-        final page = await AppScope.api(
-          context,
-        ).groupRecipients(widget.group.slug);
+        final page = await AppScope.api(context)
+            .groupRecipients(widget.group.slug);
         if (!mounted) return;
         setState(() {
           _members = page.items
@@ -405,9 +403,8 @@ class _InviteLinkSectionState extends State<InviteLinkSection> {
       _failed = false;
     });
     try {
-      final link = await AppScope.api(
-        context,
-      ).inviteLink(widget.conversationId, make: make, replace: replace);
+      final link = await AppScope.api(context)
+          .inviteLink(widget.conversationId, make: make, replace: replace);
       if (!mounted) return;
       setState(() {
         _link = link;

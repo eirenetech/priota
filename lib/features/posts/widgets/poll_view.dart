@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/format.dart';
@@ -129,9 +129,9 @@ class _PollViewState extends State<PollView> {
                       onPressed: _draft!.length < (p.min ?? 1)
                           ? null
                           : () => _send(
-                              () => AppScope.api(
-                                context,
-                              ).votePoll(widget.postId, p.id, _draft!),
+                              () =>
+                                  AppScope.api(context)
+                                      .votePoll(widget.postId, p.id, _draft!),
                             ),
                       child: Text(m.vote),
                     ),
@@ -143,9 +143,9 @@ class _PollViewState extends State<PollView> {
                   if (p.voted && _draft == null && _interactive)
                     TextButton(
                       onPressed: () => _send(
-                        () => AppScope.api(
-                          context,
-                        ).removePollVote(widget.postId, p.id),
+                        () =>
+                            AppScope.api(context)
+                                .removePollVote(widget.postId, p.id),
                       ),
                       child: Text(m.removeVote),
                     ),

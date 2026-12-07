@@ -3,7 +3,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -325,9 +325,8 @@ class MemberTile extends StatelessWidget {
               visualDensity: VisualDensity.compact,
               avatar: const Icon(Icons.block, size: 14),
               label: Text(
-                SuspensionMessages.of(
-                  context,
-                ).suspendedUntilShort(shortDate(context, until)),
+                SuspensionMessages.of(context)
+                    .suspendedUntilShort(shortDate(context, until)),
               ),
             ),
           if (row.isInherited && row.inheritedFrom != null)
@@ -376,9 +375,8 @@ class _PendingRequestsSectionState extends State<PendingRequestsSection> {
 
   Future<void> _load() async {
     try {
-      final page = await AppScope.api(
-        context,
-      ).fetchMembers(widget.group.slug, status: 'pending');
+      final page = await AppScope.api(context)
+          .fetchMembers(widget.group.slug, status: 'pending');
       if (!mounted) return;
       setState(() {
         _rows = page.items;

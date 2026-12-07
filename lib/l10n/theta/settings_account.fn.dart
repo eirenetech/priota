@@ -7,8 +7,9 @@
 
 part of 'settings_account.dart';
 
-typedef SettingsAccountNameHintFn =
-    RichMsg Function(RichSpan Function(String text) link);
+typedef SettingsAccountNameHintFn = RichMsg Function(
+  RichSpan Function(String text) link,
+);
 
 // ---- settingsAccount.nameHint ----
 // da (upstream, compiled): (link) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Redig\xE9r dit visningsnavn p\xE5 din ", link("profilside"), "." ] })

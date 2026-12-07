@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/app/nav.dart';
@@ -109,9 +109,9 @@ class _DecisionCard extends StatelessWidget {
     final label = theme.textTheme.labelMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final when = DateFormat.yMMMd(
-      appLocaleOf(context).intlTag,
-    ).add_Hm().format(n.createdAt);
+    final when = DateFormat.yMMMd(appLocaleOf(context).intlTag)
+        .add_Hm()
+        .format(n.createdAt);
     final contextHref = d.contextHref;
 
     return Card(

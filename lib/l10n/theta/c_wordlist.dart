@@ -33,8 +33,7 @@ class CWordlistMessages {
   final CWordlistRemoveWordFn removeWord;
 
   static const da = CWordlistMessages._(
-    intro:
-        'Opslag der indeholder disse ord bliver automatisk markeret. Der bruges ordgrænse-matching (hele ord).',
+    intro: 'Opslag der indeholder disse ord bliver automatisk markeret. Der bruges ordgrænse-matching (hele ord).',
     addWordPlaceholder: 'Tilføj et ord...',
     addWordLabel: 'Tilføj et ord',
     alreadyListed: 'Ordet står allerede på listen.',
@@ -45,8 +44,7 @@ class CWordlistMessages {
   );
 
   static const en = CWordlistMessages._(
-    intro:
-        'Posts containing these words are flagged automatically. Only whole words are matched.',
+    intro: 'Posts containing these words are flagged automatically. Only whole words are matched.',
     addWordPlaceholder: 'Add a word...',
     addWordLabel: 'Add a word',
     alreadyListed: 'That word is already on the list.',
@@ -57,8 +55,7 @@ class CWordlistMessages {
   );
 
   static const kl = CWordlistMessages._(
-    intro:
-        'Allagarsiussat oqaatsinik ukuninnga imallit ingerlaannaq nalunaaqutserneqartassapput. Oqaatsit tamakkiisut kisimik naleqquffissarsisarput.',
+    intro: 'Allagarsiussat oqaatsinik ukuninnga imallit ingerlaannaq nalunaaqutserneqartassapput. Oqaatsit tamakkiisut kisimik naleqquffissarsisarput.',
     addWordPlaceholder: 'Oqaaseq ilanngukkiuk...',
     addWordLabel: 'Oqaaseq ilanngukkiuk',
     alreadyListed: 'Oqaaseq allattorsimaffimmeereerpoq.',

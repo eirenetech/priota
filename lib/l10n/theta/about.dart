@@ -139,33 +139,26 @@ class AboutMessages {
   static const da = AboutMessages._(
     tagline: 'Find dit fællesskab',
     title: 'Om Theta',
-    description:
-        'Hvad Theta er, hvem der står bag, og svar på de spørgsmål, vi oftest får.',
+    description: 'Hvad Theta er, hvem der står bag, og svar på de spørgsmål, vi oftest får.',
     heading: 'Om Theta',
     platformHeading: 'Theta-platformen',
     lastUpdated: _daLastUpdated,
-    platformMission:
-        'Theta er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Theta på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.',
-    platformFeatures:
-        'På Theta mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Theta sikrer dig, at det er rigtige mennesker, du interagerer med.',
-    beta:
-        'Theta er ikke færdig. Det, du ser her, er den første version. Vi kalder den Theta Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.',
+    platformMission: 'Theta er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Theta på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.',
+    platformFeatures: 'På Theta mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Theta sikrer dig, at det er rigtige mennesker, du interagerer med.',
+    beta: 'Theta er ikke færdig. Det, du ser her, er den første version. Vi kalder den Theta Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.',
     guideLink: 'Brugervejledning: Sådan kommer du i gang',
     privacyLink: 'Læs om, hvordan vi håndterer dine data',
     termsLink: 'Læs vilkårene for brug',
     accessibilityLink: 'Følg vores arbejde med tilgængelighed',
     projectHeading: 'Theta-projektet',
-    projectOwners:
-        'Theta ejes af Foreningen Theta, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.',
-    projectStart:
-        'Projektet er sat i gang af Os & Data, som leder og udvikler Theta i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.',
+    projectOwners: 'Theta ejes af Foreningen Theta, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.',
+    projectStart: 'Projektet er sat i gang af Os & Data, som leder og udvikler Theta i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.',
     linkDescription: 'Læs projektbeskrivelsen',
     linkTeam: 'Se holdet bag Theta',
     linkSupport: 'Se hvem der bakker op',
     linkInterop: 'Læs om interoperabilitet',
     faqHeading: 'Ofte stillede spørgsmål',
-    faqIntro:
-        'Her får du svar på det meste: hvem der står bag, hvordan det bliver finansieret, hvad vi gør med dine data, og hvordan teknikken hænger sammen.',
+    faqIntro: 'Her får du svar på det meste: hvem der står bag, hvordan det bliver finansieret, hvad vi gør med dine data, og hvordan teknikken hænger sammen.',
     faqTopics: 'Emner',
     questionCount: _daQuestionCount,
     appHeading: 'Hent appen',
@@ -201,26 +194,20 @@ class AboutMessages {
   static const en = AboutMessages._(
     tagline: 'Find your community',
     title: 'About Theta',
-    description:
-        'What Theta is, who is behind it, and answers to the questions we are asked most.',
+    description: 'What Theta is, who is behind it, and answers to the questions we are asked most.',
     heading: 'About Theta',
     platformHeading: 'The Theta platform',
     lastUpdated: _enLastUpdated,
-    platformMission:
-        'Theta is a non-profit, democratically owned platform for digital communities and public debate: a place without fake profiles and addictive algorithms. We hope that in time Theta can replace big tech’s platforms as the main place for Danes to organise.',
-    platformFeatures:
-        'On Theta we meet in groups, which can be public, private or secret, and share posts, comments and documents. We create events and meet away from the screen, and we send each other private messages. Your feed keeps you up to date on your groups without profiting off your attention, and profile verification assures you that everyone on Theta is human.',
-    beta:
-        'Theta isn’t finished. What you see here is the first version. We call it Theta Beta. Now we will continue the development along with foundations, associations, digital volunteers and all of you using the platform.',
+    platformMission: 'Theta is a non-profit, democratically owned platform for digital communities and public debate: a place without fake profiles and addictive algorithms. We hope that in time Theta can replace big tech’s platforms as the main place for Danes to organise.',
+    platformFeatures: 'On Theta we meet in groups, which can be public, private or secret, and share posts, comments and documents. We create events and meet away from the screen, and we send each other private messages. Your feed keeps you up to date on your groups without profiting off your attention, and profile verification assures you that everyone on Theta is human.',
+    beta: 'Theta isn’t finished. What you see here is the first version. We call it Theta Beta. Now we will continue the development along with foundations, associations, digital volunteers and all of you using the platform.',
     guideLink: 'User guide: Getting started',
     privacyLink: 'See how we handle your data',
     termsLink: 'Read the terms of use (Danish)',
     accessibilityLink: 'Follow our work on accessibility',
     projectHeading: 'The Theta project',
-    projectOwners:
-        'Theta is owned by Foreningen Theta (the Theta Association), whose board includes the Danish Red Cross, Save the Children Denmark and DGI. The circle of owners is set to grow to at least 50 organisations in 2028.',
-    projectStart:
-        'The project was started by Os & Data, which leads and develops Theta in its first years, in association with CAISA, the National Centre for Artificial Intelligence in Society at the University of Copenhagen. Danish foundations fund the first phase, from December 2026 to December 2028.',
+    projectOwners: 'Theta is owned by Foreningen Theta (the Theta Association), whose board includes the Danish Red Cross, Save the Children Denmark and DGI. The circle of owners is set to grow to at least 50 organisations in 2028.',
+    projectStart: 'The project was started by Os & Data, which leads and develops Theta in its first years, in association with CAISA, the National Centre for Artificial Intelligence in Society at the University of Copenhagen. Danish foundations fund the first phase, from December 2026 to December 2028.',
     linkDescription: 'Read the project description (Danish)',
     linkTeam: 'See the team behind Theta (Danish)',
     linkSupport: 'See the list of supporters (Danish)',
@@ -262,33 +249,26 @@ class AboutMessages {
   static const kl = AboutMessages._(
     tagline: 'Peqataaffigerusutat nassaariuk',
     title: 'Theta pillugu',
-    description:
-        'Hvad Theta er, hvem der står bag, og svar på de spørgsmål, vi oftest får.',
+    description: 'Hvad Theta er, hvem der står bag, og svar på de spørgsmål, vi oftest får.',
     heading: 'Theta pillugu',
     platformHeading: 'Theta-platformen',
     lastUpdated: _daLastUpdated,
-    platformMission:
-        'Theta er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Theta på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.',
-    platformFeatures:
-        'På Theta mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Theta sikrer dig, at det er rigtige mennesker, du interagerer med.',
-    beta:
-        'Theta er ikke færdig. Det, du ser her, er den første version. Vi kalder den Theta Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.',
+    platformMission: 'Theta er en non-profit og demokratisk ejet platform for digitale fællesskaber og offentlig debat: et sted uden falske profiler og afhængighedsskabende algoritmer. Vi håber, at Theta på sigt kan erstatte big techs platforme som det primære sted for danskerne at organisere sig.',
+    platformFeatures: 'På Theta mødes vi i grupper, der kan være offentlige, private eller hemmelige, og deler opslag, kommentarer og dokumenter. Vi opretter begivenheder og mødes uden for skærmen, og vi skriver private beskeder til hinanden. Dit feed holder dig opdateret om dine grupper, uden at forsøge at fastholde dig, og verificeringen af profilerne på Theta sikrer dig, at det er rigtige mennesker, du interagerer med.',
+    beta: 'Theta er ikke færdig. Det, du ser her, er den første version. Vi kalder den Theta Beta. Nu skal vi udvikle den videre sammen med fonde, foreninger, digitale frivillige og alle jer, der bruger platformen.',
     guideLink: 'Brugervejledning: Sådan kommer du i gang',
     privacyLink: 'Læs om, hvordan vi håndterer dine data',
     termsLink: 'Læs vilkårene for brug',
     accessibilityLink: 'Følg vores arbejde med tilgængelighed',
     projectHeading: 'Theta-projektet',
-    projectOwners:
-        'Theta ejes af Foreningen Theta, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.',
-    projectStart:
-        'Projektet er sat i gang af Os & Data, som leder og udvikler Theta i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.',
+    projectOwners: 'Theta ejes af Foreningen Theta, hvor Røde Kors, Red Barnet og DGI sidder i bestyrelsen. Ejerkredsen skal vokse til mindst 50 organisationer i 2028.',
+    projectStart: 'Projektet er sat i gang af Os & Data, som leder og udvikler Theta i de første år, sammen med CAISA, Det Nationale Center for AI i Samfundet ved Københavns Universitet. Danske fonde betaler for første fase, fra december 2026 til december 2028.',
     linkDescription: 'Læs projektbeskrivelsen',
     linkTeam: 'Se holdet bag Theta',
     linkSupport: 'Se hvem der bakker op',
     linkInterop: 'Læs om interoperabilitet',
     faqHeading: 'Ofte stillede spørgsmål',
-    faqIntro:
-        'Her får du svar på det meste: hvem der står bag, hvordan det bliver finansieret, hvad vi gør med dine data, og hvordan teknikken hænger sammen.',
+    faqIntro: 'Her får du svar på det meste: hvem der står bag, hvordan det bliver finansieret, hvad vi gør med dine data, og hvordan teknikken hænger sammen.',
     faqTopics: 'Emner',
     questionCount: _daQuestionCount,
     appHeading: 'Hent appen',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -103,9 +103,8 @@ class _EventSignupConfirmScreenState extends State<EventSignupConfirmScreen> {
     final a = AuthMessages.of(context);
     final ta = EventAttendanceMessages.of(context);
     final event = _event;
-    final startsAt = DateTime.tryParse(
-      '${event?['startsAt'] ?? ''}',
-    )?.toLocal();
+    final startsAt = DateTime.tryParse('${event?['startsAt'] ?? ''}')
+        ?.toLocal();
     final tag = appLocaleOf(context).intlTag;
     final eventPath = widget.eventId != null
         ? '/begivenheder/${widget.eventId}'

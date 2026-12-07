@@ -10,8 +10,9 @@ part of 'feed.dart';
 typedef FeedNewPostsFn = String Function(num n);
 
 /// [explore] makes the "Udforsk grupper" link from its text.
-typedef FeedEmptyHintFn =
-    RichMsg Function(RichSpan Function(String text) explore);
+typedef FeedEmptyHintFn = RichMsg Function(
+  RichSpan Function(String text) explore,
+);
 
 // ---- feed.newPosts ----
 // da (upstream, compiled): (n) => n === 1 ? "1 nyt opslag" : `${n} nye opslag`

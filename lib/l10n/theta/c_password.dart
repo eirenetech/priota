@@ -64,16 +64,14 @@ class CPasswordMessages {
     mismatch: 'Adgangskoderne matcher ikke.',
     changing: 'Ændrer...',
     chooseTitle: 'Vælg en adgangskode',
-    chooseIntro:
-        'Du logger ind med et link på mail. Vælg en adgangskode, hvis du også vil kunne logge ind med den.',
+    chooseIntro: 'Du logger ind med et link på mail. Vælg en adgangskode, hvis du også vil kunne logge ind med den.',
     chosen: 'Din adgangskode er valgt. Du er logget ud på alle andre enheder.',
     codeIntro: _daCodeIntro,
     checkCode: 'Tjek koden og prøv igen.',
   );
 
   static const en = CPasswordMessages._(
-    changed:
-        'Your password has been changed. You\'ve been signed out on all other devices.',
+    changed: 'Your password has been changed. You\'ve been signed out on all other devices.',
     checkCurrent: 'Check your current password and try again.',
     changeFailed: 'Couldn\'t change the password. Please try again.',
     title: 'Change password',
@@ -86,17 +84,14 @@ class CPasswordMessages {
     mismatch: 'The passwords don\'t match.',
     changing: 'Changing...',
     chooseTitle: 'Choose a password',
-    chooseIntro:
-        'You sign in with a link by email. Choose a password if you\'d also like to sign in with one.',
-    chosen:
-        'Your password has been set. You\'ve been signed out on all other devices.',
+    chooseIntro: 'You sign in with a link by email. Choose a password if you\'d also like to sign in with one.',
+    chosen: 'Your password has been set. You\'ve been signed out on all other devices.',
     codeIntro: _enCodeIntro,
     checkCode: 'Check the code and try again.',
   );
 
   static const kl = CPasswordMessages._(
-    changed:
-        'Isissutissaq taarserneqarpoq. Sumiiffinnit allanit tamanit anisinneqarputit.',
+    changed: 'Isissutissaq taarserneqarpoq. Sumiiffinnit allanit tamanit anisinneqarputit.',
     checkCurrent:
         'Isissutissat maanna atorneqartoq misissoruk misileeqqillutillu.',
     changeFailed: 'Isissutissaq taarserneqarsinnaanngilaq. Misileeqqigit.',
@@ -110,10 +105,8 @@ class CPasswordMessages {
     mismatch: 'Isissutissat assigiinngillat.',
     changing: 'Allanngortinneqarpoq',
     chooseTitle: 'Isissutissamik toqqaagit',
-    chooseIntro:
-        'Linki emailimiittoq atorlugu iserputit. Isissutissamik toqqaagit, taanna atorlugu iserniaruit.',
-    chosen:
-        'Isissutissat toqqarneqarpoq. Atuuffinnit allanit tamanit anisinneqarputit.',
+    chooseIntro: 'Linki emailimiittoq atorlugu iserputit. Isissutissamik toqqaagit, taanna atorlugu iserniaruit.',
+    chosen: 'Isissutissat toqqarneqarpoq. Atuuffinnit allanit tamanit anisinneqarputit.',
     codeIntro: _klCodeIntro,
     checkCode: 'Kodi misissoruk misileeqqillutillu.',
   );

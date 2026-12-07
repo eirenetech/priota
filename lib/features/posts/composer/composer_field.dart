@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -392,13 +392,11 @@ class SubmitHint extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isDesktop) return const SizedBox.shrink();
     final mac = Theme.of(context).platform == TargetPlatform.macOS;
-    final style = Theme.of(context).textTheme.bodySmall?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final style = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     // Upstream's `kbd` returns a <kbd> element: a bold span here.
-    final Object hint = CComposerMessages.of(
-      context,
-    ).submitHint((String k) => RichSpan.bold(k), mac ? '⌘' : 'Ctrl');
+    final Object hint = CComposerMessages.of(context)
+        .submitHint((String k) => RichSpan.bold(k), mac ? '⌘' : 'Ctrl');
     return hint is RichMsg
         ? RichMessageText(hint, style: style)
         : Text(hint.toString(), style: style);

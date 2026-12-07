@@ -200,14 +200,12 @@ class CSubGroupTreeMessages {
     whoMembers: _daWhoMembers,
     whoMembersHelp: 'De kan finde gruppen, læse med og blive medlem.',
     whoMembersApproval: _daWhoMembersApproval,
-    whoMembersApprovalHelp:
-        'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoMembersApprovalHelp: 'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoEveryone: 'Alle på Theta',
     whoEveryoneHelp:
         'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
     whoEveryoneApproval: 'Alle på Theta, efter godkendelse',
-    whoEveryoneApprovalHelp:
-        'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoEveryoneApprovalHelp: 'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoInvited: 'Kun inviterede',
     whoInvitedHelp: 'Gruppen er skjult. Man kommer kun ind med en invitation.',
     whoSaved: _daWhoSaved,
@@ -251,8 +249,7 @@ class CSubGroupTreeMessages {
     attachTitle: _daAttachTitle,
     attachConfirm: 'Flyt',
     attachBack: 'Vælg en anden gruppe',
-    unavailableTooDeep:
-        'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
+    unavailableTooDeep: 'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
     unavailable: 'Kan ikke vælges',
     previewMembersOnly: _daPreviewMembersOnly,
     previewOpen: 'Gruppen forbliver åben for alle.',
@@ -264,8 +261,7 @@ class CSubGroupTreeMessages {
     moving: 'Flytter...',
     moved: 'Gruppen er flyttet.',
     membersOnlyMarker: _daMembersOnlyMarker,
-    wizardMembersOnly:
-        'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
+    wizardMembersOnly: 'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
   );
 
   static const en = CSubGroupTreeMessages._(
@@ -279,8 +275,7 @@ class CSubGroupTreeMessages {
     whoEveryoneHelp:
         'Anyone can find the group in Explore, read along and join.',
     whoEveryoneApproval: 'Everyone on Theta, after approval',
-    whoEveryoneApprovalHelp:
-        'Anyone can find the group and ask to join. Only members can read along.',
+    whoEveryoneApprovalHelp: 'Anyone can find the group and ask to join. Only members can read along.',
     whoInvited: 'Invited only',
     whoInvitedHelp:
         'The group is hidden. People only get in with an invitation.',
@@ -326,8 +321,7 @@ class CSubGroupTreeMessages {
     attachTitle: _enAttachTitle,
     attachConfirm: 'Move',
     attachBack: 'Choose another group',
-    unavailableTooDeep:
-        'Groups that are already sub-groups of sub-groups cannot have sub-groups (max three levels)',
+    unavailableTooDeep: 'Groups that are already sub-groups of sub-groups cannot have sub-groups (max three levels)',
     unavailable: 'Cannot be chosen',
     previewMembersOnly: _enPreviewMembersOnly,
     previewOpen: 'The group stays open to everyone.',
@@ -339,8 +333,7 @@ class CSubGroupTreeMessages {
     moving: 'Moving...',
     moved: 'The group has been moved.',
     membersOnlyMarker: _enMembersOnlyMarker,
-    wizardMembersOnly:
-        'The subgroups are only for the group\'s members. You can change that in the subgroup\'s settings.',
+    wizardMembersOnly: 'The subgroups are only for the group\'s members. You can change that in the subgroup\'s settings.',
   );
 
   static const kl = CSubGroupTreeMessages._(
@@ -348,14 +341,12 @@ class CSubGroupTreeMessages {
     whoMembers: _daWhoMembers,
     whoMembersHelp: 'De kan finde gruppen, læse med og blive medlem.',
     whoMembersApproval: _daWhoMembersApproval,
-    whoMembersApprovalHelp:
-        'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoMembersApprovalHelp: 'De kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoEveryone: 'Alle på Theta',
     whoEveryoneHelp:
         'Alle kan finde gruppen i Udforsk, læse med og blive medlem.',
     whoEveryoneApproval: 'Alle på Theta, efter godkendelse',
-    whoEveryoneApprovalHelp:
-        'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
+    whoEveryoneApprovalHelp: 'Alle kan finde gruppen og anmode om at blive medlem. Kun medlemmer kan læse med.',
     whoInvited: 'Kun inviterede',
     whoInvitedHelp: 'Gruppen er skjult. Man kommer kun ind med en invitation.',
     whoSaved: _daWhoSaved,
@@ -399,8 +390,7 @@ class CSubGroupTreeMessages {
     attachTitle: _daAttachTitle,
     attachConfirm: 'Nuuguk',
     attachBack: 'Vælg en anden gruppe',
-    unavailableTooDeep:
-        'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
+    unavailableTooDeep: 'Grupper der allerede er undergrupper til undergrupper kan ikke have undergrupper (maks tre niveauer)',
     unavailable: 'Kan ikke vælges',
     previewMembersOnly: _daPreviewMembersOnly,
     previewOpen: 'Gruppen forbliver åben for alle.',
@@ -412,8 +402,7 @@ class CSubGroupTreeMessages {
     moving: 'Flytter...',
     moved: 'Gruppen er flyttet.',
     membersOnlyMarker: _daMembersOnlyMarker,
-    wizardMembersOnly:
-        'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
+    wizardMembersOnly: 'Undergrupperne er kun for gruppens medlemmer. Det kan ændres i undergruppens indstillinger.',
   );
 
   static CSubGroupTreeMessages forLocale(AppLocale locale) => switch (locale) {

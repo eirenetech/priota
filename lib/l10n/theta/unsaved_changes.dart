@@ -46,8 +46,7 @@ class UnsavedChangesMessages {
     save: 'Save',
     saving: 'Saving…',
     leaveTitle: 'Leave without saving?',
-    leaveBody:
-        'Your changes haven\'t been saved. If you leave now, you\'ll lose them.',
+    leaveBody: 'Your changes haven\'t been saved. If you leave now, you\'ll lose them.',
     leave: 'Leave page',
     stay: 'Keep editing',
   );
@@ -58,8 +57,7 @@ class UnsavedChangesMessages {
     save: 'Toqqoruk',
     saving: 'Toqqorneqarpoq…',
     leaveTitle: 'Toqqornagit qupperneq qimanniarpiuk?',
-    leaveBody:
-        'Allannguutissat suliatit toqqorsimanngillat. Quppernermiikkunnaaruit annaassavatit.',
+    leaveBody: 'Allannguutissat suliatit toqqorsimanngillat. Quppernermiikkunnaaruit annaassavatit.',
     leave: 'Qupperneq qimaguk',
     stay: 'Allatat nangiguk',
   );

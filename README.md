@@ -29,8 +29,9 @@ flutter run -d macos          # med hot reload
 flutter build macos --debug   # → build/macos/Build/Products/Debug/Priota.app
 ```
 
-Et debug-build er nok til test. (Et universelt release-build til Mac
-kræver Flutter 3.50+ med Xcode 27, men det har vi ikke brug for.)
+Et debug-build er nok til test. Projektet bruger Flutter 3.50.2 og
+`material_ui`/`cupertino_ui` (Material og Cupertino som pakker, ikke
+`package:flutter/material.dart`).
 
 **Linux-udgivelse:** Den bygges på GitHub, fordi Linux ikke kan bygges på en
 Mac. [.github/workflows/linux-release.yml](.github/workflows/linux-release.yml):
@@ -52,15 +53,16 @@ tar xzf priota-v0.2.0-linux-x64.tar.gz
 cd priota-v0.2.0-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
 ```
 
-Den kræver GTK 3 og libsecret (`libsecret-1-0`), som de fleste Linux-desktops
-har i forvejen. Login gemmes i systemets nøglering (GNOME Keyring eller
+Den kræver GTK 3, libsecret (`libsecret-1-0`) og GStreamer (lydbeskeder og
+lyd i opslag), som de fleste Linux-desktops har i forvejen. Login gemmes i systemets nøglering (GNOME Keyring eller
 KWallet). Uden nøglering virker appen stadig, men man skal logge ind ved hver
 start, og appen siger det.
 
 Byg selv på Linux (Ubuntu/Debian):
 
 ```sh
-sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
+sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 flutter build linux --release   # → build/linux/x64/release/bundle/priota
 ```
 

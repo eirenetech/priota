@@ -50,8 +50,12 @@ typedef FormatMonthFn = String Function(num month);
 
 /// 0 = Sunday, as JS `Date#getDay` (Dart's `DateTime.weekday % 7`).
 typedef FormatWeekdayFn = String Function(num day);
-typedef FormatFullDateFn =
-    String Function(String weekday, num day, String month, num year);
+typedef FormatFullDateFn = String Function(
+  String weekday,
+  num day,
+  String month,
+  num year,
+);
 typedef FormatDateAtTimeFn = String Function(String date, String time);
 
 /// 1-based month.
@@ -65,8 +69,11 @@ typedef FormatInterestedFn = String Function(num n);
 typedef FormatSubGroupFn = String Function(num n);
 typedef FormatCommentFn = String Function(num n);
 typedef FormatReactionFn = String Function(num n);
-typedef FormatTooLargeFn =
-    String Function(String noun, String size, num limitMb);
+typedef FormatTooLargeFn = String Function(
+  String noun,
+  String size,
+  num limitMb,
+);
 typedef FormatMunicipalityFn = String Function(String name);
 
 // ---- format.month ----

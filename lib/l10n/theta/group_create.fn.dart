@@ -23,10 +23,15 @@ typedef GroupCreateWizardChangeLabelFn = String Function(String label);
 typedef GroupCreateRemoveSubGroupFn = String Function(num n);
 typedef GroupCreateSubGroupPlaceholderFn = String Function(num n);
 typedef GroupCreateRulesSummaryFn = String Function(num rules, num? questions);
-typedef GroupCreateTabsSummaryFn =
-    String Function(String? documents, List<String> hidden, String? emojis);
-typedef GroupCreatePostsSummaryFn =
-    String Function(bool anonymous, bool? publicPosts);
+typedef GroupCreateTabsSummaryFn = String Function(
+  String? documents,
+  List<String> hidden,
+  String? emojis,
+);
+typedef GroupCreatePostsSummaryFn = String Function(
+  bool anonymous,
+  bool? publicPosts,
+);
 typedef GroupCreateProposalOneSubGroupFn = String Function(String name);
 typedef GroupCreateProposalSubGroupsFn = String Function(List<String> names);
 typedef GroupCreateInviteCreatedFn = String Function(String name);

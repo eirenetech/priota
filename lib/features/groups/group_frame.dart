@@ -4,7 +4,7 @@
 // buttons, faces, tabs) to put at the top of its scroll view.
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -103,8 +103,11 @@ List<GroupTab> groupTabs(Group g) {
   ];
 }
 
-typedef GroupBodyBuilder =
-    Widget Function(BuildContext context, Group group, Widget header);
+typedef GroupBodyBuilder = Widget Function(
+  BuildContext context,
+  Group group,
+  Widget header,
+);
 
 /// Loads the group and builds a tab page around it. The body puts `header`
 /// first in its own scroll view, so the header scrolls away with the content

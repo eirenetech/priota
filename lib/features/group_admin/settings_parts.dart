@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -150,11 +150,14 @@ class _GroupRulesEditorState extends State<GroupRulesEditor> {
                                 final bodyText = _editBody.text.trim();
                                 final body = bodyText.isEmpty ? null : bodyText;
                                 _run(() async {
-                                  await api
-                                      .updateRule(widget.groupRef, rule.id, {
-                                        if (title != rule.title) 'title': title,
-                                        if (body != rule.body) 'body': body,
-                                      });
+                                  await api.updateRule(
+                                    widget.groupRef,
+                                    rule.id,
+                                    {
+                                      if (title != rule.title) 'title': title,
+                                      if (body != rule.body) 'body': body,
+                                    },
+                                  );
                                   _editingId = null;
                                 });
                               },
@@ -369,9 +372,8 @@ class _AudienceSettingState extends State<AudienceSetting> {
     setState(() => _checking = true);
     AudiencePreview preview;
     try {
-      preview = await AppScope.api(
-        context,
-      ).audiencePreview(widget.scope.slug, 'members_only');
+      preview = await AppScope.api(context)
+          .audiencePreview(widget.scope.slug, 'members_only');
     } on ApiException catch (e) {
       if (mounted) {
         setState(() {
@@ -643,9 +645,8 @@ class _DetachDialogState extends State<_DetachDialog> {
       _error = null;
     });
     try {
-      final p = await AppScope.api(
-        context,
-      ).movePreview(widget.group.slug, privacyLevel: _privacy);
+      final p = await AppScope.api(context)
+          .movePreview(widget.group.slug, privacyLevel: _privacy);
       if (mounted) setState(() => _preview = p);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -768,9 +769,8 @@ class _AttachDialogState extends State<_AttachDialog> {
 
   Future<void> _search(String q) async {
     try {
-      final list = await AppScope.api(
-        context,
-      ).moveTargets(widget.group.slug, q);
+      final list = await AppScope.api(context)
+          .moveTargets(widget.group.slug, q);
       if (mounted && _q.text.trim() == q) setState(() => _targets = list);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -785,9 +785,8 @@ class _AttachDialogState extends State<_AttachDialog> {
       _loadingPreview = true;
     });
     try {
-      final p = await AppScope.api(
-        context,
-      ).movePreview(widget.group.slug, parentGroupId: target.id);
+      final p = await AppScope.api(context)
+          .movePreview(widget.group.slug, parentGroupId: target.id);
       if (mounted) setState(() => _preview = p);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -803,9 +802,8 @@ class _AttachDialogState extends State<_AttachDialog> {
       _error = null;
     });
     try {
-      final g = await AppScope.api(
-        context,
-      ).moveGroup(widget.group.slug, parentGroupId: _target!.id);
+      final g = await AppScope.api(context)
+          .moveGroup(widget.group.slug, parentGroupId: _target!.id);
       if (mounted) Navigator.pop(context, g);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);

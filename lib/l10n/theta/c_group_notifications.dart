@@ -107,13 +107,11 @@ class CGroupNotificationsMessages {
     togglePostsLabel: 'Allagarsiussat nutaat tamaasa',
     togglePostsHint: 'Allagarsiussamik nutaamik allattoqaraangat',
     toggleCommentsLabel: 'Oqaaseqaatini nutaani tamani',
-    toggleCommentsHint:
-        'Allagarsiussamut oqaaseqartoqaraangat imaluunniit oqaaseqaammut akisisoqaraangat',
+    toggleCommentsHint: 'Allagarsiussamut oqaaseqartoqaraangat imaluunniit oqaaseqaammut akisisoqaraangat',
     toggleEventsLabel: 'Pisussat nutaat tamaasa',
     toggleEventsHint: 'Pisussamik pilersitsisoqaraangat',
     toggleAboutMeLabel: 'Uannut tunngagaangat',
-    toggleAboutMeHint:
-        'Taaneqaraangavit, akineqaraangavit allakkannulluunniit qisuariartoqaraangat',
+    toggleAboutMeHint: 'Taaneqaraangavit, akineqaraangavit allakkannulluunniit qisuariartoqaraangat',
     mutedStatus:
         'Eqimattaq nipaqanngilaq. Maanngaanit nalunaarfigineqassanngilatit.',
     digestQuestion: 'Eqimattat ullormut e-mail-imut ilanngunneqassappat?',

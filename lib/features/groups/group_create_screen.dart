@@ -2,7 +2,7 @@
 // choice, the quick form ("Hurtig"), the wizard ("Trin for trin"), the
 // sub-group mode (`?parent_group_id=`), and the verification wall.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -228,9 +228,8 @@ class _GroupCreateScreenState extends State<GroupCreateScreen> {
       ),
       body: LayoutBuilder(
         builder: (context, c) => ListView(
-          padding: readablePadding(
-            c.maxWidth,
-          ).add(const EdgeInsets.fromLTRB(16, 16, 16, 32)),
+          padding: readablePadding(c.maxWidth)
+              .add(const EdgeInsets.fromLTRB(16, 16, 16, 32)),
           children: children,
         ),
       ),

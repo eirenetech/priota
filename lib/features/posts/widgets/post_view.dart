@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -278,9 +278,8 @@ class PostView extends StatelessWidget {
                 children: [
                   if (app != null && app.postedAsApp)
                     Tooltip(
-                      message: ConnectedAppsMessages.of(
-                        context,
-                      ).postedByApp(app.name),
+                      message: ConnectedAppsMessages.of(context)
+                          .postedByApp(app.name),
                       child: Text(app.name, style: theme.textTheme.titleSmall),
                     )
                   else

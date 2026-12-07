@@ -231,8 +231,7 @@ class CGroupHeaderMessages {
     requestToJoin: 'Ilanngunnissamut qinnuteqarit',
     join: 'Ilaasortanngorit',
     signInToJoin: 'Ilaasortanngorniarlutit iserit',
-    newToTheta:
-        'Thetami nutaajuit? Linkimik nassitsisoq qinnuigiuk qaaqqusissummut linkimik.',
+    newToTheta: 'Thetami nutaajuit? Linkimik nassitsisoq qinnuigiuk qaaqqusissummut linkimik.',
     withdrawTitle: 'Qinnuteqaat utertinniarpiuk?',
     leaveTitle: 'Eqimattat qimakkit?',
     withdrawBody: _klWithdrawBody,

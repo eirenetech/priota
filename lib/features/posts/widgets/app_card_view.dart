@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -52,9 +52,8 @@ class _AppCardViewState extends State<AppCardView> {
       _notice = null;
     });
     try {
-      final r = await AppScope.api(
-        context,
-      ).appCardAction(widget.postId, action.id);
+      final r = await AppScope.api(context)
+          .appCardAction(widget.postId, action.id);
       if (!mounted) return;
       setState(() {
         _local = r.appCard;

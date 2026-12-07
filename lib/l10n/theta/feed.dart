@@ -56,8 +56,7 @@ class FeedMessages {
     title: 'Feed',
     newPosts: _daNewPosts,
     noGroupsHeading: 'Du er ikke med i nogen grupper',
-    noGroupsIntro:
-        'Find de fællesskaber, der passer til dig, eller start dit eget. Kom i gang med disse trin:',
+    noGroupsIntro: 'Find de fællesskaber, der passer til dig, eller start dit eget. Kom i gang med disse trin:',
     hideWelcome: 'Skjul velkomsten',
     editProfile: 'Redigér din profil',
     editProfileHint: 'Tilføj et billede og fortæl lidt om dig selv',
@@ -78,8 +77,7 @@ class FeedMessages {
     title: 'Feed',
     newPosts: _enNewPosts,
     noGroupsHeading: 'You\'re not in any groups',
-    noGroupsIntro:
-        'Find the communities that suit you, or start your own. Get going with these steps:',
+    noGroupsIntro: 'Find the communities that suit you, or start your own. Get going with these steps:',
     hideWelcome: 'Hide the welcome',
     editProfile: 'Edit your profile',
     editProfileHint: 'Add a picture and tell us a little about yourself',
@@ -100,8 +98,7 @@ class FeedMessages {
     title: 'Saqqaa',
     newPosts: _klNewPosts,
     noGroupsHeading: 'Eqimattanut ilaanngilatit',
-    noGroupsIntro:
-        'Peqatigiinnerit ilinnut naleqquttut nassaarikkit, imaluunniit nammineq aallartitsigit. Alloriarnerit ukua atorlugit aallartigit:',
+    noGroupsIntro: 'Peqatigiinnerit ilinnut naleqquttut nassaarikkit, imaluunniit nammineq aallartitsigit. Alloriarnerit ukua atorlugit aallartigit:',
     hideWelcome: 'Tikilluaqqusissut isertuuguk',
     editProfile: 'Profilit aaqqissoruk',
     editProfileHint: 'Asseq ilannguguk ilinnullu oqaluttuarilaarlutit',

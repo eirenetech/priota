@@ -2,7 +2,7 @@
 // (upstream begivenheder/page.tsx). Each opens `/begivenheder/<id>`, which
 // the events area builds.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';

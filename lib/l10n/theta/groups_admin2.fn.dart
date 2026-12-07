@@ -21,8 +21,9 @@ typedef GroupsAdmin2InvitationSentToFn = String Function(String name);
 typedef GroupsAdmin2SendInvitationToFn = String Function(String email);
 typedef GroupsAdmin2JoinCountFn = String Function(num n);
 typedef GroupsAdmin2SentOnFn = String Function(String date);
-typedef GroupsAdmin2DeleteInvitationDescriptionFn =
-    String Function(String label);
+typedef GroupsAdmin2DeleteInvitationDescriptionFn = String Function(
+  String label,
+);
 typedef GroupsAdmin2BroadcastTitleFn = String Function(String group);
 typedef GroupsAdmin2BroadcastIntroFn = String Function(String group);
 typedef GroupsAdmin2SendingToFn = RichMsg Function(RichSpan count, num total);

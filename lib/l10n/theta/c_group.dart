@@ -189,8 +189,7 @@ class CGroupMessages {
     welcomeGreetingFrom: _daWelcomeGreetingFrom,
     welcomeGreeting: 'Velkomsthilsen',
     welcomeTo: _daWelcomeTo,
-    defaultGreeting:
-        'Her kan gruppen dele opslag, billeder og dokumenter med hinanden. Skriv gerne en hilsen i tråden.',
+    defaultGreeting: 'Her kan gruppen dele opslag, billeder og dokumenter med hinanden. Skriv gerne en hilsen i tråden.',
     noDescriptionYet: _daNoDescriptionYet,
     groups: 'Grupper',
     yourCommunities: 'Dine fællesskaber',
@@ -206,8 +205,7 @@ class CGroupMessages {
     created: _daCreated,
     shareLink: 'Del link til gruppe',
     shareGroup: 'Del gruppen',
-    hiddenLinkNote:
-        'Gruppen vises ikke i søgning og forslag — kun dem med linket kan finde den.',
+    hiddenLinkNote: 'Gruppen vises ikke i søgning og forslag — kun dem med linket kan finde den.',
   );
 
   static const en = CGroupMessages._(
@@ -248,8 +246,7 @@ class CGroupMessages {
     welcomeGreetingFrom: _enWelcomeGreetingFrom,
     welcomeGreeting: 'Welcome message',
     welcomeTo: _enWelcomeTo,
-    defaultGreeting:
-        'Here the group can share posts, pictures and documents with each other. Feel free to say hello in the thread.',
+    defaultGreeting: 'Here the group can share posts, pictures and documents with each other. Feel free to say hello in the thread.',
     noDescriptionYet: _enNoDescriptionYet,
     groups: 'Groups',
     yourCommunities: 'Your communities',
@@ -265,8 +262,7 @@ class CGroupMessages {
     created: _enCreated,
     shareLink: 'Share link to group',
     shareGroup: 'Share the group',
-    hiddenLinkNote:
-        'The group isn\'t shown in search or suggestions — only people with the link can find it.',
+    hiddenLinkNote: 'The group isn\'t shown in search or suggestions — only people with the link can find it.',
   );
 
   static const kl = CGroupMessages._(
@@ -309,8 +305,7 @@ class CGroupMessages {
     welcomeGreetingFrom: _klWelcomeGreetingFrom,
     welcomeGreeting: 'Tikilluaqqusissut',
     welcomeTo: _klWelcomeTo,
-    defaultGreeting:
-        'Maani eqimattat allagarsiussanik, assinik allakkianillu imminnut siammaasinnaapput. Oqaaseqarfimmi inuulluaqqusissummik allagit.',
+    defaultGreeting: 'Maani eqimattat allagarsiussanik, assinik allakkianillu imminnut siammaasinnaapput. Oqaaseqarfimmi inuulluaqqusissummik allagit.',
     noDescriptionYet: _klNoDescriptionYet,
     groups: 'Eqimattat',
     yourCommunities: 'Peqataaffitit',
@@ -326,8 +321,7 @@ class CGroupMessages {
     created: _klCreated,
     shareLink: 'Linki eqimattanut siammaruk',
     shareGroup: 'Eqimattaq siammaruk',
-    hiddenLinkNote:
-        'Eqimattat ujaasinermi siunnersuutinilu takussaanngillat - linkimik pigisallit kisiisa nassaarisinnaavatit',
+    hiddenLinkNote: 'Eqimattat ujaasinermi siunnersuutinilu takussaanngillat - linkimik pigisallit kisiisa nassaarisinnaavatit',
   );
 
   static CGroupMessages forLocale(AppLocale locale) => switch (locale) {

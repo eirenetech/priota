@@ -82,9 +82,10 @@ class MyVerification {
         .whereType<Json>()
         .map((c) => c['name'] is String ? c['name'] as String : null)
         .toList(),
-    heldGroupCreations: _list(
-      j['heldGroupCreations'],
-    ).map((h) => h['groupName']).whereType<String>().toList(),
+    heldGroupCreations: _list(j['heldGroupCreations'])
+        .map((h) => h['groupName'])
+        .whereType<String>()
+        .toList(),
   );
 
   final Json raw;
@@ -129,9 +130,10 @@ class VerificationCompleted {
           .whereType<GroupSummary>()
           .toList(),
       created: _list(j['createdGroups']).map(GroupSummary.fromJson).toList(),
-      conversations: _list(
-        j['conversationJoins'],
-      ).map((c) => c['conversation']).whereType<Json>().toList(),
+      conversations: _list(j['conversationJoins'])
+          .map((c) => c['conversation'])
+          .whereType<Json>()
+          .toList(),
     );
   }
 

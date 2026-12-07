@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -556,9 +556,8 @@ class _BlockedUsersState extends State<_BlockedUsers> {
   Future<void> _load({bool more = false}) async {
     setState(() => _loadingMore = more);
     try {
-      final page = await AppScope.api(
-        context,
-      ).blocks(cursor: more ? _cursor : null, limit: 50);
+      final page = await AppScope.api(context)
+          .blocks(cursor: more ? _cursor : null, limit: 50);
       if (!mounted) return;
       setState(() {
         if (!more) _blocked.clear();

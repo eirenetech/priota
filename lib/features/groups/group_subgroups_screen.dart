@@ -3,7 +3,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -258,9 +258,8 @@ class _SubGroupCardState extends State<SubGroupCard> {
 
   Future<void> _load() async {
     try {
-      final page = await AppScope.api(
-        context,
-      ).listGroups(parent: widget.child.slug, sort: 'newest', limit: 10);
+      final page = await AppScope.api(context)
+          .listGroups(parent: widget.child.slug, sort: 'newest', limit: 10);
       if (!mounted) return;
       setState(() {
         _children = page.items;
@@ -305,9 +304,8 @@ class _SubGroupCardState extends State<SubGroupCard> {
                 Text(memberCountLabel(context, c.memberCount), style: muted),
                 if (c.audience == 'members_only')
                   Text(
-                    CSubGroupTreeMessages.of(
-                      context,
-                    ).membersOnlyMarker(widget.parent.name),
+                    CSubGroupTreeMessages.of(context)
+                        .membersOnlyMarker(widget.parent.name),
                     style: muted,
                   ),
               ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -170,9 +170,8 @@ class PersonalInviteScreen extends StatefulWidget {
 }
 
 class _PersonalInviteScreenState extends State<PersonalInviteScreen> {
-  late final Future<PublicPersonalInviteLink> _link = AppScope.api(
-    context,
-  ).publicPersonalInviteLink(widget.token);
+  late final Future<PublicPersonalInviteLink> _link = AppScope.api(context)
+      .publicPersonalInviteLink(widget.token);
 
   @override
   Widget build(BuildContext context) {
@@ -255,8 +254,8 @@ class _PersonalInviteScreenState extends State<PersonalInviteScreen> {
             _InlineSignup(
               here: here,
               intro: t.createAccountForTheta,
-              submit: (first, last, email) =>
-                  AppScope.api(context).registerViaPersonalInviteLink(
+              submit: (first, last, email) => AppScope.api(context)
+                  .registerViaPersonalInviteLink(
                     widget.token,
                     firstName: first,
                     lastName: last,
@@ -294,9 +293,8 @@ class MessengerClaimScreen extends StatefulWidget {
 }
 
 class _MessengerClaimScreenState extends State<MessengerClaimScreen> {
-  late final Future<MessengerClaim> _claim = AppScope.api(
-    context,
-  ).messengerClaim(widget.token);
+  late final Future<MessengerClaim> _claim = AppScope.api(context)
+      .messengerClaim(widget.token);
   bool _pending = false;
   String? _error;
 
@@ -392,8 +390,8 @@ class _MessengerClaimScreenState extends State<MessengerClaimScreen> {
                 intro: t.createAccountToJoin,
                 firstName: guessFirst,
                 lastName: guessLast,
-                submit: (first, last, email) =>
-                    AppScope.api(context).registerThroughClaim(
+                submit: (first, last, email) => AppScope.api(context)
+                    .registerThroughClaim(
                       widget.token,
                       firstName: first,
                       lastName: last,

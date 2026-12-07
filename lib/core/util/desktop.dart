@@ -1,8 +1,9 @@
 import 'package:priota/l10n/app/core.dart';
+
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// macOS, Linux or Windows: mouse and keyboard, resizable windows.

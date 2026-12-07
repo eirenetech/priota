@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -77,9 +77,8 @@ class _EmailPreferencesScreenState extends State<EmailPreferencesScreen> {
       _prefs = EmailPreferences({...before.raw, field: value});
     });
     try {
-      final next = await AppScope.api(
-        context,
-      ).updateEmailPreferences(widget.token, {field: value});
+      final next = await AppScope.api(context)
+          .updateEmailPreferences(widget.token, {field: value});
       if (mounted) setState(() => _prefs = next);
     } catch (_) {
       if (mounted) {
@@ -97,9 +96,8 @@ class _EmailPreferencesScreenState extends State<EmailPreferencesScreen> {
       _turningOff = true;
     });
     try {
-      final next = await AppScope.api(
-        context,
-      ).unsubscribeAllEmails(widget.token);
+      final next = await AppScope.api(context)
+          .unsubscribeAllEmails(widget.token);
       if (mounted) {
         setState(() {
           _prefs = next;

@@ -2,7 +2,7 @@
 // NewsTab, NewsCard, NewsSettingsDialog, ShareNewsDialog). Shown only to a
 // reader who has switched the experiment on (`me.enabledExperiments`).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

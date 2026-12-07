@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -256,9 +256,8 @@ class _EventPostComposerState extends State<EventPostComposer> {
       for (final f in files) {
         final bytes = await f.readAsBytes();
         if (!mounted) return;
-        final up = await AppScope.api(
-          context,
-        ).uploadBytes(bytes, filename: f.name, scope: _scope);
+        final up = await AppScope.api(context)
+            .uploadBytes(bytes, filename: f.name, scope: _scope);
         if (!mounted) return;
         setState(() => _uploads.add(up));
       }

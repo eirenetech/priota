@@ -2,7 +2,7 @@
 // GroupCount): search, sort, public only, grid or map, and "Nærmest".
 // The tab's own page; "Mine grupper" (`/grupper/mine`) is a link from here.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -549,9 +549,8 @@ class _NearestListState extends State<NearestList> {
         }
         return LayoutBuilder(
           builder: (context, c) => ListView(
-            padding: readablePadding(
-              c.maxWidth,
-            ).add(const EdgeInsets.fromLTRB(16, 8, 16, 16)),
+            padding: readablePadding(c.maxWidth)
+                .add(const EdgeInsets.fromLTRB(16, 8, 16, 16)),
             children: children,
           ),
         );

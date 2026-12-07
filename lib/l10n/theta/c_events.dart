@@ -286,25 +286,18 @@ class CEventsMessages {
     groupsUnreadable:
         'Dine grupper kunne ikke hentes. Begivenheden bliver ikke offentlig.',
     visibleToEveryone: 'Synlig for alle, også ikke-medlemmer',
-    visibleByLink:
-        'Alle med linket kan se begivenheden. Snakken er for medlemmer og deltagere.',
-    visibleByLinkIfAllowed:
-        'Alle med linket kan se begivenheden, hvis gruppen tillader offentlige begivenheder.',
-    groupDisallowsPublic:
-        'Gruppen tillader ikke offentlige begivenheder, så den er kun synlig for medlemmer.',
-    groupsDisallowPublic:
-        'Grupperne tillader ikke offentlige begivenheder, så den er kun synlig for medlemmer.',
+    visibleByLink: 'Alle med linket kan se begivenheden. Snakken er for medlemmer og deltagere.',
+    visibleByLinkIfAllowed: 'Alle med linket kan se begivenheden, hvis gruppen tillader offentlige begivenheder.',
+    groupDisallowsPublic: 'Gruppen tillader ikke offentlige begivenheder, så den er kun synlig for medlemmer.',
+    groupsDisallowPublic: 'Grupperne tillader ikke offentlige begivenheder, så den er kun synlig for medlemmer.',
     openSignup: 'Åben tilmelding',
-    openSignupHelp:
-        'Alle, der kan se begivenheden, kan tilmelde sig, også uden at være medlem. Har de ikke en Theta-konto, oprettes der en til dem, når de bekræfter tilmeldingen på mail.',
+    openSignupHelp: 'Alle, der kan se begivenheden, kan tilmelde sig, også uden at være medlem. Har de ikke en Theta-konto, oprettes der en til dem, når de bekræfter tilmeldingen på mail.',
     signupJoinsGroup: _daSignupJoinsGroup,
     signupJoinsGroupLabel: 'Tilmeldte bliver også medlem af',
     signupJoinsNoGroup: 'Ingen gruppe',
-    signupJoinIsRequest:
-        'Gruppen godkender sine medlemmer, så det bliver en anmodning om medlemskab.',
+    signupJoinIsRequest: 'Gruppen godkender sine medlemmer, så det bliver en anmodning om medlemskab.',
     signupPageLink: 'Link til tilmeldingssiden',
-    signupPageLinkAfterSave:
-        'Når du har gemt, finder du linket til tilmeldingssiden på begivenhedens side.',
+    signupPageLinkAfterSave: 'Når du har gemt, finder du linket til tilmeldingssiden på begivenhedens side.',
     saveFailed: 'Begivenheden kunne ikke gemmes. Prøv igen.',
     dateUnreadable: 'Datoen kunne ikke læses. Vælg start og slut igen.',
     chooseGroupBeforeCover: 'Vælg en gruppe, før du tilføjer et coverbillede.',
@@ -337,8 +330,7 @@ class CEventsMessages {
     discardEventTitle: 'Kassér begivenheden?',
     discardChangesBody:
         'Dine ændringer er ikke gemt endnu. Hvis du lukker nu, mister du dem.',
-    discardEventBody:
-        'Begivenheden er ikke oprettet endnu. Hvis du lukker nu, mister du det, du har udfyldt.',
+    discardEventBody: 'Begivenheden er ikke oprettet endnu. Hvis du lukker nu, mister du det, du har udfyldt.',
     discard: 'Kassér',
     keepEditing: 'Fortsæt redigering',
     changeCover: 'Skift coverbillede',
@@ -409,25 +401,19 @@ class CEventsMessages {
     groupsLoading: 'Loading your groups…',
     groupsUnreadable: 'Couldn\'t load your groups. The event won\'t be public.',
     visibleToEveryone: 'Visible to everyone, including non-members',
-    visibleByLink:
-        'Anyone with the link can see the event. The discussion is for members and attendees.',
-    visibleByLinkIfAllowed:
-        'Anyone with the link can see the event if the group allows public events.',
-    groupDisallowsPublic:
-        'The group doesn\'t allow public events, so it\'s only visible to members.',
-    groupsDisallowPublic:
-        'The groups don\'t allow public events, so it\'s only visible to members.',
+    visibleByLink: 'Anyone with the link can see the event. The discussion is for members and attendees.',
+    visibleByLinkIfAllowed: 'Anyone with the link can see the event if the group allows public events.',
+    groupDisallowsPublic: 'The group doesn\'t allow public events, so it\'s only visible to members.',
+    groupsDisallowPublic: 'The groups don\'t allow public events, so it\'s only visible to members.',
     openSignup: 'Open sign-up',
-    openSignupHelp:
-        'Anyone who can see the event can sign up, even without being a member. People without a Theta account get one when they confirm their sign-up by email.',
+    openSignupHelp: 'Anyone who can see the event can sign up, even without being a member. People without a Theta account get one when they confirm their sign-up by email.',
     signupJoinsGroup: _enSignupJoinsGroup,
     signupJoinsGroupLabel: 'People who sign up also join',
     signupJoinsNoGroup: 'No group',
     signupJoinIsRequest:
         'The group approves its members, so it becomes a membership request.',
     signupPageLink: 'Link to the sign-up page',
-    signupPageLinkAfterSave:
-        'Once you\'ve saved, you\'ll find the link to the sign-up page on the event\'s page.',
+    signupPageLinkAfterSave: 'Once you\'ve saved, you\'ll find the link to the sign-up page on the event\'s page.',
     saveFailed: 'Couldn\'t save the event. Please try again.',
     dateUnreadable: 'Couldn\'t read the date. Choose the start and end again.',
     chooseGroupBeforeCover: 'Choose a group before you add a cover photo.',
@@ -458,10 +444,8 @@ class CEventsMessages {
     savingDots: 'Saving...',
     discardChangesTitle: 'Discard your changes?',
     discardEventTitle: 'Discard the event?',
-    discardChangesBody:
-        'Your changes haven\'t been saved yet. If you close now, you\'ll lose them.',
-    discardEventBody:
-        'The event hasn\'t been created yet. If you close now, you\'ll lose what you\'ve filled in.',
+    discardChangesBody: 'Your changes haven\'t been saved yet. If you close now, you\'ll lose them.',
+    discardEventBody: 'The event hasn\'t been created yet. If you close now, you\'ll lose what you\'ve filled in.',
     discard: 'Discard',
     keepEditing: 'Keep editing',
     changeCover: 'Change cover photo',
@@ -505,13 +489,10 @@ class CEventsMessages {
     repeatTriweekly: 'Sap.ak. pingasukkuutaarlugit',
     repeatMonthly: 'Qaammammut ataasiarluni (sap.ak. ulloq taanna)',
     repeatUntil: 'Tungaanut',
-    repeatUntilMissing:
-        'Ulloq kingullerpaaq toqqaruk, ullormit siullermit sivisunerpaamillu ukiumi ataatsimi.',
-    repeatUntilOneDate:
-        'Ulloq kingulleq toqqaruk nangeqattaartoq minnerpaamik marlunnik ullulerneqarniassammat.',
+    repeatUntilMissing: 'Ulloq kingullerpaaq toqqaruk, ullormit siullermit sivisunerpaamillu ukiumi ataatsimi.',
+    repeatUntilOneDate: 'Ulloq kingulleq toqqaruk nangeqattaartoq minnerpaamik marlunnik ullulerneqarniassammat.',
     repeatCapped: _klRepeatCapped,
-    seriesEditTitle:
-        'Ulloq una kisiat iluarsissava iml. ullut tulliuttut tamaasa ilanngillugit?',
+    seriesEditTitle: 'Ulloq una kisiat iluarsissava iml. ullut tulliuttut tamaasa ilanngillugit?',
     seriesDeleteTitle:
         'Ulloq una kisiat taamaatissava iml. ullut tulliuttut tamakkerlugit?',
     seriesOnlyThis: 'Una kisiat',
@@ -534,28 +515,20 @@ class CEventsMessages {
     groupsUnreadable:
         'Eqimattat aasinnaanngilatit. Pisussaq tamanut ammasuunngilaq.',
     visibleToEveryone: 'Tamanut takussaasoq, aamma ilaasortaanngitsunut',
-    visibleByLink:
-        'Linkimut attavillit tamarmik pisussaq takusinnaavaat. Oqallinnissaq ilaasortanut peqataasunullu naatsorsuussaavoq.',
-    visibleByLinkIfAllowed:
-        'Eqimattaq pisussanik tamanut ammasunik akuersippat linkeqartut tamarmik pisussaq takusinnaavaat.',
-    groupDisallowsPublic:
-        'Eqimattaq pisussanik tamanut ammasunik akuersinngilaq, taamaattumik ilaasortat kisimik takusinnaavaat.',
-    groupsDisallowPublic:
-        'Eqimattat pisussanik tamanut ammasunik akuersinngillat, taamaattumik ilaasortat kisimik takusinnaavaat.',
+    visibleByLink: 'Linkimut attavillit tamarmik pisussaq takusinnaavaat. Oqallinnissaq ilaasortanut peqataasunullu naatsorsuussaavoq.',
+    visibleByLinkIfAllowed: 'Eqimattaq pisussanik tamanut ammasunik akuersippat linkeqartut tamarmik pisussaq takusinnaavaat.',
+    groupDisallowsPublic: 'Eqimattaq pisussanik tamanut ammasunik akuersinngilaq, taamaattumik ilaasortat kisimik takusinnaavaat.',
+    groupsDisallowPublic: 'Eqimattat pisussanik tamanut ammasunik akuersinngillat, taamaattumik ilaasortat kisimik takusinnaavaat.',
     openSignup: 'Ammasumik nalunaarneq',
-    openSignupHelp:
-        'Pisussamik takusinnaasut tamarmik nalunaarsinnaapput, ilaasortaanngitsut ilanngullugit. Theta-mi kontoqanngitsut nalunaarnertik e-mailikkut uppernarsarunikku kontomik pilersitsiffigineqassapput.',
+    openSignupHelp: 'Pisussamik takusinnaasut tamarmik nalunaarsinnaapput, ilaasortaanngitsut ilanngullugit. Theta-mi kontoqanngitsut nalunaarnertik e-mailikkut uppernarsarunikku kontomik pilersitsiffigineqassapput.',
     signupJoinsGroup: _klSignupJoinsGroup,
     signupJoinsGroupLabel: 'Nalunaartut aamma ilaasortanngussapput uunga',
     signupJoinsNoGroup: 'Eqimattaqanngilaq',
-    signupJoinIsRequest:
-        'Eqimattap ilaasortani akuerisarpai, taamaattumik ilaasortanngornissamut qinnuteqaatitut nalunaarneqassaaq.',
+    signupJoinIsRequest: 'Eqimattap ilaasortani akuerisarpai, taamaattumik ilaasortanngornissamut qinnuteqaatitut nalunaarneqassaaq.',
     signupPageLink: 'Nalunaarfissamut linki',
-    signupPageLinkAfterSave:
-        'Toqqorukku nalunaarfissami pisussap qupperneraniittumi linki nassaarissavat.',
+    signupPageLinkAfterSave: 'Toqqorukku nalunaarfissami pisussap qupperneraniittumi linki nassaarissavat.',
     saveFailed: 'Pisussaq toqqorneqarsinnaanngilaq. Misileeqqigit.',
-    dateUnreadable:
-        'Ulloq paasineqarsinnaanngilaq. Aallartinnera naammassineralu toqqaqqikkit.',
+    dateUnreadable: 'Ulloq paasineqarsinnaanngilaq. Aallartinnera naammassineralu toqqaqqikkit.',
     chooseGroupBeforeCover:
         'Saqqaani assimik ilanngussinnginninni eqimattanik toqqaagit.',
     coverUploadFailed: 'Saqqaani asseq ikkunneqarsinnaanngilaq. Misileeqqigit.',
@@ -586,10 +559,8 @@ class CEventsMessages {
     savingDots: 'Toqqorneqarpoq...',
     discardChangesTitle: 'Allannguutitit iginiarpigit?',
     discardEventTitle: 'Pisussaq iginiarpiuk?',
-    discardChangesBody:
-        'Allannguutitit suli toqqorneqanngillat. Maanna matussagukku annaassavatit.',
-    discardEventBody:
-        'Pisussaq suli pilersinneqanngilaq. Maanna matussaguit, immersukkatit annaassavatit.',
+    discardChangesBody: 'Allannguutitit suli toqqorneqanngillat. Maanna matussagukku annaassavatit.',
+    discardEventBody: 'Pisussaq suli pilersinneqanngilaq. Maanna matussaguit, immersukkatit annaassavatit.',
     discard: 'Igiguk',
     keepEditing: 'Aaqqissuiinarit - (allatat nangiguk)',
     changeCover: 'Saqqaani asseq taarseruk',
@@ -602,8 +573,7 @@ class CEventsMessages {
     toLabel: 'Tungaanut',
     placeNameLabel: 'Sumiiffiup taaguutaa',
     placeNamePlaceholder: 'Assersuutigalugu Katersortarfik imaluunniit Lise-mi',
-    addLink:
-        '+ Linkimik ilanngussigit (ass. bilitseerniarfik iml. videokkut ataatsimiinneq)',
+    addLink: '+ Linkimik ilanngussigit (ass. bilitseerniarfik iml. videokkut ataatsimiinneq)',
     addCoverImage: 'Saqqaani assimik ilanngussigit',
     coverHelp: 'Pisussap qulaatungaani Saqqaanilu takutinneqassaaq.',
     noLimit: 'Killeqanngitsoq',

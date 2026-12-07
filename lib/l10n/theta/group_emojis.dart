@@ -170,8 +170,7 @@ class GroupEmojisMessages {
     shortcodePlaceholder: 'emoji_ateq',
     creating: 'Pilersinneqarpoq...',
     add: 'Ilanngukkiuk',
-    createFailed:
-        'Emoji pilersinneqarsinnaanngilaq — ateq allanit atorneqanngitsoq atorsinnaasorlu misissoruk',
+    createFailed: 'Emoji pilersinneqarsinnaanngilaq — ateq allanit atorneqanngitsoq atorsinnaasorlu misissoruk',
     addedBy: _klAddedBy,
     unknown: 'Ilisimaneqanngitsoq',
     deleting: 'Peerneqarpoq...',

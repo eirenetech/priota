@@ -7,14 +7,19 @@ part of 'c_moderation.dart';
 
 typedef CModerationReportedByFn = String Function(String name);
 typedef CModerationRuleRefFn = String Function(num position, String title);
-typedef CModerationReviewedByFn =
-    RichMsg Function(String status, RichSpan name);
+typedef CModerationReviewedByFn = RichMsg Function(
+  String status,
+  RichSpan name,
+);
 typedef CModerationCopyDeletedFn = String Function(bool isComment);
 typedef CModerationCopyEditedFn = String Function(bool isComment);
 typedef CModerationPictureDescriptionFn = String Function(num n);
 typedef CModerationVideoDescriptionFn = String Function(num n);
-typedef CModerationVerdictOnFn =
-    String Function(String verb, bool isComment, String name);
+typedef CModerationVerdictOnFn = String Function(
+  String verb,
+  bool isComment,
+  String name,
+);
 
 // ---- cModeration.reportedBy ----
 String _daReportedBy(String name) => 'Anmeldt af $name';

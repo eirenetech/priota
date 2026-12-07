@@ -11,8 +11,10 @@ typedef CComposerKbdFn = RichSpan Function(String key);
 typedef CComposerMentionTrimmedFn = String Function(String name);
 
 /// [mod] is the modifier key's name (`⌘` or `Ctrl`).
-typedef CComposerSubmitHintFn =
-    RichMsg Function(CComposerKbdFn kbd, String mod);
+typedef CComposerSubmitHintFn = RichMsg Function(
+  CComposerKbdFn kbd,
+  String mod,
+);
 
 // ---- cComposer.mentionTrimmed ----
 String _daMentionTrimmed(String name) => 'Omtale forkortet til $name';

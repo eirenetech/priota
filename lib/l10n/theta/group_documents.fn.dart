@@ -14,13 +14,16 @@ typedef GroupDocumentsFolderActionsFn = String Function(String name);
 typedef GroupDocumentsDeleteFolderTitleFn = String Function(String name, num n);
 typedef GroupDocumentsDocumentActionsFn = String Function(String title);
 typedef GroupDocumentsReplaceFileBehindFn = String Function(String title);
-typedef GroupDocumentsDeleteDocumentDescriptionFn =
-    String Function(String title);
+typedef GroupDocumentsDeleteDocumentDescriptionFn = String Function(
+  String title,
+);
 typedef GroupDocumentsDocumentsTitleFn = String Function(String group);
 typedef GroupDocumentsDropInFolderFn = String Function(String folder);
 typedef GroupDocumentsUploadToFn = String Function(String folder);
-typedef GroupDocumentsUploadingProgressFn =
-    String Function(num done, num total);
+typedef GroupDocumentsUploadingProgressFn = String Function(
+  num done,
+  num total,
+);
 typedef GroupDocumentsFolderUploadedFn = String Function(num n, String? folder);
 typedef GroupDocumentsFolderSkippedFn = String Function(List<String> names);
 typedef GroupDocumentsFolderTooBigFn = String Function(num max);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -57,9 +57,8 @@ class _EventAttendanceRequestViewState
       _error = null;
     });
     try {
-      final state = await AppScope.api(
-        context,
-      ).withdrawAttendanceRequest(widget.eventId);
+      final state = await AppScope.api(context)
+          .withdrawAttendanceRequest(widget.eventId);
       if (!mounted) return;
       setState(() {
         _withdrawing = false;

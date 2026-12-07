@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/settings/models.dart';

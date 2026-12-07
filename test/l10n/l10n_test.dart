@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/common.dart';
@@ -46,9 +46,8 @@ void main() {
     expect(find.byType(Scaffold), findsOneWidget);
     expect(tester.takeException(), isNull);
     expect(
-      MaterialLocalizations.of(
-        tester.element(find.byType(Scaffold)),
-      ).okButtonLabel,
+      MaterialLocalizations.of(tester.element(find.byType(Scaffold)))
+          .okButtonLabel,
       'OK',
     );
   });

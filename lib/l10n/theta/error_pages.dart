@@ -38,10 +38,8 @@ class ErrorPagesMessages {
 
   static const kl = ErrorPagesMessages._(
     notFoundTitle: 'Qupperneq nassaassaanngilaq',
-    notFoundBody:
-        'Sumunngartuunera kukkusumik allassimavoq imaluunniit qupperneq nuunneqarsimanngikkuni peerneqarsimavoq.',
-    errorBody:
-        'Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.',
+    notFoundBody: 'Sumunngartuunera kukkusumik allassimavoq imaluunniit qupperneq nuunneqarsimanngikkuni peerneqarsimavoq.',
+    errorBody: 'Qupperneq takutinneqarsinnaanngilaq. Misileeqqigit, imaluunniit saqqaanukarit.',
     home: 'Saqqaanukarit',
   );
 

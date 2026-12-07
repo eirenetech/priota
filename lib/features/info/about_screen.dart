@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -38,9 +38,9 @@ class AboutScreen extends StatefulWidget {
 
 class _AboutScreenState extends State<AboutScreen> {
   /// A failure is null, not an error: the version rows then say "ukendt".
-  late final Future<PlatformInfo?> _meta = AppScope.api(
-    context,
-  ).platformInfo().then<PlatformInfo?>((m) => m, onError: (_) => null);
+  late final Future<PlatformInfo?> _meta = AppScope.api(context)
+      .platformInfo()
+      .then<PlatformInfo?>((m) => m, onError: (_) => null);
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +206,8 @@ class _AboutScreenState extends State<AboutScreen> {
   );
 
   Widget _help(BuildContext context, AboutMessages t) {
-    final bold = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600);
+    final bold = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(fontWeight: FontWeight.w600);
     Widget line(String lead, String label, VoidCallback onTap) => Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Wrap(

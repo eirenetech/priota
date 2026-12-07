@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/models.dart';
@@ -48,9 +48,9 @@ class _DmReportQueueState extends State<DmReportQueue> {
   late PagedItems<DmReport> _list = _listFor(_status);
 
   PagedItems<DmReport> _listFor(String status) => PagedItems(
-    (cursor) => AppScope.api(
-      context,
-    ).dmReports(widget.scope.slug, status, cursor: cursor),
+    (cursor) =>
+        AppScope.api(context)
+            .dmReports(widget.scope.slug, status, cursor: cursor),
   );
 
   @override

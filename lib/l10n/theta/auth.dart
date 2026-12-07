@@ -265,8 +265,7 @@ class AuthMessages {
     signInHeading: 'Log ind på Theta',
     sendCode: 'Få tilsendt engangskode',
     askCodeHeading: 'Få tilsendt engangskode',
-    askCodeIntro:
-        'Angiv din email, så sender vi en kode du kan bruge til at logge ind med.',
+    askCodeIntro: 'Angiv din email, så sender vi en kode du kan bruge til at logge ind med.',
     sendCodeButton: 'Send engangskode',
     newHere: 'Ny på Theta? Opret konto',
     codeSent: _daCodeSent,
@@ -276,31 +275,24 @@ class AuthMessages {
     back: 'Tilbage',
     pitchHeadline: _daPitchHeadline,
     pitchIntro: 'Lad os tilbageerobre vores digitale demokrati',
-    pitchOwned:
-        'Theta bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.',
-    pitchFeatures:
-        'På Theta kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal.',
-    pitchFeedback:
-        'Vi er stadig i gang med at udvikle Theta og vil sætte pris på, at du fortæller os hvad der virker og ikke virker.',
+    pitchOwned: 'Theta bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer.',
+    pitchFeatures: 'På Theta kan vi lave grupper og begivenheder og skrive sammen, ligesom på Facebook, Messenger, WhatsApp eller Signal.',
+    pitchFeedback: 'Vi er stadig i gang med at udvikle Theta og vil sætte pris på, at du fortæller os hvad der virker og ikke virker.',
     linkRetiredTitle: 'Dette link virker ikke længere',
     linkRetiredIntro: 'Log ind med en kode fra din e-mail i stedet.',
     forgotPasswordTitle: 'Glemt adgangskode',
-    resetSent:
-        'Hvis der findes en konto med den oplysning, har vi sendt en e-mail med instruktioner til at nulstille din adgangskode.',
+    resetSent: 'Hvis der findes en konto med den oplysning, har vi sendt en e-mail med instruktioner til at nulstille din adgangskode.',
     resetPasswordHeading: 'Nulstil adgangskode',
-    resetIntro:
-        'Indtast din e-mail, så sender vi et link til at nulstille din adgangskode.',
+    resetIntro: 'Indtast din e-mail, så sender vi et link til at nulstille din adgangskode.',
     sending: 'Sender...',
     sendResetLink: 'Send nulstillingslink',
     signUpTitle: 'Opret konto',
     validatingInvite: 'Validerer invitation...',
     invalidInviteHeading: 'Ugyldig invitation',
-    invalidInvite:
-        'Denne invitation er ugyldig eller allerede brugt. Du kan stadig oprette en konto uden den.',
+    invalidInvite: 'Denne invitation er ugyldig eller allerede brugt. Du kan stadig oprette en konto uden den.',
     confirmationSent: _daConfirmationSent,
     verifyIdentity: 'Verificer din identitet',
-    verifyIdentityIntro:
-        'Du kan verificere dig med MitID med det samme — eller gøre det senere fra din profil.',
+    verifyIdentityIntro: 'Du kan verificere dig med MitID med det samme — eller gøre det senere fra din profil.',
     createAccount: 'Opret konto',
     signedInAsOtherHeading: 'Du er logget ind som en anden',
     signedInAsOther: _daSignedInAsOther,
@@ -314,11 +306,9 @@ class AuthMessages {
     firstNames: 'Fornavn(e)',
     lastNames: 'Efternavn(e)',
     realNameHint: 'Vi anbefaler at du bruger dit rigtige navn',
-    openSignupIntro:
-        'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
+    openSignupIntro: 'Opret en konto for at komme med. Du vælger selv, hvilke grupper du vil være med i.',
     signupCodeSent: _daSignupCodeSent,
-    signupCodeInvalid:
-        'Koden er forkert eller udløbet. Har du fået flere mails, så brug koden fra den nyeste. Ellers bed om en ny kode.',
+    signupCodeInvalid: 'Koden er forkert eller udløbet. Har du fået flere mails, så brug koden fra den nyeste. Ellers bed om en ny kode.',
     creatingAccount: 'Opretter konto...',
     privacyNote: _daPrivacyNote,
     haveAccount: 'Har du allerede en konto?',
@@ -338,8 +328,7 @@ class AuthMessages {
     linkExpiredIntro:
         'Linket virker ikke længere. Vi kan sende et nyt til samme e-mail.',
     sendNewLink: 'Send et nyt link',
-    newLinkSent:
-        'Vi har sendt et nyt link. Tjek din mail, også spam. Linket virker i 48 timer.',
+    newLinkSent: 'Vi har sendt et nyt link. Tjek din mail, også spam. Linket virker i 48 timer.',
     alreadyHaveAccount: 'Du har allerede en konto',
     alreadyHaveAccountIntro: 'Log ind med din e-mail.',
     activateTitle: 'Aktiver konto',
@@ -356,8 +345,7 @@ class AuthMessages {
     passwordRejected: 'Adgangskoden opfylder ikke kravene.',
     couldNotReset: 'Kunne ikke nulstille adgangskoden. Prøv igen.',
     passwordChanged: 'Adgangskode ændret',
-    passwordChangedIntro:
-        'Din adgangskode er blevet nulstillet, og du er logget ind. Alle dine andre enheder er blevet logget ud.',
+    passwordChangedIntro: 'Din adgangskode er blevet nulstillet, og du er logget ind. Alle dine andre enheder er blevet logget ud.',
     continueToTheta: 'Fortsæt til Theta',
     newPasswordHeading: 'Ny adgangskode',
     newPasswordIntro: 'Vælg en ny adgangskode til din konto.',
@@ -401,17 +389,13 @@ class AuthMessages {
     back: 'Back',
     pitchHeadline: _enPitchHeadline,
     pitchIntro: 'Let\'s reclaim our digital democracy',
-    pitchOwned:
-        'Theta is built by the cooperative Os & Data. It\'s hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.',
-    pitchFeatures:
-        'On Theta we can create groups and events and message each other, just like on Facebook, Messenger, WhatsApp or Signal.',
-    pitchFeedback:
-        'We\'re still building Theta and would love you to tell us what works and what doesn\'t.',
+    pitchOwned: 'Theta is built by the cooperative Os & Data. It\'s hosted at DTU Computerome in Denmark, funded by Danish foundations and democratically owned by Danish civil society organisations.',
+    pitchFeatures: 'On Theta we can create groups and events and message each other, just like on Facebook, Messenger, WhatsApp or Signal.',
+    pitchFeedback: 'We\'re still building Theta and would love you to tell us what works and what doesn\'t.',
     linkRetiredTitle: 'This link no longer works',
     linkRetiredIntro: 'Sign in with a code from your email instead.',
     forgotPasswordTitle: 'Forgot password',
-    resetSent:
-        'If there\'s an account with that address, we\'ve sent you an email with instructions for resetting your password.',
+    resetSent: 'If there\'s an account with that address, we\'ve sent you an email with instructions for resetting your password.',
     resetPasswordHeading: 'Reset password',
     resetIntro:
         'Enter your email and we\'ll send you a link to reset your password.',
@@ -420,30 +404,25 @@ class AuthMessages {
     signUpTitle: 'Create account',
     validatingInvite: 'Checking your invitation…',
     invalidInviteHeading: 'Invalid invitation',
-    invalidInvite:
-        'This invitation is invalid or has already been used. You can still create an account without it.',
+    invalidInvite: 'This invitation is invalid or has already been used. You can still create an account without it.',
     confirmationSent: _enConfirmationSent,
     verifyIdentity: 'Verify your identity',
-    verifyIdentityIntro:
-        'You can verify yourself with MitID right away, or do it later from your profile.',
+    verifyIdentityIntro: 'You can verify yourself with MitID right away, or do it later from your profile.',
     createAccount: 'Create account',
     signedInAsOtherHeading: 'You\'re signed in as someone else',
     signedInAsOther: _enSignedInAsOther,
     logOutAndSignUp: 'Sign out and create account',
     staySignedIn: 'Stay signed in',
     ownInviteHeading: 'The invitation is for you',
-    ownInvite:
-        'You already have an account with the address the invitation was sent to.',
+    ownInvite: 'You already have an account with the address the invitation was sent to.',
     seeInvite: 'See the invitation',
     invitedTo: _enInvitedTo,
     firstNames: 'First name(s)',
     lastNames: 'Last name(s)',
     realNameHint: 'We recommend using your real name',
-    openSignupIntro:
-        'Create an account to join in. You choose which groups you want to be part of.',
+    openSignupIntro: 'Create an account to join in. You choose which groups you want to be part of.',
     signupCodeSent: _enSignupCodeSent,
-    signupCodeInvalid:
-        'The code is wrong or has expired. If you got more than one email, use the code from the newest. Otherwise ask for a new one.',
+    signupCodeInvalid: 'The code is wrong or has expired. If you got more than one email, use the code from the newest. Otherwise ask for a new one.',
     creatingAccount: 'Creating account…',
     privacyNote: _enPrivacyNote,
     haveAccount: 'Already have an account?',
@@ -452,8 +431,7 @@ class AuthMessages {
     couldNotCreate: 'Couldn\'t create the account. Please try again.',
     choosePassword: 'Choose a password',
     choosePasswordIntro: 'Then your account is ready and you\'re in the group.',
-    createAccountAgain:
-        'If you don\'t have an account yet, create it again through the invitation link.',
+    createAccountAgain: 'If you don\'t have an account yet, create it again through the invitation link.',
     newPasswordLabel: 'Password (at least 10 characters)',
     oneMoment: 'One moment…',
     join: 'Join',
@@ -463,8 +441,7 @@ class AuthMessages {
     linkExpiredIntro:
         'The link no longer works. We can send a new one to the same email.',
     sendNewLink: 'Send a new link',
-    newLinkSent:
-        'We\'ve sent a new link. Check your email, including spam. The link works for 48 hours.',
+    newLinkSent: 'We\'ve sent a new link. Check your email, including spam. The link works for 48 hours.',
     alreadyHaveAccount: 'You already have an account',
     alreadyHaveAccountIntro: 'Sign in with your email.',
     activateTitle: 'Activate account',
@@ -482,8 +459,7 @@ class AuthMessages {
     passwordRejected: 'The password doesn\'t meet the requirements.',
     couldNotReset: 'Couldn\'t reset the password. Please try again.',
     passwordChanged: 'Password changed',
-    passwordChangedIntro:
-        'Your password has been reset and you\'re signed in. All your other devices have been signed out.',
+    passwordChangedIntro: 'Your password has been reset and you\'re signed in. All your other devices have been signed out.',
     continueToTheta: 'Continue to Theta',
     newPasswordHeading: 'New password',
     newPasswordIntro: 'Choose a new password for your account.',
@@ -509,8 +485,7 @@ class AuthMessages {
         'Isissutissaq minnerpaamik naqinnernik 10-inik imaqassaaq.',
     signInTitle: 'Iserit',
     forgotPassword: 'Isissutissara puigorpara',
-    invalidCredentials:
-        'Isissut ajutoorpoq. E-mailip allassimanera isissutissarlu misissukkit.',
+    invalidCredentials: 'Isissut ajutoorpoq. E-mailip allassimanera isissutissarlu misissukkit.',
     signingIn: 'Isertinneqarputit…',
     signIn: 'Iserit',
     codeInvalid: 'Koden er forkert eller udløbet. Bed om en ny kode.',
@@ -518,8 +493,7 @@ class AuthMessages {
     signInHeading: 'Theta-mut iserit',
     sendCode: 'Kodimik ataasiaannartakkamik nassitigit',
     askCodeHeading: 'Kodimik e-mailikkut nassiussititsigit',
-    askCodeIntro:
-        'Angiv din email, så sender vi en kode du kan bruge til at logge ind med.',
+    askCodeIntro: 'Angiv din email, så sender vi en kode du kan bruge til at logge ind med.',
     sendCodeButton: 'Kodimik ataasiaannartakkamik nassiussigit',
     newHere: 'Theta-mi nutaajuvit? Kontomik pilersitsigit',
     codeSent: _daCodeSent,
@@ -530,31 +504,24 @@ class AuthMessages {
     pitchHeadline: _daPitchHeadline,
     pitchIntro:
         'Oqartussaaqataanerup digitalimi atuunnissaa atuutilerseqqitsigu',
-    pitchOwned:
-        'Theta piginneqatigiinnit Os & Data-mit sananeqarpoq. DTU Computerome-mit ingerlanneqartarpoq, danskit aningaasaateqarfiinit aningaasalersorneqarpoq piginnittuuppullu oqartussaaqataallutik danskit innuttaasut kattuffii.',
-    pitchFeatures:
-        'Theta-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit.',
-    pitchFeedback:
-        'Theta suli ineriartortipparput iluarissaqaarpullu suut atorsinnaaneri suullu atorsinnaannginneri oqaluttuarisinnaasuugukkit.',
+    pitchOwned: 'Theta piginneqatigiinnit Os & Data-mit sananeqarpoq. DTU Computerome-mit ingerlanneqartarpoq, danskit aningaasaateqarfiinit aningaasalersorneqarpoq piginnittuuppullu oqartussaaqataallutik danskit innuttaasut kattuffii.',
+    pitchFeatures: 'Theta-mi eqimattanik pisussanillu pilersitsisinnaavugut allaqatigiissinnaallutalu, soorlu Facebook-imi, Messenger-imi, WhatsApp-imi Signal-imiluunniit.',
+    pitchFeedback: 'Theta suli ineriartortipparput iluarissaqaarpullu suut atorsinnaaneri suullu atorsinnaannginneri oqaluttuarisinnaasuugukkit.',
     linkRetiredTitle: 'Dette link virker ikke længere',
     linkRetiredIntro: 'Log ind med en kode fra din e-mail i stedet.',
     forgotPasswordTitle: 'Isissutissaq puigorpiuk?',
-    resetSent:
-        'Konto paasissutissamik imalik pigineqarpat isissutissat nutarterniarlugu ilitsersuummik e-mailikkut nassiussivugut.',
+    resetSent: 'Konto paasissutissamik imalik pigineqarpat isissutissat nutarterniarlugu ilitsersuummik e-mailikkut nassiussivugut.',
     resetPasswordHeading: 'Isissutissaq peeruk',
-    resetIntro:
-        'E-mailit allaguk, taava isissutissappit nutarternissaanut linkimik nassitsissaagut.',
+    resetIntro: 'E-mailit allaguk, taava isissutissappit nutarternissaanut linkimik nassitsissaagut.',
     sending: 'Nassiunneqarpoq…',
     sendResetLink: 'Isissutissap nutarternissaanut linki nassiuguk.',
     signUpTitle: 'Kontomik pilersitsigit',
     validatingInvite: 'Qaaqqusissut misissorneqarpoq…',
     invalidInviteHeading: 'Qaaqqusissut atorsinnaanngitsoq',
-    invalidInvite:
-        'Qaaqqusissut una atorsinnaanngilaq imaluunniit atorneqareerpoq. Taamaattoq qaaqqusissut atornagu kontomik pilersitsisinnaavutit.',
+    invalidInvite: 'Qaaqqusissut una atorsinnaanngilaq imaluunniit atorneqareerpoq. Taamaattoq qaaqqusissut atornagu kontomik pilersitsisinnaavutit.',
     confirmationSent: _klConfirmationSent,
     verifyIdentity: 'Kinaassutsit uppernarsaruk',
-    verifyIdentityIntro:
-        'MitID atorlugu kinaassutsit maannakkut uppernarsarsinnaavat — imaluunniit kingusinnerusukkut profilinniit.',
+    verifyIdentityIntro: 'MitID atorlugu kinaassutsit maannakkut uppernarsarsinnaavat — imaluunniit kingusinnerusukkut profilinniit.',
     createAccount: 'Kontomik pilersitsigit',
     signedInAsOtherHeading: 'Allatut ilisarnaateqarlutit isersimavutit',
     signedInAsOther: _daSignedInAsOther,
@@ -567,11 +534,9 @@ class AuthMessages {
     firstNames: 'Ateq (atit)',
     lastNames: 'Naggat (naggatit)',
     realNameHint: 'Atit ilumoortoq atoqqullugu kajumissaarpatsigit',
-    openSignupIntro:
-        'Peqataaniaruit kontomik pilersitsigit. Eqimattat sorliit peqataaffigerusunnerlugit nammineq aalajangissavat.',
+    openSignupIntro: 'Peqataaniaruit kontomik pilersitsigit. Eqimattat sorliit peqataaffigerusunnerlugit nammineq aalajangissavat.',
     signupCodeSent: _daSignupCodeSent,
-    signupCodeInvalid:
-        'Koden er forkert eller udløbet. Har du fået flere mails, så brug koden fra den nyeste. Ellers bed om en ny kode.',
+    signupCodeInvalid: 'Koden er forkert eller udløbet. Har du fået flere mails, så brug koden fra den nyeste. Ellers bed om en ny kode.',
     creatingAccount: 'Konto pilersinneqarpoq…',
     privacyNote: _daPrivacyNote,
     haveAccount: 'Kontoqareerpit?',
@@ -580,19 +545,16 @@ class AuthMessages {
     couldNotCreate: 'Konto pilersinneqarsinnaanngilaq. Misileeqqigit.',
     choosePassword: 'Isissutissamik toqqaagit',
     choosePasswordIntro: 'eqimattamilu ilaasortaavutit.',
-    createAccountAgain:
-        'Suli kontoqanngikkuit, linki qaaqqusissut atorlugu konto pilerseqqiuk.',
+    createAccountAgain: 'Suli kontoqanngikkuit, linki qaaqqusissut atorlugu konto pilerseqqiuk.',
     newPasswordLabel: 'Isissutissaq (minnerpaamik naqinnerit 10)',
     oneMoment: 'Utaqqilaarit…',
     join: 'Ilaasortanngorit',
     continue_: 'Nangiguk',
     linkExpiredTitle: 'Linki atorunnaareerpoq',
     linkGoneTitle: 'Linki atorunnaareerpoq imaluunniit atorneqareerpoq',
-    linkExpiredIntro:
-        'Linki atorsinnaajunnaarpoq. E-mailimut atorneqartumut nutaamik nassiussisinnaavugut.',
+    linkExpiredIntro: 'Linki atorsinnaajunnaarpoq. E-mailimut atorneqartumut nutaamik nassiussisinnaavugut.',
     sendNewLink: 'Linkimik nutaamik nassiussigit',
-    newLinkSent:
-        'Linkimik nutaamik nassiussivugut. E-mailit misissoruk, aamma spam. Linki nalunaaquttap akunnerini 48-ni atorsinnaavoq.',
+    newLinkSent: 'Linkimik nutaamik nassiussivugut. E-mailit misissoruk, aamma spam. Linki nalunaaquttap akunnerini 48-ni atorsinnaavoq.',
     alreadyHaveAccount: 'Kontoqareerputit',
     alreadyHaveAccountIntro: 'E-mailit atorlugu iserit.',
     activateTitle: 'Konto aallartiguk',
@@ -605,14 +567,12 @@ class AuthMessages {
     goToLogin: 'Iserfissamukarit',
     passwordsDiffer: 'Isissutissat assigiinngillat.',
     invalidResetLink: 'Isissutissamut linki atorsinnaanngilaq.',
-    resetLinkGone:
-        'Linki atorunnaareerpoq imaluunniit atorneqareerpoq. Nutaamik qinnuteqarit.',
+    resetLinkGone: 'Linki atorunnaareerpoq imaluunniit atorneqareerpoq. Nutaamik qinnuteqarit.',
     passwordRejected: 'Isissutissaq piumasaqaatinut naapertuutinngilaq.',
     couldNotReset:
         'Isissutissaq nutaanngortinneqarsinnaanngilaq. Misileeqqigit.',
     passwordChanged: 'Isissutissaq allanngortinneqarpoq',
-    passwordChangedIntro:
-        'Isissutissat nutaanngortinneqarpoq, isersimavutillu. Attaveqaatit allat tamarmik anisinneqarput.',
+    passwordChangedIntro: 'Isissutissat nutaanngortinneqarpoq, isersimavutillu. Attaveqaatit allat tamarmik anisinneqarput.',
     continueToTheta: 'Theta-mut nangiguk',
     newPasswordHeading: 'Isissutissaq nutaaq',
     newPasswordIntro: 'Kontonnut isissutissamik nutaamik toqqaagit.',

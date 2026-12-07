@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -481,9 +481,8 @@ class _ConversationInviteScreenState extends State<ConversationInviteScreen> {
       _error = null;
     });
     try {
-      final id = await AppScope.api(
-        context,
-      ).joinViaConversationInviteLink(widget.token);
+      final id = await AppScope.api(context)
+          .joinViaConversationInviteLink(widget.token);
       if (mounted) context.go('/beskeder/$id');
     } on ApiException catch (e) {
       if (!mounted) return;

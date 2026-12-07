@@ -86,19 +86,14 @@ class GroupShareMessages {
     qr: 'Vis QR-kode',
     tipsTitle: 'Sådan får du dem med',
     tip1Title: 'Del det, hvor I allerede er',
-    tip1:
-        'Læg linket i den Messenger-, WhatsApp- eller sms-gruppe, I bruger i forvejen. Så ser alle det på én gang.',
+    tip1: 'Læg linket i den Messenger-, WhatsApp- eller sms-gruppe, I bruger i forvejen. Så ser alle det på én gang.',
     tip2Title: 'Skriv et par ord selv',
-    tip2:
-        'Fortæl kort, hvorfor du har lavet gruppen. En hilsen fra dig virker bedre end et link alene.',
+    tip2: 'Fortæl kort, hvorfor du har lavet gruppen. En hilsen fra dig virker bedre end et link alene.',
     tip3Title: 'Start med én',
-    tip3:
-        'Send det først til én, du ved siger ja. Så er der nogen at møde, når de næste kommer.',
+    tip3: 'Send det først til én, du ved siger ja. Så er der nogen at møde, når de næste kommer.',
     goToGroup: 'Gå til gruppen',
-    onlyAdmins:
-        'Det er kun gruppens administratorer, der kan dele gruppens link herfra.',
-    cardBody:
-        'En gruppe kommer i gang, når de første 3-5 er med. Del gruppens link med dem.',
+    onlyAdmins: 'Det er kun gruppens administratorer, der kan dele gruppens link herfra.',
+    cardBody: 'En gruppe kommer i gang, når de første 3-5 er med. Del gruppens link med dem.',
     cardHide: 'Skjul',
   );
 
@@ -120,18 +115,14 @@ class GroupShareMessages {
     qr: 'Show QR code',
     tipsTitle: 'How to get them in',
     tip1Title: 'Share it where you already are',
-    tip1:
-        'Post the link in the Messenger, WhatsApp or text group you already use. That way everyone sees it at once.',
+    tip1: 'Post the link in the Messenger, WhatsApp or text group you already use. That way everyone sees it at once.',
     tip2Title: 'Add a few words of your own',
-    tip2:
-        'Say briefly why you made the group. A hello from you works better than a link on its own.',
+    tip2: 'Say briefly why you made the group. A hello from you works better than a link on its own.',
     tip3Title: 'Start with one person',
-    tip3:
-        'Send it first to someone you know will say yes. Then there\'s someone to meet when the next ones arrive.',
+    tip3: 'Send it first to someone you know will say yes. Then there\'s someone to meet when the next ones arrive.',
     goToGroup: 'Go to the group',
     onlyAdmins: 'Only the group\'s admins can share its link from here.',
-    cardBody:
-        'A group gets going once the first 3-5 people are in. Share the group\'s link with them.',
+    cardBody: 'A group gets going once the first 3-5 people are in. Share the group\'s link with them.',
     cardHide: 'Hide',
   );
 
@@ -153,19 +144,14 @@ class GroupShareMessages {
     qr: 'Vis QR-kode',
     tipsTitle: 'Sådan får du dem med',
     tip1Title: 'Del det, hvor I allerede er',
-    tip1:
-        'Læg linket i den Messenger-, WhatsApp- eller sms-gruppe, I bruger i forvejen. Så ser alle det på én gang.',
+    tip1: 'Læg linket i den Messenger-, WhatsApp- eller sms-gruppe, I bruger i forvejen. Så ser alle det på én gang.',
     tip2Title: 'Skriv et par ord selv',
-    tip2:
-        'Fortæl kort, hvorfor du har lavet gruppen. En hilsen fra dig virker bedre end et link alene.',
+    tip2: 'Fortæl kort, hvorfor du har lavet gruppen. En hilsen fra dig virker bedre end et link alene.',
     tip3Title: 'Start med én',
-    tip3:
-        'Send det først til én, du ved siger ja. Så er der nogen at møde, når de næste kommer.',
+    tip3: 'Send det først til én, du ved siger ja. Så er der nogen at møde, når de næste kommer.',
     goToGroup: 'Gå til gruppen',
-    onlyAdmins:
-        'Det er kun gruppens administratorer, der kan dele gruppens link herfra.',
-    cardBody:
-        'En gruppe kommer i gang, når de første 3-5 er med. Del gruppens link med dem.',
+    onlyAdmins: 'Det er kun gruppens administratorer, der kan dele gruppens link herfra.',
+    cardBody: 'En gruppe kommer i gang, når de første 3-5 er med. Del gruppens link med dem.',
     cardHide: 'Skjul',
   );
 

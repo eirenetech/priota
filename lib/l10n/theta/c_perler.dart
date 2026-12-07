@@ -70,8 +70,7 @@ class CPerlerMessages {
     colour: _daColour,
     palette: 'Perlefarver',
     board: 'Perleplade, 16 gange 16 pinde',
-    boardHelp:
-        'Piletasterne flytter markøren. Mellemrum sætter en perle, eller fjerner en i samme farve. I stryger feltet, når strygejernet er tændt.',
+    boardHelp: 'Piletasterne flytter markøren. Mellemrum sætter en perle, eller fjerner en i samme farve. I stryger feltet, når strygejernet er tændt.',
     cell: _daCell,
     undo: 'Fortryd',
     clear: 'Tøm pladen',
@@ -79,8 +78,7 @@ class CPerlerMessages {
     paperOff: 'Tag bagepapiret af',
     ironOn: 'Tænd strygejernet',
     ironOff: 'Sluk strygejernet',
-    start:
-        'Sæt perler på pladen. Tryk på en perle i samme farve for at pille den af.',
+    start: 'Sæt perler på pladen. Tryk på en perle i samme farve for at pille den af.',
     heating: 'Strygejernet varmer op …',
     hot: 'Strygejernet er varmt. Hold det nede og træk det hen over pladen.',
     stuck: 'Av! Perlerne sidder fast i strygejernet. Læg bagepapir på først.',
@@ -98,8 +96,7 @@ class CPerlerMessages {
     colour: _enColour,
     palette: 'Bead colours',
     board: 'Pegboard, 16 by 16 pegs',
-    boardHelp:
-        'Arrow keys move the cursor. Space places a bead, or removes one of the same colour. I irons the spot while the iron is on.',
+    boardHelp: 'Arrow keys move the cursor. Space places a bead, or removes one of the same colour. I irons the spot while the iron is on.',
     cell: _enCell,
     undo: 'Undo',
     clear: 'Empty the board',
@@ -126,8 +123,7 @@ class CPerlerMessages {
     colour: _daColour,
     palette: 'Perlefarver',
     board: 'Perleplade, 16 gange 16 pinde',
-    boardHelp:
-        'Piletasterne flytter markøren. Mellemrum sætter en perle, eller fjerner en i samme farve. I stryger feltet, når strygejernet er tændt.',
+    boardHelp: 'Piletasterne flytter markøren. Mellemrum sætter en perle, eller fjerner en i samme farve. I stryger feltet, når strygejernet er tændt.',
     cell: _daCell,
     undo: 'Peqqissimigit',
     clear: 'Tøm pladen',
@@ -135,8 +131,7 @@ class CPerlerMessages {
     paperOff: 'Tag bagepapiret af',
     ironOn: 'Tænd strygejernet',
     ironOff: 'Sluk strygejernet',
-    start:
-        'Sæt perler på pladen. Tryk på en perle i samme farve for at pille den af.',
+    start: 'Sæt perler på pladen. Tryk på en perle i samme farve for at pille den af.',
     heating: 'Strygejernet varmer op …',
     hot: 'Strygejernet er varmt. Hold det nede og træk det hen over pladen.',
     stuck: 'Av! Perlerne sidder fast i strygejernet. Læg bagepapir på først.',

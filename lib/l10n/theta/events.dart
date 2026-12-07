@@ -131,8 +131,7 @@ class EventsMessages {
   static const da = EventsMessages._(
     title: 'Begivenheder',
     heading: 'Udforsk begivenheder',
-    intro:
-        'Kommende begivenheder i dine grupper og åbne begivenheder fra hele Theta.',
+    intro: 'Kommende begivenheder i dine grupper og åbne begivenheder fra hele Theta.',
     listView: 'Listevisning',
     calendarView: 'Kalendervisning',
     viewAs: 'Visning',
@@ -212,8 +211,7 @@ class EventsMessages {
     joinToRsvp: 'Join the group to attend',
     alsoJoinGroup: _enAlsoJoinGroup,
     alsoAskToJoinGroup: _enAlsoAskToJoinGroup,
-    attendeesForParticipants:
-        'Only the group\'s members and the people attending can see who\'s coming.',
+    attendeesForParticipants: 'Only the group\'s members and the people attending can see who\'s coming.',
     membersOnlyLink: 'Only members of the group can open the link.',
     share: 'Share event',
     editEvent: 'Edit event',
@@ -240,8 +238,7 @@ class EventsMessages {
   static const kl = EventsMessages._(
     title: 'Pisussat',
     heading: 'Pisussat misissukkit',
-    intro:
-        'Eqimattani peqataaffigisanni pisussat aamma Theta tamakkerlugu pisussat tamanut ammasut.',
+    intro: 'Eqimattani peqataaffigisanni pisussat aamma Theta tamakkerlugu pisussat tamanut ammasut.',
     listView: 'Allattorsiffiittut',
     calendarView: 'Ullorsiutiniittut',
     viewAs: 'Takutitsineq',
@@ -268,8 +265,7 @@ class EventsMessages {
     joinToRsvp: 'Nalunaarniaruit ilaasortanngorit',
     alsoJoinGroup: _klAlsoJoinGroup,
     alsoAskToJoinGroup: _klAlsoAskToJoinGroup,
-    attendeesForParticipants:
-        'Eqimattap ilaasortaasa peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
+    attendeesForParticipants: 'Eqimattap ilaasortaasa peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
     membersOnlyLink: 'Eqimattani ilaasortat kisimik linki ammarsinnaavaat.',
     share: 'Pisussaq siammaruk',
     editEvent: 'Pisussaq aaqqissoruk',

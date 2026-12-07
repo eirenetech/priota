@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
@@ -284,9 +284,8 @@ class CodeField extends StatelessWidget {
     keyboardType: TextInputType.number,
     autofillHints: const [AutofillHints.oneTimeCode],
     textAlign: TextAlign.center,
-    style: Theme.of(
-      context,
-    ).textTheme.headlineSmall?.copyWith(letterSpacing: 8),
+    style: Theme.of(context).textTheme.headlineSmall
+        ?.copyWith(letterSpacing: 8),
     inputFormatters: [
       FilteringTextInputFormatter.digitsOnly,
       LengthLimitingTextInputFormatter(maxLength),

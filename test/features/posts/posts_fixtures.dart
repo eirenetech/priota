@@ -3,7 +3,7 @@
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
@@ -95,8 +95,7 @@ Map<String, dynamic> postJson(
   'isAnonymous': false,
   'anonymousAuthorRef': null,
   'title': 'Fællesspisning fredag',
-  'bodyHtml':
-      '<p>Hej <a class="mention" data-user-id="3" href="/profil/3">@Bo Berg</a></p>',
+  'bodyHtml': '<p>Hej <a class="mention" data-user-id="3" href="/profil/3">@Bo Berg</a></p>',
   'bodyFormat': 1,
   'bodyBlocks': [
     {

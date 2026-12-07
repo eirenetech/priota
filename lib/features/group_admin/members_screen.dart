@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 
@@ -123,9 +123,8 @@ class _MembersBodyState extends State<MembersBody> {
   Future<void> _changeRole(Membership m, String role) async {
     setState(() => _roleBusy = true);
     try {
-      await AppScope.api(
-        context,
-      ).changeMemberRole(widget.scope.slug, m.user.id, role);
+      await AppScope.api(context)
+          .changeMemberRole(widget.scope.slug, m.user.id, role);
       await _refresh();
     } catch (e) {
       // `lastAdmin` and the like: the server's own words.
@@ -496,9 +495,8 @@ class _MemberActionDialogState extends State<MemberActionDialog> {
   Future<void> _loadPreview() async {
     setState(() => _previewLoading = true);
     try {
-      final lost = await AppScope.api(
-        context,
-      ).removalPreview(widget.slug, widget.member.user.id);
+      final lost = await AppScope.api(context)
+          .removalPreview(widget.slug, widget.member.user.id);
       if (mounted) setState(() => _lost = lost);
     } catch (_) {
       if (mounted) setState(() => _previewFailed = true);

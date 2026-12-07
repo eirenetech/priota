@@ -1,7 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/features/info/widgets.dart';
 import 'package:priota/l10n/theta/get_the_app.dart';
@@ -103,9 +103,8 @@ class _WaySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = GetTheAppMessages.of(context);
     final ti = InvitationsMessages.of(context);
-    final muted = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+    final muted = Theme.of(context).textTheme.bodyMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     Widget button(String label, String url) => Padding(
       padding: const EdgeInsets.only(top: 12),
       child: FilledButton(onPressed: () => openLink(url), child: Text(label)),

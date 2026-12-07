@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -534,9 +534,8 @@ class GroupCreationConfirmScreen extends StatefulWidget {
 
 class _GroupCreationConfirmScreenState
     extends State<GroupCreationConfirmScreen> {
-  late final Future<GroupCreationPreview> _preview = AppScope.api(
-    context,
-  ).previewGroupCreation(widget.token);
+  late final Future<GroupCreationPreview> _preview = AppScope.api(context)
+      .previewGroupCreation(widget.token);
   String? _error;
   bool _spent = false;
   bool _loading = false;

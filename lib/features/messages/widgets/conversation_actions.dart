@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -169,9 +169,8 @@ Future<Conversation?> renameDialog(
   if (name == null || !context.mounted) return null;
   final trimmed = name.trim();
   try {
-    return await AppScope.api(
-      context,
-    ).renameConversation(c.id, trimmed.isEmpty ? null : trimmed);
+    return await AppScope.api(context)
+        .renameConversation(c.id, trimmed.isEmpty ? null : trimmed);
   } catch (_) {
     if (context.mounted) showToast(context, t.renameFailed);
     return null;

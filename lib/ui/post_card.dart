@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/l10n/theta/c_time.dart';
 import 'package:priota/l10n/app/core.dart';
@@ -95,9 +95,8 @@ class PostCardView extends StatelessWidget {
                 ),
               if (showGroup && onGroupTap != null)
                 IconButton(
-                  tooltip: CoreAppMessages.of(
-                    context,
-                  ).goToGroup(post.group.name),
+                  tooltip: CoreAppMessages.of(context)
+                      .goToGroup(post.group.name),
                   icon: const Icon(Icons.groups_outlined),
                   onPressed: onGroupTap,
                 ),
@@ -158,9 +157,8 @@ class PostCardView extends StatelessWidget {
                   const SizedBox(width: 6),
                   Badge(
                     label: Text(
-                      CoreAppMessages.of(
-                        context,
-                      ).newCount(post.unreadCommentCount),
+                      CoreAppMessages.of(context)
+                          .newCount(post.unreadCommentCount),
                     ),
                   ),
                 ],

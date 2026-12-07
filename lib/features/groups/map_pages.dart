@@ -3,7 +3,7 @@
 // read-only map). In Priota they are ordinary pages: the picker returns its
 // answer to whoever pushed it.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';

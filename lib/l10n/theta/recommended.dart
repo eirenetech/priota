@@ -120,13 +120,11 @@ class RecommendedMessages {
 
   static const da = RecommendedMessages._(
     title: 'Sådan virker Anbefalet',
-    intro:
-        'Anbefalet er den rækkefølge, grupperne står i, når du åbner Udforsk grupper. Den skal hjælpe dig med at finde grupper, hvor der sker noget. Den gætter ikke på, hvad du interesserer dig for. Den ser på, hvor mange der er med og skriver, om gruppen er tæt på dig, og om folk, du kender, er med.',
+    intro: 'Anbefalet er den rækkefølge, grupperne står i, når du åbner Udforsk grupper. Den skal hjælpe dig med at finde grupper, hvor der sker noget. Den gætter ikke på, hvad du interesserer dig for. Den ser på, hvor mange der er med og skriver, om gruppen er tæt på dig, og om folk, du kender, er med.',
     liftsHeading: 'Det får en gruppe til at stå højere',
     liftActive: _daLiftActive,
     liftJoins: _daLiftJoins,
-    liftNear:
-        'Den hører til tæt på dig: i dit postnummer, din kommune eller din region. Det regnes ud fra det område, du har valgt på din profil.',
+    liftNear: 'Den hører til tæt på dig: i dit postnummer, din kommune eller din region. Det regnes ud fra det område, du har valgt på din profil.',
     liftKnown: _daLiftKnown,
     lowersHeading: 'Det får en gruppe til at stå lavere',
     lowerFew: 'Den har meget få medlemmer.',
@@ -136,12 +134,9 @@ class RecommendedMessages {
     goodToKnowHeading: 'Godt at vide',
     neverHidden:
         'Ingen gruppe bliver skjult. Anbefalet bestemmer kun rækkefølgen.',
-    privateSame:
-        'En privat gruppe får point for medlemmer, aktivitet og nærhed på samme måde som en offentlig. Kun folk, du kender, tæller ikke med i private grupper.',
-    ownLast:
-        'Dine egne grupper står til sidst, så du først ser dem, du ikke kender endnu.',
-    search:
-        'Når du søger, står de grupper først, hvis navn begynder med det, du skrev. Så kommer dem, hvor et ord i navnet begynder med det, eller hvor det står et andet sted i navnet. Til sidst kommer dem, hvor det kun står i beskrivelsen eller stedet. Inden for hver af de tre bestemmer pointene rækkefølgen. Dine egne grupper står stadig til sidst, også når du søger.',
+    privateSame: 'En privat gruppe får point for medlemmer, aktivitet og nærhed på samme måde som en offentlig. Kun folk, du kender, tæller ikke med i private grupper.',
+    ownLast: 'Dine egne grupper står til sidst, så du først ser dem, du ikke kender endnu.',
+    search: 'Når du søger, står de grupper først, hvis navn begynder med det, du skrev. Så kommer dem, hvor et ord i navnet begynder med det, eller hvor det står et andet sted i navnet. Til sidst kommer dem, hvor det kun står i beskrivelsen eller stedet. Inden for hver af de tre bestemmer pointene rækkefølgen. Dine egne grupper står stadig til sidst, også når du søger.',
     signedOut:
         'Er du ikke logget ind, tæller kun det, der handler om selve gruppen.',
     formulaSummary: 'Se formlen',
@@ -161,10 +156,8 @@ class RecommendedMessages {
     legendJ: _daLegendJ,
     legendK: _daLegendK,
     legendDormant: _daLegendDormant,
-    legendSubgroup:
-        '»Undergruppe« betyder en undergruppe af en gruppe, du ikke er medlem af.',
-    formulaLog:
-        'log₂(1 + antal) vokser langsomt: 1 giver 1, 3 giver 2, 7 giver 3 og 15 giver 4. Hver fordobling giver ét point mere, så en meget stor gruppe ikke skubber alle andre væk.',
+    legendSubgroup: '»Undergruppe« betyder en undergruppe af en gruppe, du ikke er medlem af.',
+    formulaLog: 'log₂(1 + antal) vokser langsomt: 1 giver 1, 3 giver 2, 7 giver 3 og 15 giver 4. Hver fordobling giver ét point mere, så en meget stor gruppe ikke skubber alle andre væk.',
     formulaEnd: 'Flest point står først.',
     factorsHeading: 'Tallene i formlen',
     factorsIntro: 'Tallene kan justeres. Her er dem, der gælder lige nu.',
@@ -176,13 +169,11 @@ class RecommendedMessages {
 
   static const en = RecommendedMessages._(
     title: 'How Recommended works',
-    intro:
-        'Recommended is the order the groups are in when you open Explore groups. It is there to help you find groups where things are happening. It does not guess what you are interested in. It looks at how many people are in a group and take part, whether it is near you, and whether people you know are in it.',
+    intro: 'Recommended is the order the groups are in when you open Explore groups. It is there to help you find groups where things are happening. It does not guess what you are interested in. It looks at how many people are in a group and take part, whether it is near you, and whether people you know are in it.',
     liftsHeading: 'What moves a group up',
     liftActive: _enLiftActive,
     liftJoins: _enLiftJoins,
-    liftNear:
-        'It belongs near you: in your postcode, your municipality or your region. This is worked out from the area you chose on your profile.',
+    liftNear: 'It belongs near you: in your postcode, your municipality or your region. This is worked out from the area you chose on your profile.',
     liftKnown: _enLiftKnown,
     lowersHeading: 'What moves a group down',
     lowerFew: 'It has very few members.',
@@ -190,12 +181,9 @@ class RecommendedMessages {
     lowerDormant: _enLowerDormant,
     goodToKnowHeading: 'Good to know',
     neverHidden: 'No group is ever hidden. Recommended only decides the order.',
-    privateSame:
-        'A private group gets points for members, activity and nearness the same way as a public one. Only people you know do not count in private groups.',
-    ownLast:
-        'Your own groups come last, so you first see the ones you do not know yet.',
-    search:
-        'When you search, the groups whose name starts with what you typed come first. Then come those where a word in the name starts with it, or where it is elsewhere in the name. Last come those where it is only in the description or place. Within each of the three, the points decide the order. Your own groups still come last, also when you search.',
+    privateSame: 'A private group gets points for members, activity and nearness the same way as a public one. Only people you know do not count in private groups.',
+    ownLast: 'Your own groups come last, so you first see the ones you do not know yet.',
+    search: 'When you search, the groups whose name starts with what you typed come first. Then come those where a word in the name starts with it, or where it is elsewhere in the name. Last come those where it is only in the description or place. Within each of the three, the points decide the order. Your own groups still come last, also when you search.',
     signedOut:
         'If you are not signed in, only what is about the group itself counts.',
     formulaSummary: 'See the formula',
@@ -217,8 +205,7 @@ class RecommendedMessages {
     legendDormant: _enLegendDormant,
     legendSubgroup:
         '"Subgroup" means a subgroup of a group you are not a member of.',
-    formulaLog:
-        'log₂(1 + number) grows slowly: 1 gives 1, 3 gives 2, 7 gives 3 and 15 gives 4. Each doubling gives one point more, so a very large group does not push every other group away.',
+    formulaLog: 'log₂(1 + number) grows slowly: 1 gives 1, 3 gives 2, 7 gives 3 and 15 gives 4. Each doubling gives one point more, so a very large group does not push every other group away.',
     formulaEnd: 'Most points come first.',
     factorsHeading: 'The numbers in the formula',
     factorsIntro:
@@ -231,13 +218,11 @@ class RecommendedMessages {
 
   static const kl = RecommendedMessages._(
     title: 'Inassut ima atorneqartarpoq',
-    intro:
-        'Eqimattat tulleriiaartut inissisimaffiat inassutaasoq Eqimattat misissugassat ammaraanni takuneqartussaavoq. Taanna iluaqutigalugu eqimattat pisoqarfiusut nassaarisinnaavatit. Sunik soqutigisaqarnersutit eqqoriaaneq ajorpoq. Qimerloortarpai peqataasut amerlassusaat allaaseralugulu eqimattat ilinnut qanittumiinnersut kiisalu inunnik peqataasunik ilisarisimasaqarnersutit.',
+    intro: 'Eqimattat tulleriiaartut inissisimaffiat inassutaasoq Eqimattat misissugassat ammaraanni takuneqartussaavoq. Taanna iluaqutigalugu eqimattat pisoqarfiusut nassaarisinnaavatit. Sunik soqutigisaqarnersutit eqqoriaaneq ajorpoq. Qimerloortarpai peqataasut amerlassusaat allaaseralugulu eqimattat ilinnut qanittumiinnersut kiisalu inunnik peqataasunik ilisarisimasaqarnersutit.',
     liftsHeading: 'Eqimattap qulaatungaaniinneranut pissutaasoq',
     liftActive: _klLiftActive,
     liftJoins: _klLiftJoins,
-    liftNear:
-        'Ilinnut qanittumiippoq: allakkeriviup normunnut, kommuninnut imaluunniit nunap immikkoortuani najugaqarfinnut. Profilinni sumiiffiit malillugu toqqagaavoq.',
+    liftNear: 'Ilinnut qanittumiippoq: allakkeriviup normunnut, kommuninnut imaluunniit nunap immikkoortuani najugaqarfinnut. Profilinni sumiiffiit malillugu toqqagaavoq.',
     liftKnown: _daLiftKnown,
     lowersHeading: 'Eqimattamik ammut nusutsisartut',
     lowerFew: 'Ilaasortai ikittuinnaapput.',
@@ -245,16 +230,11 @@ class RecommendedMessages {
         'Eqimattap ataaniittuuvoq, eqimattami ilaasortaaffiginngisanni.',
     lowerDormant: _klLowerDormant,
     goodToKnowHeading: 'Qujanarpoq paasillugu',
-    neverHidden:
-        'Eqimattat isertuunneqanngillat. Inassutip tulleriissaarineq kisiat aalajangersartarpaa.',
-    privateSame:
-        'En privat gruppe får point for medlemmer, aktivitet og nærhed på samme måde som en offentlig. Kun folk, du kender, tæller ikke med i private grupper.',
-    ownLast:
-        'Eqimattat peqataaffigisatit kingullerpaajupput, taamaammat suli ilisarisimalinngisatit siulliullugit takussavatit.',
-    search:
-        'Ujaasigaangavit eqimattat allatappit aallartissutaannik taaguutillit siulliullutik saqqummertarput. Tulliullutik saqqummertarput taaguummi oqaatsimik aallartissutillit imaluunniit taaguutip ilaaniittortallit. Kingulliullutik saqqummertarput taamaallaat nassuiaammiittut imaluunniit inissisimaffimmiittut. Taakkunani pingasuni tamani pointit tulleriinnernut aalajangiisuusarput. Eqimattat peqataaffigisatit kingulliullutik saqqummertarput, aamma ujarlernerni.',
-    signedOut:
-        'Isersimanngikkuit eqimattamut imminermut tunngasut taamaallaat naatsorsuutaasinnaapput.',
+    neverHidden: 'Eqimattat isertuunneqanngillat. Inassutip tulleriissaarineq kisiat aalajangersartarpaa.',
+    privateSame: 'En privat gruppe får point for medlemmer, aktivitet og nærhed på samme måde som en offentlig. Kun folk, du kender, tæller ikke med i private grupper.',
+    ownLast: 'Eqimattat peqataaffigisatit kingullerpaajupput, taamaammat suli ilisarisimalinngisatit siulliullugit takussavatit.',
+    search: 'Ujaasigaangavit eqimattat allatappit aallartissutaannik taaguutillit siulliullutik saqqummertarput. Tulliullutik saqqummertarput taaguummi oqaatsimik aallartissutillit imaluunniit taaguutip ilaaniittortallit. Kingulliullutik saqqummertarput taamaallaat nassuiaammiittut imaluunniit inissisimaffimmiittut. Taakkunani pingasuni tamani pointit tulleriinnernut aalajangiisuusarput. Eqimattat peqataaffigisatit kingulliullutik saqqummertarput, aamma ujarlernerni.',
+    signedOut: 'Isersimanngikkuit eqimattamut imminermut tunngasut taamaallaat naatsorsuutaasinnaapput.',
     formulaSummary: 'Naatsorsueriaaseq takuuk',
     formulaGroupHeading: 'Eqimattap pointii',
     formulaYouHeading: 'Eqimattap allattorsimaffinni inissisimaffia',
@@ -272,10 +252,8 @@ class RecommendedMessages {
     legendJ: _klLegendJ,
     legendK: _klLegendK,
     legendDormant: _klLegendDormant,
-    legendSubgroup:
-        '»Eqimattap ataaniittoq« isumaqarpoq eqimattap ilaasortaaffiginngisavit ataaniittoq.',
-    formulaLog:
-        'log₂(1 + amerlassusii) annertusiartorusaarpoq: 1 1-imik, 3 2-mik, 7 3-mik, aamma 15 4-mik pilersitsipput. Marloriaatinngortut pointimik ataatsimik amerlisarput, eqimattat angivallaalerlutik allanik tamanik ajattaannginniassammata.',
+    legendSubgroup: '»Eqimattap ataaniittoq« isumaqarpoq eqimattap ilaasortaaffiginngisavit ataaniittoq.',
+    formulaLog: 'log₂(1 + amerlassusii) annertusiartorusaarpoq: 1 1-imik, 3 2-mik, 7 3-mik, aamma 15 4-mik pilersitsipput. Marloriaatinngortut pointimik ataatsimik amerlisarput, eqimattat angivallaalerlutik allanik tamanik ajattaannginniassammata.',
     formulaEnd: 'Pointit amerlanerpaat siulliupput.',
     factorsHeading: 'Naatsorsuummi kisitsisit',
     factorsIntro:

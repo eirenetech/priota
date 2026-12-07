@@ -1,7 +1,7 @@
 // `/grupper/[slug]/medier`: the group's images and videos (upstream
 // app/grupper/[slug]/medier/page.tsx), with a lightbox.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -62,9 +62,8 @@ class _MediaBodyState extends State<_MediaBody> {
       _error = null;
     });
     try {
-      final page = await AppScope.api(
-        context,
-      ).fetchGroupMedia(widget.group.slug, cursor: _cursor);
+      final page = await AppScope.api(context)
+          .fetchGroupMedia(widget.group.slug, cursor: _cursor);
       if (!mounted) return;
       setState(() {
         _items.addAll(page.items.where((a) => a.isShowable));

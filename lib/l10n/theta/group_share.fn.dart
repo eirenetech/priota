@@ -7,8 +7,11 @@
 
 part of 'group_share.dart';
 
-typedef GroupShareDraftFn =
-    String Function(String group, String url, String name);
+typedef GroupShareDraftFn = String Function(
+  String group,
+  String url,
+  String name,
+);
 
 // ---- groupShare.draft ----
 // da (upstream, compiled): (group, url, name) => `Hej med jer! Skal vi ikke f\xE5 vores data og f\xE6llesskaber ud af big techs kl\xF8r? Jeg har oprettet "${group}" p\xE5 Theta, det nye danske sociale medie. Theta er non-profit og bygges af kooperativet Os & Data. Det hostes hos DTU Computerome i Danmark, finansieres af danske fonde og ejes demokratisk af danske civilsamfundsorganisationer. P\xE5 Theta kan vi lave grupper og begivenheder og skrive sammen, ligesom p\xE5 Facebook, Messenger, WhatsApp eller Signal. S\xE5 kan vi f\xE5 alle med. Kom med her: ${url} ${name}`.trimEnd()

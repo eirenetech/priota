@@ -81,15 +81,13 @@ class VerificationMessages {
     dismiss: 'Luk besked',
     badgeTitle: _daBadgeTitle,
     sectionHeading: 'Medlemskaber',
-    sectionIntro:
-        'Bekræft dit medlemskab af en forening. Så kan du blive meldt ind i foreningens grupper, og andre kan se dit medlemskab ved dit navn.',
+    sectionIntro: 'Bekræft dit medlemskab af en forening. Så kan du blive meldt ind i foreningens grupper, og andre kan se dit medlemskab ved dit navn.',
     verifiedOn: _daVerifiedOn,
     memberOf: _daMemberOf,
     remove: 'Fjern',
     removing: 'Fjerner …',
     removeConfirmTitle: _daRemoveConfirmTitle,
-    removeConfirmBody:
-        'Bekræftelsen fjernes fra din profil, og du meldes ud af de grupper, du blev meldt ind i via medlemskabet. Grupper, du selv har meldt dig ind i, beholder du.',
+    removeConfirmBody: 'Bekræftelsen fjernes fra din profil, og du meldes ud af de grupper, du blev meldt ind i via medlemskabet. Grupper, du selv har meldt dig ind i, beholder du.',
     removeFailed: 'Medlemskabet kunne ikke fjernes. Prøv igen.',
     loadFailed: 'Medlemskaberne kunne ikke hentes.',
   );
@@ -107,15 +105,13 @@ class VerificationMessages {
     dismiss: 'Close message',
     badgeTitle: _enBadgeTitle,
     sectionHeading: 'Memberships',
-    sectionIntro:
-        'Confirm your membership of an association. You can then be added to its groups, and others can see your membership next to your name.',
+    sectionIntro: 'Confirm your membership of an association. You can then be added to its groups, and others can see your membership next to your name.',
     verifiedOn: _enVerifiedOn,
     memberOf: _enMemberOf,
     remove: 'Remove',
     removing: 'Removing …',
     removeConfirmTitle: _enRemoveConfirmTitle,
-    removeConfirmBody:
-        'The confirmation is removed from your profile, and you leave the groups the membership added you to. Groups you joined yourself are kept.',
+    removeConfirmBody: 'The confirmation is removed from your profile, and you leave the groups the membership added you to. Groups you joined yourself are kept.',
     removeFailed: 'The membership could not be removed. Please try again.',
     loadFailed: 'The memberships could not be loaded.',
   );
@@ -133,15 +129,13 @@ class VerificationMessages {
     dismiss: 'Nalunaarut matuguk',
     badgeTitle: _klBadgeTitle,
     sectionHeading: 'Ilaasortaaffiit',
-    sectionIntro:
-        'Peqatigiiffimmi ilaasortaanerit uppernarsaruk. Taava peqatigiiffimmi eqimattanut ilanngunneqarsinnaalissaatit allallu atit aqqutigalugu ilaasortaanerit takusinnaanngussavaat.',
+    sectionIntro: 'Peqatigiiffimmi ilaasortaanerit uppernarsaruk. Taava peqatigiiffimmi eqimattanut ilanngunneqarsinnaalissaatit allallu atit aqqutigalugu ilaasortaanerit takusinnaanngussavaat.',
     verifiedOn: _klVerifiedOn,
     memberOf: _klMemberOf,
     remove: 'Peeruk',
     removing: 'Peerneqarpoq …',
     removeConfirmTitle: _klRemoveConfirmTitle,
-    removeConfirmBody:
-        'Bekræftelsen fjernes fra din profil, og du meldes ud af de grupper, du blev meldt ind i via medlemskabet. Grupper, du selv har meldt dig ind i, beholder du.',
+    removeConfirmBody: 'Bekræftelsen fjernes fra din profil, og du meldes ud af de grupper, du blev meldt ind i via medlemskabet. Grupper, du selv har meldt dig ind i, beholder du.',
     removeFailed: 'Ilaasortaaneq peerneqarsinnaanngilaq. Misileeqqigit.',
     loadFailed: 'Ilaasortaaffiit aaneqarsinnaanngillat.',
   );

@@ -108,22 +108,19 @@ class LaunchCreateMessages {
 
   static const da = LaunchCreateMessages._(
     title: 'Opret jeres fællesskab',
-    lead:
-        'Lav en gruppe til familien, spejderne, vennerne eller forældrene fra skolen. Bagefter får du et link, du kan dele med de andre.',
+    lead: 'Lav en gruppe til familien, spejderne, vennerne eller forældrene fra skolen. Bagefter får du et link, du kan dele med de andre.',
     aboutYou: 'Om dig',
     firstName: 'Fornavn',
     lastName: 'Efternavn',
     yourEmail: 'Din e-mail',
-    emailHelp:
-        'Vi sender dig en kode, som du skriver her på siden. Så er gruppen klar.',
+    emailHelp: 'Vi sender dig en kode, som du skriver her på siden. Så er gruppen klar.',
     creatingAs: 'Opretter som',
     groupSection: 'Gruppen',
     groupName: 'Gruppens navn',
     aboutGroup: 'Om gruppen',
     visibility: 'Gruppens synlighed',
     secret: 'Skjult',
-    secretHelp:
-        'Kan ikke søges frem af andre. Kun dem, der bliver inviteret eller har linket, kan finde gruppen.',
+    secretHelp: 'Kan ikke søges frem af andre. Kun dem, der bliver inviteret eller har linket, kan finde gruppen.',
     private: 'Privat',
     privateHelp: 'Kan findes i søgning, men kun medlemmer kan læse med.',
     public: 'Offentlig',
@@ -131,8 +128,7 @@ class LaunchCreateMessages {
         'Alle kan finde gruppen, læse med og blive medlem uden godkendelse.',
     submit: 'Opret gruppe',
     submitting: 'Opretter…',
-    sameEmail:
-        'Har du allerede en bruger på Theta? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.',
+    sameEmail: 'Har du allerede en bruger på Theta? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.',
     firstNameMissing: 'Skriv dit fornavn.',
     lastNameMissing: 'Skriv dit efternavn.',
     emailMissing: 'Skriv din e-mail.',
@@ -146,8 +142,7 @@ class LaunchCreateMessages {
     codeInvalid:
         'Koden passer ikke, eller den er udløbet. Tjek koden, eller få en ny.',
     codeSubmit: 'Opret gruppen',
-    otherDevice:
-        'Læser du mailen på en anden enhed? Så tryk på knappen i mailen i stedet.',
+    otherDevice: 'Læser du mailen på en anden enhed? Så tryk på knappen i mailen i stedet.',
     noMail: 'Ingen mail?',
     spamHint: 'Kig i spam eller uønsket post.',
     resend: 'Send koden igen',
@@ -157,29 +152,25 @@ class LaunchCreateMessages {
     confirmHeading: 'Er det hele rigtigt?',
     confirm: 'Opret gruppen',
     confirming: 'Opretter…',
-    linkGone:
-        'Linket virker ikke længere. Det er allerede brugt, eller der er gået mere end 7 dage.',
+    linkGone: 'Linket virker ikke længere. Det er allerede brugt, eller der er gået mere end 7 dage.',
     startOver: 'Start forfra',
   );
 
   static const en = LaunchCreateMessages._(
     title: 'Create your community',
-    lead:
-        'Make a group for the family, the scouts, your friends or the parents from school. Afterwards you get a link to share with the others.',
+    lead: 'Make a group for the family, the scouts, your friends or the parents from school. Afterwards you get a link to share with the others.',
     aboutYou: 'About you',
     firstName: 'First name',
     lastName: 'Last name',
     yourEmail: 'Your email',
-    emailHelp:
-        'We\'ll send you a code to enter here on the page. Then the group is ready.',
+    emailHelp: 'We\'ll send you a code to enter here on the page. Then the group is ready.',
     creatingAs: 'Creating as',
     groupSection: 'The group',
     groupName: 'Group name',
     aboutGroup: 'About the group',
     visibility: 'Group visibility',
     secret: 'Hidden',
-    secretHelp:
-        'Others can\'t find it by searching. Only people who are invited or have the link can find the group.',
+    secretHelp: 'Others can\'t find it by searching. Only people who are invited or have the link can find the group.',
     private: 'Private',
     privateHelp: 'Can be found in search, but only members can read along.',
     public: 'Public',
@@ -187,8 +178,7 @@ class LaunchCreateMessages {
         'Anyone can find the group, read along and join without approval.',
     submit: 'Create group',
     submitting: 'Creating…',
-    sameEmail:
-        'Already have an account on Theta? Just use the same email, and we\'ll connect them for you.',
+    sameEmail: 'Already have an account on Theta? Just use the same email, and we\'ll connect them for you.',
     firstNameMissing: 'Enter your first name.',
     lastNameMissing: 'Enter your last name.',
     emailMissing: 'Enter your email.',
@@ -203,8 +193,7 @@ class LaunchCreateMessages {
     codeInvalid:
         'The code is wrong or has expired. Check the code, or get a new one.',
     codeSubmit: 'Create the group',
-    otherDevice:
-        'Reading the email on another device? Press the button in the email instead.',
+    otherDevice: 'Reading the email on another device? Press the button in the email instead.',
     noMail: 'No email?',
     spamHint: 'Check your spam or junk folder.',
     resend: 'Send the code again',
@@ -214,29 +203,25 @@ class LaunchCreateMessages {
     confirmHeading: 'Does it all look right?',
     confirm: 'Create the group',
     confirming: 'Creating…',
-    linkGone:
-        'The link no longer works. It has already been used, or more than 7 days have passed.',
+    linkGone: 'The link no longer works. It has already been used, or more than 7 days have passed.',
     startOver: 'Start over',
   );
 
   static const kl = LaunchCreateMessages._(
     title: 'Opret jeres fællesskab',
-    lead:
-        'Lav en gruppe til familien, spejderne, vennerne eller forældrene fra skolen. Bagefter får du et link, du kan dele med de andre.',
+    lead: 'Lav en gruppe til familien, spejderne, vennerne eller forældrene fra skolen. Bagefter får du et link, du kan dele med de andre.',
     aboutYou: 'Om dig',
     firstName: 'Fornavn',
     lastName: 'Efternavn',
     yourEmail: 'Din e-mail',
-    emailHelp:
-        'Vi sender dig en kode, som du skriver her på siden. Så er gruppen klar.',
+    emailHelp: 'Vi sender dig en kode, som du skriver her på siden. Så er gruppen klar.',
     creatingAs: 'Opretter som',
     groupSection: 'Gruppen',
     groupName: 'Gruppens navn',
     aboutGroup: 'Eqimattaq pillugu',
     visibility: 'Gruppens synlighed',
     secret: 'Toqqortaq',
-    secretHelp:
-        'Kan ikke søges frem af andre. Kun dem, der bliver inviteret eller har linket, kan finde gruppen.',
+    secretHelp: 'Kan ikke søges frem af andre. Kun dem, der bliver inviteret eller har linket, kan finde gruppen.',
     private: 'Matoqqasoq',
     privateHelp: 'Kan findes i søgning, men kun medlemmer kan læse med.',
     public: 'Tamanut ammasoq',
@@ -244,8 +229,7 @@ class LaunchCreateMessages {
         'Alle kan finde gruppen, læse med og blive medlem uden godkendelse.',
     submit: 'Eqimattamik pilersitsigit',
     submitting: 'Pilersinneqarpoq…',
-    sameEmail:
-        'Har du allerede en bruger på Theta? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.',
+    sameEmail: 'Har du allerede en bruger på Theta? Så brug bare den samme e-mail, og så kobler vi dem sammen for dig.',
     firstNameMissing: 'Skriv dit fornavn.',
     lastNameMissing: 'Skriv dit efternavn.',
     emailMissing: 'Skriv din e-mail.',
@@ -259,8 +243,7 @@ class LaunchCreateMessages {
     codeInvalid:
         'Koden passer ikke, eller den er udløbet. Tjek koden, eller få en ny.',
     codeSubmit: 'Opret gruppen',
-    otherDevice:
-        'Læser du mailen på en anden enhed? Så tryk på knappen i mailen i stedet.',
+    otherDevice: 'Læser du mailen på en anden enhed? Så tryk på knappen i mailen i stedet.',
     noMail: 'Ingen mail?',
     spamHint: 'Kig i spam eller uønsket post.',
     resend: 'Send koden igen',
@@ -270,8 +253,7 @@ class LaunchCreateMessages {
     confirmHeading: 'Er det hele rigtigt?',
     confirm: 'Opret gruppen',
     confirming: 'Pilersinneqarpoq…',
-    linkGone:
-        'Linket virker ikke længere. Det er allerede brugt, eller der er gået mere end 7 dage.',
+    linkGone: 'Linket virker ikke længere. Det er allerede brugt, eller der er gået mere end 7 dage.',
     startOver: 'Start forfra',
   );
 

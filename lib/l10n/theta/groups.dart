@@ -224,8 +224,7 @@ class GroupsMessages {
     loadingGroup: 'Indlæser gruppe...',
     loadingPost: 'Indlæser opslag...',
     privateGroup: 'Privat gruppe',
-    requestPending:
-        'Din anmodning er modtaget og afventer godkendelse fra en administrator.',
+    requestPending: 'Din anmodning er modtaget og afventer godkendelse fra en administrator.',
     requestToSee: 'Anmod om adgang for at se opslag og deltage i diskussioner.',
     sortPostsBy: _daSortPostsBy,
     sortNewest: 'Seneste opslag',
@@ -306,8 +305,7 @@ class GroupsMessages {
     loadingGroup: 'Loading group...',
     loadingPost: 'Loading post...',
     privateGroup: 'Private group',
-    requestPending:
-        'Your request has been received and is waiting for an admin to approve it.',
+    requestPending: 'Your request has been received and is waiting for an admin to approve it.',
     requestToSee: 'Request to join to see posts and take part in discussions.',
     sortPostsBy: _enSortPostsBy,
     sortNewest: 'Latest posts',
@@ -388,10 +386,8 @@ class GroupsMessages {
     loadingGroup: 'Eqimattat aaneqarput...',
     loadingPost: 'Allagarsiussaq aaneqarpoq...',
     privateGroup: 'Eqimattat matoqqasut',
-    requestPending:
-        'Qinnuteqaatit tiguneqarpoq, aqutsisumit akuerineqarnissaa utaqqineqarpoq.',
-    requestToSee:
-        'Allagarsiussat takuniarlugit oqallinnernilu peqataaniarlutit ilanngunnissamut qinnuteqarit.',
+    requestPending: 'Qinnuteqaatit tiguneqarpoq, aqutsisumit akuerineqarnissaa utaqqineqarpoq.',
+    requestToSee: 'Allagarsiussat takuniarlugit oqallinnernilu peqataaniarlutit ilanngunnissamut qinnuteqarit.',
     sortPostsBy: _klSortPostsBy,
     sortNewest: 'Allagarsiussat kingulliit',
     sortRecentComments: 'Oqaaseqaatit kingulliit',
@@ -433,8 +429,7 @@ class GroupsMessages {
     signedOut: 'Isersimajunnaarputit.',
     signInAgain: 'Iseqqigit',
     signIn: 'Iserit',
-    postNotFound:
-        'Allagarsiussaq nassaassaanngilaq - imaluunniit isersinnaatitaanngilat.',
+    postNotFound: 'Allagarsiussaq nassaassaanngilaq - imaluunniit isersinnaatitaanngilat.',
     postLoadFailed: 'Allagarsiussaq aaneqarsinnaanngilaq.',
     postLoadFailedHeading: 'Allagarsiussaq aaneqarsinnaanngilaq',
     cannotEditPost: 'Allagarsiussaq una aaqqissorsinnaanngilat.',

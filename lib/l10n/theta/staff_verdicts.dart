@@ -95,16 +95,12 @@ class StaffVerdictsMessages {
     deleteTitle: 'Slet som Theta',
     dismissTitle: 'Afvis anmeldelsen',
     unhideTitle: 'Vis det igen',
-    hideHint:
-        'Kun forfatteren kan stadig se det. Gruppens administratorer kan ikke vise det igen. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
-    deleteHint:
-        'Det slettes for alle. Theta gemmer kopien herunder. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
-    dismissHint:
-        'Indholdet bliver stående. De, der anmeldte, får at vide, at Theta ikke fjerner det.',
+    hideHint: 'Kun forfatteren kan stadig se det. Gruppens administratorer kan ikke vise det igen. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
+    deleteHint: 'Det slettes for alle. Theta gemmer kopien herunder. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
+    dismissHint: 'Indholdet bliver stående. De, der anmeldte, får at vide, at Theta ikke fjerner det.',
     unhideHint: 'Det kan ses i gruppen igen. Ingen får besked.',
     noteLabel: 'Note (valgfri)',
-    noteHint:
-        'Forfatteren og gruppens administratorer ser noten. De, der anmeldte, gør ikke.',
+    noteHint: 'Forfatteren og gruppens administratorer ser noten. De, der anmeldte, gør ikke.',
     failed: 'Det lykkedes ikke. Prøv igen.',
     hideFor: _daHideFor,
     deleteFor: _daDeleteFor,
@@ -131,16 +127,12 @@ class StaffVerdictsMessages {
     deleteTitle: 'Delete as Theta',
     dismissTitle: 'Dismiss the report',
     unhideTitle: 'Show it again',
-    hideHint:
-        'Only the author can still see it. The group\'s admins can\'t show it again. The author, the group\'s admins and the reporters are told.',
-    deleteHint:
-        'It is deleted for everyone. Theta keeps the copy below. The author, the group\'s admins and the reporters are told.',
-    dismissHint:
-        'The content stays. The reporters are told that Theta isn\'t removing it.',
+    hideHint: 'Only the author can still see it. The group\'s admins can\'t show it again. The author, the group\'s admins and the reporters are told.',
+    deleteHint: 'It is deleted for everyone. Theta keeps the copy below. The author, the group\'s admins and the reporters are told.',
+    dismissHint: 'The content stays. The reporters are told that Theta isn\'t removing it.',
     unhideHint: 'It is visible again in the group. Nobody is told.',
     noteLabel: 'Note (optional)',
-    noteHint:
-        'The author and the group\'s admins see the note. The reporters don\'t.',
+    noteHint: 'The author and the group\'s admins see the note. The reporters don\'t.',
     failed: 'That didn\'t work. Please try again.',
     hideFor: _enHideFor,
     deleteFor: _enDeleteFor,
@@ -166,16 +158,12 @@ class StaffVerdictsMessages {
     deleteTitle: 'Slet som Theta',
     dismissTitle: 'Afvis anmeldelsen',
     unhideTitle: 'Vis det igen',
-    hideHint:
-        'Kun forfatteren kan stadig se det. Gruppens administratorer kan ikke vise det igen. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
-    deleteHint:
-        'Det slettes for alle. Theta gemmer kopien herunder. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
-    dismissHint:
-        'Indholdet bliver stående. De, der anmeldte, får at vide, at Theta ikke fjerner det.',
+    hideHint: 'Kun forfatteren kan stadig se det. Gruppens administratorer kan ikke vise det igen. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
+    deleteHint: 'Det slettes for alle. Theta gemmer kopien herunder. Forfatteren, gruppens administratorer og de, der anmeldte, får besked.',
+    dismissHint: 'Indholdet bliver stående. De, der anmeldte, får at vide, at Theta ikke fjerner det.',
     unhideHint: 'Det kan ses i gruppen igen. Ingen får besked.',
     noteLabel: 'Note (valgfri)',
-    noteHint:
-        'Forfatteren og gruppens administratorer ser noten. De, der anmeldte, gør ikke.',
+    noteHint: 'Forfatteren og gruppens administratorer ser noten. De, der anmeldte, gør ikke.',
     failed: 'Det lykkedes ikke. Prøv igen.',
     hideFor: _daHideFor,
     deleteFor: _daDeleteFor,

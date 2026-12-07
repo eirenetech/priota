@@ -84,8 +84,7 @@ class CSubGroupsMessages {
     secret: 'Toqqortaq',
     addSubGroup: '+ Opret undergruppe',
     loadingDots: 'Utaqqilaarit...',
-    noneYet:
-        'Suli eqimattat ataaniittunik peqanngilaq. Eqimattaq aaqqissuunniarlugu pilersitsigit.',
+    noneYet: 'Suli eqimattat ataaniittunik peqanngilaq. Eqimattaq aaqqissuunniarlugu pilersitsigit.',
   );
 
   static CSubGroupsMessages forLocale(AppLocale locale) => switch (locale) {

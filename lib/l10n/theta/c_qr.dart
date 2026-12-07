@@ -35,8 +35,7 @@ class CQrMessages {
   static const da = CQrMessages._(
     open: 'QR-kode',
     title: 'QR-kode til linket',
-    help:
-        'Sæt koden på en plakat eller i et opslag. Den, der scanner den med sin telefon, kommer til dit link.',
+    help: 'Sæt koden på en plakat eller i et opslag. Den, der scanner den med sin telefon, kommer til dit link.',
     alt: _daAlt,
     downloadPng: 'Hent PNG',
     downloadSvg: 'Hent SVG',
@@ -47,8 +46,7 @@ class CQrMessages {
   static const en = CQrMessages._(
     open: 'QR code',
     title: 'QR code for the link',
-    help:
-        'Put the code on a poster or in a post. Anyone who scans it with their phone arrives at your link.',
+    help: 'Put the code on a poster or in a post. Anyone who scans it with their phone arrives at your link.',
     alt: _enAlt,
     downloadPng: 'Download PNG',
     downloadSvg: 'Download SVG',
@@ -59,8 +57,7 @@ class CQrMessages {
   static const kl = CQrMessages._(
     open: 'QR-kode',
     title: 'QR-kode til linket',
-    help:
-        'Sæt koden på en plakat eller i et opslag. Den, der scanner den med sin telefon, kommer til dit link.',
+    help: 'Sæt koden på en plakat eller i et opslag. Den, der scanner den med sin telefon, kommer til dit link.',
     alt: _daAlt,
     downloadPng: 'Hent PNG',
     downloadSvg: 'Hent SVG',

@@ -6,8 +6,10 @@
 part of 'c_delete.dart';
 
 typedef CDeletePostsAndMessagesFn = String Function(num posts, num messages);
-typedef CDeleteDocumentsAndEventsFn =
-    String Function(num documents, num events);
+typedef CDeleteDocumentsAndEventsFn = String Function(
+  num documents,
+  num events,
+);
 typedef CDeleteCodeIntroFn = String Function(String email);
 
 // ---- cDelete.postsAndMessages ----

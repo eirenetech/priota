@@ -81,8 +81,7 @@ class EventAttendanceMessages {
     youAreInvited: 'Du er inviteret',
     requestToAttend: 'Anmod om at deltage',
     requestDialogTitle: 'Anmod om at deltage',
-    requestDialogIntro:
-        'Begivenheden er efter invitation. Arrangørerne får din anmodning og svarer dig, så snart de kan.',
+    requestDialogIntro: 'Begivenheden er efter invitation. Arrangørerne får din anmodning og svarer dig, så snart de kan.',
     noteLabel: 'Besked til arrangørerne (valgfri)',
     questionLabel: _daQuestionLabel,
     noteCount: _daNoteCount,
@@ -93,24 +92,20 @@ class EventAttendanceMessages {
     pendingHeading: 'Din anmodning afventer arrangørernes svar',
     yourNote: 'Din besked',
     withdrawRequest: 'Træk anmodning tilbage',
-    otherEmailHint:
-        'Er du inviteret på en anden e-mailadresse end den, du er logget ind med? Så kan Theta ikke se invitationen. Vent på arrangørernes svar, eller kontakt dem direkte.',
+    otherEmailHint: 'Er du inviteret på en anden e-mailadresse end den, du er logget ind med? Så kan Theta ikke se invitationen. Vent på arrangørernes svar, eller kontakt dem direkte.',
     withdrawing: 'Trækker tilbage…',
     requestWithdrawn: 'Din anmodning er trukket tilbage.',
     declinedHeading: 'Din anmodning blev afvist',
     messageFromOrganisers: 'Besked fra arrangørerne',
-    requestConflict:
-        'Det kunne ikke lade sig gøre. Siden er opdateret, så du kan se, hvor du står.',
+    requestConflict: 'Det kunne ikke lade sig gøre. Siden er opdateret, så du kan se, hvor du står.',
     approvalRequired:
         'Begivenheden er efter invitation. Du kan anmode om at deltage.',
     somethingWentWrong: 'Noget gik galt. Prøv igen.',
     attendeesForInvited:
         'Kun arrangørerne og dem, der deltager, kan se, hvem der kommer.',
-    signupInviteOnlyIntro:
-        'Begivenheden er efter invitation. Står din e-mail ikke på invitationslisten, bliver din tilmelding en anmodning, som arrangørerne skal godkende.',
+    signupInviteOnlyIntro: 'Begivenheden er efter invitation. Står din e-mail ikke på invitationslisten, bliver din tilmelding en anmodning, som arrangørerne skal godkende.',
     requestSentHeading: 'Din anmodning er sendt',
-    requestSentBody:
-        'Begivenheden er efter invitation, og den e-mail, du tilmeldte dig med, står ikke på listen. Er du inviteret på en anden adresse, så vent på arrangørernes svar, eller kontakt dem direkte. Du kan se din anmodning på begivenhedens side.',
+    requestSentBody: 'Begivenheden er efter invitation, og den e-mail, du tilmeldte dig med, står ikke på listen. Er du inviteret på en anden adresse, så vent på arrangørernes svar, eller kontakt dem direkte. Du kan se din anmodning på begivenhedens side.',
     toEvent: 'Gå til begivenheden',
   );
 
@@ -119,8 +114,7 @@ class EventAttendanceMessages {
     youAreInvited: 'You\'re invited',
     requestToAttend: 'Request to attend',
     requestDialogTitle: 'Request to attend',
-    requestDialogIntro:
-        'This event is by invitation. The organisers get your request and will answer you as soon as they can.',
+    requestDialogIntro: 'This event is by invitation. The organisers get your request and will answer you as soon as they can.',
     noteLabel: 'Message to the organisers (optional)',
     questionLabel: _enQuestionLabel,
     noteCount: _enNoteCount,
@@ -131,23 +125,19 @@ class EventAttendanceMessages {
     pendingHeading: 'Your request is waiting for the organisers\' answer',
     yourNote: 'Your message',
     withdrawRequest: 'Withdraw request',
-    otherEmailHint:
-        'Invited at a different email address than the one you\'re signed in with? Then Theta can\'t see the invitation. Wait for the organisers\' answer, or contact them directly.',
+    otherEmailHint: 'Invited at a different email address than the one you\'re signed in with? Then Theta can\'t see the invitation. Wait for the organisers\' answer, or contact them directly.',
     withdrawing: 'Withdrawing…',
     requestWithdrawn: 'Your request has been withdrawn.',
     declinedHeading: 'Your request was declined',
     messageFromOrganisers: 'Message from the organisers',
-    requestConflict:
-        'That didn\'t work. The page has been updated so you can see where you stand.',
+    requestConflict: 'That didn\'t work. The page has been updated so you can see where you stand.',
     approvalRequired: 'This event is by invitation. You can request to attend.',
     somethingWentWrong: 'Something went wrong. Try again.',
     attendeesForInvited:
         'Only the organisers and the people attending can see who\'s coming.',
-    signupInviteOnlyIntro:
-        'This event is by invitation. If your email isn\'t on the invitation list, your sign-up becomes a request that the organisers have to approve.',
+    signupInviteOnlyIntro: 'This event is by invitation. If your email isn\'t on the invitation list, your sign-up becomes a request that the organisers have to approve.',
     requestSentHeading: 'Your request has been sent',
-    requestSentBody:
-        'This event is by invitation, and the email you signed up with isn\'t on the list. If you were invited at a different address, wait for the organisers\' answer or contact them directly. You can see your request on the event\'s page.',
+    requestSentBody: 'This event is by invitation, and the email you signed up with isn\'t on the list. If you were invited at a different address, wait for the organisers\' answer or contact them directly. You can see your request on the event\'s page.',
     toEvent: 'Go to the event',
   );
 
@@ -156,8 +146,7 @@ class EventAttendanceMessages {
     youAreInvited: 'Qaaqqusaavutit',
     requestToAttend: 'Peqataanissamut qinnuteqarit',
     requestDialogTitle: 'Peqataanissamut qinnuteqarit',
-    requestDialogIntro:
-        'Pisussami qaaqqusat peqataassapput. Aaqqissuussisut qinnuteqaatit tigussavaat piaartumillu akiumaarlutit.',
+    requestDialogIntro: 'Pisussami qaaqqusat peqataassapput. Aaqqissuussisut qinnuteqaatit tigussavaat piaartumillu akiumaarlutit.',
     noteLabel: 'Aaqqissuussisunut allagaaraq (pisariaqanngitsoq)',
     questionLabel: _klQuestionLabel,
     noteCount: _klNoteCount,
@@ -169,24 +158,18 @@ class EventAttendanceMessages {
         'Qinnuteqaatinni utaqqisaapput aaqqissuisut akissuteqarnissaat',
     yourNote: 'Allagaaqqat',
     withdrawRequest: 'Qinnuteqaat tunuartiguk',
-    otherEmailHint:
-        'E-maili alla isersimaffiginngisat atorlugu qaaqqusaavit? Taamaappat Thetap qaaqqusissut takusinnaanngilaa. Aaqqissuussisut akissutaat utaqqiuk iml. toqqarlugit attavigikkit.',
+    otherEmailHint: 'E-maili alla isersimaffiginngisat atorlugu qaaqqusaavit? Taamaappat Thetap qaaqqusissut takusinnaanngilaa. Aaqqissuussisut akissutaat utaqqiuk iml. toqqarlugit attavigikkit.',
     withdrawing: 'Tunuartinneqarpoq…',
     requestWithdrawn: 'Qinnuteqaatit tunuartinneqarpoq.',
     declinedHeading: 'Qinnuteqaatit itigartinneqarpoq',
     messageFromOrganisers: 'Aaqqissuussisunit allagaaraq',
-    requestConflict:
-        'Iluatsinngilaq. Qupperneq nutarterneqarpoq, qanoq inissisimanerit takusinnaaqqullugu.',
-    approvalRequired:
-        'Pisussamut qaaqqusat peqataasinnaapput. Peqataarusullutit qinnuteqarsinnaavutit.',
+    requestConflict: 'Iluatsinngilaq. Qupperneq nutarterneqarpoq, qanoq inissisimanerit takusinnaaqqullugu.',
+    approvalRequired: 'Pisussamut qaaqqusat peqataasinnaapput. Peqataarusullutit qinnuteqarsinnaavutit.',
     somethingWentWrong: 'Ajutoorpoq. Misileeqqigit.',
-    attendeesForInvited:
-        'Aaqqissuussisut peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
-    signupInviteOnlyIntro:
-        'Pisussamut qaaqqusaasut peqataassapput. E-mailit qaaqqusaasut allattorsimaffianniinngippat peqataaniarlutit nalunaarnerit qinnuteqaatinngussaaq, aaqqissuussisunit akuerineqartussaq.',
+    attendeesForInvited: 'Aaqqissuussisut peqataasullu kisimik takusinnaavaat kikkut peqataanersut.',
+    signupInviteOnlyIntro: 'Pisussamut qaaqqusaasut peqataassapput. E-mailit qaaqqusaasut allattorsimaffianniinngippat peqataaniarlutit nalunaarnerit qinnuteqaatinngussaaq, aaqqissuussisunit akuerineqartussaq.',
     requestSentHeading: 'Qinnuteqaatit nassiunneqarpoq',
-    requestSentBody:
-        'Pisussamut qaaqqusaasut peqataassapput, e-mailikkullu nalunaarsimanerit allattorsimaffimmi ilaanngilaq. E-maili alla atorlugu qaaqqusaasimaguit aaqqissuisunit akissutisinissat utaqqiuk iml. toqqarlugit attavigikkit. Qinnuteqaatit pisussap quppernerani takusinnaavat.',
+    requestSentBody: 'Pisussamut qaaqqusaasut peqataassapput, e-mailikkullu nalunaarsimanerit allattorsimaffimmi ilaanngilaq. E-maili alla atorlugu qaaqqusaasimaguit aaqqissuisunit akissutisinissat utaqqiuk iml. toqqarlugit attavigikkit. Qinnuteqaatit pisussap quppernerani takusinnaavat.',
     toEvent: 'Pisussaq naniuk',
   );
 

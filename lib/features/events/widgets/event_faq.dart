@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/features/events/models.dart';
 import 'package:priota/l10n/theta/event_faq.dart';

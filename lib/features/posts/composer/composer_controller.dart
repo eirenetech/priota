@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A mention in the composer: shown as "@label", sent as [token] (`@[7]`,
 /// `@[7|Anna]` for a trimmed one, `@[alle]` for everyone).

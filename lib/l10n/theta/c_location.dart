@@ -28,8 +28,7 @@ class CLocationMessages {
 
   static const kl = CLocationMessages._(
     clear: 'Peeruk',
-    searchPlaceholder:
-        'Nunap immikkoortuanik, kommunimik imaluunniit allakkeriviup normuanik ujarlerit...',
+    searchPlaceholder: 'Nunap immikkoortuanik, kommunimik imaluunniit allakkeriviup normuanik ujarlerit...',
   );
 
   static CLocationMessages forLocale(AppLocale locale) => switch (locale) {

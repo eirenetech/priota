@@ -100,8 +100,7 @@ class CImageMessages {
     adjustAvatar: 'Tilpas profilbillede',
     adjustCover: 'Tilpas coverbillede',
     cropHint: 'Træk for at flytte. Scroll eller brug slideren for at zoome.',
-    lowRes:
-        'Billedet er i lav opløsning og kan blive utydeligt. Vælg evt. et større billede.',
+    lowRes: 'Billedet er i lav opløsning og kan blive utydeligt. Vælg evt. et større billede.',
     squareHint:
         'Træk firkanten hen over det, der skal vises som lille billede.',
     squareLabel: 'Det lille billede',
@@ -141,8 +140,7 @@ class CImageMessages {
     adjustAvatar: 'Adjust profile picture',
     adjustCover: 'Adjust cover photo',
     cropHint: 'Drag to move. Scroll or use the slider to zoom.',
-    lowRes:
-        'The image is low resolution and may look blurry. Consider choosing a larger image.',
+    lowRes: 'The image is low resolution and may look blurry. Consider choosing a larger image.',
     squareHint: 'Drag the square over the part to show as the small picture.',
     squareLabel: 'The small picture',
     panLabel: 'The picture. Move it with the arrow keys',
@@ -180,12 +178,9 @@ class CImageMessages {
   static const kl = CImageMessages._(
     adjustAvatar: 'Profilimi asseq naleqqussaruk',
     adjustCover: 'Saqqaani asseq naleqqussaruk',
-    cropHint:
-        'Nuunniarlugu nusuguk. Angissusaa allanngortinniarlugu scrollerit imaluunniit slideri atoruk.',
-    lowRes:
-        'Asseq takujuminaappoq ersernerluttunngorsinnaallunilu. Assimik anginerusumik toqqaasinnaasuuguit.',
-    squareHint:
-        'Sisamanik teqeqqulik assitut mikisutut takutinneqartussap qulaanut nusuguk.',
+    cropHint: 'Nuunniarlugu nusuguk. Angissusaa allanngortinniarlugu scrollerit imaluunniit slideri atoruk.',
+    lowRes: 'Asseq takujuminaappoq ersernerluttunngorsinnaallunilu. Assimik anginerusumik toqqaasinnaasuuguit.',
+    squareHint: 'Sisamanik teqeqqulik assitut mikisutut takutinneqartussap qulaanut nusuguk.',
     squareLabel: 'Asseq mikisoq',
     panLabel: 'Asseq. Tuugassat qarsuusallit atorlugit nuuguk',
     zoom: 'Zoom',

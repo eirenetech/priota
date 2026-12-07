@@ -210,13 +210,11 @@ class AdminFeedbackMessages {
     heading: 'Feedback log',
     searchPlaceholder: 'Søg på navn eller indhold…',
     searchLabel: 'Søg på navn eller indhold',
-    syncHint:
-        'Tjekker åbne, Linear-forbundne sager og markerer dem som løst/ignoreret ud fra Linears status',
+    syncHint: 'Tjekker åbne, Linear-forbundne sager og markerer dem som løst/ignoreret ud fra Linears status',
     syncing: 'Synkroniserer…',
     sync_: 'Synkronisér med Linear',
     syncResult: _daSyncResult,
-    syncFailed:
-        'Kunne ikke synkronisere med Linear. Tjek at API-nøglen er konfigureret.',
+    syncFailed: 'Kunne ikke synkronisere med Linear. Tjek at API-nøglen er konfigureret.',
     filterAll: 'Alle',
     filterOpen: 'Åbne',
     filterSolved: 'Løste',
@@ -269,8 +267,7 @@ class AdminFeedbackMessages {
     transcriptionUnavailable:
         'Transskriberingstjenesten svarer ikke lige nu. Prøv igen.',
     transcribeFailed: 'Kunne ikke transskribere stemmebeskeden.',
-    linearInFlight:
-        'En Linear-sag er ved at blive oprettet for denne feedback. Prøv igen om et øjeblik.',
+    linearInFlight: 'En Linear-sag er ved at blive oprettet for denne feedback. Prøv igen om et øjeblik.',
     linearNotConfigured: 'Linear er ikke konfigureret på dette miljø.',
     linearUnavailable:
         'Linear svarer ikke lige nu. Der blev ikke oprettet noget. Prøv igen.',
@@ -302,8 +299,7 @@ class AdminFeedbackMessages {
     heading: 'Feedback log',
     searchPlaceholder: 'Search by name or content…',
     searchLabel: 'Search by name or content',
-    syncHint:
-        'Checks open items linked to Linear and marks them solved or ignored based on their status in Linear',
+    syncHint: 'Checks open items linked to Linear and marks them solved or ignored based on their status in Linear',
     syncing: 'Syncing…',
     sync_: 'Sync with Linear',
     syncResult: _enSyncResult,
@@ -358,14 +354,11 @@ class AdminFeedbackMessages {
         'Transcription isn\'t configured in this environment.',
     mediaUnreadable: 'The audio file couldn\'t be read from storage.',
     transcodeFailed: 'The audio file couldn\'t be converted. Please try again.',
-    transcriptionUnavailable:
-        'The transcription service isn\'t responding right now. Please try again.',
+    transcriptionUnavailable: 'The transcription service isn\'t responding right now. Please try again.',
     transcribeFailed: 'Couldn\'t transcribe the voice message.',
-    linearInFlight:
-        'A Linear issue is being created for this feedback. Try again in a moment.',
+    linearInFlight: 'A Linear issue is being created for this feedback. Try again in a moment.',
     linearNotConfigured: 'Linear isn\'t configured in this environment.',
-    linearUnavailable:
-        'Linear isn\'t responding right now. Nothing was created. Please try again.',
+    linearUnavailable: 'Linear isn\'t responding right now. Nothing was created. Please try again.',
     linearFailed: 'Couldn\'t create the Linear issue.',
     noRecipientAddress:
         'The sender has no email address, so the reply can\'t be sent.',
@@ -394,13 +387,11 @@ class AdminFeedbackMessages {
     heading: 'Isummersuutit',
     searchPlaceholder: 'Atermik imarisaanilluunniit ujarlerit…',
     searchLabel: 'Atermik imarisaanilluunniit ujarlerit',
-    syncHint:
-        'Suliassat ammasut Linear-imut atasut misissorpai, Linear-imi killiffiat malillugu naammassisutut/soqutiginngisatut nalunaaqutserlugit',
+    syncHint: 'Suliassat ammasut Linear-imut atasut misissorpai, Linear-imi killiffiat malillugu naammassisutut/soqutiginngisatut nalunaaqutserlugit',
     syncing: 'Linear-imit nutarterneqarpoq…',
     sync_: 'Linear-imit nutarteruk',
     syncResult: _klSyncResult,
-    syncFailed:
-        'Linear-imit nutarterneqarsinnaanngilaq. API-mut matuersaat aaqqissuunneqarsimanersoq misissoruk.',
+    syncFailed: 'Linear-imit nutarterneqarsinnaanngilaq. API-mut matuersaat aaqqissuunneqarsimanersoq misissoruk.',
     filterAll: 'Tamaasa',
     filterOpen: 'Ammasut',
     filterSolved: 'Naammassisat',
@@ -454,14 +445,11 @@ class AdminFeedbackMessages {
     transcriptionUnavailable:
         'Allagaanngortitsivik maannakkut akinngilaq. Misileqqiuk.',
     transcribeFailed: 'Nipikkut oqariartuut allagaanngortinneqarsinnaanngilaq.',
-    linearInFlight:
-        'Isummersuummut uunga Linear-imi suliassaq pilersinneqartuuvoq. Utaqqilaarlutit misileqqiuk.',
+    linearInFlight: 'Isummersuummut uunga Linear-imi suliassaq pilersinneqartuuvoq. Utaqqilaarlutit misileqqiuk.',
     linearNotConfigured: 'Linear uani aaqqissuunneqarsimanngilaq.',
-    linearUnavailable:
-        'Linear maannakkut akinngilaq. Sumik pilersitsisoqanngilaq. Misileqqiuk.',
+    linearUnavailable: 'Linear maannakkut akinngilaq. Sumik pilersitsisoqanngilaq. Misileqqiuk.',
     linearFailed: 'Linear-imi issue pilersinneqarsinnaanngilaq.',
-    noRecipientAddress:
-        'Nassiussisoq e-mailimik najugaqanngilaq, taamaattumik akissut nassiunneqarsinnaanngilaq.',
+    noRecipientAddress: 'Nassiussisoq e-mailimik najugaqanngilaq, taamaattumik akissut nassiunneqarsinnaanngilaq.',
     emailDisabled: 'E-mailinik nassiussineq uani qaminneqarsimavoq.',
     replyFailed: 'E-mail nassiunneqarsinnaanngilaq. Misileqqiuk.',
     filterFixed: 'Fixed – not answered',

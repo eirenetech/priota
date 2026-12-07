@@ -8,15 +8,19 @@ part of 'admin_verification.dart';
 typedef AdminVerificationAnnouncedFn = String Function(String date);
 typedef AdminVerificationEnforcedFn = String Function(String date);
 typedef AdminVerificationUnverifiedFn = String Function(num n);
-typedef AdminVerificationAnnounceConfirmBodyFn =
-    String Function(num n, String date);
+typedef AdminVerificationAnnounceConfirmBodyFn = String Function(
+  num n,
+  String date,
+);
 typedef AdminVerificationAnnounceSentFn = String Function(String when, num n);
 typedef AdminVerificationRequestedOnFn = String Function(String when);
 typedef AdminVerificationConsentOnFn = String Function(String when);
 typedef AdminVerificationDismissConfirmBodyFn = String Function(String name);
 typedef AdminVerificationStatusMitidFn = String Function(String when);
-typedef AdminVerificationStatusThetaFn =
-    String Function(String when, String? by);
+typedef AdminVerificationStatusThetaFn = String Function(
+  String when,
+  String? by,
+);
 typedef AdminVerificationStatusThetaNoteFn = String Function(String note);
 typedef AdminVerificationRevokeConfirmBodyFn = String Function(String name);
 typedef AdminVerificationGrantHeadingFn = String Function(String name);

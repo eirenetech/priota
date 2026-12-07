@@ -11,8 +11,9 @@ typedef SettingsNotificationsInAppForFn = String Function(String category);
 typedef SettingsNotificationsHourOptionFn = String Function(String hh);
 typedef SettingsNotificationsPushIsFn = String Function(String state);
 typedef SettingsNotificationsEmailIsFn = String Function(String state);
-typedef SettingsNotificationsRemoveOverrideForFn =
-    String Function(String? group);
+typedef SettingsNotificationsRemoveOverrideForFn = String Function(
+  String? group,
+);
 
 // ---- settingsNotifications.inAppFor ----
 // da (upstream, compiled): (category) => `I appen: ${category}`

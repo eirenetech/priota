@@ -7,8 +7,11 @@
 
 part of 'event_attendance_admin.dart';
 
-typedef EventAttendanceAdminPreviewFn =
-    String Function(num valid, num invalid, num duplicates);
+typedef EventAttendanceAdminPreviewFn = String Function(
+  num valid,
+  num invalid,
+  num duplicates,
+);
 typedef EventAttendanceAdminLineNFn = String Function(num n);
 typedef EventAttendanceAdminGoToLineFn = String Function(num n);
 typedef EventAttendanceAdminAlsoOnLineFn = String Function(num n);
@@ -16,12 +19,19 @@ typedef EventAttendanceAdminTooManyFn = String Function(String max);
 typedef EventAttendanceAdminDiffFn = String Function(num added, num removed);
 typedef EventAttendanceAdminAddedListFn = String Function(num n);
 typedef EventAttendanceAdminRemovedListFn = String Function(num n);
-typedef EventAttendanceAdminSavedListFn =
-    String Function(num added, num removed, num autoApproved);
-typedef EventAttendanceAdminAttendingOfFn =
-    String Function(String attending, String total);
-typedef EventAttendanceAdminRestCountsFn =
-    String Function(String declined, String notResponded);
+typedef EventAttendanceAdminSavedListFn = String Function(
+  num added,
+  num removed,
+  num autoApproved,
+);
+typedef EventAttendanceAdminAttendingOfFn = String Function(
+  String attending,
+  String total,
+);
+typedef EventAttendanceAdminRestCountsFn = String Function(
+  String declined,
+  String notResponded,
+);
 typedef EventAttendanceAdminShowMoreInviteesFn = String Function(String n);
 typedef EventAttendanceAdminInviteOffBodyFn = String Function(num n);
 typedef EventAttendanceAdminRequestsToJoinTabFn = String Function(num n);

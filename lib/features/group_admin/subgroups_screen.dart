@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -57,9 +57,9 @@ class SubGroupsBody extends StatefulWidget {
 
 class _SubGroupsBodyState extends State<SubGroupsBody> {
   late final PagedItems<Group> _list = PagedItems(
-    (cursor) => AppScope.api(
-      context,
-    ).groupsUnder(widget.scope.slug, sort: 'newest', cursor: cursor),
+    (cursor) =>
+        AppScope.api(context)
+            .groupsUnder(widget.scope.slug, sort: 'newest', cursor: cursor),
   );
   bool _showCreate = false;
 

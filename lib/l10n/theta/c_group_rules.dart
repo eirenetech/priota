@@ -63,8 +63,7 @@ class CGroupRulesMessages {
   static const da = CGroupRulesMessages._(
     saveFailed: 'Ændringen kunne ikke gemmes. Prøv igen.',
     rules: 'Regler',
-    intro:
-        'Nummererede enkeltregler, som moderatorer kan henvise til når indhold skjules eller slettes.',
+    intro: 'Nummererede enkeltregler, som moderatorer kan henvise til når indhold skjules eller slettes.',
     titleOf: _daTitleOf,
     bodyOf: _daBodyOf,
     bodyPlaceholder: 'Uddybning (valgfrit)',
@@ -84,8 +83,7 @@ class CGroupRulesMessages {
   static const en = CGroupRulesMessages._(
     saveFailed: 'Couldn\'t save the change. Please try again.',
     rules: 'Rules',
-    intro:
-        'Numbered, single rules that moderators can refer to when content is hidden or deleted.',
+    intro: 'Numbered, single rules that moderators can refer to when content is hidden or deleted.',
     titleOf: _enTitleOf,
     bodyOf: _enBodyOf,
     bodyPlaceholder: 'Details (optional)',
@@ -105,8 +103,7 @@ class CGroupRulesMessages {
   static const kl = CGroupRulesMessages._(
     saveFailed: 'Allannguut toqqorneqarsinnaanngilaq. Misileeqqigit.',
     rules: 'Malittarisassat',
-    intro:
-        'Malittarisassat normulikkat ataasiakkaat, imarisaq isertorneqaraangat peerneqaraangalluunniit nakkutilliisut innersuussutigisinnaasaat.',
+    intro: 'Malittarisassat normulikkat ataasiakkaat, imarisaq isertorneqaraangat peerneqaraangalluunniit nakkutilliisut innersuussutigisinnaasaat.',
     titleOf: _klTitleOf,
     bodyOf: _klBodyOf,
     bodyPlaceholder: 'Itisiliineq (piumagaanni)',

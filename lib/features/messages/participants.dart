@@ -1,7 +1,7 @@
 // Who a conversation is with and what to call it, as
 // next-app/app/beskeder/participants.ts upstream.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/features/messages/models.dart';

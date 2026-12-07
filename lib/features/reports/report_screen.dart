@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -722,9 +722,10 @@ class _PersonReportPageState extends State<PersonReportPage> {
   String? _error;
   final _key = const Uuid().v4();
 
-  Future<ReportTargets> _load() => AppScope.api(
-    context,
-  ).reportTargets(widget.conversationId, userId: widget.userId)..ignore();
+  Future<ReportTargets> _load() =>
+      AppScope.api(context)
+          .reportTargets(widget.conversationId, userId: widget.userId)
+        ..ignore();
 
   @override
   void dispose() {

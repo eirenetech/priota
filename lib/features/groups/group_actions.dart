@@ -3,7 +3,7 @@
 // ApplicationModal, LeaveGroupFlow, GroupReport, GroupNotificationBell,
 // GroupInvite).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -170,9 +170,8 @@ class _LeaveDialogState extends State<_LeaveDialog> {
 
   Future<void> _loadPreview() async {
     try {
-      final p = await AppScope.api(
-        context,
-      ).fetchLeavePreview(widget.group.slug);
+      final p = await AppScope.api(context)
+          .fetchLeavePreview(widget.group.slug);
       if (mounted) setState(() => _preview = p);
     } on ApiException {
       if (mounted) setState(() => _previewFailed = true);
@@ -351,9 +350,8 @@ class _ReportDialogState extends State<_ReportDialog> {
       _outcome = null;
     });
     try {
-      await AppScope.api(
-        context,
-      ).reportGroup(widget.group.id, _reason!, _text.text);
+      await AppScope.api(context)
+          .reportGroup(widget.group.id, _reason!, _text.text);
       if (mounted) setState(() => _outcome = 'sent');
     } on ApiException catch (e) {
       if (mounted) {

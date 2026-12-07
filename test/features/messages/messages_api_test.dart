@@ -31,9 +31,8 @@ void main() {
           ),
         ], page: page(next: 'c2', hasMore: true)),
       });
-      final res = await apiFor(
-        fake,
-      ).inbox(unreadOnly: true, query: 'ann', cursor: 'c1');
+      final res = await apiFor(fake)
+          .inbox(unreadOnly: true, query: 'ann', cursor: 'c1');
       final q = fake.log.single.url.queryParameters;
       expect(q['unreadOnly'], 'true');
       expect(q['q'], 'ann');

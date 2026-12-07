@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:priota/core/api/models.dart';
@@ -155,9 +155,8 @@ class _BroadcastBodyState extends State<BroadcastBody> {
     });
     Future<void> tick() async {
       try {
-        final r = await AppScope.api(
-          context,
-        ).broadcastProgress(widget.scope.slug, id, ifChanged: _state);
+        final r = await AppScope.api(context)
+            .broadcastProgress(widget.scope.slug, id, ifChanged: _state);
         if (!mounted) return;
         setState(() {
           if (!r.unchanged && r.data != null) _active = r.data;

@@ -15,12 +15,16 @@ typedef AuthNoMailFn = RichMsg Function(AuthLinkFn again);
 /// [br] is the line break (upstream `<br />`), e.g. `RichSpan.text('\n')`.
 typedef AuthPitchHeadlineFn = RichMsg Function(RichSpan br);
 typedef AuthConfirmationSentFn = RichMsg Function(RichSpan email);
-typedef AuthSignedInAsOtherFn =
-    RichMsg Function(RichSpan invited, RichSpan name);
+typedef AuthSignedInAsOtherFn = RichMsg Function(
+  RichSpan invited,
+  RichSpan name,
+);
 typedef AuthInvitedToFn = RichMsg Function(RichSpan group);
 typedef AuthSignupCodeSentFn = RichMsg Function(RichSpan email);
-typedef AuthPrivacyNoteFn =
-    RichMsg Function(AuthLinkFn policy, AuthLinkFn terms);
+typedef AuthPrivacyNoteFn = RichMsg Function(
+  AuthLinkFn policy,
+  AuthLinkFn terms,
+);
 
 RichSpan _t(String s) => RichSpan.text(s);
 

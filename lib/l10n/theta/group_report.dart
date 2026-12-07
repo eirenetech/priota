@@ -62,8 +62,7 @@ class GroupReportMessages {
     reportGroup: 'Anmeld gruppe',
     shareGroup: 'Del gruppe',
     moreFor: _daMoreFor,
-    intro:
-        'Din anmeldelse går til Thetas eget team. Gruppens administratorer får det ikke at vide.',
+    intro: 'Din anmeldelse går til Thetas eget team. Gruppens administratorer får det ikke at vide.',
     why: 'Hvorfor anmelder du gruppen?',
     reason: _daReason,
     more: 'Fortæl gerne mere (valgfrit)',
@@ -72,12 +71,10 @@ class GroupReportMessages {
     failed: 'Anmeldelsen blev ikke sendt. Prøv igen.',
     already: 'Du har allerede anmeldt gruppen. Thetas team kigger på det.',
     thanks: 'Tak for din anmeldelse',
-    receipt:
-        'Thetas team kigger på den. Du får besked i klokken, når den er behandlet.',
+    receipt: 'Thetas team kigger på den. Du får besked i klokken, når den er behandlet.',
     messagesHeading: 'Beskeder',
     groupsHeading: 'Grupper',
-    groupsIntro:
-        'Grupper anmeldt til Thetas team. Gruppens administratorer får det ikke at vide.',
+    groupsIntro: 'Grupper anmeldt til Thetas team. Gruppens administratorer får det ikke at vide.',
     noGroupReports: 'Ingen anmeldte grupper endnu',
     reported: _daReported,
     deletedGroup: 'en slettet gruppe',
@@ -87,8 +84,7 @@ class GroupReportMessages {
     reportGroup: 'Report group',
     shareGroup: 'Share group',
     moreFor: _enMoreFor,
-    intro:
-        'Your report goes to Theta\'s own team. The group\'s admins won\'t be told.',
+    intro: 'Your report goes to Theta\'s own team. The group\'s admins won\'t be told.',
     why: 'Why are you reporting the group?',
     reason: _enReason,
     more: 'Tell us more (optional)',
@@ -98,8 +94,7 @@ class GroupReportMessages {
     already:
         'You\'ve already reported this group. Theta\'s team is looking at it.',
     thanks: 'Thanks for your report',
-    receipt:
-        'Theta\'s team will look at it. You\'ll get a notification when it has been handled.',
+    receipt: 'Theta\'s team will look at it. You\'ll get a notification when it has been handled.',
     messagesHeading: 'Messages',
     groupsHeading: 'Groups',
     groupsIntro:
@@ -113,8 +108,7 @@ class GroupReportMessages {
     reportGroup: 'Eqimattaq nalunaarutigiuk',
     shareGroup: 'Eqimattaq siammaruk',
     moreFor: _klMoreFor,
-    intro:
-        'Nalunaarutiginninnerit Theta-p nammineq sulisuinut ingerlassaaq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
+    intro: 'Nalunaarutiginninnerit Theta-p nammineq sulisuinut ingerlassaaq. Eqimattap aqutsisui ilisimatinneqassanngillat.',
     why: 'Sooq eqimattaq nalunaarutigiviuk?',
     reason: _daReason,
     more: 'Annertunerusumik oqaluttuarit (pisariaqanngitsoq)',
@@ -123,12 +117,10 @@ class GroupReportMessages {
     failed: 'Nalunaarutiginninneq nassiunneqanngilaq. Misileeqqigit.',
     already: 'Eqimattaq nalunaarutigereerpat. Theta-p sulisui misissuipput.',
     thanks: 'Nalunaarutiginninnernut qujanaq',
-    receipt:
-        'Theta-p sulisui misissuissapput. Suliarineqareerpat nalunaarfigineqassaatit.',
+    receipt: 'Theta-p sulisui misissuissapput. Suliarineqareerpat nalunaarfigineqassaatit.',
     messagesHeading: 'Oqariartuutit',
     groupsHeading: 'Eqimattat',
-    groupsIntro:
-        'Eqimattat Theta-p sulisuinut nalunaarutigineqartut. Eqimattap aqutsisui ilisimatinneqanngillat.',
+    groupsIntro: 'Eqimattat Theta-p sulisuinut nalunaarutigineqartut. Eqimattap aqutsisui ilisimatinneqanngillat.',
     noGroupReports: 'Suli eqimattanik nalunaarutiginnittoqanngilaq',
     reported: _klReported,
     deletedGroup: 'eqimattaq peerneqarsimasoq',

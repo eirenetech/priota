@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -588,9 +588,8 @@ class _AddToDocumentsState extends State<_AddToDocuments> {
       _error = null;
     });
     try {
-      await AppScope.api(
-        context,
-      ).addToDocuments(widget.groupRef, _file!.uploadId, folderId);
+      await AppScope.api(context)
+          .addToDocuments(widget.groupRef, _file!.uploadId, folderId);
       if (mounted) setState(() => _done = m.addedToDocuments);
     } on ApiException catch (e) {
       if (!mounted) return;

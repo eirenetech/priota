@@ -162,8 +162,7 @@ class CModerationMessages {
     aModerator: 'en moderator',
     copyDeleted: _daCopyDeleted,
     copyEdited: _daCopyEdited,
-    copyUnavailable:
-        'Det anmeldte kan ikke længere vises. Du ser en kopi, der blev gemt, da det blev anmeldt.',
+    copyUnavailable: 'Det anmeldte kan ikke længere vises. Du ser en kopi, der blev gemt, da det blev anmeldt.',
     copyTextOnly: 'Kopien er kun teksten — billeder og filer er ikke med.',
     reportedContent: 'Anmeldt indhold',
     post: 'Opslag',
@@ -185,13 +184,11 @@ class CModerationMessages {
     deletePostTitle: 'Slet opslag?',
     deletePostBody: 'Er du sikker på, at du vil slette dette opslag?',
     hidePostTitle: 'Skjul opslag?',
-    hidePostBody:
-        'Opslaget skjules for alle andre end forfatteren og gruppens moderatorer.',
+    hidePostBody: 'Opslaget skjules for alle andre end forfatteren og gruppens moderatorer.',
     deleteCommentTitle: 'Slet kommentar?',
     deleteCommentBody: 'Er du sikker på, at du vil slette denne kommentar?',
     hideCommentTitle: 'Skjul kommentar?',
-    hideCommentBody:
-        'Kommentaren skjules for alle andre end forfatteren og gruppens moderatorer.',
+    hideCommentBody: 'Kommentaren skjules for alle andre end forfatteren og gruppens moderatorer.',
     deleting: 'Sletter…',
     hiding: 'Skjuler…',
     authorIsNotified: 'Forfatteren får besked om afgørelsen.',
@@ -223,8 +220,7 @@ class CModerationMessages {
     aModerator: 'a moderator',
     copyDeleted: _enCopyDeleted,
     copyEdited: _enCopyEdited,
-    copyUnavailable:
-        'The reported content can no longer be shown. You\'re seeing a copy that was saved when it was reported.',
+    copyUnavailable: 'The reported content can no longer be shown. You\'re seeing a copy that was saved when it was reported.',
     copyTextOnly:
         'The copy is only the text — images and files aren\'t included.',
     reportedContent: 'Reported content',
@@ -247,13 +243,11 @@ class CModerationMessages {
     deletePostTitle: 'Delete post?',
     deletePostBody: 'Are you sure you want to delete this post?',
     hidePostTitle: 'Hide post?',
-    hidePostBody:
-        'The post will be hidden from everyone except the author and the group\'s moderators.',
+    hidePostBody: 'The post will be hidden from everyone except the author and the group\'s moderators.',
     deleteCommentTitle: 'Delete comment?',
     deleteCommentBody: 'Are you sure you want to delete this comment?',
     hideCommentTitle: 'Hide comment?',
-    hideCommentBody:
-        'The comment will be hidden from everyone except the author and the group\'s moderators.',
+    hideCommentBody: 'The comment will be hidden from everyone except the author and the group\'s moderators.',
     deleting: 'Deleting…',
     hiding: 'Hiding…',
     authorIsNotified: 'The author will be told about the decision.',
@@ -286,8 +280,7 @@ class CModerationMessages {
     aModerator: 'nakkutilliisoq',
     copyDeleted: _klCopyDeleted,
     copyEdited: _klCopyEdited,
-    copyUnavailable:
-        'Nalunaarutigineqartoq takuneqarsinnaajunnaarpoq. Nalunaarutigineqarnerani assilinera toqqortaq takuat.',
+    copyUnavailable: 'Nalunaarutigineqartoq takuneqarsinnaajunnaarpoq. Nalunaarutigineqarnerani assilinera toqqortaq takuat.',
     copyTextOnly: 'Assinga allagaannaavoq - assit filillu ilaanngillat.',
     reportedContent: 'Nalunaarutigineqartoq',
     post: 'Allagarsiussaq',
@@ -310,13 +303,11 @@ class CModerationMessages {
     deletePostTitle: 'Ilanngussaq peerniarpiuk?',
     deletePostBody: 'Ilumut ilanngussaq peerniarpiuk?',
     hidePostTitle: 'Allagarsiussaq isertorniarpiuk?',
-    hidePostBody:
-        'Allagarsiussaq allattumut eqimattallu nakkutilliisuinut kisimi takussaassaaq.',
+    hidePostBody: 'Allagarsiussaq allattumut eqimattallu nakkutilliisuinut kisimi takussaassaaq.',
     deleteCommentTitle: 'Oqaaseqaat peerniarpiuk?',
     deleteCommentBody: 'Oqaaseqaat una peerniarluinnarpiuk?',
     hideCommentTitle: 'Oqaaseqaat isertorniarpiuk?',
-    hideCommentBody:
-        'Oqaaseqaat allattup eqimattallu nakkutilliisuinit taamaallaat takuneqassaaq.',
+    hideCommentBody: 'Oqaaseqaat allattup eqimattallu nakkutilliisuinit taamaallaat takuneqassaaq.',
     deleting: 'Peerneqarpoq…',
     hiding: 'Isertorneqarpoq…',
     authorIsNotified: 'Allattoq aalajangiineq pillugu nalunaarfigineqassaaq.',

@@ -94,8 +94,7 @@ class DecisionsMessages {
     thetaHeading: _daThetaHeading,
     thetaReason: _daThetaReason,
     thetaNote: _daThetaNote,
-    thetaWayForward:
-        'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
+    thetaWayForward: 'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
   );
 
   static const en = DecisionsMessages._(
@@ -118,8 +117,7 @@ class DecisionsMessages {
     thetaHeading: _enThetaHeading,
     thetaReason: _enThetaReason,
     thetaNote: _enThetaNote,
-    thetaWayForward:
-        'If this is a mistake, reply to the email Theta sent you. We never say who reported it.',
+    thetaWayForward: 'If this is a mistake, reply to the email Theta sent you. We never say who reported it.',
   );
 
   static const kl = DecisionsMessages._(
@@ -134,8 +132,7 @@ class DecisionsMessages {
     removedContent: 'Peerneqartoq',
     reason: 'Peqqutaa',
     rule: _klRule,
-    noRule:
-        'Nakkutilliisoq malittarissassamut aalajangersimasumut innersuussinngilaq.',
+    noRule: 'Nakkutilliisoq malittarissassamut aalajangersimasumut innersuussinngilaq.',
     moderatorNote: _klModeratorNote,
     seeRules: 'Eqimattap malittarisassai takukkit',
     rephrase: _klRephrase,
@@ -144,8 +141,7 @@ class DecisionsMessages {
     thetaHeading: _daThetaHeading,
     thetaReason: _daThetaReason,
     thetaNote: _daThetaNote,
-    thetaWayForward:
-        'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
+    thetaWayForward: 'Er det en fejl, så svar på mailen, du fik fra Theta. Vi fortæller aldrig, hvem der har anmeldt.',
   );
 
   static DecisionsMessages forLocale(AppLocale locale) => switch (locale) {

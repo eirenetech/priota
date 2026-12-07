@@ -248,8 +248,7 @@ class GroupDocumentsMessages {
     renameFolder: 'Omdøb mappe',
     newFolderIntro:
         'Mappen bliver tom. Du kan flytte filer ind i den bagefter.',
-    renameFolderIntro:
-        'Filerne i mappen bliver, hvor de er — de står bare under det nye navn.',
+    renameFolderIntro: 'Filerne i mappen bliver, hvor de er — de står bare under det nye navn.',
     folderName: 'Mappens navn',
     folderNamePlaceholder: 'Fx Referater',
     folderTaken: _daFolderTaken,
@@ -260,8 +259,7 @@ class GroupDocumentsMessages {
     deleteFolder: 'Slet mappe',
     deleteFolderTitle: _daDeleteFolderTitle,
     folderIsEmpty: 'Mappen er tom.',
-    deleteFolderWarning:
-        'Filerne slettes for alle i gruppen. Det kan ikke fortrydes. Vil du beholde dem, så flyt dem ud af mappen først.',
+    deleteFolderWarning: 'Filerne slettes for alle i gruppen. Det kan ikke fortrydes. Vil du beholde dem, så flyt dem ud af mappen først.',
     deleteFolderAndFiles: 'Slet mappe og filer',
     copyPermanentLink: 'Kopiér et permanent link til dokumentet',
     replaceTitle: 'Udskift filen — dokumentet beholder sit navn og sin mappe',
@@ -284,8 +282,7 @@ class GroupDocumentsMessages {
     uploading: 'Uploader...',
     uploadTo: _daUploadTo,
     uploadDocument: 'Upload dokument',
-    uploadFailed:
-        'Filen kunne ikke lægges op. Tjek at filtypen er tilladt, og prøv igen.',
+    uploadFailed: 'Filen kunne ikke lægges op. Tjek at filtypen er tilladt, og prøv igen.',
     uploadFolder: 'Upload mappe',
     uploadingProgress: _daUploadingProgress,
     folderUploaded: _daFolderUploaded,
@@ -336,8 +333,7 @@ class GroupDocumentsMessages {
     currentLocation: '(it\'s here)',
     newFolderPlaceholder: 'New folder…',
     renameDocument: 'Rename document',
-    renameIntro:
-        'The name is what\'s shown on the shelf. The file itself keeps its filename.',
+    renameIntro: 'The name is what\'s shown on the shelf. The file itself keeps its filename.',
     documentName: 'Document name',
     newFolder: 'New folder',
     renameFolder: 'Rename folder',
@@ -355,8 +351,7 @@ class GroupDocumentsMessages {
     deleteFolder: 'Delete folder',
     deleteFolderTitle: _enDeleteFolderTitle,
     folderIsEmpty: 'The folder is empty.',
-    deleteFolderWarning:
-        'The files are deleted for everyone in the group. This can\'t be undone. To keep them, move them out of the folder first.',
+    deleteFolderWarning: 'The files are deleted for everyone in the group. This can\'t be undone. To keep them, move them out of the folder first.',
     deleteFolderAndFiles: 'Delete folder and files',
     copyPermanentLink: 'Copy a permanent link to the document',
     replaceTitle: 'Replace the file. The document keeps its name and folder',
@@ -379,8 +374,7 @@ class GroupDocumentsMessages {
     uploading: 'Uploading...',
     uploadTo: _enUploadTo,
     uploadDocument: 'Upload document',
-    uploadFailed:
-        'Couldn\'t upload the file. Check that the file type is allowed and try again.',
+    uploadFailed: 'Couldn\'t upload the file. Check that the file type is allowed and try again.',
     uploadFolder: 'Upload folder',
     uploadingProgress: _enUploadingProgress,
     folderUploaded: _enFolderUploaded,
@@ -432,8 +426,7 @@ class GroupDocumentsMessages {
     currentLocation: '(maaniippoq)',
     newFolderPlaceholder: 'Mappi nutaaq…',
     renameDocument: 'Allakkiaq atseqqiguk',
-    renameIntro:
-        'Ateq tassa allattorsimaffimmi takutinneqartoq. Filip nammineq atia allanngortinneqassanngilaq.',
+    renameIntro: 'Ateq tassa allattorsimaffimmi takutinneqartoq. Filip nammineq atia allanngortinneqassanngilaq.',
     documentName: 'Allakkiap atia',
     newFolder: 'Mappi nutaaq',
     renameFolder: 'Mappi atseqqiguk',
@@ -450,8 +443,7 @@ class GroupDocumentsMessages {
     deleteFolder: 'Mappi peeruk',
     deleteFolderTitle: _klDeleteFolderTitle,
     folderIsEmpty: 'Mappi imaqanngilaq.',
-    deleteFolderWarning:
-        'Filit mappiniittut tamarmik piissapput. Utertinneqarsinnaanngillat. Pigiinnarusukkukkit mappimit nuukkit.',
+    deleteFolderWarning: 'Filit mappiniittut tamarmik piissapput. Utertinneqarsinnaanngillat. Pigiinnarusukkukkit mappimit nuukkit.',
     deleteFolderAndFiles: 'Mappi filillu piikkit',
     copyPermanentLink: 'Allakkiamut linki piujuartussaq assiliuk',
     replaceTitle: 'Fili taarseruk - allakkiap atini mappinilu pigiinnassavai.',
@@ -474,8 +466,7 @@ class GroupDocumentsMessages {
     uploading: 'Ilineqarpoq...',
     uploadTo: _klUploadTo,
     uploadDocument: 'Allagaat iliguk',
-    uploadFailed:
-        'Fili ikkunneqarsinnaanngilaq. Filip suussusaa akuerisaanersoq misissoruk, taava misileeqqigit.',
+    uploadFailed: 'Fili ikkunneqarsinnaanngilaq. Filip suussusaa akuerisaanersoq misissoruk, taava misileeqqigit.',
     uploadFolder: 'Upload mappe',
     uploadingProgress: _daUploadingProgress,
     folderUploaded: _daFolderUploaded,
@@ -492,8 +483,7 @@ class GroupDocumentsMessages {
     showMoreDocuments: 'Allakkiat allat takukkit.',
     documentCount: _klDocumentCount,
     documentNotFound: 'Allakkiaq piunngilaq.',
-    documentNotFoundHelp:
-        'Peerneqarsimasinnaavoq, imaluunniit eqimattani ilaasortaaffiginngisanni inissisimasinnaavoq.',
+    documentNotFoundHelp: 'Peerneqarsimasinnaavoq, imaluunniit eqimattani ilaasortaaffiginngisanni inissisimasinnaavoq.',
     openFile: 'Fili ammaruk',
     allDocumentsIn: _klAllDocumentsIn,
     addToDocumentsTitle: 'Tilføj til gruppens dokumenter',

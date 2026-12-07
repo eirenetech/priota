@@ -100,8 +100,7 @@ class GroupAdminAppMessages {
     messengerOnlyAdmins:
         'Kun gruppens administratorer kan importere en Messenger-chat.',
     messengerChatTitle: 'Gruppechat',
-    messengerChatIntro:
-        'Gruppens egen samtale, hvor alle medlemmer er med. Så længe ingen har skrevet i den, kan du hente en gruppechat fra Messenger ind i den.',
+    messengerChatIntro: 'Gruppens egen samtale, hvor alle medlemmer er med. Så længe ingen har skrevet i den, kan du hente en gruppechat fra Messenger ind i den.',
     messengerOpenChat: 'Åbn gruppechatten',
     messengerCreateChat: 'Opret gruppechat',
     messengerCommitting: 'Importerer … det kan tage et minuts tid.',
@@ -112,12 +111,10 @@ class GroupAdminAppMessages {
     messengerNamesTitle: 'Navne fra Messenger',
     messengerUndo: 'Fortryd importen',
     messengerUndoTitle: 'Fortryd importen?',
-    messengerUndoBody:
-        'Alle de importerede beskeder, billeder og reaktioner fjernes fra gruppechatten. Beskeder skrevet siden bliver.',
+    messengerUndoBody: 'Alle de importerede beskeder, billeder og reaktioner fjernes fra gruppechatten. Beskeder skrevet siden bliver.',
     messengerUndone: (title) => 'Importen af "$title" er fortrudt.',
     messengerSomethingWrong: 'Noget gik galt. Prøv igen.',
-    messengerWizardOnWeb:
-        'En ny import (at vælge din Messenger-eksport og koble navnene) laves på Thetas hjemmeside.',
+    messengerWizardOnWeb: 'En ny import (at vælge din Messenger-eksport og koble navnene) laves på Thetas hjemmeside.',
     messengerDraft: (title) => 'En import af "$title" er i gang.',
   );
 
@@ -138,8 +135,7 @@ class GroupAdminAppMessages {
         'Messenger import is not switched on for this group.',
     messengerOnlyAdmins: "Only the group's admins can import a Messenger chat.",
     messengerChatTitle: 'Group chat',
-    messengerChatIntro:
-        "The group's own conversation, with every member in it. As long as nobody has written in it, you can bring a group chat from Messenger into it.",
+    messengerChatIntro: "The group's own conversation, with every member in it. As long as nobody has written in it, you can bring a group chat from Messenger into it.",
     messengerOpenChat: 'Open the group chat',
     messengerCreateChat: 'Create group chat',
     messengerCommitting: 'Importing … it can take a minute.',
@@ -151,12 +147,10 @@ class GroupAdminAppMessages {
     messengerNamesTitle: 'Names from Messenger',
     messengerUndo: 'Undo the import',
     messengerUndoTitle: 'Undo the import?',
-    messengerUndoBody:
-        'All the imported messages, photos and reactions leave the group chat. Messages written since stay.',
+    messengerUndoBody: 'All the imported messages, photos and reactions leave the group chat. Messages written since stay.',
     messengerUndone: (title) => 'The import of "$title" has been undone.',
     messengerSomethingWrong: 'Something went wrong. Try again.',
-    messengerWizardOnWeb:
-        "A new import (choosing your Messenger export and matching the names) is made on Theta's website.",
+    messengerWizardOnWeb: "A new import (choosing your Messenger export and matching the names) is made on Theta's website.",
     messengerDraft: (title) => 'An import of "$title" is under way.',
   );
 

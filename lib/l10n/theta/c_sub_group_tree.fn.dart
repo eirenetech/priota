@@ -8,25 +8,32 @@ part of 'c_sub_group_tree.dart';
 typedef CSubGroupTreeWhoMembersFn = String Function(String? parent);
 typedef CSubGroupTreeWhoMembersApprovalFn = String Function(String? parent);
 typedef CSubGroupTreeWhoSavedFn = String Function(String answer);
-typedef CSubGroupTreePrivacyWarningPublicMembersOnlyFn =
-    String Function(String parent);
+typedef CSubGroupTreePrivacyWarningPublicMembersOnlyFn = String Function(
+  String parent,
+);
 typedef CSubGroupTreeFlipTitleFn = String Function(String parent);
 typedef CSubGroupTreeFlipBodyFn = String Function(String parent);
 typedef CSubGroupTreeFlipMoreFn = String Function(num n);
-typedef CSubGroupTreeFlipWithdrawnFn =
-    String Function(num requests, num invitations);
+typedef CSubGroupTreeFlipWithdrawnFn = String Function(
+  num requests,
+  num invitations,
+);
 typedef CSubGroupTreeFlipDescendantsFn = String Function(num n);
 typedef CSubGroupTreeFlipActorRemovedFn = String Function(String parent);
 typedef CSubGroupTreeFlipConfirmFn = String Function(num n);
 typedef CSubGroupTreeAlsoLeavesFn = String Function(List<String> names);
-typedef CSubGroupTreeRemovalAlsoFn =
-    String Function(String name, List<String> groups);
+typedef CSubGroupTreeRemovalAlsoFn = String Function(
+  String name,
+  List<String> groups,
+);
 typedef CSubGroupTreeRemovalUnknownFn = String Function(String name);
 typedef CSubGroupTreeAlsoJoinsFn = String Function(List<String> names);
 typedef CSubGroupTreeNowMemberOfAllFn = String Function(List<String> names);
 typedef CSubGroupTreeGoToFn = String Function(String name);
-typedef CSubGroupTreeInviteeAlsoJoinsFn =
-    String Function(String who, List<String> names);
+typedef CSubGroupTreeInviteeAlsoJoinsFn = String Function(
+  String who,
+  List<String> names,
+);
 typedef CSubGroupTreeLinkAlsoJoinsFn = String Function(List<String> names);
 typedef CSubGroupTreePlacedUnderFn = String Function(String path);
 typedef CSubGroupTreeAttachPickFn = String Function(String name);

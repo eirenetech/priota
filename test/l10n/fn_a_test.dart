@@ -143,27 +143,23 @@ void main() {
 
     test('about.tally', () {
       expect(
-        AboutMessages.forLocale(
-          da,
-        ).tally((tilfoejet: 3, aendret: 0, fikset: 4)),
+        AboutMessages.forLocale(da)
+            .tally((tilfoejet: 3, aendret: 0, fikset: 4)),
         '3 ting tilføjet og 4 ting fikset',
       );
       expect(
-        AboutMessages.forLocale(
-          en,
-        ).tally((tilfoejet: 1, aendret: 2, fikset: 3)),
+        AboutMessages.forLocale(en)
+            .tally((tilfoejet: 1, aendret: 2, fikset: 3)),
         '1 added, 2 changed and 3 fixed',
       );
       expect(
-        AboutMessages.forLocale(
-          kl,
-        ).tally((tilfoejet: 1, aendret: 0, fikset: 2)),
+        AboutMessages.forLocale(kl)
+            .tally((tilfoejet: 1, aendret: 0, fikset: 2)),
         'ilanngussaq 1 aamma aaqqitat 2',
       );
       expect(
-        AboutMessages.forLocale(
-          da,
-        ).tally((tilfoejet: 0, aendret: 0, fikset: 0)),
+        AboutMessages.forLocale(da)
+            .tally((tilfoejet: 0, aendret: 0, fikset: 0)),
         '',
       );
     });
@@ -206,9 +202,8 @@ void main() {
     });
 
     test('a ReactNode with a Greenlandic ending after it', () {
-      final msg = DmsMessages.forLocale(
-        kl,
-      ).groupChatFor(const RichSpan.link('Kor', '/grupper/kor'), 'Kor');
+      final msg = DmsMessages.forLocale(kl)
+          .groupChatFor(const RichSpan.link('Kor', '/grupper/kor'), 'Kor');
       expect(
         msg.plain,
         'Eqimattatut oqaloqatigiinneq Kor-ip ilaasortaanut tamanut',
@@ -250,15 +245,13 @@ void main() {
   test('a date message, with the date formatted as Theta does', () {
     final when = DateTime(2026, 10, 2);
     expect(
-      CPollsMessages.forLocale(
-        da,
-      ).closesOn(DateFormat('d. MMM y', da.intlTag).format(when)),
+      CPollsMessages.forLocale(da)
+          .closesOn(DateFormat('d. MMM y', da.intlTag).format(when)),
       'Lukker 2. okt. 2026',
     );
     expect(
-      CPollsMessages.forLocale(
-        en,
-      ).closesOn(DateFormat('d MMM y', en.intlTag).format(when)),
+      CPollsMessages.forLocale(en)
+          .closesOn(DateFormat('d MMM y', en.intlTag).format(when)),
       'Closes 2 Oct 2026',
     );
   });
@@ -280,9 +273,9 @@ void main() {
 
     test('auth.confirmationSent joins JSX lines with a space', () {
       expect(
-        AuthMessages.forLocale(
-          en,
-        ).confirmationSent(const RichSpan.bold('a@b.dk')).plain,
+        AuthMessages.forLocale(en)
+            .confirmationSent(const RichSpan.bold('a@b.dk'))
+            .plain,
         "We've sent a confirmation email to a@b.dk. Click the link to activate your account.",
       );
     });
@@ -293,17 +286,16 @@ void main() {
         'Handled by Ann',
       );
       expect(
-        CDmsMessages.forLocale(
-          en,
-        ).handledBy('Ann', const RichSpan.text('today')).plain,
+        CDmsMessages.forLocale(en)
+            .handledBy('Ann', const RichSpan.text('today'))
+            .plain,
         'Handled by Ann today',
       );
     });
 
     test('cComposer.submitHint', () {
-      final msg = CComposerMessages.forLocale(
-        en,
-      ).submitHint((k) => RichSpan.bold(k), 'Ctrl');
+      final msg = CComposerMessages.forLocale(en)
+          .submitHint((k) => RichSpan.bold(k), 'Ctrl');
       expect(msg.plain, 'Ctrl + Enter to send · Enter for a new line');
       expect(msg.spans.first.bold, isTrue);
     });

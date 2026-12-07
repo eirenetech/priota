@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/api_client.dart';
@@ -70,9 +70,8 @@ class _NotificationMuteDialogState extends State<NotificationMuteDialog> {
       _options = null;
     });
     try {
-      final o = await AppScope.api(
-        context,
-      ).notificationMuteOptions(widget.notificationId);
+      final o = await AppScope.api(context)
+          .notificationMuteOptions(widget.notificationId);
       if (!mounted) return;
       final opened = MuteDraft.of(o);
       final hasInApp = o.category?.inApp != null;
@@ -104,9 +103,8 @@ class _NotificationMuteDialogState extends State<NotificationMuteDialog> {
       _saveError = null;
     });
     try {
-      await AppScope.api(
-        context,
-      ).updateNotificationMuteOptions(widget.notificationId, patch);
+      await AppScope.api(context)
+          .updateNotificationMuteOptions(widget.notificationId, patch);
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;

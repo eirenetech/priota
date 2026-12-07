@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
 import 'package:priota/core/api/api_client.dart';
@@ -180,9 +180,8 @@ class _NotifyOnFlagsCardState extends State<NotifyOnFlagsCard> {
       return;
     }
     try {
-      final m = await AppScope.api(
-        context,
-      ).getMembership(widget.scope.slug, me.id);
+      final m = await AppScope.api(context)
+          .getMembership(widget.scope.slug, me.id);
       if (!mounted) return;
       setState(() {
         _hasRow = true;
@@ -207,9 +206,8 @@ class _NotifyOnFlagsCardState extends State<NotifyOnFlagsCard> {
       _failed = false;
     });
     try {
-      final m = await AppScope.api(
-        context,
-      ).setNotifyOnFlags(widget.scope.slug, next);
+      final m = await AppScope.api(context)
+          .setNotifyOnFlags(widget.scope.slug, next);
       if (mounted) setState(() => _notify = m.notifyOnFlags);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
@@ -280,9 +278,9 @@ class _ModerationQueueState extends State<ModerationQueue> {
   String? _error;
 
   PagedItems<Flag> _listFor(String status) => PagedItems(
-    (cursor) => AppScope.api(
-      context,
-    ).groupFlags(widget.scope.slug, status, cursor: cursor),
+    (cursor) =>
+        AppScope.api(context)
+            .groupFlags(widget.scope.slug, status, cursor: cursor),
   );
 
   @override

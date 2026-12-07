@@ -144,43 +144,34 @@ class VerificationGateMessages {
 
   static const da = VerificationGateMessages._(
     sheetTitle: 'Bekræft, at du er dig',
-    sheetWhy:
-        'På Theta møder du rigtige mennesker. Derfor skal du være verificeret, før du kan skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Du kan stadig læse med.',
+    sheetWhy: 'På Theta møder du rigtige mennesker. Derfor skal du være verificeret, før du kan skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Du kan stadig læse med.',
     sheetWhyAnnounced: _daSheetWhyAnnounced,
     sheetMitidHint: 'Det tager under et minut med MitID.',
     noMitid: 'Har du ikke MitID?',
     whyLink: 'Hvorfor skal jeg verificere mig?',
-    mitidPromise:
-        'Vi bruger kun MitID til at tjekke, at den samme person ikke opretter flere konti. Vi gemmer hverken dit CPR-nummer eller andre oplysninger, der kan bruges til at identificere dig personligt.',
+    mitidPromise: 'Vi bruger kun MitID til at tjekke, at den samme person ikke opretter flere konti. Vi gemmer hverken dit CPR-nummer eller andre oplysninger, der kan bruges til at identificere dig personligt.',
     heldTitle: 'Dit ønske om at blive medlem er gemt',
-    heldBody:
-        'Vi husker det for dig. Så snart du er verificeret, bliver du medlem, eller din anmodning bliver sendt til gruppens administratorer.',
+    heldBody: 'Vi husker det for dig. Så snart du er verificeret, bliver du medlem, eller din anmodning bliver sendt til gruppens administratorer.',
     requestTitle: 'Bliv verificeret af Theta',
-    requestIntro:
-        'Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Du viser et pas eller kørekort med dit CPR-nummer til kameraet. Du sender os ikke noget. Det kan tage op til 7 dage, før vi vender tilbage, men vi prøver at komme igennem anmodningerne så hurtigt som muligt.',
+    requestIntro: 'Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Du viser et pas eller kørekort med dit CPR-nummer til kameraet. Du sender os ikke noget. Det kan tage op til 7 dage, før vi vender tilbage, men vi prøver at komme igennem anmodningerne så hurtigt som muligt.',
     reasonLabel: 'Hvorfor kan du ikke bruge MitID?',
-    consentLabel:
-        'Jeg giver samtykke til, at Theta ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.',
+    consentLabel: 'Jeg giver samtykke til, at Theta ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.',
     send: 'Send anmodning',
     sending: 'Sender…',
     back: 'Tilbage til MitID',
     requestFailed: 'Anmodningen blev ikke sendt. Prøv igen.',
     sentTitle: 'Anmodning sendt',
-    sentBody:
-        'Vi skriver til dig for at aftale et tidspunkt for videomødet. Det kan tage op til 7 dage, men vi prøver at svare så hurtigt som muligt.',
+    sentBody: 'Vi skriver til dig for at aftale et tidspunkt for videomødet. Det kan tage op til 7 dage, men vi prøver at svare så hurtigt som muligt.',
     sentOn: _daSentOn,
     announcedTitle: _daAnnouncedTitle,
     announcedBody: _daAnnouncedBody,
     enforcedTitle: 'Du kan læse med, men ikke deltage endnu',
-    enforcedBody:
-        'Du skal være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.',
+    enforcedBody: 'Du skal være verificeret for at skrive opslag, kommentere, reagere, blive medlem af grupper og sende beskeder. Det tager under et minut med MitID.',
     verifiedByTheta: 'Verificeret af Theta',
     confirmedByTheta: _daConfirmedByTheta,
-    byThetaExplained:
-        'Theta har bekræftet din identitet. Du kan også tilføje MitID; så står der MitID på dit mærke.',
+    byThetaExplained: 'Theta har bekræftet din identitet. Du kan også tilføje MitID; så står der MitID på dit mærke.',
     heldHeading: 'Venter på, at du bliver verificeret',
-    heldJoinsIntro:
-        'Du bliver medlem af disse grupper, eller din anmodning bliver sendt, så snart du er verificeret:',
+    heldJoinsIntro: 'Du bliver medlem af disse grupper, eller din anmodning bliver sendt, så snart du er verificeret:',
     heldGroupsIntro:
         'Disse fællesskaber bliver oprettet, så snart du er verificeret:',
     meetingHeading: 'Verificering uden MitID',
@@ -197,10 +188,8 @@ class VerificationGateMessages {
     recipientReadOnly: _daRecipientReadOnly,
     launchTitle: 'Ét skridt mangler: bekræft, at du er dig',
     launchBody: _daLaunchBody,
-    launchMeeting:
-        'Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Theta har verificeret dig.',
-    launchHint:
-        'Før fællesskabet bliver oprettet, skal du bekræfte, at du er dig, med MitID.',
+    launchMeeting: 'Kan du ikke bruge MitID, kan vi verificere dig i et kort videomøde. Dit fællesskab bliver oprettet, så snart Theta har verificeret dig.',
+    launchHint: 'Før fællesskabet bliver oprettet, skal du bekræfte, at du er dig, med MitID.',
     launchCreated: _daLaunchCreated,
     launchCreating: _daLaunchCreating,
     launchSeeGroups: 'Se dine grupper',
@@ -212,43 +201,34 @@ class VerificationGateMessages {
 
   static const en = VerificationGateMessages._(
     sheetTitle: 'Confirm it\'s really you',
-    sheetWhy:
-        'On Theta you meet real people. That\'s why you need to be verified before you can post, comment, react, join groups and send messages. You can still read along.',
+    sheetWhy: 'On Theta you meet real people. That\'s why you need to be verified before you can post, comment, react, join groups and send messages. You can still read along.',
     sheetWhyAnnounced: _enSheetWhyAnnounced,
     sheetMitidHint: 'It takes less than a minute with MitID.',
     noMitid: 'Don\'t have MitID?',
     whyLink: 'Why do I have to verify?',
-    mitidPromise:
-        'We only use MitID to check that the same person doesn\'t create several accounts. We keep neither your CPR number nor anything else that can be used to identify you personally.',
+    mitidPromise: 'We only use MitID to check that the same person doesn\'t create several accounts. We keep neither your CPR number nor anything else that can be used to identify you personally.',
     heldTitle: 'Your request to join is saved',
-    heldBody:
-        'We\'ll remember it for you. As soon as you\'re verified you become a member, or your request is sent to the group\'s admins.',
+    heldBody: 'We\'ll remember it for you. As soon as you\'re verified you become a member, or your request is sent to the group\'s admins.',
     requestTitle: 'Get verified by Theta',
-    requestIntro:
-        'If you can\'t use MitID, we can verify you in a short video meeting. You show a passport or driving licence with your CPR number to the camera. You don\'t send us anything. It can take up to 7 days before you hear from us, but we try to get through the requests as quickly as we can.',
+    requestIntro: 'If you can\'t use MitID, we can verify you in a short video meeting. You show a passport or driving licence with your CPR number to the camera. You don\'t send us anything. It can take up to 7 days before you hear from us, but we try to get through the requests as quickly as we can.',
     reasonLabel: 'Why can\'t you use MitID?',
-    consentLabel:
-        'I consent to Theta seeing my CPR number in the meeting and storing only a one-way code of it, so the same number can\'t verify two accounts.',
+    consentLabel: 'I consent to Theta seeing my CPR number in the meeting and storing only a one-way code of it, so the same number can\'t verify two accounts.',
     send: 'Send request',
     sending: 'Sending…',
     back: 'Back to MitID',
     requestFailed: 'The request wasn\'t sent. Please try again.',
     sentTitle: 'Request sent',
-    sentBody:
-        'We\'ll write to you to arrange a time for the video meeting. It can take up to 7 days, but we try to answer as quickly as we can.',
+    sentBody: 'We\'ll write to you to arrange a time for the video meeting. It can take up to 7 days, but we try to answer as quickly as we can.',
     sentOn: _enSentOn,
     announcedTitle: _enAnnouncedTitle,
     announcedBody: _enAnnouncedBody,
     enforcedTitle: 'You can read, but not take part yet',
-    enforcedBody:
-        'You need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with MitID.',
+    enforcedBody: 'You need to be verified to post, comment, react, join groups and send messages. It takes less than a minute with MitID.',
     verifiedByTheta: 'Verified by Theta',
     confirmedByTheta: _enConfirmedByTheta,
-    byThetaExplained:
-        'Theta has confirmed your identity. You can add MitID as well; your badge then says MitID.',
+    byThetaExplained: 'Theta has confirmed your identity. You can add MitID as well; your badge then says MitID.',
     heldHeading: 'Waiting for you to be verified',
-    heldJoinsIntro:
-        'You become a member of these groups, or your request is sent, as soon as you\'re verified:',
+    heldJoinsIntro: 'You become a member of these groups, or your request is sent, as soon as you\'re verified:',
     heldGroupsIntro:
         'These communities are created as soon as you\'re verified:',
     meetingHeading: 'Verification without MitID',
@@ -265,10 +245,8 @@ class VerificationGateMessages {
     recipientReadOnly: _enRecipientReadOnly,
     launchTitle: 'One step left: confirm it\'s really you',
     launchBody: _enLaunchBody,
-    launchMeeting:
-        'If you can\'t use MitID, we can verify you in a short video meeting. Your community is created as soon as Theta has verified you.',
-    launchHint:
-        'Before the community is created, you confirm it\'s really you with MitID.',
+    launchMeeting: 'If you can\'t use MitID, we can verify you in a short video meeting. Your community is created as soon as Theta has verified you.',
+    launchHint: 'Before the community is created, you confirm it\'s really you with MitID.',
     launchCreated: _enLaunchCreated,
     launchCreating: _enLaunchCreating,
     launchSeeGroups: 'See your groups',
@@ -279,43 +257,34 @@ class VerificationGateMessages {
 
   static const kl = VerificationGateMessages._(
     sheetTitle: 'Illiunerit uppernarsaruk',
-    sheetWhy:
-        'Theta-mi inuit piviusut naapittarpatit. Taamaattumik allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. Suli atuarsinnaavutit.',
+    sheetWhy: 'Theta-mi inuit piviusut naapittarpatit. Taamaattumik allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. Suli atuarsinnaavutit.',
     sheetWhyAnnounced: _klSheetWhyAnnounced,
     sheetMitidHint: 'MitID atorlugu minutti ataallugu sivisussuseqarpoq.',
     noMitid: 'MitID-mik peqanngilatit?',
     whyLink: 'Sooq kinaassusera uppernarsartariaqarpara?',
-    mitidPromise:
-        'MitID taamaallaat atorparput inuk ataaseq kontonik arlalinnik pilersitsinnginnersoq misissorniarlugu. CPR-normut toqqorneq ajorparput, paasissutissallu allat inuttut ilisarineqarnissannut atorneqarsinnaasut toqqorneq ajorpavut.',
+    mitidPromise: 'MitID taamaallaat atorparput inuk ataaseq kontonik arlalinnik pilersitsinnginnersoq misissorniarlugu. CPR-normut toqqorneq ajorparput, paasissutissallu allat inuttut ilisarineqarnissannut atorneqarsinnaasut toqqorneq ajorpavut.',
     heldTitle: 'Ilaasortanngorusunnerit toqqorneqarpoq',
-    heldBody:
-        'Sinnerlutit eqqaamassavarput. Uppernarsarneqarniariaruit ilaasortanngussaatit imaluunniit qinnuteqaatit eqimattami aqutsisunut nassiunneqassaaq.',
+    heldBody: 'Sinnerlutit eqqaamassavarput. Uppernarsarneqarniariaruit ilaasortanngussaatit imaluunniit qinnuteqaatit eqimattami aqutsisunut nassiunneqassaaq.',
     requestTitle: 'Theta-mit uppernarsartigit',
-    requestIntro:
-        'MitID atorsinnaanngikkukku videokkut sivikitsumik uppernarsaatissavatsigit. Passinni biilernermulluunniit allagartanni inuttut normut allassimasoq assiliissummut takutissavat. Nassissanngilatsigut. Ullut 7-it tikillugit ingerlasinnaapput utertigineqarnissannut, qinnuteqaatilli piaartumik suliariniartarpagut.',
+    requestIntro: 'MitID atorsinnaanngikkukku videokkut sivikitsumik uppernarsaatissavatsigit. Passinni biilernermulluunniit allagartanni inuttut normut allassimasoq assiliissummut takutissavat. Nassissanngilatsigut. Ullut 7-it tikillugit ingerlasinnaapput utertigineqarnissannut, qinnuteqaatilli piaartumik suliariniartarpagut.',
     reasonLabel: 'Sooq MitID atorsinnaanngiliuk?',
-    consentLabel:
-        'Jeg giver samtykke til, at Theta ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.',
+    consentLabel: 'Jeg giver samtykke til, at Theta ser mit CPR-nummer i mødet og kun gemmer en envejskode af det, så samme nummer ikke kan verificere to konti.',
     send: 'Qinnuteqaat nassiuguk',
     sending: 'Nassiunneqarpoq…',
     back: 'MitID-mut uterit',
     requestFailed: 'Qinnuteqaat nassiunneqanngilaq. Misileeqqigit.',
     sentTitle: 'Qinnuteqaat nassiunneqarpoq',
-    sentBody:
-        'Videokkut ataatsimiinnissaq qaqugu pissanersoq isumaqatigiissutiginiarlugu allaffigaatsigit. Ullut 7-it tikillugit ingerlasinnaapput sapinngisamilli piaartumik akissuteqassaagut.',
+    sentBody: 'Videokkut ataatsimiinnissaq qaqugu pissanersoq isumaqatigiissutiginiarlugu allaffigaatsigit. Ullut 7-it tikillugit ingerlasinnaapput sapinngisamilli piaartumik akissuteqassaagut.',
     sentOn: _klSentOn,
     announcedTitle: _klAnnouncedTitle,
     announcedBody: _klAnnouncedBody,
     enforcedTitle: 'Atuarsinnaavutit, kisianni suli peqataasinnaanngilatit',
-    enforcedBody:
-        'Allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. MitID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.',
+    enforcedBody: 'Allagarsiussanik allanniaruit, oqaaseqarniaruit, qisuariarniaruit, eqimattanut ilaasortanngorniaruit oqariartuutinilluunniit nassiussiniaruit uppernarsarneqarsimasariaqarputit. MitID atorlugu minutsi ataaseq inorlugu sivisussuseqarpoq.',
     verifiedByTheta: 'Theta-mit uppernarsarneqarpoq',
     confirmedByTheta: _klConfirmedByTheta,
-    byThetaExplained:
-        'Theta-p kinaassutsit uppernarsarpaa. MitID aamma ilanngussinnaavat; taava ilisarnaatinni MitID allassimassaaq.',
+    byThetaExplained: 'Theta-p kinaassutsit uppernarsarpaa. MitID aamma ilanngussinnaavat; taava ilisarnaatinni MitID allassimassaaq.',
     heldHeading: 'Uppernarsarneqarnissat utaqqineqarpoq',
-    heldJoinsIntro:
-        'Uppernarsarneqariaruit eqimattanut makkununnga ilaasortanngussaatit, imaluunniit qinnuteqaatit nassiunneqassaaq:',
+    heldJoinsIntro: 'Uppernarsarneqariaruit eqimattanut makkununnga ilaasortanngussaatit, imaluunniit qinnuteqaatit nassiunneqassaaq:',
     heldGroupsIntro:
         'Peqatigiinnerit makku uppernarsarneqariaruit pilersinneqassapput:',
     meetingHeading: 'MitID atornagu uppernarsaaneq',
@@ -333,15 +302,12 @@ class VerificationGateMessages {
     launchTitle:
         'Ataatsimik alloriarnissat amigaataavoq. Illiunerit uppernarsaruk',
     launchBody: _klLaunchBody,
-    launchMeeting:
-        'MitID atorsinnaanngikkukku videokkut sivikitsumik kinaanerit uppernarsartissinnaavarput. Peqatigiinnerit pilersinneqassaaq Thetamit uppernarsarneqareeruit.',
-    launchHint:
-        'Peqatigiinneq pilersinneqartinnagu MitID atorlugu illiunerit uppernarsassavat.',
+    launchMeeting: 'MitID atorsinnaanngikkukku videokkut sivikitsumik kinaanerit uppernarsartissinnaavarput. Peqatigiinnerit pilersinneqassaaq Thetamit uppernarsarneqareeruit.',
+    launchHint: 'Peqatigiinneq pilersinneqartinnagu MitID atorlugu illiunerit uppernarsassavat.',
     launchCreated: _klLaunchCreated,
     launchCreating: _klLaunchCreating,
     launchSeeGroups: 'Eqimattat peqataaffigisatit takukkit',
-    guestSignupHint:
-        'Suli uppernarsarneqanngilatit, taamaattumik pulaartutut nalunaarsorneqassaatit.',
+    guestSignupHint: 'Suli uppernarsarneqanngilatit, taamaattumik pulaartutut nalunaarsorneqassaatit.',
     dmReadOnly: 'Akissuteqarniaruit uppernarsarneqaqqaartariaqarputit.',
     dmVerify: 'Uppernarsartigit',
   );
