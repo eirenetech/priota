@@ -1,270 +1,230 @@
 // HAND-WRITTEN Dart ports of the function messages in dms.tsx
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'dms.dart';
 
-typedef DmsConversationWithFn = String Function(Object? a0);
-typedef DmsYourselfFn = String Function(Object? a0);
-typedef DmsNewMessagesArrivedFn = String Function(Object? a0);
-typedef DmsMessageHitsFn = String Function(Object? a0, Object? a1);
-typedef DmsConversationCountFn = String Function(Object? a0, Object? a1);
-typedef DmsMineExcerptFn = String Function(Object? a0);
-typedef DmsAttachmentKindFn = String Function(Object? a0);
-typedef DmsBlockedPeopleFn = String Function(Object? a0, Object? a1);
-typedef DmsParticipantCountFn = String Function(Object? a0);
-typedef DmsGroupChatForFn = String Function(Object? a0, Object? a1);
-typedef DmsAndMoreMembersFn = String Function(Object? a0);
-typedef DmsParticipantsAndYouFn = String Function(Object? a0);
-typedef DmsTenureDaysFn = String Function(Object? a0);
-typedef DmsTenureWeeksFn = String Function(Object? a0);
-typedef DmsTenureMonthsFn = String Function(Object? a0);
-typedef DmsTenureYearsFn = String Function(Object? a0, Object? a1);
-typedef DmsListSeparatorFn = String Function(Object? a0, Object? a1);
-typedef DmsBothMembersOfGroupFn = String Function(Object? a0);
-typedef DmsRequestFromFn = String Function(Object? a0, Object? a1);
-typedef DmsMoreWaitingFn = String Function(Object? a0);
-typedef DmsRequestNotToldFn = String Function(Object? a0);
-typedef DmsReplyingToFn = String Function(Object? a0);
-typedef DmsRepliedYouToFn = String Function(Object? a0);
-typedef DmsRepliedToYouFn = String Function(Object? a0);
-typedef DmsRepliedToFn = String Function(Object? a0, Object? a1);
-typedef DmsRepliedSelfFn = String Function(Object? a0);
-typedef DmsRepliedGoneFn = String Function(Object? a0);
-typedef DmsQuoteLabelFn = String Function(Object? a0, Object? a1);
-typedef DmsQuoteLabelYouFn = String Function(Object? a0);
+typedef DmsConversationWithFn = String Function(String names);
+typedef DmsYourselfFn = String Function(String name);
+typedef DmsNewMessagesArrivedFn = String Function(num n);
+typedef DmsMessageHitsFn = String Function(num n, bool more);
+typedef DmsConversationCountFn = String Function(num n, bool more);
+typedef DmsMineExcerptFn = RichMsg Function(RichSpan excerpt);
+
+/// [kind] is `image`, `video`, `audio` or `file`.
+typedef DmsAttachmentKindFn = String Function(String kind);
+typedef DmsBlockedPeopleFn = String Function(num listed, bool more);
+typedef DmsParticipantCountFn = String Function(num n);
+
+/// [group] is the group's name as shown (a link); [name] the same name as
+/// text, for the Greenlandic ending.
+typedef DmsGroupChatForFn = RichMsg Function(RichSpan group, String name);
+typedef DmsAndMoreMembersFn = String Function(num n);
+typedef DmsParticipantsAndYouFn = String Function(String names);
+typedef DmsTenureDaysFn = String Function(num n);
+typedef DmsTenureWeeksFn = String Function(num n);
+typedef DmsTenureMonthsFn = String Function(num n);
+typedef DmsTenureYearsFn = String Function(num years, num months);
+
+/// What goes before item [i] of [n] in a list of names.
+typedef DmsListSeparatorFn = String Function(num i, num n);
+typedef DmsBothMembersOfGroupFn = String Function(String group);
+typedef DmsRequestFromFn = RichMsg Function(RichSpan name, bool isGroup);
+typedef DmsMoreWaitingFn = String Function(num n);
+typedef DmsRequestNotToldFn = String Function(String firstName);
+typedef DmsReplyingToFn = String Function(String name);
+typedef DmsRepliedYouToFn = String Function(String to);
+typedef DmsRepliedToYouFn = String Function(String from);
+typedef DmsRepliedToFn = String Function(String from, String to);
+typedef DmsRepliedSelfFn = String Function(String from);
+typedef DmsRepliedGoneFn = String Function(String from);
+typedef DmsQuoteLabelFn = String Function(String to, String text);
+typedef DmsQuoteLabelYouFn = String Function(String text);
 
 // ---- dms.conversationWith ----
-// da (upstream, compiled): (names) => `Beskeder \u2014 ${names}`
-// en (upstream, compiled): (names) => `Messages \u2014 ${names}`
-// kl (upstream, compiled): (names) => `Oqariartuutit \u2014 ${names}`
-String _daConversationWith(Object? a0) => todoMessage('dms.conversationWith', [a0]);
-String _enConversationWith(Object? a0) => todoMessage('dms.conversationWith', [a0]);
-String _klConversationWith(Object? a0) => todoMessage('dms.conversationWith', [a0]);
+String _daConversationWith(String names) => 'Beskeder — $names';
+String _enConversationWith(String names) => 'Messages — $names';
+String _klConversationWith(String names) => 'Oqariartuutit — $names';
 
 // ---- dms.yourself ----
-// da (upstream, compiled): (name) => `${name} (dig)`
-// en (upstream, compiled): (name) => `${name} (you)`
-// kl (upstream, compiled): (name) => `${name} (illit)`
-String _daYourself(Object? a0) => todoMessage('dms.yourself', [a0]);
-String _enYourself(Object? a0) => todoMessage('dms.yourself', [a0]);
-String _klYourself(Object? a0) => todoMessage('dms.yourself', [a0]);
+String _daYourself(String name) => '$name (dig)';
+String _enYourself(String name) => '$name (you)';
+String _klYourself(String name) => '$name (illit)';
 
 // ---- dms.newMessagesArrived ----
-// da (upstream, compiled): (n) => n === 1 ? "1 ny besked" : `${n} nye beskeder`
-// en (upstream, compiled): (n) => n === 1 ? "1 new message" : `${n} new messages`
-// kl (upstream, compiled): (n) => n === 1 ? "Oqariartuut nutaaq 1" : `Oqariartuutit nutaat ${n}`
-String _daNewMessagesArrived(Object? a0) => todoMessage('dms.newMessagesArrived', [a0]);
-String _enNewMessagesArrived(Object? a0) => todoMessage('dms.newMessagesArrived', [a0]);
-String _klNewMessagesArrived(Object? a0) => todoMessage('dms.newMessagesArrived', [a0]);
+String _daNewMessagesArrived(num n) => n == 1 ? '1 ny besked' : '$n nye beskeder';
+String _enNewMessagesArrived(num n) => n == 1 ? '1 new message' : '$n new messages';
+String _klNewMessagesArrived(num n) => n == 1 ? 'Oqariartuut nutaaq 1' : 'Oqariartuutit nutaat $n';
 
 // ---- dms.messageHits ----
-// da (upstream, compiled): (n, more) => more ? `Over ${n} beskeder` : n === 1 ? "1 besked" : `${n} beskeder`
-// en (upstream, compiled): (n, more) => more ? `More than ${n} messages` : n === 1 ? "1 message" : `${n} messages`
-// kl (upstream, compiled): (n, more) => more ? `Over ${n} beskeder` : n === 1 ? "1 besked" : `${n} beskeder`
-String _daMessageHits(Object? a0, Object? a1) => todoMessage('dms.messageHits', [a0, a1]);
-String _enMessageHits(Object? a0, Object? a1) => todoMessage('dms.messageHits', [a0, a1]);
-String _klMessageHits(Object? a0, Object? a1) => todoMessage('dms.messageHits', [a0, a1]);
+String _daMessageHits(num n, bool more) =>
+    more ? 'Over $n beskeder' : (n == 1 ? '1 besked' : '$n beskeder');
+String _enMessageHits(num n, bool more) =>
+    more ? 'More than $n messages' : (n == 1 ? '1 message' : '$n messages');
+String _klMessageHits(num n, bool more) =>
+    more ? 'Oqariartuutit $n sinnerlugit' : (n == 1 ? 'Oqariartuut 1' : 'Oqariartuutit $n');
 
 // ---- dms.conversationCount ----
-// da (upstream, compiled): (n, more) => more ? `Over ${n} samtaler` : n === 1 ? "1 samtale" : `${n} samtaler`
-// en (upstream, compiled): (n, more) => more ? `More than ${n} conversations` : n === 1 ? "1 conversation" : `${n} conversations`
-// kl (upstream, compiled): (n, more) => more ? `Oqaloqatigiinnerit ${n} sinnerlugit` : n === 1 ? "Oqaloqatigiinneq 1" : `Oqaloqatigiinnerit ${n}`
-String _daConversationCount(Object? a0, Object? a1) => todoMessage('dms.conversationCount', [a0, a1]);
-String _enConversationCount(Object? a0, Object? a1) => todoMessage('dms.conversationCount', [a0, a1]);
-String _klConversationCount(Object? a0, Object? a1) => todoMessage('dms.conversationCount', [a0, a1]);
+String _daConversationCount(num n, bool more) =>
+    more ? 'Over $n samtaler' : (n == 1 ? '1 samtale' : '$n samtaler');
+String _enConversationCount(num n, bool more) =>
+    more ? 'More than $n conversations' : (n == 1 ? '1 conversation' : '$n conversations');
+String _klConversationCount(num n, bool more) =>
+    more ? 'Oqaloqatigiinnerit $n sinnerlugit' : (n == 1 ? 'Oqaloqatigiinneq 1' : 'Oqaloqatigiinnerit $n');
 
 // ---- dms.mineExcerpt ----
-// da (upstream, compiled): (excerpt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Du: ", excerpt ] })
-// en (upstream, compiled): (excerpt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "You: ", excerpt ] })
-// kl (upstream, compiled): (excerpt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Illit: ", excerpt ] })
-String _daMineExcerpt(Object? a0) => todoMessage('dms.mineExcerpt', [a0]);
-String _enMineExcerpt(Object? a0) => todoMessage('dms.mineExcerpt', [a0]);
-String _klMineExcerpt(Object? a0) => todoMessage('dms.mineExcerpt', [a0]);
+RichMsg _daMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('Du: '), excerpt]);
+RichMsg _enMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('You: '), excerpt]);
+RichMsg _klMineExcerpt(RichSpan excerpt) => RichMsg([const RichSpan.text('Illit: '), excerpt]);
 
 // ---- dms.attachmentKind ----
-// da (upstream, compiled): (kind) => ({ image: "Billede", video: "Video", audio: "Lyd", file: "Fil" })[kind]
-// en (upstream, compiled): (kind) => ({ image: "Image", video: "Video", audio: "Audio", file: "File" })[kind]
-// kl (upstream, compiled): (kind) => ({ image: "Asseq", video: "Video", audio: "Nipi", file: "Fili" })[kind]
-String _daAttachmentKind(Object? a0) => todoMessage('dms.attachmentKind', [a0]);
-String _enAttachmentKind(Object? a0) => todoMessage('dms.attachmentKind', [a0]);
-String _klAttachmentKind(Object? a0) => todoMessage('dms.attachmentKind', [a0]);
+String _daAttachmentKind(String kind) =>
+    const {'image': 'Billede', 'video': 'Video', 'audio': 'Lyd', 'file': 'Fil'}[kind] ?? kind;
+String _enAttachmentKind(String kind) =>
+    const {'image': 'Image', 'video': 'Video', 'audio': 'Audio', 'file': 'File'}[kind] ?? kind;
+String _klAttachmentKind(String kind) =>
+    const {'image': 'Asseq', 'video': 'Video', 'audio': 'Nipi', 'file': 'Fili'}[kind] ?? kind;
 
 // ---- dms.blockedPeople ----
-// da (upstream, compiled): (listed, more) => `Blokerede personer (${listed}${more ? "+" : ""})`
-// en (upstream, compiled): (listed, more) => `Blocked people (${listed}${more ? "+" : ""})`
-// kl (upstream, compiled): (listed, more) => `Inuit assersorneqarsimasut (${listed}${more ? "+" : ""})`
-String _daBlockedPeople(Object? a0, Object? a1) => todoMessage('dms.blockedPeople', [a0, a1]);
-String _enBlockedPeople(Object? a0, Object? a1) => todoMessage('dms.blockedPeople', [a0, a1]);
-String _klBlockedPeople(Object? a0, Object? a1) => todoMessage('dms.blockedPeople', [a0, a1]);
+String _daBlockedPeople(num listed, bool more) => 'Blokerede personer ($listed${more ? '+' : ''})';
+String _enBlockedPeople(num listed, bool more) => 'Blocked people ($listed${more ? '+' : ''})';
+String _klBlockedPeople(num listed, bool more) => 'Inuit assersorneqarsimasut ($listed${more ? '+' : ''})';
 
 // ---- dms.participantCount ----
-// da (upstream, compiled): (n) => n === 1 ? "1 deltager" : `${n} deltagere`
-// en (upstream, compiled): (n) => n === 1 ? "1 participant" : `${n} participants`
-// kl (upstream, compiled): (n) => n === 1 ? "Peqataasoq 1" : `Peqataasut ${n}`
-String _daParticipantCount(Object? a0) => todoMessage('dms.participantCount', [a0]);
-String _enParticipantCount(Object? a0) => todoMessage('dms.participantCount', [a0]);
-String _klParticipantCount(Object? a0) => todoMessage('dms.participantCount', [a0]);
+String _daParticipantCount(num n) => n == 1 ? '1 deltager' : '$n deltagere';
+String _enParticipantCount(num n) => n == 1 ? '1 participant' : '$n participants';
+String _klParticipantCount(num n) => n == 1 ? 'Peqataasoq 1' : 'Peqataasut $n';
 
 // ---- dms.groupChatFor ----
-// da (upstream, compiled): (group, _name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Gruppechat for alle medlemmer af ", group ] })
-// en (upstream, compiled): (group) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Group chat for every member of ", group ] })
-// kl (upstream, compiled): (group, name) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ "Eqimattatut oqaloqatigiinneq ", group, klCase(name, "-p", "-ip").slice(name.length), " ilaasortaanut tamanut" ] })
-String _daGroupChatFor(Object? a0, Object? a1) => todoMessage('dms.groupChatFor', [a0, a1]);
-String _enGroupChatFor(Object? a0, Object? a1) => todoMessage('dms.groupChatFor', [a0, a1]);
-String _klGroupChatFor(Object? a0, Object? a1) => todoMessage('dms.groupChatFor', [a0, a1]);
+RichMsg _daGroupChatFor(RichSpan group, String name) =>
+    RichMsg([const RichSpan.text('Gruppechat for alle medlemmer af '), group]);
+RichMsg _enGroupChatFor(RichSpan group, String name) =>
+    RichMsg([const RichSpan.text('Group chat for every member of '), group]);
+RichMsg _klGroupChatFor(RichSpan group, String name) => RichMsg([
+      const RichSpan.text('Eqimattatut oqaloqatigiinneq '),
+      group,
+      RichSpan.text('${klCase(name, '-p', '-ip').substring(name.length)} ilaasortaanut tamanut'),
+    ]);
 
 // ---- dms.andMoreMembers ----
-// da (upstream, compiled): (n) => `og ${n} ${n === 1 ? "medlem" : "medlemmer"} mere \u2014 se alle`
-// en (upstream, compiled): (n) => `and ${n} more ${n === 1 ? "member" : "members"} \u2014 see all`
-// kl (upstream, compiled): (n) => `aammalu ${n === 1 ? "ilaasortaq alla" : `ilaasortat ${n} allat`} \u2014 tamaasa takukkit`
-String _daAndMoreMembers(Object? a0) => todoMessage('dms.andMoreMembers', [a0]);
-String _enAndMoreMembers(Object? a0) => todoMessage('dms.andMoreMembers', [a0]);
-String _klAndMoreMembers(Object? a0) => todoMessage('dms.andMoreMembers', [a0]);
+String _daAndMoreMembers(num n) => 'og $n ${n == 1 ? 'medlem' : 'medlemmer'} mere — se alle';
+String _enAndMoreMembers(num n) => 'and $n more ${n == 1 ? 'member' : 'members'} — see all';
+String _klAndMoreMembers(num n) =>
+    'aammalu ${n == 1 ? 'ilaasortaq alla' : 'ilaasortat $n allat'} — tamaasa takukkit';
 
 // ---- dms.participantsAndYou ----
-// da (upstream, compiled): (names) => `Deltagere: ${names} og dig`
-// en (upstream, compiled): (names) => `Participants: ${names} and you`
-// kl (upstream, compiled): (names) => `Peqataasut: ${names} aamma illit`
-String _daParticipantsAndYou(Object? a0) => todoMessage('dms.participantsAndYou', [a0]);
-String _enParticipantsAndYou(Object? a0) => todoMessage('dms.participantsAndYou', [a0]);
-String _klParticipantsAndYou(Object? a0) => todoMessage('dms.participantsAndYou', [a0]);
+String _daParticipantsAndYou(String names) => 'Deltagere: $names og dig';
+String _enParticipantsAndYou(String names) => 'Participants: $names and you';
+String _klParticipantsAndYou(String names) => 'Peqataasut: $names aamma illit';
 
 // ---- dms.tenureDays ----
-// da (upstream, compiled): (n) => `Medlem i ${n} ${n === 1 ? "dag" : "dage"}`
-// en (upstream, compiled): (n) => `Member for ${n} ${n === 1 ? "day" : "days"}`
-// kl (upstream, compiled): (n) => n === 1 ? "Ullormi ataatsimi ilaasortaavoq" : `Ulluni ${n}-ni ilaasortaavoq`
-String _daTenureDays(Object? a0) => todoMessage('dms.tenureDays', [a0]);
-String _enTenureDays(Object? a0) => todoMessage('dms.tenureDays', [a0]);
-String _klTenureDays(Object? a0) => todoMessage('dms.tenureDays', [a0]);
+String _daTenureDays(num n) => 'Medlem i $n ${n == 1 ? 'dag' : 'dage'}';
+String _enTenureDays(num n) => 'Member for $n ${n == 1 ? 'day' : 'days'}';
+String _klTenureDays(num n) => n == 1 ? 'Ullormi ataatsimi ilaasortaavoq' : 'Ulluni $n-ni ilaasortaavoq';
 
 // ---- dms.tenureWeeks ----
-// da (upstream, compiled): (n) => `Medlem i ${n} ${n === 1 ? "uge" : "uger"}`
-// en (upstream, compiled): (n) => `Member for ${n} ${n === 1 ? "week" : "weeks"}`
-// kl (upstream, compiled): (n) => n === 1 ? "Sapaatip akunnerani ataatsimi ilaasortaavoq" : `Sapaatip akunnerini ${n}-ni ilaasortaavoq`
-String _daTenureWeeks(Object? a0) => todoMessage('dms.tenureWeeks', [a0]);
-String _enTenureWeeks(Object? a0) => todoMessage('dms.tenureWeeks', [a0]);
-String _klTenureWeeks(Object? a0) => todoMessage('dms.tenureWeeks', [a0]);
+String _daTenureWeeks(num n) => 'Medlem i $n ${n == 1 ? 'uge' : 'uger'}';
+String _enTenureWeeks(num n) => 'Member for $n ${n == 1 ? 'week' : 'weeks'}';
+String _klTenureWeeks(num n) => n == 1
+    ? 'Sapaatip akunnerani ataatsimi ilaasortaavoq'
+    : 'Sapaatip akunnerini $n-ni ilaasortaavoq';
 
 // ---- dms.tenureMonths ----
-// da (upstream, compiled): (n) => `Medlem i ${n} m\xE5neder`
-// en (upstream, compiled): (n) => `Member for ${n} months`
-// kl (upstream, compiled): (n) => `Qaammatini ${n}-ni ilaasortaavoq`
-String _daTenureMonths(Object? a0) => todoMessage('dms.tenureMonths', [a0]);
-String _enTenureMonths(Object? a0) => todoMessage('dms.tenureMonths', [a0]);
-String _klTenureMonths(Object? a0) => todoMessage('dms.tenureMonths', [a0]);
+String _daTenureMonths(num n) => 'Medlem i $n måneder';
+String _enTenureMonths(num n) => 'Member for $n months';
+String _klTenureMonths(num n) => 'Qaammatini $n-ni ilaasortaavoq';
 
 // ---- dms.tenureYears ----
-// da (upstream, compiled): (years, months) => months === 0 ? `Medlem i ${years} \xE5r` : `Medlem i ${years} \xE5r og ${months} ${months === 1 ? "m\xE5ned" : "m\xE5neder"}`
-// en (upstream, compiled): (years, months) => { const y = `${years} ${years === 1 ? "year" : "years"}`; return months === 0 ? `Member for ${y}` : `Member for ${y} and ${months} ${months === 1 ? "month" : "months"}`; }
-// kl (upstream, compiled): (years, months) => { const y = years === 1 ? "Ukioq ataaseq" : `Ukiut ${klNum(years, "-t", "-it")}`; return months === 0 ? `${y} ilaasortaavoq` : `${y} ${months === 1 ? "qaammallu ataaseq" : `qaammatillu ${klNum(months, "-t", "-it")}`} ilaasortaavoq`; }
-String _daTenureYears(Object? a0, Object? a1) => todoMessage('dms.tenureYears', [a0, a1]);
-String _enTenureYears(Object? a0, Object? a1) => todoMessage('dms.tenureYears', [a0, a1]);
-String _klTenureYears(Object? a0, Object? a1) => todoMessage('dms.tenureYears', [a0, a1]);
+String _daTenureYears(num years, num months) => months == 0
+    ? 'Medlem i $years år'
+    : 'Medlem i $years år og $months ${months == 1 ? 'måned' : 'måneder'}';
+
+String _enTenureYears(num years, num months) {
+  final y = '$years ${years == 1 ? 'year' : 'years'}';
+  return months == 0 ? 'Member for $y' : 'Member for $y and $months ${months == 1 ? 'month' : 'months'}';
+}
+
+String _klTenureYears(num years, num months) {
+  final y = years == 1 ? 'Ukioq ataaseq' : 'Ukiut ${klNum(years, '-t', '-it')}';
+  return months == 0
+      ? '$y ilaasortaavoq'
+      : '$y ${months == 1 ? 'qaammallu ataaseq' : 'qaammatillu ${klNum(months, '-t', '-it')}'} ilaasortaavoq';
+}
 
 // ---- dms.listSeparator ----
-// da (upstream, compiled): (i, n) => i === 0 ? "" : i === n - 1 ? " og " : ", "
-// en (upstream, compiled): (i, n) => i === 0 ? "" : i === n - 1 ? " and " : ", "
-// kl (upstream, compiled): (i, n) => i === 0 ? "" : i === n - 1 ? " aamma " : ", "
-String _daListSeparator(Object? a0, Object? a1) => todoMessage('dms.listSeparator', [a0, a1]);
-String _enListSeparator(Object? a0, Object? a1) => todoMessage('dms.listSeparator', [a0, a1]);
-String _klListSeparator(Object? a0, Object? a1) => todoMessage('dms.listSeparator', [a0, a1]);
+String _daListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' og ' : ', ');
+String _enListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' and ' : ', ');
+String _klListSeparator(num i, num n) => i == 0 ? '' : (i == n - 1 ? ' aamma ' : ', ');
 
 // ---- dms.bothMembersOfGroup ----
-// da (upstream, compiled): (group) => `I er begge medlemmer af ${group}`
-// en (upstream, compiled): (group) => `You're both members of ${group}`
-// kl (upstream, compiled): (group) => `${group}: marluullusi ilaasortaavusi`
-String _daBothMembersOfGroup(Object? a0) => todoMessage('dms.bothMembersOfGroup', [a0]);
-String _enBothMembersOfGroup(Object? a0) => todoMessage('dms.bothMembersOfGroup', [a0]);
-String _klBothMembersOfGroup(Object? a0) => todoMessage('dms.bothMembersOfGroup', [a0]);
+String _daBothMembersOfGroup(String group) => 'I er begge medlemmer af $group';
+String _enBothMembersOfGroup(String group) => "You're both members of $group";
+String _klBothMembersOfGroup(String group) => '$group: marluullusi ilaasortaavusi';
 
 // ---- dms.requestFrom ----
-// da (upstream, compiled): (name, isGroup) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ name, " ", isGroup ? "vil starte en gruppesamtale med dig" : "har sendt dig en besked" ] })
-// en (upstream, compiled): (name, isGroup) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ name, " ", isGroup ? "wants to start a group conversation with you" : "has sent you a message" ] })
-// kl (upstream, compiled): (name, isGroup) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [ name, " ", isGroup ? "eqimattami oqaloqatiginiarpaatit" : "oqariartuummik nassissimavaatit" ] })
-String _daRequestFrom(Object? a0, Object? a1) => todoMessage('dms.requestFrom', [a0, a1]);
-String _enRequestFrom(Object? a0, Object? a1) => todoMessage('dms.requestFrom', [a0, a1]);
-String _klRequestFrom(Object? a0, Object? a1) => todoMessage('dms.requestFrom', [a0, a1]);
+RichMsg _daRequestFrom(RichSpan name, bool isGroup) => RichMsg([
+      name,
+      RichSpan.text(' ${isGroup ? 'vil starte en gruppesamtale med dig' : 'har sendt dig en besked'}'),
+    ]);
+RichMsg _enRequestFrom(RichSpan name, bool isGroup) => RichMsg([
+      name,
+      RichSpan.text(' ${isGroup ? 'wants to start a group conversation with you' : 'has sent you a message'}'),
+    ]);
+RichMsg _klRequestFrom(RichSpan name, bool isGroup) => RichMsg([
+      name,
+      RichSpan.text(' ${isGroup ? 'eqimattami oqaloqatiginiarpaatit' : 'oqariartuummik nassissimavaatit'}'),
+    ]);
 
 // ---- dms.moreWaiting ----
-// da (upstream, compiled): (n) => `+${n} ${n === 1 ? "besked mere" : "beskeder mere"} venter`
-// en (upstream, compiled): (n) => `+${n} more ${n === 1 ? "message" : "messages"} waiting`
-// kl (upstream, compiled): (n) => n === 1 ? "+1 oqariartuut utaqqivoq" : `+${n} oqariartuutit utaqqipput`
-String _daMoreWaiting(Object? a0) => todoMessage('dms.moreWaiting', [a0]);
-String _enMoreWaiting(Object? a0) => todoMessage('dms.moreWaiting', [a0]);
-String _klMoreWaiting(Object? a0) => todoMessage('dms.moreWaiting', [a0]);
+String _daMoreWaiting(num n) => '+$n ${n == 1 ? 'besked mere' : 'beskeder mere'} venter';
+String _enMoreWaiting(num n) => '+$n more ${n == 1 ? 'message' : 'messages'} waiting';
+String _klMoreWaiting(num n) => n == 1 ? '+1 oqariartuut utaqqivoq' : '+$n oqariartuutit utaqqipput';
 
 // ---- dms.requestNotTold ----
-// da (upstream, compiled): (firstName) => `Hverken en accept eller et afvis giver ${firstName} besked om, hvad du valgte. Afviser du, forsvinder samtalen for altid.`
-// en (upstream, compiled): (firstName) => `${firstName} won't be told whether you accept or decline. If you decline, the conversation is gone for good.`
-// kl (upstream, compiled): (firstName) => `Akuerigukku itigartikkukkuluunniit ${firstName} sumik toqqaasimanerit nalunaarfigineqassanngilaq. Itigartikkukku oqaloqatigiinneq peerluinnassaaq.`
-String _daRequestNotTold(Object? a0) => todoMessage('dms.requestNotTold', [a0]);
-String _enRequestNotTold(Object? a0) => todoMessage('dms.requestNotTold', [a0]);
-String _klRequestNotTold(Object? a0) => todoMessage('dms.requestNotTold', [a0]);
+String _daRequestNotTold(String firstName) =>
+    'Hverken en accept eller et afvis giver $firstName besked om, hvad du valgte. Afviser du, forsvinder samtalen for altid.';
+String _enRequestNotTold(String firstName) =>
+    "$firstName won't be told whether you accept or decline. If you decline, the conversation is gone for good.";
+String _klRequestNotTold(String firstName) =>
+    'Akuerigukku itigartikkukkuluunniit $firstName sumik toqqaasimanerit nalunaarfigineqassanngilaq. Itigartikkukku oqaloqatigiinneq peerluinnassaaq.';
 
 // ---- dms.replyingTo ----
-// da (upstream, compiled): (name) => `Svarer ${name}`
-// en (upstream, compiled): (name) => `Replying to ${name}`
-// kl (upstream, compiled): (name) => `Svarer ${name}`
-String _daReplyingTo(Object? a0) => todoMessage('dms.replyingTo', [a0]);
-String _enReplyingTo(Object? a0) => todoMessage('dms.replyingTo', [a0]);
-String _klReplyingTo(Object? a0) => todoMessage('dms.replyingTo', [a0]);
+String _daReplyingTo(String name) => 'Svarer $name';
+String _enReplyingTo(String name) => 'Replying to $name';
+String _klReplyingTo(String name) => 'Akineqartoq: $name';
 
 // ---- dms.repliedYouTo ----
-// da (upstream, compiled): (to) => `Du svarede ${to}`
-// en (upstream, compiled): (to) => `You replied to ${to}`
-// kl (upstream, compiled): (to) => `Du svarede ${to}`
-String _daRepliedYouTo(Object? a0) => todoMessage('dms.repliedYouTo', [a0]);
-String _enRepliedYouTo(Object? a0) => todoMessage('dms.repliedYouTo', [a0]);
-String _klRepliedYouTo(Object? a0) => todoMessage('dms.repliedYouTo', [a0]);
+String _daRepliedYouTo(String to) => 'Du svarede $to';
+String _enRepliedYouTo(String to) => 'You replied to $to';
+String _klRepliedYouTo(String to) => '$to akivat';
 
 // ---- dms.repliedToYou ----
-// da (upstream, compiled): (from) => `${from} svarede dig`
-// en (upstream, compiled): (from) => `${from} replied to you`
-// kl (upstream, compiled): (from) => `${from} svarede dig`
-String _daRepliedToYou(Object? a0) => todoMessage('dms.repliedToYou', [a0]);
-String _enRepliedToYou(Object? a0) => todoMessage('dms.repliedToYou', [a0]);
-String _klRepliedToYou(Object? a0) => todoMessage('dms.repliedToYou', [a0]);
+String _daRepliedToYou(String from) => '$from svarede dig';
+String _enRepliedToYou(String from) => '$from replied to you';
+String _klRepliedToYou(String from) => '$from-p akivaatit';
 
 // ---- dms.repliedTo ----
-// da (upstream, compiled): (from, to) => `${from} svarede ${to}`
-// en (upstream, compiled): (from, to) => `${from} replied to ${to}`
-// kl (upstream, compiled): (from, to) => `${from} svarede ${to}`
-String _daRepliedTo(Object? a0, Object? a1) => todoMessage('dms.repliedTo', [a0, a1]);
-String _enRepliedTo(Object? a0, Object? a1) => todoMessage('dms.repliedTo', [a0, a1]);
-String _klRepliedTo(Object? a0, Object? a1) => todoMessage('dms.repliedTo', [a0, a1]);
+String _daRepliedTo(String from, String to) => '$from svarede $to';
+String _enRepliedTo(String from, String to) => '$from replied to $to';
+String _klRepliedTo(String from, String to) => '$from-p $to akivaa';
 
 // ---- dms.repliedSelf ----
-// da (upstream, compiled): (from) => `${from} svarede sig selv`
-// en (upstream, compiled): (from) => `${from} replied to themselves`
-// kl (upstream, compiled): (from) => `${from} svarede sig selv`
-String _daRepliedSelf(Object? a0) => todoMessage('dms.repliedSelf', [a0]);
-String _enRepliedSelf(Object? a0) => todoMessage('dms.repliedSelf', [a0]);
-String _klRepliedSelf(Object? a0) => todoMessage('dms.repliedSelf', [a0]);
+String _daRepliedSelf(String from) => '$from svarede sig selv';
+String _enRepliedSelf(String from) => '$from replied to themselves';
+String _klRepliedSelf(String from) => '$from imminut akivoq';
 
 // ---- dms.repliedGone ----
-// da (upstream, compiled): (from) => `${from} svarede p\xE5 en besked`
-// en (upstream, compiled): (from) => `${from} replied to a message`
-// kl (upstream, compiled): (from) => `${from} svarede p\xE5 en besked`
-String _daRepliedGone(Object? a0) => todoMessage('dms.repliedGone', [a0]);
-String _enRepliedGone(Object? a0) => todoMessage('dms.repliedGone', [a0]);
-String _klRepliedGone(Object? a0) => todoMessage('dms.repliedGone', [a0]);
+String _daRepliedGone(String from) => '$from svarede på en besked';
+String _enRepliedGone(String from) => '$from replied to a message';
+String _klRepliedGone(String from) => '$from-p oqariartuut akivaa';
 
 // ---- dms.quoteLabel ----
-// da (upstream, compiled): (to, text) => `Svar til ${to}: ${text}`
-// en (upstream, compiled): (to, text) => `Reply to ${to}: ${text}`
-// kl (upstream, compiled): (to, text) => `Svar til ${to}: ${text}`
-String _daQuoteLabel(Object? a0, Object? a1) => todoMessage('dms.quoteLabel', [a0, a1]);
-String _enQuoteLabel(Object? a0, Object? a1) => todoMessage('dms.quoteLabel', [a0, a1]);
-String _klQuoteLabel(Object? a0, Object? a1) => todoMessage('dms.quoteLabel', [a0, a1]);
+String _daQuoteLabel(String to, String text) => 'Svar til $to: $text';
+String _enQuoteLabel(String to, String text) => 'Reply to $to: $text';
+String _klQuoteLabel(String to, String text) => 'Akissut, $to: $text';
 
 // ---- dms.quoteLabelYou ----
-// da (upstream, compiled): (text) => `Svar til dig: ${text}`
-// en (upstream, compiled): (text) => `Reply to you: ${text}`
-// kl (upstream, compiled): (text) => `Svar til dig: ${text}`
-String _daQuoteLabelYou(Object? a0) => todoMessage('dms.quoteLabelYou', [a0]);
-String _enQuoteLabelYou(Object? a0) => todoMessage('dms.quoteLabelYou', [a0]);
-String _klQuoteLabelYou(Object? a0) => todoMessage('dms.quoteLabelYou', [a0]);
+String _daQuoteLabelYou(String text) => 'Svar til dig: $text';
+String _enQuoteLabelYou(String text) => 'Reply to you: $text';
+String _klQuoteLabelYou(String text) => 'Akissut, illit: $text';
