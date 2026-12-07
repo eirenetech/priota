@@ -71,18 +71,19 @@ class AuthController extends ChangeNotifier {
 
   /// `POST /sessions` with e-mail (or username) and password.
   Future<void> login(String login, String password) async {
-    final res = await api.post(
-      '/sessions',
-      body: {'login': login, 'password': password},
-    );
-    final data = res.data as Json;
+    final res = await api.post('/sessions', body: {'login': login, 'password': password});
+    await adoptSession(res.data as Json);
+  }
+
+  /// Signs in with a session that another flow already started: a one-time
+  /// code, a login link, an activation, a redeemed password reset or an
+  /// invitation accepted by a new account. [data] is the `data` of the
+  /// response: `{token, user, …}` as `POST /sessions` returns it.
+  Future<void> adoptSession(Json data) async {
     final token = data['token'] as String?;
-    if (token == null) {
-      throw ApiException(
-        0,
-        'noToken',
-        'Serveren sendte ikke et login-token tilbage.',
-      );
+    final user = data['user'];
+    if (token == null || user is! Json) {
+      throw ApiException(0, 'noToken', 'Serveren sendte ikke et login-token tilbage.');
     }
     try {
       await _storage.write(key: _tokenKey, value: token);
@@ -91,7 +92,7 @@ class AuthController extends ChangeNotifier {
       tokenNotSaved = true;
     }
     api.token = token;
-    me = Me.fromJson(data['user'] as Json);
+    me = Me.fromJson(user);
     notice = null;
     status = AuthStatus.loggedIn;
     notifyListeners();

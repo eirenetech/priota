@@ -48,3 +48,6 @@ app.*.map.json
 /.upstream/
 /tool/i18n/node_modules/
 /tool/i18n/.build/
+
+# Claude Code agent worktrees
+/.claude/

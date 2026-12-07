@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
+import 'package:priota/l10n/theta/c_site_header.dart';
+import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/ui/net_image.dart';
 
 /// Pushes `/opslag/{id}`; [initial] shows at once while the full post loads.
@@ -22,8 +24,10 @@ class ProfileButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = AppScope.of(context);
     final me = auth.me;
+    final m = CSiteHeaderMessages.of(context);
+    final common = CommonMessages.of(context);
     return IconButton(
-      tooltip: 'Profil',
+      tooltip: m.accountMenu,
       icon: UserAvatar(avatar: me?.avatar, name: me?.name, size: 30),
       onPressed: () => showModalBottomSheet<void>(
         context: context,
@@ -41,9 +45,26 @@ class ProfileButton extends StatelessWidget {
                 subtitle: Text(me?.email ?? ''),
               ),
               const Divider(),
+              if (me != null)
+                ListTile(
+                  leading: const Icon(Icons.person_outline),
+                  title: Text(m.myProfile),
+                  onTap: () {
+                    Navigator.pop(sheet);
+                    context.push('/profil/${me.id}');
+                  },
+                ),
+              ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(m.settings),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  context.push('/indstillinger');
+                },
+              ),
               ListTile(
                 leading: const Icon(Icons.logout),
-                title: const Text('Log ud'),
+                title: Text(common.signOut),
                 onTap: () {
                   Navigator.pop(sheet);
                   auth.logout();
