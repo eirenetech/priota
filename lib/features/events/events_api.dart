@@ -146,6 +146,10 @@ extension EventsApi on ApiClient {
     return PostCard.fromJson(res.data as Json);
   }
 
+  /// Opening an event reads its notifications.
+  Future<void> markEventNotificationsRead(int id) =>
+      post('/notifications/read', body: {'eventId': id});
+
   /// Takes a person off an event with no group, or ([removed] false) undoes it.
   Future<void> setEventRemoval(int id, int userId, {required bool removed}) =>
       removed

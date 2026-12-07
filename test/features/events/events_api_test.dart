@@ -250,6 +250,9 @@ void main() {
         'DELETE /events/9/mute',
       ],
     );
+    await api.markEventNotificationsRead(9);
+    expect(fake.log.last.url.path, endsWith('/notifications/read'));
+    expect(body(fake.log.last), {'eventId': 9});
     final removed = await api.eventRemovals(9);
     expect(removed.single.user.name, 'Bo');
   });

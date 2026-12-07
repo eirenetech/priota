@@ -173,6 +173,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         _attendeesVersion++;
       });
       _maybeOpenEditor(e);
+      _markRead(e);
     } catch (err) {
       if (!mounted) return;
       if (err is ApiException && err.code == 'notFound') {
@@ -196,6 +197,20 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         _loading = false;
       });
     }
+  }
+
+  bool _markedRead = false;
+
+  /// Opening the event reads its notifications, when there are unread ones.
+  void _markRead(ThetaEvent e) {
+    final auth = AppScope.read(context);
+    final unread = auth.me?.badges.unreadNotificationCount ?? 0;
+    if (_markedRead || unread == 0) return;
+    _markedRead = true;
+    _api
+        .markEventNotificationsRead(e.id)
+        .then((_) => auth.refreshMe())
+        .catchError((_) {});
   }
 
   void _maybeOpenEditor(ThetaEvent e) {
@@ -264,10 +279,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   void _applyRsvp(RsvpState s) {
     final e = _event;
     if (e == null) return;
-    setState(() {
-      _event = e.withRsvp(s);
-      _attendeesVersion++;
-    });
+    // Shown at once; the re-read brings the faces and the sheet with it.
+    setState(() => _event = e.withRsvp(s));
     _load();
   }
 
