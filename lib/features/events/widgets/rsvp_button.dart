@@ -137,7 +137,12 @@ class _EventRsvpButtonState extends State<EventRsvpButton> {
             label: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(labelFor(t, current)),
+                Flexible(
+                  child: Text(
+                    labelFor(t, current),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
                 const SizedBox(width: 4),
                 const Icon(Icons.expand_more, size: 18),
               ],

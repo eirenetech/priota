@@ -297,6 +297,7 @@ class _EventEditorsFieldState extends State<EventEditorsField> {
         if (e.groups.length > 1) ...[
           const SizedBox(height: 8),
           DropdownButtonFormField<int>(
+            isExpanded: true,
             initialValue: _searchGroup,
             decoration: InputDecoration(
               labelText: t.searchIn,

@@ -864,6 +864,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
           : null;
       out.addAll([
         DropdownButtonFormField<int>(
+          isExpanded: true,
           key: ValueKey('organizer-$organizer'),
           initialValue: organizer,
           decoration: InputDecoration(
@@ -1073,6 +1074,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
             SizedBox(
               width: 260,
               child: DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _repeat,
                 decoration: InputDecoration(
                   labelText: t.repeatLabel,
@@ -1286,6 +1288,7 @@ class _EventFormScreenState extends State<EventFormScreen> {
               ),
               if (_openSignup) ...[
                 DropdownButtonFormField<int?>(
+                  isExpanded: true,
                   initialValue: _groupIds.contains(_signupGroupId)
                       ? _signupGroupId
                       : null,

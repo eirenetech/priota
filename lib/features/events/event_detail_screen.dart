@@ -789,7 +789,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _count(IconData icon, String label) => Row(
     mainAxisSize: MainAxisSize.min,
-    children: [Icon(icon, size: 16), const SizedBox(width: 4), Text(label)],
+    children: [
+      Icon(icon, size: 16),
+      const SizedBox(width: 4),
+      Flexible(child: Text(label)),
+    ],
   );
 
   Widget _signupPageBox(BuildContext context, ThetaEvent e) {
