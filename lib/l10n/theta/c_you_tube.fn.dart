@@ -1,27 +1,21 @@
 // HAND-WRITTEN Dart ports of the function messages in cYouTube.ts
 // (osogdata/theta, AGPL-3.0, © Os & Data FMBA). The import never overwrites
-// this file. Port each TODO from the upstream TypeScript (the compiled source
-// is in the comment above it), and tighten its typedef: parameter types, and
-// the return type for a sentence with a link or bold word in it.
+// this file.
 // ignore_for_file: unused_element, non_constant_identifier_names
 
 part of 'c_you_tube.dart';
 
-typedef CYouTubeMoreFn = String Function(Object? a0);
-typedef CYouTubeRowFn = String Function(Object? a0, Object? a1, Object? a2);
+typedef CYouTubeMoreFn = String Function(num n);
+typedef CYouTubeRowFn = String Function(String? title, num i, num n);
+
+String _titled(String? title) => title != null && title.isNotEmpty ? ': $title' : '';
 
 // ---- cYouTube.more ----
-// da (upstream, compiled): (n) => `Vis ${n} mere`
-// en (upstream, compiled): (n) => `Show ${n} more`
-// kl (upstream, compiled): (n) => `Allat ${n} takutikkit`
-String _daMore(Object? a0) => todoMessage('cYouTube.more', [a0]);
-String _enMore(Object? a0) => todoMessage('cYouTube.more', [a0]);
-String _klMore(Object? a0) => todoMessage('cYouTube.more', [a0]);
+String _daMore(num n) => 'Vis $n mere';
+String _enMore(num n) => 'Show $n more';
+String _klMore(num n) => 'Allat $n takutikkit';
 
 // ---- cYouTube.row ----
-// da (upstream, compiled): (title, i, n) => `Afspil video fra YouTube${title ? `: ${title}` : ""}, video ${i} af ${n}`
-// en (upstream, compiled): (title, i, n) => `Play video from YouTube${title ? `: ${title}` : ""}, video ${i} of ${n}`
-// kl (upstream, compiled): (title, i, n) => `YouTube-mit video isiginnaaruk${title ? `: ${title}` : ""}, video ${i}/${n}`
-String _daRow(Object? a0, Object? a1, Object? a2) => todoMessage('cYouTube.row', [a0, a1, a2]);
-String _enRow(Object? a0, Object? a1, Object? a2) => todoMessage('cYouTube.row', [a0, a1, a2]);
-String _klRow(Object? a0, Object? a1, Object? a2) => todoMessage('cYouTube.row', [a0, a1, a2]);
+String _daRow(String? title, num i, num n) => 'Afspil video fra YouTube${_titled(title)}, video $i af $n';
+String _enRow(String? title, num i, num n) => 'Play video from YouTube${_titled(title)}, video $i of $n';
+String _klRow(String? title, num i, num n) => 'YouTube-mit video isiginnaaruk${_titled(title)}, video $i/$n';
