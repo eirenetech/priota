@@ -48,8 +48,9 @@ class _EventSignupConfirmScreenState extends State<EventSignupConfirmScreen> {
     final id = widget.eventId;
     if (id != null && _event == null) {
       AppScope.api(context).get('/events/$id').then((res) {
-        if (mounted && res.data is Json)
+        if (mounted && res.data is Json) {
           setState(() => _event = res.data as Json);
+        }
       }, onError: (_) {});
     }
   }
