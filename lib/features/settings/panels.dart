@@ -104,6 +104,47 @@ class PanelGroup extends StatelessWidget {
   }
 }
 
+/// A drop-in for a plain `Card(margin:, clipBehavior:, child:)`: exactly
+/// that Card in Klassisk, a glass or paper panel (with the same margin
+/// around it) in the studio skins.
+class PanelCard extends StatelessWidget {
+  const PanelCard({
+    super.key,
+    required this.child,
+    this.margin,
+    this.clipBehavior,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? margin;
+  final Clip? clipBehavior;
+
+  @override
+  Widget build(BuildContext context) {
+    if (context.skin.isClassic) {
+      return Card(margin: margin, clipBehavior: clipBehavior, child: child);
+    }
+    final panel = SkinPanel(child: child);
+    // A Card's margin is 4 all round when none is given.
+    final m = margin ?? const EdgeInsets.all(4);
+    return m == EdgeInsets.zero ? panel : Padding(padding: m, child: panel);
+  }
+}
+
+/// The padding of a page's list that Klassisk gave as
+/// `readablePadding(width, vertical: v).add(symmetric(horizontal: h))`.
+EdgeInsetsGeometry listPadding(
+  BuildContext context,
+  double width, {
+  double vertical = 16,
+  double horizontal = 16,
+}) => context.skin.isClassic
+    ? readablePadding(
+        width,
+        vertical: vertical,
+      ).add(EdgeInsets.symmetric(horizontal: horizontal))
+    : pagePadding(context, width);
+
 /// A [Divider] in Klassisk; nothing in the studio skins, where rows are
 /// separate panels.
 class ClassicDivider extends StatelessWidget {
