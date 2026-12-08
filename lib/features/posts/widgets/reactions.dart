@@ -10,6 +10,8 @@ import 'package:priota/l10n/theta/c_emoji.dart';
 import 'package:priota/l10n/theta/c_reactions.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// Theta's quick reactions (`REACTION_EMOJI`): like, love, haha, wow, sad,
 /// angry.
@@ -237,16 +239,22 @@ class _ReactionChipsState extends State<ReactionChips> {
                 ? '${m.reactionChip(r.emoji, r.count)} · ${m.yours}'
                 : m.reactionChip(r.emoji, r.count),
             child: Material(
-              color: r.mine
-                  ? scheme.primaryContainer
-                  : scheme.surfaceContainerHighest,
-              shape: StadiumBorder(
-                side: BorderSide(
-                  color: r.mine ? scheme.primary : Colors.transparent,
-                ),
-              ),
+              color:
+                  skinChipStyle(context, selected: r.mine)?.color ??
+                  (r.mine
+                      ? scheme.primaryContainer
+                      : scheme.surfaceContainerHighest),
+              shape:
+                  skinChipStyle(context, selected: r.mine)?.shape ??
+                  StadiumBorder(
+                    side: BorderSide(
+                      color: r.mine ? scheme.primary : Colors.transparent,
+                    ),
+                  ),
               child: InkWell(
-                customBorder: const StadiumBorder(),
+                customBorder:
+                    skinChipStyle(context, selected: r.mine)?.shape ??
+                    const StadiumBorder(),
                 onTap: widget.onShowWho == null
                     ? (widget.onToggle == null
                           ? null
@@ -265,7 +273,15 @@ class _ReactionChipsState extends State<ReactionChips> {
                     children: [
                       EmojiGlyph(emoji: r.emoji, url: r.url, size: 18),
                       const SizedBox(width: 4),
-                      Text('${r.count}'),
+                      Text(
+                        '${r.count}',
+                        style: skinChipStyle(context, selected: r.mine) == null
+                            ? null
+                            : TextStyle(
+                                color: context.skinPalette.ink,
+                                fontWeight: FontWeight.w700,
+                              ),
+                      ),
                     ],
                   ),
                 ),

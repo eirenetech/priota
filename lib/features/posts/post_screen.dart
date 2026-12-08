@@ -23,6 +23,8 @@ import 'package:priota/l10n/theta/lib.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 import 'package:priota/ui/states.dart';
+import 'package:priota/ui/skin_parts.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/opslag/:id` and `/grupper/:slug/opslag/:id`: one post with its comment
 /// thread (Theta's `SinglePostClient` with `PostCard variant="detail"`).
@@ -330,44 +332,62 @@ class _PostScreenState extends State<PostScreen> {
     final ownAnonymous =
         post.isAnonymous &&
         (post.can['edit'] == true || post.author?.id == me?.id);
+    // Klassisk: one sheet with a divider; the studio skins: the post and
+    // its comments on panels of their own.
+    final studio = !context.skin.isClassic;
+    Widget panel(Widget child) => studio
+        ? Padding(
+            padding: skinListInset(context).copyWith(bottom: 16),
+            child: SkinPanel(child: child),
+          )
+        : child;
     return RefreshIndicator(
       onRefresh: _refresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: readablePadding(MediaQuery.sizeOf(context).width),
+        padding: readablePadding(
+          MediaQuery.sizeOf(context).width,
+          vertical: studio ? 8 : 0,
+        ),
         children: [
           if (_loading) const LinearProgressIndicator(minHeight: 2),
-          PostView(
-            post: post,
-            onToggleReaction: _toggleReaction,
-            onReact: _react,
-            onComment: () => _composerFocus.requestFocus(),
-            onRemoveFailedVideo: _removeFailedVideo,
+          panel(
+            PostView(
+              post: post,
+              onToggleReaction: _toggleReaction,
+              onReact: _react,
+              onComment: () => _composerFocus.requestFocus(),
+              onRemoveFailedVideo: _removeFailedVideo,
+            ),
           ),
-          const Divider(height: 1),
+          if (!studio) const Divider(height: 1),
           if (post.isPending)
             const SizedBox.shrink()
           else if (_commentsLocked)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Text(CPostMessages.of(context).joinToReadComments),
-                  TextButton(
-                    onPressed: () => openGroup(context, post.group.slug),
-                    child: Text(CPostMessages.of(context).goToGroup),
-                  ),
-                ],
+            panel(
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text(CPostMessages.of(context).joinToReadComments),
+                    TextButton(
+                      onPressed: () => openGroup(context, post.group.slug),
+                      child: Text(CPostMessages.of(context).goToGroup),
+                    ),
+                  ],
+                ),
               ),
             )
           else
-            CommentThread(
-              key: _threadKey,
-              post: post,
-              allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
-              ownAnonymousPost: ownAnonymous,
-              highlightIds: widget.highlightIds,
-              onLoaded: _markRead,
+            panel(
+              CommentThread(
+                key: _threadKey,
+                post: post,
+                allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
+                ownAnonymousPost: ownAnonymous,
+                highlightIds: widget.highlightIds,
+                onLoaded: _markRead,
+              ),
             ),
           const SizedBox(height: 24),
         ],
@@ -380,6 +400,37 @@ class _PostScreenState extends State<PostScreen> {
     final ownAnonymous =
         post.isAnonymous &&
         (post.can['edit'] == true || post.author?.id == me?.id);
+    final composer = CommentComposer(
+      postId: post.id,
+      groupId: post.group.id,
+      focusNode: _composerFocus,
+      allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
+      ownAnonymousPost: ownAnonymous,
+      onSent: (c) => _threadKey.currentState?.added(c),
+    );
+    if (!context.skin.isClassic) {
+      // The studio skins: the comment box on its own panel over the desk.
+      return SafeArea(
+        top: false,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kReadableWidth),
+            child: Padding(
+              padding: skinListInset(context).copyWith(
+                top: 6,
+                bottom: 10 + MediaQuery.viewInsetsOf(context).bottom,
+              ),
+              child: SkinPanel(
+                fold: false,
+                padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+                child: composer,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Material(
       elevation: 3,
       color: Theme.of(context).colorScheme.surface,
@@ -396,14 +447,7 @@ class _PostScreenState extends State<PostScreen> {
                 8,
                 8 + MediaQuery.viewInsetsOf(context).bottom,
               ),
-              child: CommentComposer(
-                postId: post.id,
-                groupId: post.group.id,
-                focusNode: _composerFocus,
-                allowAnonymous: _group?.raw['allowAnonymousPosts'] as bool?,
-                ownAnonymousPost: ownAnonymous,
-                onSent: (c) => _threadKey.currentState?.added(c),
-              ),
+              child: composer,
             ),
           ),
         ),

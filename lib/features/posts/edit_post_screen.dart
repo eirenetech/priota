@@ -22,6 +22,7 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/grupper/:slug/opslag/:id/rediger`: edit a post's text and attachments
 /// (Theta's `PostEditor`). Pops with the saved post when it was pushed,
@@ -111,7 +112,12 @@ class _EditPostScreenState extends State<EditPostScreen> {
           MediaQuery.sizeOf(context).width,
           vertical: 16,
         ).add(const EdgeInsets.symmetric(horizontal: 16)),
-        child: PostEditor(post: post, onSaved: _close, onCancel: _close),
+        child: SkinPanel(
+          padding: context.skin.isClassic
+              ? EdgeInsets.zero
+              : const EdgeInsets.all(18),
+          child: PostEditor(post: post, onSaved: _close, onCancel: _close),
+        ),
       );
     }
     return Scaffold(

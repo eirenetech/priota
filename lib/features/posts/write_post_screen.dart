@@ -12,6 +12,7 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/grupper/:slug/skriv`: write a post in a group (Theta's write page).
 /// `?del=/opslag/123` starts the text with that post's link ("Del i en
@@ -95,20 +96,26 @@ class _WritePostScreenState extends State<WritePostScreen> {
                 MediaQuery.sizeOf(context).width,
                 vertical: 16,
               ).add(const EdgeInsets.symmetric(horizontal: 16)),
-              child: PostComposer(
-                key: _composerKey,
-                groupId: group.id,
-                groupSlug: widget.slug,
-                allowAnonymous: group.raw['allowAnonymousPosts'] == true,
-                canMentionEveryone: group.can['moderate'] == true,
-                prefillPath: widget.sharePath,
-                onPosted: (post) {
-                  _posted = true;
-                  context.pushReplacement(
-                    '/grupper/${widget.slug}/opslag/${post.id}',
-                    extra: post,
-                  );
-                },
+              // The studio skins put the composer on a panel.
+              child: SkinPanel(
+                padding: context.skin.isClassic
+                    ? EdgeInsets.zero
+                    : const EdgeInsets.all(18),
+                child: PostComposer(
+                  key: _composerKey,
+                  groupId: group.id,
+                  groupSlug: widget.slug,
+                  allowAnonymous: group.raw['allowAnonymousPosts'] == true,
+                  canMentionEveryone: group.can['moderate'] == true,
+                  prefillPath: widget.sharePath,
+                  onPosted: (post) {
+                    _posted = true;
+                    context.pushReplacement(
+                      '/grupper/${widget.slug}/opslag/${post.id}',
+                      extra: post,
+                    );
+                  },
+                ),
               ),
             );
           },

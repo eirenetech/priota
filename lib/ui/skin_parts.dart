@@ -37,6 +37,36 @@ EdgeInsets skinListInset(BuildContext context) =>
     ? const EdgeInsets.symmetric(horizontal: 16)
     : const EdgeInsets.symmetric(horizontal: 20);
 
+/// A reaction chip's fill and outline in glass and paper skins (the
+/// prototype's chips: a quiet fill, the skin's line, the accent when it is
+/// the reader's own; paper chips are cut square). Null in Klassisk.
+({Color color, ShapeBorder shape, Color ink})? skinChipStyle(
+  BuildContext context, {
+  required bool selected,
+}) {
+  final skin = context.skin;
+  if (skin.isClassic) return null;
+  final p = skin.palette;
+  final ShapeBorder shape = skin.isPaper
+      ? RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(6),
+          side: BorderSide(
+            color: selected ? p.accent : p.line.withValues(alpha: .7),
+            width: selected ? 1.6 : 1.2,
+          ),
+        )
+      : StadiumBorder(
+          side: BorderSide(
+            color: selected ? p.accent : p.line.withValues(alpha: .8),
+          ),
+        );
+  return (
+    color: selected ? p.tint : p.soft.withValues(alpha: skin.isPaper ? 1 : .55),
+    shape: shape,
+    ink: p.ink,
+  );
+}
+
 /// One row of a list of posts, groups, comments…: in Klassisk the [child]
 /// as it was, with a divider under it when [divider] is set; in glass and
 /// paper skins the child on its own panel, with a [gap] below.

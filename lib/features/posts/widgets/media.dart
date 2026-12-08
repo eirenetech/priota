@@ -16,6 +16,7 @@ import 'package:priota/l10n/theta/c_image.dart';
 import 'package:priota/l10n/theta/c_video.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
+import 'package:priota/ui/skin_parts.dart';
 
 /// `video_player` has no Linux implementation: there a video opens outside
 /// the app.
@@ -121,14 +122,14 @@ class MediaGrid extends StatelessWidget {
       final ratio = (a.width != null && a.height != null && a.height! > 0)
           ? (a.width! / a.height!).clamp(0.6, 2.0)
           : 4 / 3;
-      return ClipRRect(
-        borderRadius: radius,
+      return SkinPhotoFrame(
+        classicRadius: radius,
         child: AspectRatio(aspectRatio: ratio, child: tile(0)),
       );
     }
     final count = shown.length > 4 ? 4 : shown.length;
-    return ClipRRect(
-      borderRadius: radius,
+    return SkinPhotoFrame(
+      classicRadius: radius,
       child: GridView.count(
         crossAxisCount: 2,
         mainAxisSpacing: 2,

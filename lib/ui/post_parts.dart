@@ -8,7 +8,6 @@ import 'package:priota/core/util/format.dart';
 import 'package:priota/ui/rich_content.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/skin_parts.dart';
-import 'package:priota/theme/skin.dart';
 
 const kQuickEmojis = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
 
@@ -103,36 +102,18 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final skin = context.skin;
-    if (!skin.isClassic) {
-      // The prototype's chips: quiet fill, the skin's line, the accent when
-      // it is the reader's own; paper chips are cut square.
-      final p = skin.palette;
-      final ShapeBorder shape = skin.isPaper
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
-              side: BorderSide(
-                color: selected ? p.accent : p.line.withValues(alpha: .7),
-                width: selected ? 1.6 : 1.2,
-              ),
-            )
-          : StadiumBorder(
-              side: BorderSide(
-                color: selected ? p.accent : p.line.withValues(alpha: .8),
-              ),
-            );
+    final studio = skinChipStyle(context, selected: selected);
+    if (studio != null) {
       return Material(
-        color: selected
-            ? p.tint
-            : p.soft.withValues(alpha: skin.isPaper ? 1 : .55),
-        shape: shape,
+        color: studio.color,
+        shape: studio.shape,
         child: InkWell(
-          customBorder: shape,
+          customBorder: studio.shape,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             child: DefaultTextStyle.merge(
-              style: TextStyle(color: p.ink, fontWeight: FontWeight.w700),
+              style: TextStyle(color: studio.ink, fontWeight: FontWeight.w700),
               child: child,
             ),
           ),
