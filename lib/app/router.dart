@@ -23,6 +23,7 @@ import 'package:priota/features/profile/routes.dart';
 import 'package:priota/features/reports/routes.dart';
 import 'package:priota/features/search/routes.dart';
 import 'package:priota/features/settings/routes.dart';
+import 'package:priota/modules/routes.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -106,6 +107,7 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
     ...eventsRoutes,
     ...notificationsRoutes,
     ...settingsRoutes,
+    ...modulesRoutes,
     ...profileRoutes,
     ...searchRoutes,
     ...reportsRoutes,
