@@ -19,16 +19,20 @@ import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/feed/feed_api.dart';
 import 'package:priota/features/feed/feed_aside.dart';
+import 'package:priota/features/feed/feed_studio.dart';
 import 'package:priota/features/feed/news_screen.dart';
 import 'package:priota/features/feed/profile_nudge.dart';
 import 'package:priota/features/groups/groups_api.dart';
 import 'package:priota/features/groups/widgets.dart' show messageText;
 import 'package:priota/l10n/app/feed.dart';
+import 'package:priota/l10n/app/skins_feed.dart';
 import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/feed.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/post_card.dart';
+import 'package:priota/ui/skin_parts.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// The feed's orders (`popular` exists in the API but the web hides it).
 const feedSorts = ['newest', 'recent_comments'];
@@ -75,11 +79,14 @@ class _FeedScreenState extends State<FeedScreen> {
     final sortLabel = _sort == 'recent_comments'
         ? g.sortRecentComments
         : g.sortNewest;
+    // The studio skins show the title as the page heading and the sort
+    // beside "Fra dine grupper" (GroupsFeed).
+    final studio = !context.skin.isClassic;
     return Scaffold(
       appBar: AppBar(
-        title: Text(m.title),
+        title: studio ? null : Text(m.title),
         actions: [
-          if (!showNews)
+          if (!showNews && !studio)
             PopupMenuButton<String>(
               tooltip: g.sortPostsBy(sortLabel),
               icon: const Icon(Icons.sort),
@@ -123,7 +130,14 @@ class _FeedScreenState extends State<FeedScreen> {
             child: IndexedStack(
               index: showNews ? 1 : 0,
               children: [
-                GroupsFeed(key: _feed, sort: _sort),
+                GroupsFeed(
+                  key: _feed,
+                  sort: _sort,
+                  onSort: (s) {
+                    if (s == _sort) return;
+                    setState(() => _sort = s);
+                  },
+                ),
                 // Like upstream's NewsPanel: Nyheder mounts only while chosen.
                 if (showNews) const NewsTab() else const SizedBox.shrink(),
               ],
@@ -137,9 +151,12 @@ class _FeedScreenState extends State<FeedScreen> {
 
 /// The posts of the reader's groups, with the slot above them.
 class GroupsFeed extends StatefulWidget {
-  const GroupsFeed({super.key, required this.sort});
+  const GroupsFeed({super.key, required this.sort, this.onSort});
 
   final String sort;
+
+  /// The sort control the studio skins put beside "Fra dine grupper".
+  final ValueChanged<String>? onSort;
 
   @override
   State<GroupsFeed> createState() => _GroupsFeedState();
@@ -172,7 +189,39 @@ class _GroupsFeedState extends State<GroupsFeed> {
 
   final _scroll = ScrollController();
 
+  // The studio skins' featured event and right column (not in Klassisk).
+  bool _studioRequested = false;
+  List<GroupEventItem>? _events;
+  List<Group>? _suggested;
+
   ApiClient get _api => AppScope.api(context);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Skins can be switched while the feed is open.
+    if (!_studioRequested && !context.skin.isClassic) {
+      _studioRequested = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadStudio());
+    }
+  }
+
+  Future<void> _loadStudio() async {
+    if (!mounted) return;
+    final api = _api;
+    try {
+      final events = await api.fetchUpcomingEvents();
+      if (mounted) setState(() => _events = events);
+    } on ApiException {
+      if (mounted) setState(() => _events = const []);
+    }
+    try {
+      final groups = await api.fetchSuggestedGroups();
+      if (mounted) setState(() => _suggested = groups);
+    } on ApiException {
+      if (mounted) setState(() => _suggested = const []);
+    }
+  }
 
   @override
   void initState() {
@@ -382,9 +431,11 @@ class _GroupsFeedState extends State<GroupsFeed> {
   @override
   Widget build(BuildContext context) {
     final m = FeedMessages.of(context);
+    final studio = !context.skin.isClassic;
     final emptySlot =
         _slotSettled && _entries.isEmpty && !_hasMore && !_showWelcome;
     final top = <Widget>[
+      if (studio) ..._studioTop(context),
       if (_slotSettled)
         if (_showWelcome)
           _WelcomeCard(onDismiss: _dismissWelcome)
@@ -444,6 +495,7 @@ class _GroupsFeedState extends State<GroupsFeed> {
 
     return LayoutBuilder(
       builder: (context, c) {
+        if (studio) return _studioLayout(context, c, withPill);
         if (c.maxWidth < kFeedAsideBreakpoint) return withPill;
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -462,20 +514,85 @@ class _GroupsFeedState extends State<GroupsFeed> {
     );
   }
 
-  Widget _postTile(BuildContext context, PostCard post) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      PostCardView(
-        post: post,
-        onTap: () => openPost(context, post.id, initial: post),
-        onGroupTap: () =>
-            openGroup(context, post.group.slug, title: post.group.name),
-        onReact: (emoji, mine) => _react(post, emoji, mine),
-        onMore: () => _more(post),
-      ),
-      const Divider(height: 1),
-    ],
+  Widget _postTile(BuildContext context, PostCard post) => SkinListItem(
+    child: PostCardView(
+      post: post,
+      onTap: () => openPost(context, post.id, initial: post),
+      onGroupTap: () =>
+          openGroup(context, post.group.slug, title: post.group.name),
+      onReact: (emoji, mine) => _react(post, emoji, mine),
+      onMore: () => _more(post),
+    ),
   );
+
+  /// The studio skins' top of the feed: the heading with "Nyt opslag", the
+  /// featured event, and "Fra dine grupper" with the sort.
+  List<Widget> _studioTop(BuildContext context) {
+    final m = FeedMessages.of(context);
+    final s = SkinsFeedMessages.of(context);
+    final g = GroupsMessages.of(context);
+    final inset = skinListInset(context);
+    final narrow = MediaQuery.sizeOf(context).width < 720;
+    final featured = _events?.firstOrNull;
+    final sortLabel = widget.sort == 'recent_comments'
+        ? g.sortRecentComments
+        : g.sortNewest;
+    return [
+      Padding(
+        padding: inset.copyWith(top: narrow ? 14 : 23),
+        child: SkinPageHeading(m.title, action: const FeedNewPostButton()),
+      ),
+      if (featured != null)
+        Padding(
+          padding: inset.copyWith(top: 4, bottom: narrow ? 16 : 22),
+          child: FeedFeaturedEvent(event: featured),
+        ),
+      Padding(
+        padding: inset.copyWith(bottom: 12),
+        child: SkinSectionTitle(
+          s.fromYourGroups,
+          trailing: SkinSortButton<String>(
+            value: widget.sort,
+            tooltip: g.sortPostsBy(sortLabel),
+            icon: widget.sort == 'recent_comments'
+                ? Icons.forum_outlined
+                : Icons.schedule,
+            items: [
+              ('newest', g.sortNewest),
+              ('recent_comments', g.sortRecentComments),
+            ],
+            onSelected: (v) => widget.onSort?.call(v),
+          ),
+        ),
+      ),
+    ];
+  }
+
+  /// The studio skins' layout: the posts, and from 1180 px the right column
+  /// with the calendar, the groups to explore, the tip and the feedback.
+  Widget _studioLayout(BuildContext context, BoxConstraints c, Widget posts) {
+    final wide =
+        MediaQuery.sizeOf(context).width >= kFeedStudioColumnBreakpoint &&
+        c.maxWidth >= 900;
+    if (!wide) return posts;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: posts),
+        SizedBox(
+          width: kFeedStudioColumnWidth + 24,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(0, 24, 24, 24),
+            child: FeedStudioColumn(
+              events: _events?.skip(1).take(3).toList(),
+              groups: _suggested,
+              below: const FeedAside(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   Widget _footer(BuildContext context, bool emptySlot) {
     final m = FeedMessages.of(context);
@@ -529,8 +646,9 @@ class _StateCard extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => SkinCard(
     margin: const EdgeInsets.all(16),
+    skinMargin: skinListInset(context).copyWith(bottom: 14),
     child: Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -569,8 +687,9 @@ class _WelcomeCard extends StatelessWidget {
           onTap: () =>
               path == '/grupper' ? context.go(path) : context.push(path),
         );
-    return Card(
+    return SkinCard(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      skinMargin: skinListInset(context).copyWith(bottom: 14),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

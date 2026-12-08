@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:priota/l10n/theta/c_feed.dart';
 import 'package:priota/l10n/theta/tips.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// Upstream `tipOfTheDay`: the day number in Copenhagen, modulo [count].
 /// (Copenhagen is UTC+1 or +2; the date there is taken from UTC+1, which
@@ -46,7 +47,7 @@ class _FeedAsideState extends State<FeedAside> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
+        SkinCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -70,7 +71,7 @@ class _FeedAsideState extends State<FeedAside> {
             ),
           ),
         ),
-        Card(
+        SkinCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(

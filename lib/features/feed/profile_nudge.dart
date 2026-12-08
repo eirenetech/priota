@@ -12,6 +12,7 @@ import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/feed/feed_api.dart';
 import 'package:priota/l10n/theta/c_profile.dart';
 import 'package:priota/l10n/theta/welcome_posts.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 const _dismissedKey = 'profile_card_dismissed';
 
@@ -98,8 +99,9 @@ class _ProfileNudgeState extends State<ProfileNudge> {
         : noBio
         ? w.profileAddBio
         : null;
-    return Card(
+    return SkinCard(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      skinMargin: skinListInset(context).copyWith(bottom: 14),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

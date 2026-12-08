@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/config.dart';
+import 'package:priota/theme/skin.dart';
 
 /// An image from Theta. Relative URLs are resolved against the instance, and
 /// images on the Theta host get the session token, since uploads in private
@@ -69,7 +70,7 @@ class UserAvatar extends StatelessWidget {
         : (avatar?.medium ?? avatar?.small);
     final trimmed = (name ?? '').trim();
     final initial = trimmed.isEmpty ? '?' : trimmed[0].toUpperCase();
-    return ClipOval(
+    final face = ClipOval(
       child: SizedBox.square(
         dimension: size,
         child: url == null
@@ -81,6 +82,19 @@ class UserAvatar extends StatelessWidget {
               )
             : NetImage(url, width: size, height: size),
       ),
+    );
+    if (!context.skin.isPaper) return face;
+    // Paper skins draw faces with an ink outline, like the prototype.
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: context.skinPalette.line,
+          width: size < 30 ? 1.2 : 1.6,
+        ),
+      ),
+      child: face,
     );
   }
 }

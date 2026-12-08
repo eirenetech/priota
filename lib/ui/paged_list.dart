@@ -4,6 +4,8 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/util/desktop.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 typedef PageLoader<T> = Future<Paged<T>> Function(String? cursor);
 
@@ -19,6 +21,7 @@ class PagedListView<T> extends StatefulWidget {
     this.emptyText,
     this.separated = true,
     this.padding,
+    this.skinPanels = false,
   });
 
   final PageLoader<T> load;
@@ -29,6 +32,11 @@ class PagedListView<T> extends StatefulWidget {
   final String? emptyText;
   final bool separated;
   final EdgeInsets? padding;
+
+  /// In glass and paper skins, each item on its own panel with a gap and no
+  /// dividers (docs/dev/SKINS.md, "Lists become panels"). Klassisk is not
+  /// affected. Off by default.
+  final bool skinPanels;
 
   @override
   State<PagedListView<T>> createState() => PagedListViewState<T>();
@@ -107,7 +115,12 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
         onRefresh: refresh,
         child: ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: widget.padding ?? readablePadding(constraints.maxWidth),
+          padding:
+              widget.padding ??
+              readablePadding(
+                constraints.maxWidth,
+                vertical: widget.skinPanels && !context.skin.isClassic ? 8 : 0,
+              ),
           itemCount: headerCount + items.length + (showFooter ? 1 : 0),
           itemBuilder: (context, index) {
             if (header != null && index == 0) return header;
@@ -122,6 +135,9 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                 });
               }
               final child = widget.itemBuilder(context, items[i], i);
+              if (widget.skinPanels && !context.skin.isClassic) {
+                return SkinListItem(divider: false, child: child);
+              }
               if (!widget.separated || i == items.length - 1) return child;
               return Column(
                 mainAxisSize: MainAxisSize.min,

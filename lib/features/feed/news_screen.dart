@@ -19,6 +19,7 @@ import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
+import 'package:priota/ui/skin_parts.dart';
 
 const _greenland = 'land:gl';
 
@@ -270,7 +271,8 @@ class _NewsTabState extends State<NewsTab> {
           style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
       if (prefs.kommuner.isEmpty && !_pickDismissed)
-        Card(
+        SkinCard(
+          skinMargin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -359,7 +361,8 @@ class _NewsTabState extends State<NewsTab> {
     );
   }
 
-  Widget _message(String text) => Card(
+  Widget _message(String text) => SkinCard(
+    skinMargin: const EdgeInsets.only(bottom: 12),
     child: Padding(
       padding: const EdgeInsets.all(24),
       child: Text(text, textAlign: TextAlign.center),
@@ -410,8 +413,9 @@ class NewsCard extends StatelessWidget {
       if (police && item.updatedAt == null && item.publishedAt != null)
         relativeTime(item.publishedAt!),
     ].join(' · ');
-    return Card(
+    return SkinCard(
       clipBehavior: Clip.antiAlias,
+      skinMargin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         onTap: () => openLink(item.url),
         child: Column(
