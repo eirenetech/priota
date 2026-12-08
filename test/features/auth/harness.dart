@@ -16,6 +16,8 @@ import 'package:priota/features/auth/routes.dart';
 import 'package:priota/features/invitations/routes.dart';
 import 'package:priota/features/onboarding/routes.dart';
 import 'package:priota/l10n/l10n.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/theme/skin_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const avatar = {'small': '', 'medium': '', 'large': ''};
@@ -146,6 +148,7 @@ Future<GoRouter> pumpAt(
   AuthController auth,
   String location, {
   Size size = const Size(1000, 1400),
+  Skin? skin,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -165,6 +168,17 @@ Future<GoRouter> pumpAt(
         controller: locale,
         child: MaterialApp.router(
           routerConfig: router,
+          theme: skin == null
+              ? null
+              : skinTheme(skin, brightness: Brightness.light),
+          darkTheme: skin == null
+              ? null
+              : skinTheme(skin, brightness: Brightness.dark),
+          themeMode: skin == null
+              ? ThemeMode.system
+              : skin.fixedBrightness == Brightness.dark
+              ? ThemeMode.dark
+              : ThemeMode.light,
           locale: const Locale('da'),
           supportedLocales: supportedLocales,
           localizationsDelegates: localizationsDelegates,
