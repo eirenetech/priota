@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/group_admin/admin_frame.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/theta/c_group_admin.dart';
@@ -249,7 +250,7 @@ class _OverviewState extends State<_Overview> {
               style: Theme.of(context).textTheme.labelMedium,
             ),
           ),
-          Card(
+          PanelCard(
             margin: const EdgeInsets.only(bottom: 16),
             child: Column(
               children: [

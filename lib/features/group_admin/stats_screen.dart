@@ -7,6 +7,7 @@ import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/group_admin/admin_frame.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/theta/groups_admin.dart';
@@ -101,7 +102,7 @@ class _StatsBodyState extends State<StatsBody> {
                 ])
                   SizedBox(
                     width: w,
-                    child: Card(
+                    child: PanelCard(
                       margin: EdgeInsets.zero,
                       child: Padding(
                         padding: const EdgeInsets.all(16),

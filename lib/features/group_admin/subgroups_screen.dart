@@ -6,6 +6,7 @@ import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/group_admin/admin_frame.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/theta/c_sub_group_tree.dart';
@@ -91,7 +92,7 @@ class _SubGroupsBodyState extends State<SubGroupsBody> {
         else if (!_list.loaded)
           ErrorView(error: _list.error!, onRetry: _refresh)
         else if (subs.isNotEmpty)
-          Card(
+          PanelCard(
             child: Column(
               children: [
                 for (final sg in subs)

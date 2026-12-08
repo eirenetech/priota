@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/group_admin/admin_frame.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/theta/c_dms.dart';
@@ -237,7 +238,7 @@ class _DmReportCard extends StatelessWidget {
       'dismissed' => t.statusDismissed,
       _ => null,
     };
-    return Card(
+    return PanelCard(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
