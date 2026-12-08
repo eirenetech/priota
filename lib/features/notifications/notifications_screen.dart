@@ -16,6 +16,8 @@ import 'package:priota/l10n/theta/notifications.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/paged_list.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/notifikationer`, the tab (upstream `NotificationsView`): the server's
 /// own sentence per row, Alle / Ulæste, a ⋯ per row (mark read or unread,
@@ -126,54 +128,51 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = NotificationsMessages.of(context);
-    final tu = CUnreadMessages.of(context);
     final auth = AppScope.of(context);
     final unreadCount = auth.me?.badges.unreadNotificationCount ?? 0;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(t.title),
-        actions: [
-          DesktopRefreshButton(onPressed: _refresh),
-          if (unreadCount > 0)
-            // In words where there is room, as an icon on a phone.
-            MediaQuery.sizeOf(context).width >= 600
-                ? TextButton(onPressed: _markAll, child: Text(t.markAllRead))
-                : IconButton(
-                    tooltip: t.markAllRead,
-                    onPressed: _markAll,
-                    icon: const Icon(Icons.done_all),
-                  ),
-          const ProfileButton(),
-        ],
-      ),
-      body: PagedListView<AppNotification>(
+    final actions = [
+      DesktopRefreshButton(onPressed: _refresh),
+      if (unreadCount > 0)
+        // In words where there is room, as an icon on a phone.
+        MediaQuery.sizeOf(context).width >= 600
+            ? TextButton(onPressed: _markAll, child: Text(t.markAllRead))
+            : IconButton(
+                tooltip: t.markAllRead,
+                onPressed: _markAll,
+                icon: const Icon(Icons.done_all),
+              ),
+      const ProfileButton(),
+    ];
+    // Studio skins: no app bar; the page heading carries the actions.
+    final studio = isStudio(context);
+    final list = LayoutBuilder(
+      builder: (context, constraints) => PagedListView<AppNotification>(
         key: _list,
         load: (cursor) =>
             AppScope.api(context)
                 .notificationPage(cursor: cursor, unreadOnly: _unreadOnly),
         emptyText: _unreadOnly ? t.noUnread : t.empty,
         separated: false,
+        padding: studio ? pagePadding(context, constraints.maxWidth) : null,
         header: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Semantics(
-              label: t.showLabel,
-              child: SegmentedButton<bool>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(value: false, label: Text(tu.showAll)),
-                  ButtonSegment(value: true, label: Text(tu.showUnread)),
-                ],
-                selected: {_unreadOnly},
-                onSelectionChanged: (s) => setState(() {
-                  _unreadOnly = s.first;
-                  _read.clear();
-                  _gone.clear();
-                }),
-              ),
-            ),
-          ),
+          padding: studio
+              ? const EdgeInsets.only(bottom: 12)
+              : const EdgeInsets.fromLTRB(12, 12, 12, 8),
+          child: studio
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SkinPageHeading(
+                      t.title,
+                      action: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: actions,
+                      ),
+                    ),
+                    _filter(context),
+                  ],
+                )
+              : _filter(context),
         ),
         itemBuilder: (context, n, _) {
           if (_gone.contains(n.id)) return const SizedBox.shrink();
@@ -184,6 +183,38 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             onAction: (a) => _onAction(n, a),
           );
         },
+      ),
+    );
+    if (studio) {
+      return Scaffold(body: SafeArea(bottom: false, child: list));
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text(t.title), actions: actions),
+      body: list,
+    );
+  }
+
+  /// Alle / Ulæste.
+  Widget _filter(BuildContext context) {
+    final t = NotificationsMessages.of(context);
+    final tu = CUnreadMessages.of(context);
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Semantics(
+        label: t.showLabel,
+        child: SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(value: false, label: Text(tu.showAll)),
+            ButtonSegment(value: true, label: Text(tu.showUnread)),
+          ],
+          selected: {_unreadOnly},
+          onSelectionChanged: (s) => setState(() {
+            _unreadOnly = s.first;
+            _read.clear();
+            _gone.clear();
+          }),
+        ),
       ),
     );
   }
@@ -216,6 +247,87 @@ class _NotificationRow extends StatelessWidget {
       fontWeight: isRead ? null : FontWeight.w600,
       color: scheme.onSurfaceVariant,
     );
+    final row = Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+              child: Row(
+                children: [
+                  NotificationFace(n: n),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(n.text, style: theme.textTheme.bodyMedium),
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            TimeAgo(n.createdAt, style: meta),
+                            if (n.excerpt != null && n.excerpt!.isNotEmpty) ...[
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  t.quoted(n.excerpt ?? ''),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: meta,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 14,
+          child: isRead
+              ? null
+              : Semantics(
+                  label: tu.unread,
+                  child: Icon(Icons.circle, size: 10, color: scheme.primary),
+                ),
+        ),
+        PopupMenuButton<_RowAction>(
+          tooltip: tm.actions(n.text),
+          icon: const Icon(Icons.more_horiz),
+          onSelected: onAction,
+          itemBuilder: (_) => [
+            if (isRead)
+              PopupMenuItem(
+                value: _RowAction.markUnread,
+                child: Text(tu.markUnread),
+              )
+            else if (n.canMarkRead)
+              PopupMenuItem(
+                value: _RowAction.markRead,
+                child: Text(tu.markRead),
+              ),
+            if (n.canMuteOptions)
+              PopupMenuItem(
+                value: _RowAction.showLess,
+                child: Text(tm.showLess),
+              ),
+            if (n.canDelete)
+              PopupMenuItem(
+                value: _RowAction.delete,
+                child: Text(tc.delete, style: TextStyle(color: scheme.error)),
+              ),
+          ],
+        ),
+      ],
+    );
+    // Studio skins: each row its own panel, unread ones on the tint.
+    if (isStudio(context)) return PanelItem(selected: !isRead, child: row);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Material(
@@ -227,93 +339,7 @@ class _NotificationRow extends StatelessWidget {
           side: BorderSide(color: scheme.outlineVariant),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Row(
-          children: [
-            Expanded(
-              child: InkWell(
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-                  child: Row(
-                    children: [
-                      NotificationFace(n: n),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(n.text, style: theme.textTheme.bodyMedium),
-                            const SizedBox(height: 2),
-                            Row(
-                              children: [
-                                TimeAgo(n.createdAt, style: meta),
-                                if (n.excerpt != null &&
-                                    n.excerpt!.isNotEmpty) ...[
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      t.quoted(n.excerpt ?? ''),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: meta,
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(
-              width: 14,
-              child: isRead
-                  ? null
-                  : Semantics(
-                      label: tu.unread,
-                      child: Icon(
-                        Icons.circle,
-                        size: 10,
-                        color: scheme.primary,
-                      ),
-                    ),
-            ),
-            PopupMenuButton<_RowAction>(
-              tooltip: tm.actions(n.text),
-              icon: const Icon(Icons.more_horiz),
-              onSelected: onAction,
-              itemBuilder: (_) => [
-                if (isRead)
-                  PopupMenuItem(
-                    value: _RowAction.markUnread,
-                    child: Text(tu.markUnread),
-                  )
-                else if (n.canMarkRead)
-                  PopupMenuItem(
-                    value: _RowAction.markRead,
-                    child: Text(tu.markRead),
-                  ),
-                if (n.canMuteOptions)
-                  PopupMenuItem(
-                    value: _RowAction.showLess,
-                    child: Text(tm.showLess),
-                  ),
-                if (n.canDelete)
-                  PopupMenuItem(
-                    value: _RowAction.delete,
-                    child: Text(
-                      tc.delete,
-                      style: TextStyle(color: scheme.error),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
+        child: row,
       ),
     );
   }
