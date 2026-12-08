@@ -96,8 +96,11 @@ void main() {
           final auth = AuthController(api: ApiClient(httpClient: demoTheta()));
           final locale = LocaleController(auth);
           final skinsController = SkinController(bundle: rootBundle);
-          await locale.load();
-          await skinsController.load();
+          // Assets load outside the test's fake clock, or they never arrive.
+          await tester.runAsync(() async {
+            await locale.load();
+            await skinsController.load();
+          });
           expect(skinsController.skin.id, skinId);
 
           await tester.pumpWidget(PriotaApp(auth: auth, locale: locale, skins: skinsController));

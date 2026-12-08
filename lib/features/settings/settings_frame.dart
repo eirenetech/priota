@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/l10n/app/modules.dart';
+import 'package:priota/l10n/l10n.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
@@ -16,7 +18,10 @@ enum SettingsSection {
   privacy('/indstillinger/privatliv', Icons.lock_outline),
   verification('/indstillinger/verificering', Icons.verified_user_outlined),
   connectedApps('/indstillinger/forbundne-apps', Icons.link),
-  experimental('/indstillinger/eksperimentelt', Icons.science_outlined);
+  experimental('/indstillinger/eksperimentelt', Icons.science_outlined),
+
+  /// Priota's optional modules (read-aloud, later dictation).
+  modules('/indstillinger/moduler', Icons.extension_outlined);
 
   const SettingsSection(this.path, this.icon);
 
@@ -31,6 +36,7 @@ enum SettingsSection {
     verification => m.verification,
     connectedApps => m.connectedApps,
     experimental => m.experimental,
+    modules => ModulesMessages.forLocale(activeLocale).title,
   };
 }
 

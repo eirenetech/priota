@@ -59,7 +59,7 @@ class SkinsAppMessages {
   final String highContrastNote;
 
   static const da = SkinsAppMessages._(
-    heading: 'Tema',
+    heading: 'Skin',
     intro: 'Vælg hvordan Priota ser ud på denne enhed.',
     classicName: 'Klassisk',
     classicDescription: 'Rolige, enkle flader som altid',
@@ -84,7 +84,7 @@ class SkinsAppMessages {
   );
 
   static const en = SkinsAppMessages._(
-    heading: 'Theme',
+    heading: 'Skin',
     intro: 'Choose how Priota looks on this device.',
     classicName: 'Classic',
     classicDescription: 'Calm, simple surfaces as always',
