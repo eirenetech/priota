@@ -38,8 +38,11 @@ String featuredDate(BuildContext context, DateTime t) {
   return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
 }
 
-/// The next event as the prototype's featured card, with the skin's
-/// illustration (and a strip of tape in paper skins).
+/// The next event as the prototype's featured card (Design/lib/feed.dart
+/// `_FeaturedEvent`): the skin's illustration behind a fading backdrop, the
+/// label, the title, the date and "Se begivenhed". It grows with its text
+/// (a long title, a narrow phone, large text), where [SkinHero] has a fixed
+/// height; in high contrast it is a plain panel.
 class FeedFeaturedEvent extends StatelessWidget {
   const FeedFeaturedEvent({super.key, required this.event});
 
@@ -49,29 +52,193 @@ class FeedFeaturedEvent extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = SkinsFeedMessages.of(context);
     final start = event.startsAt;
-    final hero = SkinHero(
-      label: m.featuredEvent,
-      title: event.title,
-      subtitle: start == null ? null : featuredDate(context, start),
-      action: SkinActionButton(
-        onPressed: () => context.push('/begivenheder/${event.id}'),
-        label: m.seeEvent,
-        icon: Icons.arrow_forward,
-        iconAfter: true,
-        featured: true,
+    final action = SkinActionButton(
+      onPressed: () => context.push('/begivenheder/${event.id}'),
+      label: m.seeEvent,
+      icon: Icons.arrow_forward,
+      iconAfter: true,
+      featured: true,
+    );
+    final skin = context.skin;
+    if (skin.heroAsset == null || context.skinSolid) {
+      return SkinHero(
+        label: m.featuredEvent,
+        title: event.title,
+        subtitle: start == null ? null : featuredDate(context, start),
+        action: action,
+      );
+    }
+    final p = skin.palette;
+    final paper = skin.isPaper;
+    final backdrop = skin.builtIn
+        ? (paper ? const Color(0xffffd66f) : const Color(0xff221332))
+        : (paper ? p.action : p.canvas);
+    final ink = paper ? p.ink : const Color(0xfffbf4ff);
+    final labelRow = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.event_outlined, size: 13, color: p.lime),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              m.featuredEvent,
+              style: TextStyle(
+                color: p.lime,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ],
       ),
     );
-    if (!context.skin.isPaper || context.skinSolid) return hero;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        hero,
-        const Positioned(
-          top: -6,
-          right: 12,
-          child: PaperTape(color: Color(0xff9ec6b2), angle: .24),
-        ),
-      ],
+    final poster = LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 500;
+        return Stack(
+          children: [
+            Positioned.fill(child: ColoredBox(color: backdrop)),
+            Positioned.fill(
+              left: compact ? 6 : constraints.maxWidth * .10,
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  skin.heroAsset!,
+                  fit: BoxFit.cover,
+                  alignment: Alignment(compact ? .77 : .45, -.06),
+                ),
+              ),
+            ),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      backdrop,
+                      backdrop.withValues(alpha: .98),
+                      backdrop.withValues(alpha: compact ? .73 : .48),
+                      backdrop.withValues(alpha: 0),
+                    ],
+                    stops: compact
+                        ? const [0, .22, .52, .87]
+                        : const [0, .145, .49, .85],
+                  ),
+                ),
+              ),
+            ),
+            if (!paper)
+              const Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0x3aa6bdff),
+                          Colors.transparent,
+                          Color(0x307b6ef2),
+                        ],
+                        stops: [0, .51, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            Container(
+              constraints: BoxConstraints(minHeight: compact ? 230 : 245),
+              padding: EdgeInsets.fromLTRB(compact ? 17 : 25, 19, 16, 20),
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: compact ? 220 : 420),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (paper)
+                      Transform.rotate(
+                        angle: -.045,
+                        child: PaperSurface(
+                          color: const Color(0xfffff0b5),
+                          backing: const Color(0xffd69a58),
+                          fold: false,
+                          child: DefaultTextStyle.merge(
+                            style: TextStyle(color: p.lime),
+                            child: labelRow,
+                          ),
+                        ),
+                      )
+                    else
+                      GlassSurface(
+                        radius: 8,
+                        blur: 7,
+                        tint: const Color(0x723b493d),
+                        child: labelRow,
+                      ),
+                    const SizedBox(height: 12),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        event.title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: skin.font,
+                          color: ink,
+                          fontSize: compact ? 33 : 44,
+                          height: 1.02,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: paper ? -.75 : -1.65,
+                        ),
+                      ),
+                    ),
+                    if (start != null) ...[
+                      const SizedBox(height: 9),
+                      Text(
+                        featuredDate(context, start),
+                        style: TextStyle(
+                          color: ink,
+                          fontSize: 13,
+                          height: 1.35,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 13),
+                    action,
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+    if (paper) {
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          PaperSurface(
+            color: const Color(0xffffd67f),
+            backing: const Color(0xffcb783f),
+            fold: false,
+            child: poster,
+          ),
+          const Positioned(
+            top: -6,
+            right: 12,
+            child: PaperTape(color: Color(0xff9ec6b2), angle: .24),
+          ),
+        ],
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(23),
+        boxShadow: const [BoxShadow(color: Color(0x497e43ba), blurRadius: 28)],
+      ),
+      child: GlassSurface(radius: 23, blur: 8, child: poster),
     );
   }
 }
