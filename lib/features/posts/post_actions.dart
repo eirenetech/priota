@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/modules/modules.dart';
 import 'package:priota/app/links.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
@@ -77,7 +78,7 @@ Future<PostCard?> showPostActions(
   final permalink = post.permalink ?? post.path;
   final postIsPublic = post.isPublic || group?.privacyLevel == 'public_group';
 
-  final actions = <SheetAction<_Action>>[
+  final actions = <SheetAction<Object>>[
     if (!onPostPage)
       SheetAction(
         value: _Action.goToPost,
@@ -183,13 +184,27 @@ Future<PostCard?> showPostActions(
       ),
   ];
 
-  final choice = await showActionSheet<_Action>(
+  // Entries from the enabled modules (read-aloud: "Læs op").
+  for (final a in ModuleScope.postActionsOf(context, post)) {
+    actions.add(SheetAction<Object>(value: a, label: a.label, icon: a.icon));
+  }
+  final choice = await showActionSheet<Object>(
     context,
     title: m.postActions(_spokenAuthor(context, post)),
     actions: actions,
   );
   if (choice == null || !context.mounted) return null;
-  return _run(context, post, choice, filable: filable, permalink: permalink);
+  if (choice is ModuleAction) {
+    await choice.onSelected(context);
+    return null;
+  }
+  return _run(
+    context,
+    post,
+    choice as _Action,
+    filable: filable,
+    permalink: permalink,
+  );
 }
 
 String _spokenAuthor(BuildContext context, PostCard post) {

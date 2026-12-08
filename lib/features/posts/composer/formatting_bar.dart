@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:priota/modules/modules.dart';
 import 'package:priota/features/posts/composer/composer_controller.dart';
 import 'package:priota/l10n/theta/c_composer.dart';
 import 'package:priota/l10n/theta/common.dart';
@@ -55,6 +56,8 @@ class FormattingBar extends StatelessWidget {
           Icons.link,
           () => insertLink(context, controller),
         ),
+        // Tools from the enabled modules (dictation, later).
+        ModuleComposerTools(host: TextEditingComposerHost(controller)),
       ],
     );
   }

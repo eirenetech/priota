@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:priota/modules/modules.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
@@ -124,7 +125,8 @@ class _CommentItemState extends State<CommentItem> {
           canFlag: can['flag'] == true,
           canReportIllegal: can['reportIllegal'] == true,
         );
-    final choice = await showActionSheet<_CommentAction>(
+    final moduleActions = ModuleScope.commentActionsOf(context, c);
+    final choice = await showActionSheet<Object>(
       context,
       title: cc.actionsFor(_name(context)),
       actions: [
@@ -165,11 +167,17 @@ class _CommentItemState extends State<CommentItem> {
             icon: Icons.delete_outline,
             destructive: true,
           ),
+        for (final a in moduleActions)
+          SheetAction<Object>(value: a, label: a.label, icon: a.icon),
       ],
     );
     if (choice == null || !mounted) return;
+    if (choice is ModuleAction) {
+      await choice.onSelected(context);
+      return;
+    }
     final api = AppScope.api(context);
-    switch (choice) {
+    switch (choice as _CommentAction) {
       case _CommentAction.edit:
         await _startEdit();
       case _CommentAction.addToDocuments:
@@ -294,7 +302,9 @@ class _CommentItemState extends State<CommentItem> {
         can['unhide'] == true ||
         can['flag'] == true ||
         can['reportIllegal'] == true ||
-        (can['addToDocuments'] == true && filableFiles(attachments).isNotEmpty);
+        (can['addToDocuments'] == true &&
+            filableFiles(attachments).isNotEmpty) ||
+        ModuleScope.commentActionsOf(context, c).isNotEmpty;
     final reported = reportedAll(
       context,
       c.id,

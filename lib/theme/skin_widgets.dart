@@ -438,28 +438,35 @@ class SkinHero extends StatelessWidget {
       paperColor: skin.isPaper
           ? (skin.builtIn ? const Color(0xffffd056) : p.tint)
           : null,
-      child: SizedBox(
-        height: narrow ? 230 : 244,
+      // A minimum height, not a fixed one: a long title, a wrapped date or
+      // a larger text size grows the card instead of pushing the button out.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: narrow ? 230 : 244,
+          minWidth: double.infinity,
+        ),
         child: Stack(
-          fit: StackFit.expand,
+          alignment: Alignment.centerLeft,
           children: [
             Positioned.fill(left: narrow ? 0 : 160, child: art),
             if (narrow)
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      (skin.isPaper ? const Color(0xffffd056) : p.canvas)
-                          .withValues(alpha: .92),
-                      (skin.isPaper ? const Color(0xffffd056) : p.canvas)
-                          .withValues(alpha: .15),
-                    ],
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        (skin.isPaper ? const Color(0xffffd056) : p.canvas)
+                            .withValues(alpha: .92),
+                        (skin.isPaper ? const Color(0xffffd056) : p.canvas)
+                            .withValues(alpha: .15),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            Align(alignment: Alignment.centerLeft, child: text),
+            text,
           ],
         ),
       ),

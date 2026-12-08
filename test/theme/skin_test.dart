@@ -174,4 +174,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PaperSurface), findsOneWidget);
   });
+
+  testWidgets('a long featured title grows the hero instead of overflowing', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final skin in [Skins.futuristic, Skins.cartoon]) {
+      await tester.pumpWidget(
+        app(
+          skin,
+          SizedBox(
+            width: 380,
+            child: SkinHero(
+              label: 'Fremhævet begivenhed',
+              title: 'Åbent værksted for radioer, cykler og alt det andet der trænger',
+              subtitle: 'Torsdag 10. december kl. 17.00 til 21.00 i Byens værksted på Vestergade',
+              action: FilledButton(
+                onPressed: () {},
+                child: const Text('Se begivenhed'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Se begivenhed'), findsOneWidget);
+    }
+  });
 }
