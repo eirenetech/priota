@@ -79,6 +79,34 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - assets/skins/
+    - assets/skins/catalog/
+
+  # Skins: Manrope (Futuristisk) and Bricolage Grotesque (Tegneserie), both
+  # under the SIL Open Font License (assets/fonts/*-OFL.txt).
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-400.ttf
+          weight: 400
+        - asset: assets/fonts/Manrope-600.ttf
+          weight: 600
+        - asset: assets/fonts/Manrope-700.ttf
+          weight: 700
+        - asset: assets/fonts/Manrope-800.ttf
+          weight: 800
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/Bricolage-400.ttf
+          weight: 400
+        - asset: assets/fonts/Bricolage-600.ttf
+          weight: 600
+        - asset: assets/fonts/Bricolage-700.ttf
+          weight: 700
+        - asset: assets/fonts/Bricolage-800.ttf
+          weight: 800
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

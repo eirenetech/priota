@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skin": {
+    "id": "nordlys",
+    "name": "Nordlys",
+    "description": "Petrolblåt glas med mintgrønne lyskanter.",
+    "material": "glas",
+    "colors": {
+      "canvas": "#081927",
+      "surface": "#103349",
+      "text": "#EFFCFF",
+      "accent": "#88F1D3",
+      "button": "#9BF1D8",
+      "buttonText": "#082924"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skin": {
+    "id": "blommeklip",
+    "name": "Blommeklip",
+    "description": "Lavendelfarvet klippepapir med blommefarvet blæk.",
+    "material": "papir",
+    "colors": {
+      "canvas": "#F0E8F8",
+      "surface": "#FFF8FF",
+      "text": "#2A1B39",
+      "accent": "#754085",
+      "button": "#E6B7F1",
+      "buttonText": "#30193C"
+    }
+  }
+}

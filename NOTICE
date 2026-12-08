@@ -29,3 +29,12 @@ Public License v3 or later. In particular:
 
 The Theta name, logo and wordmark belong to Os & Data FMBA and are not used
 by Priota (see TRADEMARKS.md in the Theta repository).
+
+Skins
+-----
+The Futuristisk and Tegneserie skins come from the Priota design prototype.
+
+  Manrope            SIL Open Font License 1.1 (assets/fonts/Manrope-OFL.txt)
+  Bricolage Grotesque  SIL Open Font License 1.1 (assets/fonts/Bricolage-OFL.txt)
+  assets/skins/*.jpg  illustrations generated for Priota with an image model
+                     (Codex ImageGen); the prompts are in the prototype's README.

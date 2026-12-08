@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "skins": [
+    {
+      "id": "nordlys",
+      "name": "Nordlys",
+      "description": "Petrolblåt glas med mintgrønne lyskanter.",
+      "material": "glas",
+      "colors": {
+        "canvas": "#081927",
+        "surface": "#103349",
+        "text": "#EFFCFF",
+        "accent": "#88F1D3",
+        "button": "#9BF1D8",
+        "buttonText": "#082924"
+      }
+    },
+    {
+      "id": "blommeklip",
+      "name": "Blommeklip",
+      "description": "Lavendelfarvet klippepapir med blommefarvet blæk.",
+      "material": "papir",
+      "colors": {
+        "canvas": "#F0E8F8",
+        "surface": "#FFF8FF",
+        "text": "#2A1B39",
+        "accent": "#754085",
+        "button": "#E6B7F1",
+        "buttonText": "#30193C"
+      }
+    }
+  ]
+}
