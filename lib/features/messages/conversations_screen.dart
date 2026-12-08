@@ -19,21 +19,51 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/dms.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/messages/conversation_screen.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
+
+/// Whether the inbox and the open conversation stand side by side: the
+/// studio skins from [kRailBreakpoint] (the prototype's two panes). Klassisk
+/// and narrow windows push the conversation over the inbox.
+bool messagesTwoPane(BuildContext context) =>
+    !context.skin.isClassic &&
+    MediaQuery.sizeOf(context).width >= kRailBreakpoint;
 
 /// `/beskeder`: the inbox, requests among it (`MessengerLayout`'s list
 /// upstream). Alle / Ulæste and a name search are the server's filters
 /// (`?unreadOnly=`, `?q=`); the same words also search the messages' text
 /// (`GET /conversations/search`) below the conversations.
+///
+/// In two panes ([messagesTwoPane]) the conversation [selectedId] stands to
+/// the right; `/beskeder/:id` builds this screen then, and choosing another
+/// row replaces that route, so the address follows the selection.
 class ConversationsScreen extends StatefulWidget {
   const ConversationsScreen({
     super.key,
     this.initialQuery,
     this.pollInterval = const Duration(seconds: 20),
+    this.selectedId,
+    this.selectedInitial,
+    this.findMessageId,
+    this.threadPollInterval,
   });
 
   /// `?q=`; read from the route when null.
   final String? initialQuery;
   final Duration pollInterval;
+
+  /// The open conversation in two panes (`/beskeder/:id`).
+  final int? selectedId;
+
+  /// Its inbox row, shown at once.
+  final Conversation? selectedInitial;
+
+  /// `?besked=`: the message to open the conversation at.
+  final int? findMessageId;
+
+  /// Overrides the open conversation's poll pace (tests).
+  final Duration? threadPollInterval;
 
   @override
   State<ConversationsScreen> createState() => _ConversationsScreenState();
@@ -239,6 +269,21 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     }
   }
 
+  /// A row chosen: in two panes it opens on the right (the route is replaced
+  /// when a conversation is open there already, else pushed); otherwise the
+  /// conversation's page is pushed over the inbox.
+  void _select(Conversation c, {int? messageId}) {
+    final location = messageId == null
+        ? '/beskeder/${c.id}'
+        : '/beskeder/${c.id}?besked=$messageId';
+    final extra = messageId == null ? c : null;
+    if (messagesTwoPane(context) && widget.selectedId != null) {
+      context.replace(location, extra: extra);
+    } else {
+      _open(location, extra: extra);
+    }
+  }
+
   Future<void> _open(String location, {Object? extra}) async {
     final auth = AppScope.read(context);
     await context.push(location, extra: extra);
@@ -247,88 +292,206 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     auth.refreshMe();
   }
 
+  List<Widget> _actions(BuildContext context) => [
+    IconButton(
+      tooltip: DmsMessages.of(context).newMessage,
+      icon: const Icon(Icons.edit_square),
+      onPressed: () => _open('/beskeder/ny'),
+    ),
+    DesktopRefreshButton(onPressed: _reload),
+    const ProfileButton(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final t = DmsMessages.of(context);
-    final tu = CUnreadMessages.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(t.heading),
-        actions: [
-          IconButton(
-            tooltip: t.newMessage,
-            icon: const Icon(Icons.edit_square),
-            onPressed: () => _open('/beskeder/ny'),
-          ),
-          DesktopRefreshButton(onPressed: _reload),
-          const ProfileButton(),
-        ],
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final pad = readablePadding(constraints.maxWidth);
-          return RefreshIndicator(
+    if (context.skin.isClassic) {
+      return Scaffold(
+        appBar: AppBar(title: Text(t.heading), actions: _actions(context)),
+        body: LayoutBuilder(
+          builder: (context, constraints) => RefreshIndicator(
             onRefresh: _reload,
             child: ListView(
               controller: _scroll,
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: pad,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: TextField(
-                    controller: _search,
-                    onChanged: _onSearch,
-                    textInputAction: TextInputAction.search,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: t.searchNamesLabel,
-                      border: const OutlineInputBorder(),
-                      isDense: true,
-                      suffixIcon: _search.text.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: CommonMessages.of(context).close,
-                              icon: const Icon(Icons.clear),
-                              onPressed: () {
-                                _search.clear();
-                                _onSearch('');
-                              },
-                            ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 4,
-                  ),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<bool>(
-                      showSelectedIcon: false,
-                      segments: [
-                        ButtonSegment(value: false, label: Text(tu.showAll)),
-                        ButtonSegment(value: true, label: Text(tu.showUnread)),
-                      ],
-                      selected: {_unreadOnly},
-                      onSelectionChanged: (s) {
-                        setState(() => _unreadOnly = s.first);
-                        _reload();
-                      },
-                    ),
-                  ),
-                ),
-                ..._body(context),
-              ],
+              padding: readablePadding(constraints.maxWidth),
+              children: [..._filters(context), ..._body(context)],
             ),
-          );
-        },
+          ),
+        ),
+      );
+    }
+
+    // Studio skins: the page heading (with the actions) over the inbox; in
+    // two panes the inbox panel and the open conversation side by side.
+    final heading = SkinPageHeading(
+      t.heading,
+      action: Row(mainAxisSize: MainAxisSize.min, children: _actions(context)),
+    );
+    // A back arrow only where this page was pushed (a conversation opened
+    // in two panes over the tab).
+    final appBar = context.canPop() ? AppBar(toolbarHeight: 44) : null;
+    if (!messagesTwoPane(context)) {
+      return Scaffold(
+        appBar: appBar,
+        body: SafeArea(
+          bottom: false,
+          child: LayoutBuilder(
+            builder: (context, constraints) => RefreshIndicator(
+              onRefresh: _reload,
+              child: ListView(
+                controller: _scroll,
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: pagePadding(context, constraints.maxWidth),
+                children: [
+                  heading,
+                  ..._filters(context),
+                  const SizedBox(height: 8),
+                  ..._body(context, panels: true),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: appBar,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final side = width >= 1100 ? 32.0 : 18.0;
+            final inboxWidth = ((width - 2 * side) * .34).clamp(220.0, 330.0);
+            return Padding(
+              padding: EdgeInsets.fromLTRB(side, 14, side, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  heading,
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(width: inboxWidth, child: _inboxPane()),
+                        const SizedBox(width: 14),
+                        Expanded(child: _threadPane()),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
 
-  List<Widget> _body(BuildContext context) {
+  /// The left pane: the filters and the rows in one panel.
+  Widget _inboxPane() => SkinPanel(
+    fold: false,
+    child: RefreshIndicator(
+      onRefresh: _reload,
+      child: ListView(
+        controller: _scroll,
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        children: [
+          ..._filters(context),
+          const SizedBox(height: 4),
+          ..._body(context),
+        ],
+      ),
+    ),
+  );
+
+  /// The right pane: the open conversation, or a word to choose one.
+  Widget _threadPane() {
+    final id = widget.selectedId;
+    if (id == null) {
+      return SkinPanel(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              DmsMessages.of(context).pickConversation,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: context.skinPalette.muted),
+            ),
+          ),
+        ),
+      );
+    }
+    return SkinPanel(
+      child: ConversationScreen(
+        key: ValueKey('$id:${widget.findMessageId}'),
+        conversationId: id,
+        initial: widget.selectedInitial?.id == id
+            ? widget.selectedInitial
+            : _items.where((c) => c.id == id).firstOrNull,
+        findMessageId: widget.findMessageId,
+        pollInterval: widget.threadPollInterval,
+        embedded: true,
+      ),
+    );
+  }
+
+  /// The name search and Alle / Ulæste.
+  List<Widget> _filters(BuildContext context) {
+    final t = DmsMessages.of(context);
+    final tu = CUnreadMessages.of(context);
+    final classic = context.skin.isClassic;
+    final h = classic ? 16.0 : (messagesTwoPane(context) ? 12.0 : 0.0);
+    return [
+      Padding(
+        padding: EdgeInsets.fromLTRB(h, classic ? 12 : 6, h, 4),
+        child: TextField(
+          controller: _search,
+          onChanged: _onSearch,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: t.searchNamesLabel,
+            border: classic ? const OutlineInputBorder() : null,
+            isDense: true,
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: CommonMessages.of(context).close,
+                    icon: const Icon(Icons.clear),
+                    onPressed: () {
+                      _search.clear();
+                      _onSearch('');
+                    },
+                  ),
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: h, vertical: 4),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: false, label: Text(tu.showAll)),
+              ButtonSegment(value: true, label: Text(tu.showUnread)),
+            ],
+            selected: {_unreadOnly},
+            onSelectionChanged: (s) {
+              setState(() => _unreadOnly = s.first);
+              _reload();
+            },
+          ),
+        ),
+      ),
+    ];
+  }
+
+  /// The rows; with [panels] (studio skins, one column) each row is its own
+  /// panel with a gap.
+  List<Widget> _body(BuildContext context, {bool panels = false}) {
     final t = DmsMessages.of(context);
     final theme = Theme.of(context);
     if (_loading) return const [LoadingView()];
@@ -360,13 +523,13 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       out.add(_SectionLabel(t.searchPeople));
     }
     for (final c in _items) {
-      out.add(
-        ConversationRow(
-          conversation: c,
-          onTap: () => _open('/beskeder/${c.id}', extra: c),
-          onChanged: _quietRefresh,
-        ),
+      final row = ConversationRow(
+        conversation: c,
+        selected: c.id == widget.selectedId,
+        onTap: () => _select(c),
+        onChanged: _quietRefresh,
       );
+      out.add(panels ? PanelItem(child: row) : row);
     }
     if (_loadingMore) {
       out.add(
@@ -417,14 +580,11 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       } else if (_hits.isNotEmpty || _hitsMore) {
         out.add(_SectionLabel(t.searchMessages));
         for (final hit in _hits) {
-          out.add(
-            _HitRow(
-              hit: hit,
-              onTap: () => _open(
-                '/beskeder/${hit.conversation.id}?besked=${hit.messageId}',
-              ),
-            ),
+          final row = _HitRow(
+            hit: hit,
+            onTap: () => _select(hit.conversation, messageId: hit.messageId),
           );
+          out.add(panels ? PanelItem(child: row) : row);
         }
         if (_hitsMore) {
           if (_hitsFurtherFailed) {

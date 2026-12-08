@@ -13,6 +13,7 @@ import 'package:priota/l10n/app/messages.dart';
 import 'package:priota/l10n/theta/c_attachments.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/dms.dart';
+import 'package:priota/theme/skin.dart';
 
 /// What the composer hands over: the words, and the uploads to attach.
 class ComposedMessage {
@@ -160,6 +161,13 @@ class MessageComposerBarState extends State<MessageComposerBar> {
     final c = CommonMessages.of(context);
     final ta = CAttachmentsMessages.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final classic = context.skin.isClassic;
+    final sendIcon = _sending
+        ? const SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : const Icon(Icons.send);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -220,22 +228,27 @@ class MessageComposerBarState extends State<MessageComposerBar> {
                     helperText: isDesktop
                         ? MessagesAppMessages.of(context).enterSends
                         : null,
-                    border: const OutlineInputBorder(),
+                    border: classic ? const OutlineInputBorder() : null,
                     isDense: true,
                   ),
                 ),
               ),
             ),
-            IconButton(
-              tooltip: c.send,
-              onPressed: _canSend ? _send : null,
-              icon: _sending
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.send),
-            ),
+            if (classic)
+              IconButton(
+                tooltip: c.send,
+                onPressed: _canSend ? _send : null,
+                icon: sendIcon,
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: IconButton.filled(
+                  tooltip: c.send,
+                  onPressed: _canSend ? _send : null,
+                  icon: sendIcon,
+                ),
+              ),
           ],
         ),
         if (_error != null)

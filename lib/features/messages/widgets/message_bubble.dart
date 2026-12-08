@@ -16,6 +16,7 @@ import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/post_card.dart';
 import 'package:priota/ui/post_parts.dart';
 import 'package:priota/ui/rich_content.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// What can be done to one message, from its ⋮ menu or a long press.
 enum MessageAction { react, reply, copy, edit, delete, report, reactors }
@@ -274,17 +275,18 @@ class _MessageBubbleState extends State<MessageBubble> {
               personName(m.author, td),
             )
           : systemLine(m, t, td);
+      final line = Text(
+        text,
+        textAlign: TextAlign.center,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      );
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Column(
           children: [
-            Text(
-              text,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
+            context.skin.isClassic ? line : _SystemChip(child: line),
             if (call != null && call.state != 'ended')
               Text(
                 MessagesAppMessages.of(context).callsOnWeb,
@@ -307,7 +309,12 @@ class _MessageBubbleState extends State<MessageBubble> {
     final mine = m.isMine;
     final pending = !m.isPublished;
     final failed = pending && m.attachments.any((a) => a.status == 'failed');
-    final fg = mine ? scheme.onPrimaryContainer : scheme.onSurface;
+    final skin = context.skin;
+    final fg = !skin.isClassic
+        ? skin.palette.ink
+        : mine
+        ? scheme.onPrimaryContainer
+        : scheme.onSurface;
     final bg = widget.highlighted
         ? scheme.tertiaryContainer
         : mine
@@ -415,14 +422,20 @@ class _MessageBubbleState extends State<MessageBubble> {
     final bubble = GestureDetector(
       onLongPress: _openMenu,
       onSecondaryTap: _openMenu,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: body,
-      ),
+      child: skin.isClassic
+          ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: body,
+            )
+          : _SkinBubble(
+              mine: mine,
+              highlighted: widget.highlighted,
+              child: body,
+            ),
     );
 
     final column = Column(
@@ -504,6 +517,119 @@ class _MessageBubbleState extends State<MessageBubble> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A bubble in a studio skin: a small paper cut-out (mine on the tint, the
+/// others' on the surface, no fold) or a glass bubble (mine on the accent
+/// tint, the others' translucent), as in the prototype's conversation.
+class _SkinBubble extends StatelessWidget {
+  const _SkinBubble({
+    required this.mine,
+    required this.highlighted,
+    required this.child,
+  });
+
+  final bool mine;
+  final bool highlighted;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = context.skin;
+    final p = skin.palette;
+    final inner = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: child,
+    );
+    final radius = BorderRadius.only(
+      topLeft: const Radius.circular(15),
+      topRight: const Radius.circular(15),
+      bottomLeft: Radius.circular(mine ? 15 : 5),
+      bottomRight: Radius.circular(mine ? 5 : 15),
+    );
+    if (context.skinSolid) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: mine || highlighted ? p.tint : p.surface,
+          borderRadius: skin.isPaper ? BorderRadius.circular(4) : radius,
+          border: Border.all(color: p.ink, width: 1.4),
+        ),
+        child: inner,
+      );
+    }
+    if (skin.isPaper) {
+      final Color color;
+      final Color backing;
+      if (highlighted) {
+        color = Color.lerp(p.tint, p.lime, .25)!;
+        backing = p.line;
+      } else if (mine) {
+        color = skin.builtIn ? const Color(0xffffdf93) : p.tint;
+        backing = skin.builtIn ? const Color(0xffdfb675) : p.line;
+      } else {
+        color = skin.builtIn
+            ? const Color(0xfffff5df)
+            : Color.lerp(p.surface, Colors.white, .2)!;
+        backing = skin.builtIn ? const Color(0xffd5bd98) : p.line;
+      }
+      return PaperSurface(
+        color: color,
+        backing: backing,
+        fold: false,
+        child: inner,
+      );
+    }
+    final Color fill;
+    if (highlighted) {
+      fill = p.lime.withValues(alpha: .35);
+    } else if (mine) {
+      fill = skin.builtIn
+          ? const Color(0xaf6a4f9d)
+          : Color.lerp(p.tint, p.accent, .25)!.withValues(alpha: .75);
+    } else {
+      fill = skin.builtIn
+          ? const Color(0x4fa9bee8)
+          : p.surface.withValues(alpha: .5);
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: radius,
+        border: Border.all(
+          color: skin.builtIn
+              ? const Color(0x567faacb)
+              : p.line.withValues(alpha: .7),
+        ),
+      ),
+      child: inner,
+    );
+  }
+}
+
+/// A system or call line in a studio skin: a quiet label on the desk.
+class _SystemChip extends StatelessWidget {
+  const _SystemChip({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final skin = context.skin;
+    final p = skin.palette;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: skin.isPaper
+            ? p.soft.withValues(alpha: .9)
+            : p.surface.withValues(alpha: .55),
+        borderRadius: BorderRadius.circular(skin.isPaper ? 3 : 20),
+        border: Border.all(
+          color: context.skinSolid ? p.ink : p.line.withValues(alpha: .6),
+        ),
+      ),
+      child: child,
     );
   }
 }
