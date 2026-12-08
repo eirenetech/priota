@@ -693,8 +693,9 @@ class _GroupHeaderState extends State<GroupHeader> {
                 child: ChoiceChip(
                   label: Text(t.label(context)),
                   selected: t == widget.tab,
+                  // The studio skins show the current tab lit, not greyed.
                   onSelected: t == widget.tab
-                      ? null
+                      ? (context.skin.isClassic ? null : (_) {})
                       : (_) => context.replace(t.location(g.slug), extra: g),
                 ),
               ),

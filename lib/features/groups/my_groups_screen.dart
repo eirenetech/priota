@@ -163,18 +163,25 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
               if (!context.skin.isClassic)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: SkinPageHeading(m.myGroups),
-                ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: () => context.go('/grupper'),
-                    child: Text(m.exploreGroups),
+                  child: SkinPageHeading(
+                    m.myGroups,
+                    action: TextButton(
+                      onPressed: () => context.go('/grupper'),
+                      child: Text(m.exploreGroups),
+                    ),
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => context.go('/grupper'),
+                      child: Text(m.exploreGroups),
+                    ),
                   ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: TextField(
