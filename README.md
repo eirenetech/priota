@@ -77,6 +77,37 @@ flutter build linux --release   # → build/linux/x64/release/bundle/priota
 - På macOS bruges den klassiske nøglering, så appen kører uden
   keychain-entitlement og provisioning-profil.
 
+## Skins
+
+Under **Indstillinger → Udseende → Skin** vælger man, hvordan Priota ser ud.
+Valget gemmes på enheden og skifter med det samme.
+
+| Skin | Udtryk |
+|---|---|
+| **Klassisk** | Priota som altid: rolige Material-flader, lyst eller mørkt efter kontoens valg |
+| **Futuristisk glas** | Mørk violet, glasflader med sløring og lysende kanter, Manrope |
+| **Tegneserie med papirklip** | Smørgult papir, flossede kanter, tape og varme farver, Bricolage Grotesque |
+| Nordlys · Blommeklip | Katalog-skins (glas og papir i andre farver), følger med appen |
+
+Futuristisk og Tegneserie har studio-layoutet fra designprototypen: logo,
+sidemenu med gruppegenveje, søgning med Ctrl+K/⌘K og en højre kolonne med
+kalender i feedet. Høj kontrast giver rolige, ensfarvede flader i alle skins.
+Flere skins kan hentes fra et katalog
+(`--dart-define=PRIOTA_SKIN_CATALOG_URL=https://…/catalog.json`), se
+[docs/plan/temaer.md](docs/plan/temaer.md) og [docs/dev/SKINS.md](docs/dev/SKINS.md).
+
+Skærmbilleder af alle skins: [docs/preview/](docs/preview/README.md)
+(laves med `flutter test test_preview --update-goldens`).
+
+## Moduler
+
+Under **Indstillinger → Moduler** slår man valgfrie moduler til og fra.
+
+- **Oplæsning (eksperimentel):** "Læs op" i opslags- og kommentarmenuen, med
+  systemets talesyntese: på Linux `spd-say` (speech-dispatcher) eller
+  `espeak-ng`, på macOS `say` (dansk stemme Sara). Slået fra som standard.
+- **Diktering:** planlagt, se [docs/plan/moduler.md](docs/plan/moduler.md).
+
 ## Hvad den kan (v1)
 
 - **Login** med e-mail og adgangskode (`POST /sessions`). Tokenet gemmes i

@@ -111,8 +111,8 @@ class PostCardView extends StatelessWidget {
                   icon: const Icon(Icons.groups_outlined),
                   onPressed: onGroupTap,
                 ),
-              // The studio skins keep the menu in the byline row.
-              if (studio && onMore != null)
+              // The post's "…" menu, at the end of the byline row.
+              if (onMore != null)
                 IconButton(
                   tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
                   icon: const Icon(Icons.more_horiz),
@@ -128,12 +128,6 @@ class PostCardView extends StatelessWidget {
                   ? skinSectionStyle(context, size: 20)
                   : theme.textTheme.titleMedium,
             ),
-            if (onMore != null && !studio)
-              IconButton(
-                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-                icon: const Icon(Icons.more_horiz),
-                onPressed: onMore,
-              ),
           ],
           const SizedBox(height: 8),
           if (full)

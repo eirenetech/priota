@@ -9,10 +9,14 @@ import 'package:http/testing.dart';
 
 final _now = DateTime.now().toUtc();
 String _ago(Duration d) => _now.subtract(d).toIso8601String();
-String _in(Duration d) => _now.add(d).toIso8601String();
 
 const _avatar = {'small': '', 'medium': '', 'large': ''};
-Map<String, Object?> person(int id, String name) => {'id': id, 'name': name, 'avatar': _avatar, 'isBot': false};
+Map<String, Object?> person(int id, String name) => {
+  'id': id,
+  'name': name,
+  'avatar': _avatar,
+  'isBot': false,
+};
 
 final me = {
   ...person(1, 'Sofie Holm'),
@@ -36,16 +40,32 @@ final me = {
   'experiments': <String>[],
   'enabledExperiments': <String>[],
   'welcome': false,
-  'verification': {'isVerified': true, 'method': 'mitid', 'requiredFrom': null, 'enforced': false},
+  'verification': {
+    'isVerified': true,
+    'method': 'mitid',
+    'requiredFrom': null,
+    'enforced': false,
+  },
 };
 
 final maja = person(2, 'Maja Lind');
 final jonas = person(3, 'Jonas Birk');
 final amina = person(4, 'Amina Saïd');
 
-Map<String, Object?> groupSummary(int id, String slug, String name) => {'id': id, 'slug': slug, 'name': name};
+Map<String, Object?> groupSummary(int id, String slug, String name) => {
+  'id': id,
+  'slug': slug,
+  'name': name,
+};
 
-Map<String, Object?> group(int id, String slug, String name, int members, String description, {int unread = 0}) => {
+Map<String, Object?> group(
+  int id,
+  String slug,
+  String name,
+  int members,
+  String description, {
+  int unread = 0,
+}) => {
   ...groupSummary(id, slug, name),
   'description': description,
   'descriptionHtml': '<p>$description</p>',
@@ -118,11 +138,43 @@ Map<String, Object?> group(int id, String slug, String name, int members, String
 };
 
 final groups = [
-  group(11, 'friluftsliv-aarhus', 'Friluftsliv Aarhus', 312, 'Ture i skov, ved strand og på stier omkring Aarhus. Alle tempoer er velkomne.', unread: 3),
-  group(12, 'byens-vaerksted', 'Byens værksted', 148, 'Vi reparerer radioer, cykler og lamper sammen hver torsdag.', unread: 1),
-  group(13, 'faellesspisning', 'Fællesspisning', 96, 'Vi laver mad og spiser sammen i Folkestedet hver anden tirsdag.'),
-  group(14, 'bogklubben', 'Bogklubben', 64, 'En roman om måneden og en god snak bagefter.'),
-  group(15, 'gronne-garde', 'Grønne gårde', 118, 'Plantekasser, kompost og fælles gårdhaver i Midtbyen.'),
+  group(
+    11,
+    'friluftsliv-aarhus',
+    'Friluftsliv Aarhus',
+    312,
+    'Ture i skov, ved strand og på stier omkring Aarhus. Alle tempoer er velkomne.',
+    unread: 3,
+  ),
+  group(
+    12,
+    'byens-vaerksted',
+    'Byens værksted',
+    148,
+    'Vi reparerer radioer, cykler og lamper sammen hver torsdag.',
+    unread: 1,
+  ),
+  group(
+    13,
+    'faellesspisning',
+    'Fællesspisning',
+    96,
+    'Vi laver mad og spiser sammen i Folkestedet hver anden tirsdag.',
+  ),
+  group(
+    14,
+    'bogklubben',
+    'Bogklubben',
+    64,
+    'En roman om måneden og en god snak bagefter.',
+  ),
+  group(
+    15,
+    'gronne-garde',
+    'Grønne gårde',
+    118,
+    'Plantekasser, kompost og fælles gårdhaver i Midtbyen.',
+  ),
 ];
 
 Map<String, Object?> post(
@@ -136,7 +188,11 @@ Map<String, Object?> post(
   int likes = 0,
 }) => {
   'id': id,
-  'group': groupSummary(g['id']! as int, g['slug']! as String, g['name']! as String),
+  'group': groupSummary(
+    g['id']! as int,
+    g['slug']! as String,
+    g['name']! as String,
+  ),
   'author': author,
   'authorAffiliation': null,
   'isAnonymous': false,
@@ -178,25 +234,79 @@ Map<String, Object?> post(
   'topLevelCommentCount': replies,
   'broadcast': null,
   'isHidden': false,
-  'can': {'comment': true, 'react': true, 'edit': false, 'delete': false, 'flag': true, 'reportIllegal': true},
+  'can': {
+    'comment': true,
+    'react': true,
+    'edit': false,
+    'delete': false,
+    'flag': true,
+    'reportIllegal': true,
+  },
   'permalink': '/grupper/${g['slug']}/opslag/$id',
 };
 
 final posts = [
-  post(101, groups[0], maja, 'Søndagstur i Marselisborgskoven', 'Vi mødes ved skovkanten kl. 10 og går en rolig tur på cirka 6 km. Tag gerne en termokande med. Alle er velkomne!', const Duration(hours: 2), replies: 2, likes: 24),
-  post(102, groups[1], jonas, 'Radioen er vågnet igen', 'Den gamle Bang & Olufsen fra 1962 spiller igen efter torsdagens værksted. Tak til alle der hjalp med rørene. Næste gang kigger vi på en pladespiller.', const Duration(hours: 5), replies: 6, likes: 41),
-  post(103, groups[2], amina, 'Menu til tirsdag', 'Linsesuppe med citron, hjemmebagt surdejsbrød og æblekage. Skriv gerne hvis du kan tage noget med eller hjælpe med opvasken.', const Duration(days: 1), replies: 4, likes: 17),
+  post(
+    101,
+    groups[0],
+    maja,
+    'Søndagstur i Marselisborgskoven',
+    'Vi mødes ved skovkanten kl. 10 og går en rolig tur på cirka 6 km. Tag gerne en termokande med. Alle er velkomne!',
+    const Duration(hours: 2),
+    replies: 2,
+    likes: 24,
+  ),
+  post(
+    102,
+    groups[1],
+    jonas,
+    'Radioen er vågnet igen',
+    'Den gamle Bang & Olufsen fra 1962 spiller igen efter torsdagens værksted. Tak til alle der hjalp med rørene. Næste gang kigger vi på en pladespiller.',
+    const Duration(hours: 5),
+    replies: 6,
+    likes: 41,
+  ),
+  post(
+    103,
+    groups[2],
+    amina,
+    'Menu til tirsdag',
+    'Linsesuppe med citron, hjemmebagt surdejsbrød og æblekage. Skriv gerne hvis du kan tage noget med eller hjælpe med opvasken.',
+    const Duration(days: 1),
+    replies: 4,
+    likes: 17,
+  ),
 ];
 
-Map<String, Object?> event(int id, String title, Duration fromNow, String location, Map<String, Object?> g) => {
+/// [days] from today at [hour] local time, so the times read like real ones.
+String _at(int days, int hour) {
+  final local = DateTime.now();
+  return DateTime(
+    local.year,
+    local.month,
+    local.day + days,
+    hour,
+  ).toUtc().toIso8601String();
+}
+
+Map<String, Object?> event(
+  int id,
+  String title,
+  int days,
+  int hour,
+  String location,
+  Map<String, Object?> g,
+) => {
   'id': id,
   'title': title,
   'description': '$title i $location.',
   'location': location,
-  'startsAt': _in(fromNow),
-  'endsAt': _in(fromNow + const Duration(hours: 3)),
+  'startsAt': _at(days, hour),
+  'endsAt': _at(days, hour + 3),
   'isPublic': true,
-  'groups': [groupSummary(g['id']! as int, g['slug']! as String, g['name']! as String)],
+  'groups': [
+    groupSummary(g['id']! as int, g['slug']! as String, g['name']! as String),
+  ],
   'rsvpSummary': {'goingCount': 14, 'interestedCount': 6, 'notGoingCount': 1},
   'myRsvp': 'going',
   'goingAvatars': [maja, jonas],
@@ -206,12 +316,19 @@ Map<String, Object?> event(int id, String title, Duration fromNow, String locati
 };
 
 final events = [
-  event(201, 'Åbent værksted', const Duration(days: 2, hours: 3), 'Byens værksted, Vestergade', groups[1]),
-  event(202, 'Søndagstur i skoven', const Duration(days: 5), 'Marselisborgskoven', groups[0]),
-  event(203, 'Fællesspisning', const Duration(days: 7, hours: 2), 'Folkestedet', groups[2]),
+  event(201, 'Åbent værksted', 2, 17, 'Byens værksted, Vestergade', groups[1]),
+  event(202, 'Søndagstur i skoven', 5, 10, 'Marselisborgskoven', groups[0]),
+  event(203, 'Fællesspisning', 7, 18, 'Folkestedet', groups[2]),
 ];
 
-Map<String, Object?> message(int id, int conv, Map<String, Object?> author, String text, Duration age, {bool mine = false}) => {
+Map<String, Object?> message(
+  int id,
+  int conv,
+  Map<String, Object?> author,
+  String text,
+  Duration age, {
+  bool mine = false,
+}) => {
   'id': id,
   'conversationId': conv,
   'kind': 'regular',
@@ -245,7 +362,13 @@ Map<String, Object?> message(int id, int conv, Map<String, Object?> author, Stri
   'can': {'react': true, 'quote': true, 'delete': mine, 'edit': mine},
 };
 
-Map<String, Object?> conversation(int id, Map<String, Object?> other, String last, Duration age, {int unread = 0}) => {
+Map<String, Object?> conversation(
+  int id,
+  Map<String, Object?> other,
+  String last,
+  Duration age, {
+  int unread = 0,
+}) => {
   'id': id,
   'name': null,
   'avatar': _avatar,
@@ -281,23 +404,77 @@ Map<String, Object?> conversation(int id, Map<String, Object?> other, String las
   'hasUnseenActivity': unread > 0,
   'lastReadMessageId': null,
   'activeCall': null,
-  'can': {'reply': true, 'rename': false, 'addParticipants': false, 'leave': true},
+  'can': {
+    'reply': true,
+    'rename': false,
+    'addParticipants': false,
+    'leave': true,
+  },
 };
 
 final conversations = [
-  conversation(1, maja, 'Hej Sofie! Har du lyst til at følges til søndagsturen?', const Duration(minutes: 12), unread: 1),
-  conversation(2, jonas, 'Jeg tager en ekstra værktøjskasse med på torsdag.', const Duration(hours: 3), unread: 1),
-  conversation(3, amina, 'Tak for hjælpen til fællesspisningen!', const Duration(days: 1)),
+  conversation(
+    1,
+    maja,
+    'Hej Sofie! Har du lyst til at følges til søndagsturen?',
+    const Duration(minutes: 12),
+    unread: 1,
+  ),
+  conversation(
+    2,
+    jonas,
+    'Jeg tager en ekstra værktøjskasse med på torsdag.',
+    const Duration(hours: 3),
+    unread: 1,
+  ),
+  conversation(
+    3,
+    amina,
+    'Tak for hjælpen til fællesspisningen!',
+    const Duration(days: 1),
+  ),
 ];
 
 final thread = [
-  message(191, 1, maja, 'Hej Sofie! Kom du med hjem med den rigtige termokande sidst?', const Duration(hours: 20)),
-  message(192, 1, me, 'Ja! Den bliver pakket sammen med en bunke kanelsnurrer på søndag.', const Duration(hours: 19), mine: true),
-  message(193, 1, maja, 'Så tager jeg ekstra kopper med.', const Duration(hours: 18)),
-  message(199, 1, maja, 'Hej Sofie! Har du lyst til at følges til søndagsturen?', const Duration(minutes: 12)),
+  message(
+    191,
+    1,
+    maja,
+    'Hej Sofie! Kom du med hjem med den rigtige termokande sidst?',
+    const Duration(hours: 20),
+  ),
+  message(
+    192,
+    1,
+    me,
+    'Ja! Den bliver pakket sammen med en bunke kanelsnurrer på søndag.',
+    const Duration(hours: 19),
+    mine: true,
+  ),
+  message(
+    193,
+    1,
+    maja,
+    'Så tager jeg ekstra kopper med.',
+    const Duration(hours: 18),
+  ),
+  message(
+    199,
+    1,
+    maja,
+    'Hej Sofie! Har du lyst til at følges til søndagsturen?',
+    const Duration(minutes: 12),
+  ),
 ];
 
-Map<String, Object?> notification(int id, Map<String, Object?> actor, String text, Duration age, {bool read = false, int? postId}) => {
+Map<String, Object?> notification(
+  int id,
+  Map<String, Object?> actor,
+  String text,
+  Duration age, {
+  bool read = false,
+  int? postId,
+}) => {
   'id': id,
   'notificationType': 'replied',
   'isRead': read,
@@ -320,18 +497,48 @@ Map<String, Object?> notification(int id, Map<String, Object?> actor, String tex
 };
 
 final notifications = [
-  notification(301, maja, 'Maja Lind svarede på dit opslag i Friluftsliv Aarhus', const Duration(minutes: 30), postId: 101),
-  notification(302, jonas, 'Jonas Birk reagerede på dit opslag i Byens værksted', const Duration(hours: 4), postId: 102),
-  notification(303, amina, 'Amina Saïd inviterede dig til Fællesspisning', const Duration(days: 2), read: true),
+  notification(
+    301,
+    maja,
+    'Maja Lind svarede på dit opslag i Friluftsliv Aarhus',
+    const Duration(minutes: 30),
+    postId: 101,
+  ),
+  notification(
+    302,
+    jonas,
+    'Jonas Birk reagerede på dit opslag i Byens værksted',
+    const Duration(hours: 4),
+    postId: 102,
+  ),
+  notification(
+    303,
+    amina,
+    'Amina Saïd inviterede dig til Fællesspisning',
+    const Duration(days: 2),
+    read: true,
+  ),
 ];
 
-const _page = {'nextCursor': null, 'prevCursor': null, 'hasMore': false, 'limit': 30};
+const _page = {
+  'nextCursor': null,
+  'prevCursor': null,
+  'hasMore': false,
+  'limit': 30,
+};
 
-http.Response _json(Object? data, {bool paged = false, int status = 200}) => http.Response.bytes(
-  utf8.encode(jsonEncode({'data': data, if (paged) 'page': _page, 'meta': {'requestId': 'demo'}})),
-  status,
-  headers: {'content-type': 'application/json; charset=utf-8'},
-);
+http.Response _json(Object? data, {bool paged = false, int status = 200}) =>
+    http.Response.bytes(
+      utf8.encode(
+        jsonEncode({
+          'data': data,
+          if (paged) 'page': _page,
+          'meta': {'requestId': 'demo'},
+        }),
+      ),
+      status,
+      headers: {'content-type': 'application/json; charset=utf-8'},
+    );
 
 /// Answers the reads the main screens make; every other read is an empty
 /// page, every write a plain success.
@@ -350,11 +557,19 @@ MockClient demoTheta() => MockClient((req) async {
     return _json(list, paged: true);
   }
   for (final g in groups) {
-    if (path == '/groups/${g['slug']}' || path == '/groups/${g['id']}') return _json(g);
-    if (path == '/groups/${g['slug']}/posts' || path == '/groups/${g['id']}/posts') {
-      return _json(posts.where((p) => (p['group']! as Map)['slug'] == g['slug']).toList(), paged: true);
+    if (path == '/groups/${g['slug']}' || path == '/groups/${g['id']}') {
+      return _json(g);
     }
-    if (path.startsWith('/groups/${g['slug']}/')) return _json(<Object>[], paged: true);
+    if (path == '/groups/${g['slug']}/posts' ||
+        path == '/groups/${g['id']}/posts') {
+      return _json(
+        posts.where((p) => (p['group']! as Map)['slug'] == g['slug']).toList(),
+        paged: true,
+      );
+    }
+    if (path.startsWith('/groups/${g['slug']}/')) {
+      return _json(<Object>[], paged: true);
+    }
   }
   for (final p in posts) {
     if (path == '/posts/${p['id']}') return _json(p);
