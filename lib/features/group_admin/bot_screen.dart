@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/group_admin/admin_frame.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/features/group_admin/models.dart';
 import 'package:priota/l10n/app/group_admin.dart';
@@ -268,7 +269,7 @@ class _BotBodyState extends State<BotBody> {
             ],
           ),
         if (bot.configured)
-          Card(
+          PanelCard(
             child: ExpansionTile(
               title: Text(t.recentAttempts),
               subtitle: Text(t.recentAttemptsHelp),

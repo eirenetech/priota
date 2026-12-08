@@ -9,6 +9,8 @@ import 'package:priota/features/settings/notification_settings_models.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/settings_notifications.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// The e-mail column of /indstillinger/notifikationer, in its order and
 /// words; the events hint is left out (it points at per-group settings).
@@ -115,14 +117,22 @@ class _EmailPreferencesScreenState extends State<EmailPreferencesScreen> {
   Widget build(BuildContext context) {
     final t = SettingsNotificationsMessages.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(t.emailNotifications)),
+      appBar: AppBar(title: barTitle(context, Text(t.emailNotifications))),
       body: LayoutBuilder(
         builder: (context, constraints) => ListView(
-          padding: readablePadding(
-            constraints.maxWidth,
-            vertical: 16,
-          ).add(const EdgeInsets.symmetric(horizontal: 16)),
-          children: [_content(context, t)],
+          padding: isStudio(context)
+              ? pagePadding(context, constraints.maxWidth)
+              : readablePadding(
+                  constraints.maxWidth,
+                  vertical: 16,
+                ).add(const EdgeInsets.symmetric(horizontal: 16)),
+          children: [
+            SkinPageHeading(t.emailNotifications),
+            PanelGroup(
+              padding: const EdgeInsets.all(20),
+              child: _content(context, t),
+            ),
+          ],
         ),
       ),
     );

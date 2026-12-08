@@ -42,6 +42,8 @@ import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// OSO-1577: signed in, but read-only until verified.
 bool viewerReadOnly(Me? me) {
@@ -322,7 +324,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final to = EventOrganizersMessages.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: barTitle(
+          context,
+          Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
         actions: [
           DesktopRefreshButton(onPressed: _load),
           IconButton(
@@ -374,11 +379,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           onRefresh: _load,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding:
-                readablePadding(c.maxWidth, vertical: 12) +
-                const EdgeInsets.symmetric(horizontal: 12),
+            padding: isStudio(context)
+                ? pagePadding(context, c.maxWidth)
+                : readablePadding(c.maxWidth, vertical: 12) +
+                      const EdgeInsets.symmetric(horizontal: 12),
             children: [
               ?_signupBanner(context),
+              if (!context.skin.isClassic) _hero(context, e),
               _mainCard(context, e, signedIn),
               if ((e.description?.isNotEmpty ?? false) || e.cap('edit'))
                 _section(
@@ -404,8 +411,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         ),
                 ),
               if (e.faq.isNotEmpty)
-                Card(
-                  margin: const EdgeInsets.only(bottom: 12),
+                _panel(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: EventFaqView(faq: e.faq),
@@ -448,8 +454,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   onChanged: _load,
                 ),
               ),
-              Card(
-                margin: const EdgeInsets.only(bottom: 12),
+              _panel(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: EventDiscussionView(
@@ -481,8 +486,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       'interested' => t.becameFull,
       _ => t.closedNotice,
     };
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+    return _panel(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -520,14 +524,45 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     );
   }
 
+  /// A card in Klassisk; a glass or paper panel in the studio skins.
+  Widget _panel({required Widget child, bool clip = false}) {
+    if (context.skin.isClassic) {
+      return Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        clipBehavior: clip ? Clip.antiAlias : null,
+        child: child,
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SkinPanel(child: child),
+    );
+  }
+
+  /// The studio skins open with the event as a featured card: the skin's
+  /// illustration, the date, the title, when and where.
+  Widget _hero(BuildContext context, ThetaEvent e) {
+    final time = e.endsAt == null
+        ? eventTime(context, e.startsAt)
+        : '${eventTime(context, e.startsAt)} - ${eventTime(context, e.endsAt!)}';
+    final where = e.location?.trim() ?? '';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SkinHero(
+        label: eventFullDate(context, e.startsAt),
+        title: e.title,
+        subtitle: where.isEmpty ? time : '$time · $where',
+      ),
+    );
+  }
+
   Widget _section(
     BuildContext context, {
     required String title,
     Widget? action,
     required Widget child,
   }) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+    return _panel(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -560,13 +595,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final theme = Theme.of(context);
     final href = locationHref(e.locationUrl);
     final series = seriesLine(context, e, (d) => eventShortDate(context, d));
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      clipBehavior: Clip.antiAlias,
+    return _panel(
+      clip: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          EventCover(url: e.coverUrl),
+          if (context.skin.isClassic || e.coverUrl != null)
+            EventCover(url: e.coverUrl),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -588,15 +623,17 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Semantics(
-                  header: true,
-                  child: SelectableText(
-                    e.title,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
+                // The studio skins show the title in the hero above.
+                if (context.skin.isClassic)
+                  Semantics(
+                    header: true,
+                    child: SelectableText(
+                      e.title,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
                 EventInfoLine(
                   icon: Icons.schedule,
                   child: Text(

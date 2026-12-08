@@ -26,6 +26,7 @@ import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
 
 /// `/profil/{id}` (upstream `ProfileClient`): a person's card, the groups
 /// you share, "Send besked", block / unblock; on your own, the editor
@@ -304,7 +305,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final ta = SettingsAppMessages.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(p?.name ?? ''),
+        title: barTitle(context, Text(p?.name ?? '')),
         actions: [
           if (p != null && (p.canBlock || p.canUnblock))
             PopupMenuButton<bool>(
@@ -357,7 +358,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       builder: (context, c) => RefreshIndicator(
         onRefresh: _load,
         child: ListView(
-          padding: readablePadding(c.maxWidth, vertical: 12),
+          padding: isStudio(context)
+              ? pagePadding(context, c.maxWidth)
+              : readablePadding(c.maxWidth, vertical: 12),
           children: [
             if (p.isOwn && widget.query['welcome'] == '1') _welcome(context),
             _card(context, p),
@@ -371,7 +374,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _welcome(BuildContext context) {
     final t = ProfileMessages.of(context);
-    return Card(
+    return PanelCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -394,7 +397,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _card(BuildContext context, UserProfile p) {
     final t = ProfileMessages.of(context);
     final scheme = Theme.of(context).colorScheme;
-    return Card(
+    return PanelCard(
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -735,7 +738,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final t = ProfileMessages.of(context);
     final tr = CProfileMessages.of(context);
     final theme = Theme.of(context);
-    return Card(
+    return PanelCard(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Column(
@@ -835,7 +838,7 @@ class _MessageCard extends StatelessWidget {
   Widget build(BuildContext context) => Center(
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: kReadableWidth),
-      child: Card(
+      child: PanelCard(
         margin: const EdgeInsets.all(16),
         child: Padding(
           padding: const EdgeInsets.all(32),

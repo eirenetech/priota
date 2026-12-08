@@ -253,10 +253,12 @@ class _AvatarRowState extends State<_AvatarRow> {
             child: CircularProgressIndicator(strokeWidth: 2),
           )
         else
-          OutlinedButton.icon(
-            onPressed: _pick,
-            icon: const Icon(Icons.photo_camera_outlined),
-            label: Text(t.changeAvatar),
+          Flexible(
+            child: OutlinedButton.icon(
+              onPressed: _pick,
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(t.changeAvatar, overflow: TextOverflow.ellipsis),
+            ),
           ),
       ],
     );

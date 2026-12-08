@@ -11,6 +11,7 @@ import 'package:priota/l10n/app/account.dart';
 import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/auth.dart';
 import 'package:priota/l10n/theta/c_account_code.dart';
+import 'package:priota/theme/skin.dart';
 
 /// A code mailed less than this long ago is shown again, not sent again
 /// (upstream `lib/codeStillGood.ts`: under the server's 15 minutes).
@@ -235,14 +236,17 @@ class _LoginScreenState extends State<LoginScreen> {
     final app = AccountTexts.of(context);
     return [
       if (!widget.fromPage) ...[
-        Text(
-          app.productName,
-          style: theme.textTheme.displaySmall?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: theme.colorScheme.primary,
+        // The studio skins show Priota's brand over the card instead.
+        if (context.skin.isClassic) ...[
+          Text(
+            app.productName,
+            style: theme.textTheme.displaySmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.primary,
+            ),
           ),
-        ),
-        gap4,
+          gap4,
+        ],
         Text(
           '${app.useAccountFrom(Uri.parse(kThetaUrl).host)} ${app.unofficialClient}',
           style: theme.textTheme.bodySmall?.copyWith(

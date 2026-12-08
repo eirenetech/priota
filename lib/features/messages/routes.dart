@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/features/messages/conversation_info_screen.dart';
 import 'package:priota/features/messages/conversation_screen.dart';
+import 'package:priota/features/messages/conversations_screen.dart';
 import 'package:priota/features/messages/group_chat_screens.dart';
 import 'package:priota/features/messages/new_conversation_screen.dart';
 import 'package:priota/features/messages/send_screen.dart';
@@ -36,21 +37,38 @@ final List<RouteBase> messagesRoutes = [
   ),
   GoRoute(
     path: '/beskeder/:id',
-    builder: (context, state) {
+    pageBuilder: (context, state) {
       final id = _id(state.pathParameters['id']);
-      if (id == null) {
-        return Scaffold(
-          appBar: AppBar(),
-          body: EmptyView(text: DmsMessages.of(context).notFound),
+      final initial = state.extra is Conversation
+          ? state.extra as Conversation
+          : null;
+      final find = _id(state.uri.queryParameters['besked']);
+      if (id != null && messagesTwoPane(context)) {
+        // Two panes (studio skins, wide): the inbox with this conversation
+        // on the right. One page key for every conversation, so choosing
+        // another row (which replaces the route) keeps the inbox as it is.
+        return MaterialPage(
+          key: const ValueKey('beskeder-two-pane'),
+          child: ConversationsScreen(
+            selectedId: id,
+            selectedInitial: initial,
+            findMessageId: find,
+          ),
         );
       }
-      return ConversationScreen(
-        key: ValueKey('$id:${state.uri.queryParameters['besked']}'),
-        conversationId: id,
-        initial: state.extra is Conversation
-            ? state.extra as Conversation
-            : null,
-        findMessageId: _id(state.uri.queryParameters['besked']),
+      return MaterialPage(
+        key: state.pageKey,
+        child: id == null
+            ? Scaffold(
+                appBar: AppBar(),
+                body: EmptyView(text: DmsMessages.of(context).notFound),
+              )
+            : ConversationScreen(
+                key: ValueKey('$id:${state.uri.queryParameters['besked']}'),
+                conversationId: id,
+                initial: initial,
+                findMessageId: find,
+              ),
       );
     },
   ),

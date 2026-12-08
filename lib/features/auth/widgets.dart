@@ -7,6 +7,7 @@ import 'package:priota/features/auth/session.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/auth.dart';
 import 'package:priota/l10n/theta/common.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// Shows what a function message returned: a [RichMsg] once it is ported
 /// with its bold words or links, a plain string (or the `⟨…⟩` stand-in)
@@ -80,10 +81,32 @@ class AuthPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
-                  ),
+                  child: context.skin.isClassic
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        )
+                      // Studio skins: the brand over the step's card, a
+                      // glass or paper panel on the skin's desk.
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Center(child: PriotaBrand(subtitle: true)),
+                            const SizedBox(height: 22),
+                            SkinPanel(
+                              padding: const EdgeInsets.fromLTRB(
+                                24,
+                                22,
+                                24,
+                                24,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: children,
+                              ),
+                            ),
+                          ],
+                        ),
                 ),
               ),
             );
@@ -125,7 +148,13 @@ class AuthHeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     header: true,
-    child: Text(text, style: Theme.of(context).textTheme.headlineSmall),
+    child: Text(
+      text,
+      style: context.skin.isClassic
+          ? Theme.of(context).textTheme.headlineSmall
+          : Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -.8),
+    ),
   );
 }
 

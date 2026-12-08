@@ -17,6 +17,8 @@ import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
 import 'package:priota/l10n/l10n.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/theme/skin_theme.dart';
 
 http.Response jsonResponse(Object? body, [int status = 200]) =>
     http.Response.bytes(
@@ -148,6 +150,7 @@ Future<AuthController> pumpRoutes(
   bool signedIn = true,
   AppLocale locale = AppLocale.da,
   Size size = const Size(1000, 900),
+  Skin? skin,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -169,6 +172,17 @@ Future<AuthController> pumpRoutes(
           listenable: localeController,
           builder: (context, _) => MaterialApp.router(
             routerConfig: router,
+            theme: skin == null
+                ? null
+                : skinTheme(skin, brightness: Brightness.light),
+            darkTheme: skin == null
+                ? null
+                : skinTheme(skin, brightness: Brightness.dark),
+            themeMode: skin == null
+                ? ThemeMode.system
+                : skin.fixedBrightness == Brightness.dark
+                ? ThemeMode.dark
+                : ThemeMode.light,
             locale: localeController.locale.locale,
             supportedLocales: supportedLocales,
             localizationsDelegates: localizationsDelegates,
@@ -188,6 +202,8 @@ Future<AuthController> pumpScreen(
   Widget child, {
   bool signedIn = true,
   AppLocale locale = AppLocale.da,
+  Size size = const Size(1000, 900),
+  Skin? skin,
 }) => pumpRoutes(
   tester,
   theta,
@@ -195,4 +211,6 @@ Future<AuthController> pumpScreen(
   location: '/test',
   signedIn: signedIn,
   locale: locale,
+  size: size,
+  skin: skin,
 );

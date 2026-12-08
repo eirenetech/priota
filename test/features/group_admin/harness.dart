@@ -11,6 +11,8 @@ import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/l10n/l10n.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/theme/skin_theme.dart';
 
 const avatar = {'small': '', 'medium': '', 'large': ''};
 
@@ -238,6 +240,7 @@ Future<void> pumpAdmin(
   FakeTheta fake,
   Widget child, {
   Size size = const Size(1000, 1400),
+  Skin? skin,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -247,6 +250,17 @@ Future<void> pumpAdmin(
     AppScope(
       auth: auth,
       child: MaterialApp(
+        theme: skin == null
+            ? null
+            : skinTheme(skin, brightness: Brightness.light),
+        darkTheme: skin == null
+            ? null
+            : skinTheme(skin, brightness: Brightness.dark),
+        themeMode: skin == null
+            ? ThemeMode.system
+            : skin.fixedBrightness == Brightness.dark
+            ? ThemeMode.dark
+            : ThemeMode.light,
         locale: const Locale('da'),
         supportedLocales: supportedLocales,
         localizationsDelegates: localizationsDelegates,

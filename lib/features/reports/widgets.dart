@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:priota/core/util/desktop.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 import 'package:priota/l10n/rich.dart';
 
 /// A function message that returns a plain `String` today and a [RichMsg]
@@ -31,13 +32,15 @@ class TaskPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: barTitle(context, Text(title))),
       body: LayoutBuilder(
         builder: (context, constraints) => ListView(
-          padding:
-              readablePadding(constraints.maxWidth, vertical: 16) +
-              const EdgeInsets.symmetric(horizontal: 16),
-          children: [child],
+          padding: listPadding(context, constraints.maxWidth),
+          children: [
+            SkinPageHeading(title),
+            // Studio skins: the task on a panel of its own.
+            PanelGroup(padding: const EdgeInsets.all(20), child: child),
+          ],
         ),
       ),
     );

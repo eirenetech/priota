@@ -14,6 +14,8 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/inviter.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/inviter/nyt-link?grupper=1,2` for [groupIds].
 String newInviteLinkHref([List<int> groupIds = const []]) => groupIds.isEmpty
@@ -74,7 +76,7 @@ class _InviterScreenState extends State<InviterScreen> {
     final canInvite = AppScope.of(context).me?.can['invite'] ?? false;
     return Scaffold(
       appBar: AppBar(
-        title: Text(tm.title),
+        title: barTitle(context, Text(tm.title)),
         actions: [DesktopRefreshButton(onPressed: _reload)],
       ),
       body: LayoutBuilder(
@@ -87,11 +89,9 @@ class _InviterScreenState extends State<InviterScreen> {
                 return const LoadingView();
               }
               return ListView(
-                padding: readablePadding(
-                  constraints.maxWidth,
-                  vertical: 16,
-                ).add(const EdgeInsets.symmetric(horizontal: 16)),
+                padding: listPadding(context, constraints.maxWidth),
                 children: [
+                  SkinPageHeading(tm.title),
                   if (canInvite) const _InviteCard(),
                   if (_deactivateError) ...[
                     ErrorLine(tm.couldNotDeactivate),
@@ -137,7 +137,7 @@ class _InviteCard extends StatelessWidget {
       (tm.step2Title, tm.step2Body),
       (tm.step3Title, tm.step3Body),
     ];
-    return Card(
+    return PanelCard(
       margin: const EdgeInsets.only(bottom: 24),
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -249,7 +249,7 @@ class _LinkRowState extends State<_LinkRow> {
     final created = _link.createdAt == null
         ? ''
         : DateFormat.yMd(appLocaleOf(context).intlTag).format(_link.createdAt!);
-    return Card(
+    return PanelCard(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -489,14 +489,16 @@ class _NewInviteLinkScreenState extends State<NewInviteLinkScreen> {
       ]);
     }
     return Scaffold(
-      appBar: AppBar(title: Text(_made ? tm.title : tm.createLink)),
+      appBar: AppBar(
+        title: barTitle(context, Text(_made ? tm.title : tm.createLink)),
+      ),
       body: LayoutBuilder(
         builder: (context, constraints) => ListView(
-          padding: readablePadding(
-            constraints.maxWidth,
-            vertical: 16,
-          ).add(const EdgeInsets.symmetric(horizontal: 16)),
-          children: children,
+          padding: listPadding(context, constraints.maxWidth),
+          children: [
+            SkinPageHeading(_made ? tm.title : tm.createLink),
+            ...children,
+          ],
         ),
       ),
     );

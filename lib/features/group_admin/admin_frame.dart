@@ -4,13 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
-import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/group_admin/group_admin_api.dart';
 import 'package:priota/l10n/app/group_admin.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/c_time.dart';
 import 'package:priota/l10n/theta/format.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// Shows a message function's result, whatever it returns: a String now, a
 /// [RichMsg] once the i18n agents port a message whose upstream returns JSX.
@@ -193,28 +194,58 @@ class AdminGroupPageState extends State<AdminGroupPage> {
       body = widget.builder(context, scope!);
     }
 
+    // Studio skins: the title and the group as the page heading (see
+    // [AdminHeading]) once the page itself shows; the app bar keeps them
+    // while it loads or refuses.
+    final headed = isStudio(context) && allowed;
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(title),
-            if (group != null)
-              Text(
-                group.name,
-                style: Theme.of(context).textTheme.bodySmall,
-                overflow: TextOverflow.ellipsis,
+        title: headed
+            ? null
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title),
+                  if (group != null)
+                    Text(
+                      group.name,
+                      style: Theme.of(context).textTheme.bodySmall,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
               ),
-          ],
-        ),
         actions: [
           if (allowed && widget.actions != null)
             ...widget.actions!(context, scope!),
         ],
       ),
-      body: body,
+      body: _AdminTitle(title: title, group: group?.name, child: body),
     );
+  }
+}
+
+class _AdminTitle extends InheritedWidget {
+  const _AdminTitle({required this.title, this.group, required super.child});
+
+  final String title;
+  final String? group;
+
+  @override
+  bool updateShouldNotify(_AdminTitle old) =>
+      title != old.title || group != old.group;
+}
+
+/// The admin page's title over the group's name, as the big heading of the
+/// studio skins (nothing in Klassisk, whose app bar shows them).
+class AdminHeading extends StatelessWidget {
+  const AdminHeading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.dependOnInheritedWidgetOfExactType<_AdminTitle>();
+    if (t == null) return const SizedBox.shrink();
+    return SkinPageHeading(t.title, subtitle: t.group);
   }
 }
 
@@ -229,11 +260,10 @@ class AdminListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final pad = readablePadding(c.maxWidth, vertical: 16);
         final list = ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: pad.add(const EdgeInsets.symmetric(horizontal: 16)),
-          children: children,
+          padding: listPadding(context, c.maxWidth),
+          children: [const AdminHeading(), ...children],
         );
         return onRefresh == null
             ? list
@@ -259,7 +289,7 @@ class AdminCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
+    return PanelCard(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
         padding: const EdgeInsets.all(16),

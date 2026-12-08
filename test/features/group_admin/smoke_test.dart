@@ -19,6 +19,7 @@ import 'package:priota/l10n/app/group_admin.dart';
 import 'package:priota/l10n/theta/c_dms.dart';
 import 'package:priota/l10n/theta/groups_admin.dart';
 import 'package:priota/l10n/theta/groups_admin2.dart';
+import 'package:priota/theme/skin.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'harness.dart';
@@ -168,8 +169,14 @@ void main() {
     'GET /groups/naboer/banned-words': ok(envelope([], page: page())),
   };
 
-  for (final size in const [Size(1200, 1400), Size(400, 900)]) {
-    final w = size.width.toInt();
+  // Klassisk, and the studio skins (glass, paper).
+  for (final (skin, size) in [
+    for (final s in const <Skin?>[null, Skins.futuristic, Skins.cartoon])
+      for (final z in const [Size(1200, 1400), Size(400, 900)]) (s, z),
+  ]) {
+    final w = skin == null
+        ? '${size.width.toInt()}'
+        : '${size.width.toInt()} ${skin.id}';
 
     testWidgets('spam (DM reports) at $w px', (tester) async {
       final fake = FakeTheta(handlers);
@@ -178,6 +185,7 @@ void main() {
         fake,
         const SpamScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text(ga.spamReports), findsOneWidget);
       expect(find.text('Grim besked'), findsOneWidget);
@@ -191,6 +199,7 @@ void main() {
         fake,
         const BotScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text(ga2.botOn), findsOneWidget);
       expect(find.text('Søg'), findsOneWidget);
@@ -203,6 +212,7 @@ void main() {
         fake,
         const GroupChatScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text(ga.sharePostsInChat), findsOneWidget);
     });
@@ -214,6 +224,7 @@ void main() {
         fake,
         const InvitationsScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text('https://theta.dk/l/abc'), findsOneWidget);
       await tester.scrollUntilVisible(
@@ -233,6 +244,7 @@ void main() {
         fake,
         const BroadcastScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(
         fake.calls('GET', '/groups').single.url.queryParameters['ancestor'],
@@ -254,6 +266,7 @@ void main() {
         fake,
         const StatsScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text(ga.membersOverTime), findsOneWidget);
       expect(find.text('40'), findsOneWidget);
@@ -266,6 +279,7 @@ void main() {
         fake,
         const SubGroupsScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(fake.calls('GET', '/groups').single.url.queryParameters, {
         'parent': 'naboer',
@@ -281,6 +295,7 @@ void main() {
         fake,
         const MessengerScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(
         find.text(GroupAdminAppMessages.da.messengerOpenChat),
@@ -315,6 +330,7 @@ void main() {
         fake,
         const AdminOverviewScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(tester.takeException(), isNull);
       await pumpAdmin(
@@ -322,6 +338,7 @@ void main() {
         fake,
         const MembersScreen(slug: 'naboer'),
         size: size,
+        skin: skin,
       );
       expect(find.text('Anna'), findsOneWidget);
     });

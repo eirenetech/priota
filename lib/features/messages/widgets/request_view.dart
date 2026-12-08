@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/core/api/models.dart';
@@ -124,7 +125,7 @@ class _RequestViewState extends State<RequestView> {
           ),
           if (opening != null) ...[
             const SizedBox(height: 12),
-            Card(
+            PanelCard(
               margin: EdgeInsets.zero,
               child: Padding(
                 padding: const EdgeInsets.all(12),

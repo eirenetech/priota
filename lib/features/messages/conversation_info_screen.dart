@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/nav.dart';
@@ -118,7 +120,7 @@ class _ConversationInfoScreenState extends State<ConversationInfoScreen> {
     final err = _error;
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.aboutConversation),
+        title: barTitle(context, Text(t.aboutConversation)),
         actions: [DesktopRefreshButton(onPressed: _load)],
       ),
       body: _loading
@@ -135,8 +137,22 @@ class _ConversationInfoScreenState extends State<ConversationInfoScreen> {
               builder: (context, constraints) => RefreshIndicator(
                 onRefresh: _load,
                 child: ListView(
-                  padding: readablePadding(constraints.maxWidth, vertical: 16),
-                  children: _content(context, _c!),
+                  padding: isStudio(context)
+                      ? pagePadding(context, constraints.maxWidth)
+                      : readablePadding(constraints.maxWidth, vertical: 16),
+                  children: isStudio(context)
+                      // Studio skins: the heading over one panel.
+                      ? [
+                          SkinPageHeading(t.aboutConversation),
+                          PanelGroup(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: _content(context, _c!),
+                            ),
+                          ),
+                        ]
+                      : _content(context, _c!),
                 ),
               ),
             ),

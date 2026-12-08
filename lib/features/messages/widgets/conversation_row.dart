@@ -9,6 +9,7 @@ import 'package:priota/features/messages/widgets/conversation_actions.dart';
 import 'package:priota/features/messages/widgets/request_view.dart';
 import 'package:priota/features/messages/widgets/time_text.dart';
 import 'package:priota/l10n/app/messages.dart';
+import 'package:priota/theme/skin.dart';
 import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/c_unread.dart';
 import 'package:priota/l10n/theta/dms.dart';
@@ -66,10 +67,14 @@ class ConversationRow extends StatelessWidget {
     required this.conversation,
     required this.onTap,
     required this.onChanged,
+    this.selected = false,
   });
 
   final Conversation conversation;
   final VoidCallback onTap;
+
+  /// The conversation open beside the inbox (two panes, studio skins).
+  final bool selected;
 
   /// Something in the ⋮ changed the row (or removed it).
   final VoidCallback onChanged;
@@ -87,9 +92,17 @@ class ConversationRow extends StatelessWidget {
         : lastMessagePreview(context, c);
     final kind = c.lastMessage?.attachmentKind;
     final shared = c.sharedGroups;
+    final skin = context.skin;
 
     return ListTile(
       onTap: onTap,
+      selected: selected,
+      selectedColor: skin.isClassic ? null : skin.palette.ink,
+      selectedTileColor: skin.isClassic
+          ? null
+          : skin.isPaper
+          ? skin.palette.tint
+          : skin.palette.tint.withValues(alpha: .7),
       leading: UserAvatar(avatar: c.avatar, name: title, size: 44),
       title: Row(
         children: [
@@ -100,7 +113,12 @@ class ConversationRow extends StatelessWidget {
                   TextSpan(
                     text: title,
                     style: TextStyle(
-                      fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: skin.isClassic
+                          ? (unread ? FontWeight.w700 : FontWeight.w500)
+                          : FontWeight.w800,
+                      color: selected && !skin.isClassic
+                          ? skin.palette.accent
+                          : null,
                     ),
                   ),
                   if (c.isGroup)

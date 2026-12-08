@@ -31,6 +31,7 @@ import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/post_parts.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// A new timestamp shows after this long, even within one person's run.
 const _timestampStale = Duration(minutes: 5);
@@ -52,6 +53,7 @@ class ConversationScreen extends StatefulWidget {
     this.initial,
     this.findMessageId,
     this.pollInterval,
+    this.embedded = false,
   });
 
   final int conversationId;
@@ -60,6 +62,10 @@ class ConversationScreen extends StatefulWidget {
 
   /// Overrides the server's pace (tests).
   final Duration? pollInterval;
+
+  /// Shown in the right pane beside the inbox (two panes, studio skins):
+  /// a header row instead of a page with its own app bar.
+  final bool embedded;
 
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
@@ -529,7 +535,9 @@ class _ConversationScreenState extends State<ConversationScreen>
         : null;
     final items = _menuItems(c);
     return AppBar(
-      titleSpacing: 0,
+      automaticallyImplyLeading: !widget.embedded,
+      primary: !widget.embedded,
+      titleSpacing: widget.embedded ? 16 : 0,
       title: Row(
         children: [
           UserAvatar(avatar: c.avatar, name: title, size: 32),
@@ -584,9 +592,9 @@ class _ConversationScreenState extends State<ConversationScreen>
     if (err != null && (c == null || _thread.messages.isEmpty)) {
       final notFound =
           err is ApiException && (err.code == 'notFound' || err.status == 404);
-      return Scaffold(
-        appBar: _appBar(c),
-        body: notFound
+      return _frame(
+        c,
+        notFound
             ? EmptyView(text: td.notFound)
             : ErrorView(
                 error: ApiException(0, 'threadFailed', td.threadFailed),
@@ -598,12 +606,12 @@ class _ConversationScreenState extends State<ConversationScreen>
       );
     }
     if (c == null || !_threadReady || _thread.loading) {
-      return Scaffold(appBar: _appBar(c), body: const LoadingView());
+      return _frame(c, const LoadingView());
     }
     if (c.isRequest) {
-      return Scaffold(
-        appBar: _appBar(c),
-        body: RequestView(
+      return _frame(
+        c,
+        RequestView(
           conversation: c,
           messages: _thread.messages,
           onAccepted: (updated) {
@@ -617,14 +625,31 @@ class _ConversationScreenState extends State<ConversationScreen>
         ),
       );
     }
-    return Scaffold(
-      appBar: _appBar(c),
-      body: Column(
+    return _frame(
+      c,
+      Column(
         children: [
           Expanded(child: _list(c)),
           if (c.canDo('reply')) _composerArea(c),
         ],
       ),
+    );
+  }
+
+  /// The page around [body]: a Scaffold with the app bar, or (embedded in
+  /// the right pane) the same bar as a header row over a line.
+  Widget _frame(Conversation? c, Widget body) {
+    if (!widget.embedded) return Scaffold(appBar: _appBar(c), body: body);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 68,
+          child: Material(type: MaterialType.transparency, child: _appBar(c)),
+        ),
+        const Divider(height: 1),
+        Expanded(child: body),
+      ],
     );
   }
 
@@ -735,90 +760,106 @@ class _ConversationScreenState extends State<ConversationScreen>
     final theme = Theme.of(context);
     final other = _soleOther;
     final reply = _replyingTo;
-    return Material(
-      elevation: 3,
-      color: theme.colorScheme.surface,
-      child: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kReadableWidth),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (other != null &&
-                      (_otherMessaging?.recipientReadOnly ?? false))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
-                        VerificationGateMessages.of(
-                          context,
-                        ).recipientReadOnly(firstName(personName(other, td))),
-                        style: theme.textTheme.bodySmall,
-                      ),
+    final skin = context.skin;
+    final area = SafeArea(
+      top: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kReadableWidth),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (other != null &&
+                    (_otherMessaging?.recipientReadOnly ?? false))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      VerificationGateMessages.of(context)
+                          .recipientReadOnly(firstName(personName(other, td))),
+                      style: theme.textTheme.bodySmall,
                     ),
-                  if (reply != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.reply, size: 18),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  reply.isMine
-                                      ? td.replyingToSelf
-                                      : td.replyingTo(
-                                          reply.author != null
-                                              ? personName(reply.author, td)
-                                              : (reply.importedAuthorName ??
-                                                    personName(null, td)),
-                                        ),
-                                  style: theme.textTheme.labelMedium,
-                                ),
-                                Text(
-                                  reply.plainText.isNotEmpty
-                                      ? reply.plainText
-                                      : reply.attachments.isNotEmpty
-                                      ? msgText(
-                                          td.attachmentKind(
-                                            reply.attachments.first.kind,
-                                          ),
-                                        )
-                                      : td.quoteNoWords,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: td.cancelReply,
-                            icon: const Icon(Icons.close),
-                            onPressed: () => setState(() => _replyingTo = null),
-                          ),
-                        ],
-                      ),
-                    ),
-                  MessageComposerBar(
-                    key: _composer,
-                    autofocus: isDesktop,
-                    uploadScope: ConversationUploadScope(c.id),
-                    onSend: _send,
                   ),
-                ],
-              ),
+                if (reply != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.reply, size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                reply.isMine
+                                    ? td.replyingToSelf
+                                    : td.replyingTo(
+                                        reply.author != null
+                                            ? personName(reply.author, td)
+                                            : (reply.importedAuthorName ??
+                                                  personName(null, td)),
+                                      ),
+                                style: theme.textTheme.labelMedium,
+                              ),
+                              Text(
+                                reply.plainText.isNotEmpty
+                                    ? reply.plainText
+                                    : reply.attachments.isNotEmpty
+                                    ? msgText(
+                                        td.attachmentKind(
+                                          reply.attachments.first.kind,
+                                        ),
+                                      )
+                                    : td.quoteNoWords,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: td.cancelReply,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(() => _replyingTo = null),
+                        ),
+                      ],
+                    ),
+                  ),
+                MessageComposerBar(
+                  key: _composer,
+                  autofocus: isDesktop,
+                  uploadScope: ConversationUploadScope(c.id),
+                  onSend: _send,
+                ),
+              ],
             ),
           ),
         ),
       ),
+    );
+    if (skin.isClassic) {
+      return Material(
+        elevation: 3,
+        color: theme.colorScheme.surface,
+        child: area,
+      );
+    }
+    // Studio skins: under a line inside the conversation's pane, or on a
+    // panel of its own over the desk.
+    if (widget.embedded) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [const Divider(height: 1), area],
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(10, 4, 10, 10),
+      child: SkinPanel(fold: false, child: area),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:priota/features/settings/panels.dart';
 
 import 'package:priota/core/config.dart';
 import 'package:priota/l10n/app/settings.dart';
@@ -23,7 +24,7 @@ class ConnectScreen extends StatelessWidget {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
-          child: Card(
+          child: PanelCard(
             margin: const EdgeInsets.all(16),
             child: Padding(
               padding: const EdgeInsets.all(24),

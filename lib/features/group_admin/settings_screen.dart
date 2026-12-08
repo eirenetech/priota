@@ -23,6 +23,7 @@ import 'package:priota/l10n/theta/group_sidebar_cards.dart';
 import 'package:priota/l10n/theta/groups_admin.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/features/settings/panels.dart';
 
 /// `/grupper/:slug/admin/indstillinger` (upstream `SettingsBody`): the
 /// group's name, description, info cards, place and cover; who may see it
@@ -342,13 +343,16 @@ class _SettingsBodyState extends State<SettingsBody> {
 
     return LayoutBuilder(
       builder: (context, c) => ListView(
-        padding: EdgeInsets.fromLTRB(
-          16 + (c.maxWidth > 792 ? (c.maxWidth - 792) / 2 : 0),
-          16,
-          16 + (c.maxWidth > 792 ? (c.maxWidth - 792) / 2 : 0),
-          32,
-        ),
+        padding: isStudio(context)
+            ? pagePadding(context, c.maxWidth)
+            : EdgeInsets.fromLTRB(
+                16 + (c.maxWidth > 792 ? (c.maxWidth - 792) / 2 : 0),
+                16,
+                16 + (c.maxWidth > 792 ? (c.maxWidth - 792) / 2 : 0),
+                32,
+              ),
         children: [
+          const AdminHeading(),
           AdminCard(
             children: [
               Text(t.sectionGroupInfo, style: heading),

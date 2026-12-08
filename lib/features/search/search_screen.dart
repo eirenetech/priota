@@ -17,6 +17,8 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/format.dart';
 import 'package:priota/l10n/theta/search.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/soeg` (upstream `app/soeg/page.tsx`): one ranked list from
 /// `GET /search`, filtered by the chips, optionally inside one group
@@ -188,13 +190,16 @@ class _SearchScreenState extends State<SearchScreen> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.title)),
+      appBar: AppBar(title: barTitle(context, Text(t.title))),
       body: LayoutBuilder(
         builder: (context, c) => Padding(
-          padding: readablePadding(c.maxWidth, vertical: 12),
+          padding: isStudio(context)
+              ? pagePadding(context, c.maxWidth).copyWith(bottom: 0)
+              : readablePadding(c.maxWidth, vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              SkinPageHeading(t.title),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: TextField(
@@ -207,7 +212,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   },
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.search),
-                    border: const OutlineInputBorder(),
+                    border: isStudio(context)
+                        ? null
+                        : const OutlineInputBorder(),
                     labelText: _scopeName != null
                         ? t.scopedTo(_scopeName!)
                         : t.fieldLabel,
@@ -318,6 +325,25 @@ class _SearchScreenState extends State<SearchScreen> {
       );
     }
     if (_results.isEmpty) return const SizedBox.shrink();
+    Widget row(int i) => i == _results.length
+        ? TextButton(
+            onPressed: _loadingMore ? null : () => _run(more: true),
+            child: Text(_loadingMore ? t.loadingMore : t.showMoreResults),
+          )
+        : SearchResultRow(result: _results[i]);
+    if (isStudio(context)) {
+      // Studio skins: each hit its own panel.
+      return Semantics(
+        liveRegion: true,
+        label: t.resultCount(_results.length),
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
+          itemCount: _results.length + (_hasMore ? 1 : 0),
+          itemBuilder: (context, i) =>
+              i == _results.length ? row(i) : PanelItem(child: row(i)),
+        ),
+      );
+    }
     return Semantics(
       liveRegion: true,
       label: t.resultCount(_results.length),
