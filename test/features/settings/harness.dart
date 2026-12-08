@@ -1,6 +1,7 @@
 // Test helpers shared by the settings area's tests (settings, profile,
 // search, notifications, reports, info).
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -84,14 +85,15 @@ Map<String, dynamic> meJson({Map<String, dynamic> extra = const {}}) => {
 class FakeTheta {
   FakeTheta(this.handler, {Map<String, dynamic>? me}) : me = me ?? meJson();
 
-  final http.Response? Function(http.Request req, String path) handler;
+  final FutureOr<http.Response?> Function(http.Request req, String path)
+  handler;
   final Map<String, dynamic> me;
   final log = <http.Request>[];
 
   late final client = MockClient((req) async {
     log.add(req);
     final path = req.url.path.replaceFirst('/api/v1', '');
-    final res = handler(req, path);
+    final res = await handler(req, path);
     if (res != null) return res;
     if (path == '/me' && req.method == 'GET') return ok(me);
     return apiError('notFound', 'Ikke fundet', 404);

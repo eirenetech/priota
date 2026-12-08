@@ -17,6 +17,8 @@ class PagedListView<T> extends StatefulWidget {
     super.key,
     required this.load,
     required this.itemBuilder,
+    this.itemFilter,
+    this.pausePagination = false,
     this.header,
     this.emptyText,
     this.separated = true,
@@ -26,6 +28,12 @@ class PagedListView<T> extends StatefulWidget {
 
   final PageLoader<T> load;
   final Widget Function(BuildContext context, T item, int index) itemBuilder;
+
+  /// Filters loaded rows without changing the server's pagination cursor.
+  final bool Function(T item)? itemFilter;
+
+  /// Stops automatic page requests while a bulk change is in progress.
+  final bool pausePagination;
   final Widget? header;
 
   /// What would be here; defaults to "Nothing here yet".
@@ -57,7 +65,8 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     _loadMore();
   }
 
-  Future<void> refresh() async {
+  /// Returns true if this refresh replaced the list with a new first page.
+  Future<bool> refresh() {
     _generation++;
     setState(() {
       _cursor = null;
@@ -66,7 +75,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
       _error = null;
       _replacing = true;
     });
-    await _loadMore();
+    return _loadMore();
   }
 
   /// Replaces one item in place, e.g. after a reaction.
@@ -75,8 +84,8 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     if (i >= 0) setState(() => items[i] = item);
   }
 
-  Future<void> _loadMore() async {
-    if (_loading || !_hasMore) return;
+  Future<bool> _loadMore() async {
+    if (_loading || !_hasMore) return false;
     final gen = _generation;
     setState(() {
       _loading = true;
@@ -84,36 +93,48 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     });
     try {
       final page = await widget.load(_cursor);
-      if (!mounted || gen != _generation) return;
+      if (!mounted || gen != _generation) return false;
       setState(() {
         if (_replacing) {
           items.clear();
           _replacing = false;
         }
         items.addAll(page.items);
+        _hasMore =
+            page.hasMore &&
+            page.nextCursor != null &&
+            page.nextCursor != _cursor;
         _cursor = page.nextCursor;
-        _hasMore = page.hasMore && page.nextCursor != null;
         _loading = false;
       });
+      return true;
     } on ApiException catch (e) {
-      if (!mounted || gen != _generation) return;
+      if (!mounted || gen != _generation) return false;
       setState(() {
         _error = e;
         _loading = false;
       });
+      return false;
     }
+  }
+
+  void _scheduleNextPage() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !widget.pausePagination && _error == null) _loadMore();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final header = widget.header;
     final headerCount = header == null ? 0 : 1;
-    final showEmpty = items.isEmpty && !_loading && !_hasMore && _error == null;
-    final showFooter =
-        _loading ||
-        _error != null ||
-        showEmpty ||
-        (_hasMore && items.isNotEmpty);
+    final filter = widget.itemFilter;
+    final visible = filter == null ? items : items.where(filter).toList();
+    final hasMore = _hasMore && !widget.pausePagination;
+    final canPage = hasMore && !_loading && _error == null;
+    final showEmpty =
+        visible.isEmpty && !_loading && !hasMore && _error == null;
+    final showFooter = _loading || _error != null || showEmpty || hasMore;
 
     return LayoutBuilder(
       builder: (context, constraints) => RefreshIndicator(
@@ -126,24 +147,19 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                 constraints.maxWidth,
                 vertical: widget.skinPanels && !context.skin.isClassic ? 8 : 0,
               ),
-          itemCount: headerCount + items.length + (showFooter ? 1 : 0),
+          itemCount: headerCount + visible.length + (showFooter ? 1 : 0),
           itemBuilder: (context, index) {
             if (header != null && index == 0) return header;
             final i = index - headerCount;
-            if (i < items.length) {
-              if (i >= items.length - 3 &&
-                  _hasMore &&
-                  !_loading &&
-                  _error == null) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) _loadMore();
-                });
+            if (i < visible.length) {
+              if (i >= visible.length - 3 && canPage) {
+                _scheduleNextPage();
               }
-              final child = widget.itemBuilder(context, items[i], i);
+              final child = widget.itemBuilder(context, visible[i], i);
               if (widget.skinPanels && !context.skin.isClassic) {
                 return SkinListItem(divider: false, child: child);
               }
-              if (!widget.separated || i == items.length - 1) return child;
+              if (!widget.separated || i == visible.length - 1) return child;
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [child, const Divider(height: 1)],
@@ -165,6 +181,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
                     CoreAppMessages.of(context).nothingHereYet,
               );
             }
+            if (canPage) _scheduleNextPage();
             return const Padding(
               padding: EdgeInsets.all(24),
               child: Center(child: CircularProgressIndicator()),

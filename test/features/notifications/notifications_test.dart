@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
 
 import 'package:priota/features/notifications/models.dart';
 import 'package:priota/features/notifications/mute_dialog.dart';
@@ -237,16 +240,138 @@ void main() {
       expect(find.text('Ingen ulæste notifikationer'), findsOneWidget);
     });
 
+    testWidgets(
+      'marking the last unread row hides it and rolls back a failure',
+      (tester) async {
+        var write = Completer<http.Response>();
+        final theta = FakeTheta(
+          (req, path) => switch (path) {
+            '/notifications' => ok([notificationJson(1)], page: pageInfo()),
+            '/notifications/read' => write.future,
+            _ => null,
+          },
+        );
+        await pump(tester, theta: theta);
+        await tester.tap(find.text('Ulæste'));
+        await tester.pumpAndSettle();
+        final row = find.text('Anna Andersen kommenterede dit opslag');
+        final empty = find.text('Ingen ulæste notifikationer');
+
+        Future<void> markRead() async {
+          await tester.tap(find.byIcon(Icons.more_horiz));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Markér som læst'));
+          await tester.pumpAndSettle();
+          expect(row, findsNothing);
+          expect(empty, findsOneWidget);
+        }
+
+        await markRead();
+        write.complete(
+          apiError('internal', 'Kunne ikke markere som læst', 500),
+        );
+        await tester.pumpAndSettle();
+        expect(row, findsOneWidget);
+        expect(empty, findsNothing);
+
+        write = Completer<http.Response>();
+        await markRead();
+        write.complete(ok({'okCount': 1}));
+        await tester.pumpAndSettle();
+        expect(empty, findsOneWidget);
+      },
+    );
+
+    testWidgets('mark all clears the unread view before the server replies', (
+      tester,
+    ) async {
+      final write = Completer<http.Response>();
+      var read = false;
+      final theta = FakeTheta(
+        (req, path) => switch (path) {
+          '/notifications' => ok([
+            if (!read) notificationJson(1),
+          ], page: pageInfo()),
+          '/notifications/read' => write.future,
+          _ => null,
+        },
+      );
+      await pump(tester, theta: theta);
+      await tester.tap(find.text('Ulæste'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Marker alle som læst'));
+      await tester.pumpAndSettle();
+      final empty = find.text('Ingen ulæste notifikationer');
+      expect(empty, findsOneWidget);
+
+      read = true;
+      write.complete(ok({'okCount': 1}));
+      await tester.pumpAndSettle();
+      expect(empty, findsOneWidget);
+    });
+
+    testWidgets('removing the last loaded unread row waits for the next page', (
+      tester,
+    ) async {
+      final nextPage = Completer<http.Response>();
+      final theta = FakeTheta((req, path) {
+        if (path == '/notifications/read') return ok({'okCount': 1});
+        if (path != '/notifications') return null;
+        if (req.url.queryParameters['cursor'] == 'next') return nextPage.future;
+        final unread = req.url.queryParameters['unreadOnly'] == 'true';
+        return ok([
+          notificationJson(1),
+        ], page: pageInfo(next: unread ? 'next' : null, hasMore: unread));
+      });
+      await pump(tester, theta: theta);
+      await tester.tap(find.text('Ulæste'));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Markér som læst'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Anna Andersen kommenterede dit opslag'), findsNothing);
+      expect(find.text('Ingen ulæste notifikationer'), findsNothing);
+
+      nextPage.complete(
+        ok([notificationJson(2, text: 'Næste ulæste')], page: pageInfo()),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Næste ulæste'), findsOneWidget);
+    });
+
+    testWidgets('deleting the last notification shows the empty list', (
+      tester,
+    ) async {
+      await pump(tester, theta: theta0(rows: [notificationJson(1)]));
+      await tester.tap(find.byIcon(Icons.more_horiz));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Slet'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ingen notifikationer endnu'), findsOneWidget);
+    });
+
     testWidgets('tapping a row marks it read and opens its href', (
       tester,
     ) async {
       final theta = await pump(tester);
+      await tester.tap(find.text('Ulæste'));
+      await tester.pumpAndSettle();
+      final router = GoRouter.of(
+        tester.element(find.byType(NotificationsScreen)),
+      );
       await tester.tap(find.text('Anna Andersen kommenterede dit opslag'));
       await tester.pumpAndSettle();
       expect(FakeTheta.body(theta.last('/notifications/read')), {
         'ids': [1, 101],
       });
       expect(find.text('post:42'), findsOneWidget);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Ingen ulæste notifikationer'), findsOneWidget);
     });
 
     testWidgets('row menu: unread, delete, show less', (tester) async {
