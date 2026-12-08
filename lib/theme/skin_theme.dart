@@ -17,13 +17,27 @@ ThemeData skinTheme(
   bool highContrast = false,
 }) {
   if (skin.isClassic) {
-    return ThemeData(
+    final classic = ThemeData(
       useMaterial3: true,
       extensions: const [ActiveSkin(Skins.classic)],
       colorScheme: ColorScheme.fromSeed(
         seedColor: kClassicSeed,
         brightness: brightness,
         contrastLevel: highContrast ? 1.0 : 0.0,
+      ),
+    );
+    // The buttons' text style spelled out (it is Material's default), so a
+    // live switch to a skin interpolates between two concrete styles.
+    final label = classic.textTheme.labelLarge;
+    return classic.copyWith(
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(textStyle: label),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(textStyle: label),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(textStyle: label),
       ),
     );
   }
@@ -92,6 +106,12 @@ ThemeData skinTheme(
     side: BorderSide(color: paper ? p.line.withValues(alpha: .55) : p.line),
   );
 
+  // Component text styles start from the theme's own (inherit: false), so a
+  // live switch from Klassisk can animate between them.
+  final t = base.textTheme;
+  TextStyle from(TextStyle? style) => (style ?? const TextStyle(inherit: false))
+      .copyWith(fontFamily: skin.font);
+
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: p.ink, displayColor: p.ink),
     dividerTheme: DividerThemeData(
@@ -104,8 +124,7 @@ ThemeData skinTheme(
       foregroundColor: p.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(
-        fontFamily: skin.font,
+      titleTextStyle: from(t.titleLarge).copyWith(
         color: p.ink,
         fontSize: 22,
         fontWeight: FontWeight.w800,
@@ -117,15 +136,10 @@ ThemeData skinTheme(
       indicatorColor: p.tint,
       selectedIconTheme: IconThemeData(color: paper ? p.accent : p.accent),
       unselectedIconTheme: IconThemeData(color: p.muted),
-      selectedLabelTextStyle: TextStyle(
-        fontFamily: skin.font,
-        color: paper ? p.accent : p.ink,
-        fontWeight: FontWeight.w700,
-      ),
-      unselectedLabelTextStyle: TextStyle(
-        fontFamily: skin.font,
-        color: p.muted,
-      ),
+      selectedLabelTextStyle: from(
+        t.labelMedium,
+      ).copyWith(color: paper ? p.accent : p.ink, fontWeight: FontWeight.w700),
+      unselectedLabelTextStyle: from(t.labelMedium).copyWith(color: p.muted),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: p.rail.withValues(alpha: paper ? 1 : .92),
@@ -137,8 +151,7 @@ ThemeData skinTheme(
         ),
       ),
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (s) => TextStyle(
-          fontFamily: skin.font,
+        (s) => from(t.labelMedium).copyWith(
           fontSize: 12,
           color: s.contains(WidgetState.selected) ? p.ink : p.muted,
           fontWeight: s.contains(WidgetState.selected)
@@ -164,7 +177,7 @@ ThemeData skinTheme(
       backgroundColor: p.soft,
       selectedColor: p.tint,
       side: BorderSide(color: p.line.withValues(alpha: .6)),
-      labelStyle: TextStyle(color: p.ink, fontFamily: skin.font),
+      labelStyle: from(t.labelLarge).copyWith(color: p.ink),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(paper ? 6 : 20),
       ),
@@ -189,8 +202,8 @@ ThemeData skinTheme(
         borderRadius: BorderRadius.circular(paper ? 6 : 14),
         borderSide: BorderSide(color: p.accent, width: 1.6),
       ),
-      hintStyle: TextStyle(fontFamily: skin.font, color: p.muted),
-      labelStyle: TextStyle(fontFamily: skin.font, color: p.muted),
+      hintStyle: from(t.bodyLarge).copyWith(color: p.muted),
+      labelStyle: from(t.bodyLarge).copyWith(color: p.muted),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -201,11 +214,8 @@ ThemeData skinTheme(
           borderRadius: BorderRadius.circular(paper ? 6 : 13),
         ),
         minimumSize: const Size(44, 44),
-        textStyle: TextStyle(
-          fontFamily: skin.font,
-          fontWeight: FontWeight.w700,
-          fontSize: 14,
-        ),
+        textStyle: from(t.labelLarge)
+            .copyWith(fontWeight: FontWeight.w700, fontSize: 14),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -219,22 +229,16 @@ ThemeData skinTheme(
           borderRadius: BorderRadius.circular(paper ? 6 : 13),
         ),
         minimumSize: const Size(44, 44),
-        textStyle: TextStyle(
-          fontFamily: skin.font,
-          fontWeight: FontWeight.w700,
-          fontSize: 14,
-        ),
+        textStyle: from(t.labelLarge)
+            .copyWith(fontWeight: FontWeight.w700, fontSize: 14),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: p.accent,
         minimumSize: const Size(44, 44),
-        textStyle: TextStyle(
-          fontFamily: skin.font,
-          fontWeight: FontWeight.w700,
-          fontSize: 14,
-        ),
+        textStyle: from(t.labelLarge)
+            .copyWith(fontWeight: FontWeight.w700, fontSize: 14),
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
@@ -276,10 +280,8 @@ ThemeData skinTheme(
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: paper ? p.ink : p.soft,
-      contentTextStyle: TextStyle(
-        fontFamily: skin.font,
-        color: paper ? p.surface : p.ink,
-      ),
+      contentTextStyle: from(t.bodyMedium)
+          .copyWith(color: paper ? p.surface : p.ink),
       behavior: SnackBarBehavior.floating,
     ),
     tooltipTheme: TooltipThemeData(
@@ -287,11 +289,8 @@ ThemeData skinTheme(
         color: paper ? p.ink : p.soft,
         borderRadius: BorderRadius.circular(8),
       ),
-      textStyle: TextStyle(
-        fontFamily: skin.font,
-        color: paper ? p.surface : p.ink,
-        fontSize: 12,
-      ),
+      textStyle: from(t.bodySmall)
+          .copyWith(color: paper ? p.surface : p.ink, fontSize: 12),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: p.accent),
     switchTheme: SwitchThemeData(

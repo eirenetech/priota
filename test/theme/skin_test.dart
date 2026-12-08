@@ -12,6 +12,7 @@ const nordlys =
     '''{"version":1,"skin":{"id":"nordlys","name":"Nordlys","description":"Petrolblåt glas med mintgrønne lyskanter.","material":"glas","colors":{"canvas":"#081927","surface":"#103349","text":"#EFFCFF","accent":"#88F1D3","button":"#9BF1D8","buttonText":"#082924"}}}''';
 
 Widget app(Skin skin, Widget child, {bool highContrast = false}) => MaterialApp(
+  themeAnimationDuration: Duration.zero,
   theme: skinTheme(skin, brightness: Brightness.light),
   darkTheme: skinTheme(skin, brightness: Brightness.dark),
   themeMode: switch (skin.fixedBrightness) {
@@ -204,4 +205,45 @@ void main() {
       expect(find.text('Se begivenhed'), findsOneWidget);
     }
   });
+
+  testWidgets(
+    'switching live between Klassisk, glass and paper works in every frame',
+    (tester) async {
+      Widget buttons() => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FilledButton(onPressed: () {}, child: const Text('Fyldt')),
+          OutlinedButton(onPressed: () {}, child: const Text('Kant')),
+          TextButton(onPressed: () {}, child: const Text('Tekst')),
+          const Chip(label: Text('Chip')),
+          const TextField(
+            decoration: InputDecoration(labelText: 'Felt', hintText: 'Hint'),
+          ),
+        ],
+      );
+      for (final skin in [
+        Skins.classic,
+        Skins.futuristic,
+        Skins.classic,
+        Skins.cartoon,
+        Skins.futuristic,
+        Skins.classic,
+      ]) {
+        await tester.pumpWidget(
+          app(
+            skin,
+            Material(type: MaterialType.transparency, child: buttons()),
+          ),
+        );
+        for (var i = 0; i < 12; i++) {
+          await tester.pump(const Duration(milliseconds: 25));
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'frame $i into ${skin.id}',
+          );
+        }
+      }
+    },
+  );
 }

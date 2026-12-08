@@ -86,6 +86,10 @@ class _PriotaAppState extends State<PriotaApp> {
                   title: 'Priota',
                   debugShowCheckedModeBanner: false,
                   routerConfig: _router,
+                  // A skin switch is instant (as in the design prototype):
+                  // animating between Klassisk's and a skin's component themes
+                  // mixes text styles that cannot be interpolated.
+                  themeAnimationDuration: Duration.zero,
                   locale: widget.locale.locale.locale,
                   supportedLocales: supportedLocales,
                   localizationsDelegates: localizationsDelegates,
