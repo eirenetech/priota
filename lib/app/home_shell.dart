@@ -3,14 +3,17 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/app/studio/studio_shell.dart';
 import 'package:priota/l10n/theta/feed.dart';
 import 'package:priota/l10n/theta/c_site_header.dart';
 import 'package:priota/l10n/app/core.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
+import 'package:priota/theme/skin.dart';
 
 /// The four tabs: a bottom bar on narrow screens, a side rail in wide
-/// windows (desktop, tablets). Each tab keeps its state while another is
+/// windows (desktop, tablets); in the glass and paper skins the studio shell
+/// (lib/app/studio/studio_shell.dart) instead. Each tab keeps its state while another is
 /// shown, and the unread badges come from `GET /me`, refreshed every minute,
 /// on resume and on tab change.
 class HomeShell extends StatefulWidget {
@@ -105,9 +108,18 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       ),
     ];
 
-    // The GlobalKey moves the tabs (and their state) between the two
-    // layouts when the window is resized across the breakpoint.
+    // The GlobalKey moves the tabs (and their state) between the layouts
+    // when the window is resized across a breakpoint or the skin changes.
     final body = KeyedSubtree(key: _tabsKey, child: widget.shell);
+
+    // Glass and paper skins: the studio shell (side menu, top bar).
+    if (!context.skin.isClassic) {
+      return StudioShell(
+        body: body,
+        currentIndex: widget.shell.currentIndex,
+        onSelect: _select,
+      );
+    }
 
     return LayoutBuilder(
       builder: (context, constraints) {
