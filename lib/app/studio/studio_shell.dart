@@ -437,13 +437,15 @@ List<_Dest> _studioTabs(BuildContext context) {
 /// pages pushed over it.
 final _studioGroupsCache = Expando<Future<StudioGroups>>();
 
-/// A page pushed over the tabs (a post, a conversation, a group, settings…)
-/// keeps the side menu in the glass and paper skins from [kRailBreakpoint],
-/// as every page of the prototype does. Klassisk, narrow windows and the
-/// signed-out pages get the page alone.
+/// Keeps the Studio side menu beside a detail page from [kRailBreakpoint].
 class StudioPageFrame extends StatefulWidget {
-  const StudioPageFrame({super.key, required this.child});
+  const StudioPageFrame({
+    super.key,
+    required this.onSelect,
+    required this.child,
+  });
 
+  final ValueChanged<int> onSelect;
   final Widget child;
 
   @override
@@ -470,19 +472,8 @@ class _StudioPageFrameState extends State<StudioPageFrame> {
     );
   }
 
-  static const _tabPaths = [
-    '/feed',
-    '/grupper',
-    '/beskeder',
-    '/notifikationer',
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final auth = AppScope.of(context);
-    if (context.skin.isClassic || auth.status != AuthStatus.loggedIn) {
-      return widget.child;
-    }
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -496,7 +487,7 @@ class _StudioPageFrameState extends State<StudioPageFrame> {
               expanded: expanded,
               tabs: _studioTabs(context),
               currentIndex: -1,
-              onSelect: (i) => context.go(_tabPaths[i]),
+              onSelect: widget.onSelect,
               groups: _groups,
               groupsLoading: _groups == null && !_failed,
             ),

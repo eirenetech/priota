@@ -10,6 +10,24 @@ import 'package:priota/l10n/theta/settings.dart';
 import 'package:priota/theme/skin.dart';
 import 'package:priota/ui/net_image.dart';
 
+const homeTabPaths = ['/feed', '/grupper', '/beskeder', '/notifikationer'];
+
+/// Goes back through the app router, including across nested navigators.
+/// A directly opened page returns to [fallback].
+BackButton? routeBackButton(BuildContext context, String fallback) {
+  final router = GoRouter.maybeOf(context);
+  if (router == null) return null;
+  return BackButton(
+    onPressed: () {
+      if (router.canPop()) {
+        router.pop();
+      } else {
+        router.go(fallback);
+      }
+    },
+  );
+}
+
 /// Pushes `/opslag/{id}`; [initial] shows at once while the full post loads.
 Future<void> openPost(BuildContext context, int postId, {PostCard? initial}) =>
     context.push('/opslag/$postId', extra: initial);

@@ -188,6 +188,31 @@ void main() {
     expect(ids(), [1, 3]);
   });
 
+  test(
+    'a stale poll keeps a sent message until the server confirms it',
+    () async {
+      setUpThread([]);
+      await c.load();
+      c.addSent(
+        Message.fromJson(messageJson(3, isMine: true, text: 'Just sent')),
+      );
+      thread.state = 'stale';
+      await c.poll();
+      expect(ids(), [3]);
+
+      thread.rows[3] = messageJson(3, isMine: true, text: 'On the server');
+      thread.state = 'visible';
+      await c.poll();
+      expect(ids(), [3]);
+      expect(c.messages.single.bodyMarkdown, 'On the server');
+
+      thread.rows.remove(3);
+      thread.state = 'removed';
+      await c.poll();
+      expect(ids(), isEmpty);
+    },
+  );
+
   test('a new system line asks for the roster again', () async {
     setUpThread([1, 2]);
     thread.rows[2] = messageJson(2, kind: 'system', actionCode: 'user_left');

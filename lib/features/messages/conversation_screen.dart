@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/upload.dart';
@@ -51,6 +52,7 @@ class ConversationScreen extends StatefulWidget {
     super.key,
     required this.conversationId,
     this.initial,
+    this.afterSend,
     this.findMessageId,
     this.pollInterval,
     this.embedded = false,
@@ -58,6 +60,7 @@ class ConversationScreen extends StatefulWidget {
 
   final int conversationId;
   final Conversation? initial;
+  final ConversationAfterSend? afterSend;
   final int? findMessageId;
 
   /// Overrides the server's pace (tests).
@@ -103,6 +106,9 @@ class _ConversationScreenState extends State<ConversationScreen>
   ApiClient get _api => AppScope.api(context);
   int get _id => widget.conversationId;
 
+  late bool _waitingForSentThread = widget.afterSend != null;
+  bool _sentThreadLoadFailed = false;
+
   @override
   void initState() {
     super.initState();
@@ -112,6 +118,7 @@ class _ConversationScreenState extends State<ConversationScreen>
       api: AppScope.api(context),
       conversationId: _id,
       fallbackPoll: widget.pollInterval ?? const Duration(seconds: 3),
+      recoverInitialRead: widget.afterSend != null,
     )..onRosterChanged = _reloadConversation;
     _thread.addListener(_onThread);
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
@@ -130,8 +137,10 @@ class _ConversationScreenState extends State<ConversationScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!mounted) return;
     if (state == AppLifecycleState.resumed) {
-      _thread.poll();
-      _thread.start();
+      if (!_waitingForSentThread || _sentThreadLoadFailed) {
+        _thread.poll();
+        _thread.start();
+      }
     } else if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
       _thread.stop();
@@ -139,16 +148,61 @@ class _ConversationScreenState extends State<ConversationScreen>
   }
 
   Future<void> _start() async {
-    await Future.wait([
-      _reloadConversation(),
-      widget.findMessageId != null
-          ? _thread.openAround(widget.findMessageId!)
-          : _thread.load(),
-    ]);
     if (!mounted) return;
+    if (_waitingForSentThread) {
+      if (_sentThreadLoadFailed && _thread.loading) return;
+      _thread.stop();
+      setState(() => _sentThreadLoadFailed = false);
+      final ready = await _loadSentThread();
+      if (!mounted) return;
+      setState(() {
+        _waitingForSentThread = !ready;
+        _sentThreadLoadFailed = !ready;
+      });
+      if (ready) _finishOpeningSentThread();
+      if (!ready && !_thread.canRetryRead) return;
+    } else {
+      await _loadThread();
+      if (!mounted) return;
+      _checkOther();
+    }
     _thread.start();
-    _checkOther();
   }
+
+  Future<void> _loadThread() => Future.wait([
+    _reloadConversation(),
+    widget.findMessageId != null
+        ? _thread.openAround(widget.findMessageId!)
+        : _thread.load(),
+  ]);
+
+  Future<bool> _loadSentThread() async {
+    for (final delay in const [0, 250, 500, 1000]) {
+      if (delay > 0) await Future<void>.delayed(Duration(milliseconds: delay));
+      if (!mounted) return false;
+      await _thread.load();
+      if (!mounted) return false;
+      if (_sentThreadReadable) return true;
+      if (!_thread.canRetryRead) return false;
+    }
+    return false;
+  }
+
+  bool get _sentThreadReadable =>
+      !_thread.loading &&
+      _thread.error == null &&
+      (_thread.messages.isNotEmpty || _c?.state == 'declined');
+
+  void _finishOpeningSentThread() {
+    // The creation response already supplies the conversation and its ID.
+    _markRead();
+    unawaited(_reloadConversation());
+    unawaited(_checkOther());
+  }
+
+  bool _isNotFound(Object error) =>
+      error is ApiException &&
+      (error.code == 'notFound' || error.status == 404);
 
   bool _threadReady = false;
 
@@ -192,8 +246,19 @@ class _ConversationScreenState extends State<ConversationScreen>
   void _onThread() {
     if (!mounted) return;
     _threadReady = true;
-    setState(() {});
-    _markRead();
+    final recovered =
+        _waitingForSentThread && _sentThreadLoadFailed && _sentThreadReadable;
+    setState(() {
+      if (recovered) {
+        _waitingForSentThread = false;
+        _sentThreadLoadFailed = false;
+      }
+    });
+    if (recovered) {
+      _finishOpeningSentThread();
+    } else {
+      _markRead();
+    }
     if (widget.findMessageId != null && !_foundShown && !_thread.loading) {
       _foundShown = true;
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToFound());
@@ -216,6 +281,7 @@ class _ConversationScreenState extends State<ConversationScreen>
   }
 
   void _markRead() {
+    if (_waitingForSentThread) return;
     final c = _c;
     final newest = _thread.newestId;
     if (c == null || newest == null || c.isRequest || _thread.away) return;
@@ -522,7 +588,16 @@ class _ConversationScreenState extends State<ConversationScreen>
 
   PreferredSizeWidget _appBar(Conversation? c) {
     final td = DmsMessages.of(context);
-    if (c == null) return AppBar(title: Text(td.conversationTitle));
+    final leading = widget.embedded
+        ? null
+        : routeBackButton(context, '/beskeder');
+    if (c == null) {
+      return AppBar(
+        leading: leading,
+        automaticallyImplyLeading: !widget.embedded,
+        title: Text(td.conversationTitle),
+      );
+    }
     final title = conversationTitle(c, td);
     final tp = titleParticipants(c);
     final allLeft = tp.allLeft && (c.name?.trim().isEmpty ?? true);
@@ -535,6 +610,7 @@ class _ConversationScreenState extends State<ConversationScreen>
         : null;
     final items = _menuItems(c);
     return AppBar(
+      leading: leading,
       automaticallyImplyLeading: !widget.embedded,
       primary: !widget.embedded,
       titleSpacing: widget.embedded ? 16 : 0,
@@ -588,13 +664,53 @@ class _ConversationScreenState extends State<ConversationScreen>
   Widget build(BuildContext context) {
     final td = DmsMessages.of(context);
     final c = _c;
-    final err = _convError ?? (_threadReady ? _thread.error : null);
-    if (err != null && (c == null || _thread.messages.isEmpty)) {
-      final notFound =
-          err is ApiException && (err.code == 'notFound' || err.status == 404);
+    if (_waitingForSentThread) {
+      final t = MessagesAppMessages.of(context);
       return _frame(
         c,
-        notFound
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: SelectableText(widget.afterSend!.body, maxLines: 5),
+            ),
+            Expanded(
+              child: _sentThreadLoadFailed
+                  ? ErrorView(
+                      error: ApiException(
+                        0,
+                        'threadFailed',
+                        t.sentThreadUnavailable,
+                      ),
+                      onRetry: _start,
+                    )
+                  : Center(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const CircularProgressIndicator(),
+                            const SizedBox(height: 12),
+                            Text(
+                              t.loadingSentMessage,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      );
+    }
+    final err = _convError ?? (_threadReady ? _thread.error : null);
+    if (err != null && (c == null || _thread.messages.isEmpty)) {
+      return _frame(
+        c,
+        _isNotFound(err)
             ? EmptyView(text: td.notFound)
             : ErrorView(
                 error: ApiException(0, 'threadFailed', td.threadFailed),

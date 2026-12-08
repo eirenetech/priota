@@ -11,6 +11,7 @@ import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/messages/models.dart';
 import 'package:priota/l10n/app/messages.dart';
 import 'package:priota/l10n/theta/c_attachments.dart';
+import 'package:priota/l10n/theta/c_post.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/dms.dart';
 import 'package:priota/theme/skin.dart';
@@ -160,6 +161,7 @@ class MessageComposerBarState extends State<MessageComposerBar> {
     final t = DmsMessages.of(context);
     final c = CommonMessages.of(context);
     final ta = CAttachmentsMessages.of(context);
+    final sending = CPostMessages.of(context).sending;
     final scheme = Theme.of(context).colorScheme;
     final classic = context.skin.isClassic;
     final sendIcon = _sending
@@ -236,7 +238,7 @@ class MessageComposerBarState extends State<MessageComposerBar> {
             ),
             if (classic)
               IconButton(
-                tooltip: c.send,
+                tooltip: _sending ? sending : c.send,
                 onPressed: _canSend ? _send : null,
                 icon: sendIcon,
               )
@@ -244,13 +246,18 @@ class MessageComposerBarState extends State<MessageComposerBar> {
               Padding(
                 padding: const EdgeInsets.only(left: 6),
                 child: IconButton.filled(
-                  tooltip: c.send,
+                  tooltip: _sending ? sending : c.send,
                   onPressed: _canSend ? _send : null,
                   icon: sendIcon,
                 ),
               ),
           ],
         ),
+        if (_sending)
+          Semantics(
+            liveRegion: true,
+            child: Text(sending, style: Theme.of(context).textTheme.bodySmall),
+          ),
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),

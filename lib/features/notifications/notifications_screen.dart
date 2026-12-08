@@ -23,7 +23,10 @@ import 'package:priota/theme/skin_widgets.dart';
 /// own sentence per row, Alle / Ulæste, a ⋯ per row (mark read or unread,
 /// "Vis mig mindre som dette", delete) and "Marker alle som læst".
 class NotificationsScreen extends StatefulWidget {
-  const NotificationsScreen({super.key});
+  const NotificationsScreen({super.key, this.reloadRequest = 0});
+
+  /// Changes when the user selects Notifications in the main navigation.
+  final int reloadRequest;
 
   @override
   State<NotificationsScreen> createState() => _NotificationsScreenState();
@@ -45,12 +48,31 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   /// Rows deleted here since the page loaded.
   final _gone = <int>{};
+  final _updating = <int>{};
+  int _changeGeneration = 0;
+  bool _markingAll = false;
 
-  bool _isRead(AppNotification n) => _read[n.id] ?? n.isRead;
+  bool _isRead(AppNotification n) => _markingAll || (_read[n.id] ?? n.isRead);
+
+  bool _isVisible(AppNotification n) =>
+      !_gone.contains(n.id) && (!_unreadOnly || !_isRead(n));
+
+  @override
+  void didUpdateWidget(NotificationsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.reloadRequest != oldWidget.reloadRequest) _refresh();
+  }
 
   Future<void> _refresh() async {
-    await _list.currentState?.refresh();
-    if (mounted) {
+    final list = _list.currentState;
+    final generation = _changeGeneration;
+    if (list != null &&
+        await list.refresh() &&
+        mounted &&
+        list == _list.currentState &&
+        generation == _changeGeneration &&
+        _updating.isEmpty &&
+        !_markingAll) {
       setState(() {
         _read.clear();
         _gone.clear();
@@ -59,19 +81,41 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   }
 
   Future<void> _markAll() async {
+    if (_markingAll || _updating.isNotEmpty) return;
     final auth = AppScope.read(context);
+    setState(() {
+      _markingAll = true;
+      _changeGeneration++;
+    });
     try {
       await auth.api.readAllNotifications();
-      await _refresh();
-      await auth.refreshMe();
     } catch (e) {
-      if (mounted) showError(context, e);
+      if (mounted) {
+        setState(() => _markingAll = false);
+        showError(context, e);
+      }
+      return;
     }
+    if (!mounted) return;
+    setState(() {
+      _markingAll = false;
+      _read.clear();
+      for (final n in _list.currentState?.items ?? const <AppNotification>[]) {
+        _read[n.id] = true;
+      }
+    });
+    await _refresh();
+    await auth.refreshMe();
   }
 
   Future<void> _setRead(AppNotification n, bool read) async {
+    if (_markingAll || !_updating.add(n.id)) return;
     final auth = AppScope.read(context);
-    setState(() => _read[n.id] = read);
+    final previous = _read[n.id];
+    setState(() {
+      _read[n.id] = read;
+      _changeGeneration++;
+    });
     try {
       if (read) {
         await auth.api.readNotifications(n.groupedIds);
@@ -81,15 +125,27 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       await auth.refreshMe();
     } catch (e) {
       if (!mounted) return;
-      setState(() => _read.remove(n.id));
+      setState(() {
+        if (previous == null) {
+          _read.remove(n.id);
+        } else {
+          _read[n.id] = previous;
+        }
+      });
       showError(context, e);
+    } finally {
+      _finishUpdate(n.id);
     }
   }
 
   Future<void> _delete(AppNotification n) async {
+    if (_markingAll || !_updating.add(n.id)) return;
     final auth = AppScope.read(context);
     final t = NotificationMenuMessages.of(context);
-    setState(() => _gone.add(n.id));
+    setState(() {
+      _gone.add(n.id);
+      _changeGeneration++;
+    });
     try {
       await auth.api.deleteNotifications(n.groupedIds);
       if (mounted) showToast(context, t.deleted);
@@ -98,7 +154,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       if (!mounted) return;
       setState(() => _gone.remove(n.id));
       showToast(context, t.deleteFailed);
+    } finally {
+      _finishUpdate(n.id);
     }
+  }
+
+  void _finishUpdate(int id) {
+    if (!mounted) return;
+    setState(() {
+      _updating.remove(id);
+      _changeGeneration++;
+    });
   }
 
   Future<void> _open(AppNotification n) async {
@@ -130,15 +196,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final t = NotificationsMessages.of(context);
     final auth = AppScope.of(context);
     final unreadCount = auth.me?.badges.unreadNotificationCount ?? 0;
+    final markAll = _markingAll || _updating.isNotEmpty ? null : _markAll;
     final actions = [
       DesktopRefreshButton(onPressed: _refresh),
       if (unreadCount > 0)
         // In words where there is room, as an icon on a phone.
         MediaQuery.sizeOf(context).width >= 600
-            ? TextButton(onPressed: _markAll, child: Text(t.markAllRead))
+            ? TextButton(onPressed: markAll, child: Text(t.markAllRead))
             : IconButton(
                 tooltip: t.markAllRead,
-                onPressed: _markAll,
+                onPressed: markAll,
                 icon: const Icon(Icons.done_all),
               ),
       const ProfileButton(),
@@ -152,6 +219,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             AppScope.api(context)
                 .notificationPage(cursor: cursor, unreadOnly: _unreadOnly),
         emptyText: _unreadOnly ? t.noUnread : t.empty,
+        itemFilter: _isVisible,
+        pausePagination: _unreadOnly && _markingAll,
         separated: false,
         padding: studio ? pagePadding(context, constraints.maxWidth) : null,
         header: Padding(
@@ -174,15 +243,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 )
               : _filter(context),
         ),
-        itemBuilder: (context, n, _) {
-          if (_gone.contains(n.id)) return const SizedBox.shrink();
-          return _NotificationRow(
-            n: n,
-            isRead: _isRead(n),
-            onTap: () => _open(n),
-            onAction: (a) => _onAction(n, a),
-          );
-        },
+        itemBuilder: (context, n, _) => _NotificationRow(
+          n: n,
+          isRead: _isRead(n),
+          onTap: () => _open(n),
+          onAction: (a) => _onAction(n, a),
+        ),
       ),
     );
     if (studio) {
@@ -211,8 +277,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           selected: {_unreadOnly},
           onSelectionChanged: (s) => setState(() {
             _unreadOnly = s.first;
-            _read.clear();
-            _gone.clear();
+            _read.removeWhere((id, _) => !_updating.contains(id));
+            _gone.removeWhere((id) => !_updating.contains(id));
           }),
         ),
       ),

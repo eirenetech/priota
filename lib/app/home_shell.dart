@@ -11,16 +11,19 @@ import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
 import 'package:priota/theme/skin.dart';
 
+const _extendedRailBreakpoint = 1100.0;
+
 /// The four tabs: a bottom bar on narrow screens, a side rail in wide
 /// windows (desktop, tablets); in the glass and paper skins the studio shell
 /// (lib/app/studio/studio_shell.dart) instead. Each tab keeps its state while another is
 /// shown, and the unread badges come from `GET /me`, refreshed every minute,
 /// on resume and on tab change.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.shell});
+  const HomeShell({super.key, required this.shell, this.onTabSelected});
 
   /// The tabs' navigators, kept by go_router (lib/app/router.dart).
   final StatefulNavigationShell shell;
+  final ValueChanged<int>? onTabSelected;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -68,46 +71,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   void _select(int i) {
     // Tapping the current tab again goes back to its root.
     widget.shell.goBranch(i, initialLocation: i == widget.shell.currentIndex);
+    widget.onTabSelected?.call(i);
     _refreshBadges();
   }
 
   @override
   Widget build(BuildContext context) {
-    final badges = AppScope.of(context).me?.badges;
-    final header = CSiteHeaderMessages.of(context);
-    final dms = badges?.unreadConversationCount ?? 0;
-    final dmDot = badges?.hasUnseenDmActivity ?? false;
-    final notes = badges?.unreadNotificationCount ?? 0;
-
-    Widget badged(IconData icon, int count, {bool dot = false}) => Badge(
-      isLabelVisible: count > 0 || dot,
-      label: count > 0 ? Text(count > 99 ? '99+' : '$count') : null,
-      child: Icon(icon),
-    );
-
-    final tabs = [
-      (
-        label: FeedMessages.of(context).title,
-        icon: const Icon(Icons.home_outlined),
-        selected: const Icon(Icons.home),
-      ),
-      (
-        label: header.groups,
-        icon: const Icon(Icons.groups_outlined),
-        selected: const Icon(Icons.groups),
-      ),
-      (
-        label: header.messages,
-        icon: badged(Icons.chat_bubble_outline, dms, dot: dmDot),
-        selected: badged(Icons.chat_bubble, dms, dot: dmDot),
-      ),
-      (
-        label: header.notifications,
-        icon: badged(Icons.notifications_outlined, notes),
-        selected: badged(Icons.notifications, notes),
-      ),
-    ];
-
     // The GlobalKey moves the tabs (and their state) between the layouts
     // when the window is resized across a breakpoint or the skin changes.
     final body = KeyedSubtree(key: _tabsKey, child: widget.shell);
@@ -131,7 +100,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               selectedIndex: widget.shell.currentIndex,
               onDestinationSelected: _select,
               destinations: [
-                for (final t in tabs)
+                for (final t in _classicTabs(context))
                   NavigationDestination(
                     icon: t.icon,
                     selectedIcon: t.selected,
@@ -141,27 +110,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             ),
           );
         }
-        final extended = constraints.maxWidth >= 1100;
         return Scaffold(
           body: Row(
             children: [
-              SafeArea(
-                child: NavigationRail(
-                  selectedIndex: widget.shell.currentIndex,
-                  onDestinationSelected: _select,
-                  extended: extended,
-                  labelType: extended
-                      ? NavigationRailLabelType.none
-                      : NavigationRailLabelType.all,
-                  destinations: [
-                    for (final t in tabs)
-                      NavigationRailDestination(
-                        icon: t.icon,
-                        selectedIcon: t.selected,
-                        label: Text(t.label),
-                      ),
-                  ],
-                ),
+              _ClassicTabRail(
+                selectedIndex: widget.shell.currentIndex,
+                onSelect: _select,
+                extended: constraints.maxWidth >= _extendedRailBreakpoint,
               ),
               const VerticalDivider(width: 1),
               Expanded(child: body),
@@ -171,4 +126,103 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       },
     );
   }
+}
+
+/// Keeps the main destinations available beside signed-in Classic pages.
+class ClassicDetailFrame extends StatelessWidget {
+  const ClassicDetailFrame({
+    super.key,
+    required this.onSelect,
+    required this.child,
+  });
+
+  final ValueChanged<int> onSelect;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => Row(
+      children: [
+        if (constraints.maxWidth >= kRailBreakpoint) ...[
+          _ClassicTabRail(
+            onSelect: onSelect,
+            extended: constraints.maxWidth >= _extendedRailBreakpoint,
+          ),
+          const VerticalDivider(width: 1),
+        ],
+        Expanded(key: const ValueKey('detail'), child: child),
+      ],
+    ),
+  );
+}
+
+class _ClassicTabRail extends StatelessWidget {
+  const _ClassicTabRail({
+    this.selectedIndex,
+    required this.onSelect,
+    required this.extended,
+  });
+
+  final int? selectedIndex;
+  final ValueChanged<int> onSelect;
+  final bool extended;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: NavigationRail(
+      selectedIndex: selectedIndex,
+      onDestinationSelected: onSelect,
+      extended: extended,
+      labelType: extended
+          ? NavigationRailLabelType.none
+          : NavigationRailLabelType.all,
+      destinations: [
+        for (final tab in _classicTabs(context))
+          NavigationRailDestination(
+            icon: tab.icon,
+            selectedIcon: tab.selected,
+            label: Text(tab.label),
+          ),
+      ],
+    ),
+  );
+}
+
+List<({String label, Widget icon, Widget selected})> _classicTabs(
+  BuildContext context,
+) {
+  final badges = AppScope.of(context).me?.badges;
+  final header = CSiteHeaderMessages.of(context);
+  final dms = badges?.unreadConversationCount ?? 0;
+  final dmDot = badges?.hasUnseenDmActivity ?? false;
+  final notes = badges?.unreadNotificationCount ?? 0;
+
+  Widget badged(IconData icon, int count, {bool dot = false}) => Badge(
+    isLabelVisible: count > 0 || dot,
+    label: count > 0 ? Text(count > 99 ? '99+' : '$count') : null,
+    child: Icon(icon),
+  );
+
+  return [
+    (
+      label: FeedMessages.of(context).title,
+      icon: const Icon(Icons.home_outlined),
+      selected: const Icon(Icons.home),
+    ),
+    (
+      label: header.groups,
+      icon: const Icon(Icons.groups_outlined),
+      selected: const Icon(Icons.groups),
+    ),
+    (
+      label: header.messages,
+      icon: badged(Icons.chat_bubble_outline, dms, dot: dmDot),
+      selected: badged(Icons.chat_bubble, dms, dot: dmDot),
+    ),
+    (
+      label: header.notifications,
+      icon: badged(Icons.notifications_outlined, notes),
+      selected: badged(Icons.notifications, notes),
+    ),
+  ];
 }

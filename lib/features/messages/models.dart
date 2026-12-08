@@ -18,6 +18,14 @@ Json _map(Object? v) => v is Json ? v : const {};
 List<T> _list<T>(Object? v, T Function(Json) parse) =>
     v is List ? v.whereType<Json>().map(parse).toList() : <T>[];
 
+/// Route data from the successful request that sent the first message.
+class ConversationAfterSend {
+  const ConversationAfterSend(this.conversation, this.body);
+
+  final Conversation conversation;
+  final String body;
+}
+
 /// One seat in a conversation (`ConversationParticipant`).
 class Participant {
   Participant({required this.user, required this.isSelf});

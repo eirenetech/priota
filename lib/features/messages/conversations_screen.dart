@@ -45,6 +45,7 @@ class ConversationsScreen extends StatefulWidget {
     this.pollInterval = const Duration(seconds: 20),
     this.selectedId,
     this.selectedInitial,
+    this.afterSend,
     this.findMessageId,
     this.threadPollInterval,
   });
@@ -58,6 +59,8 @@ class ConversationsScreen extends StatefulWidget {
 
   /// Its inbox row, shown at once.
   final Conversation? selectedInitial;
+
+  final ConversationAfterSend? afterSend;
 
   /// `?besked=`: the message to open the conversation at.
   final int? findMessageId;
@@ -328,9 +331,13 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       t.heading,
       action: Row(mainAxisSize: MainAxisSize.min, children: _actions(context)),
     );
-    // A back arrow only where this page was pushed (a conversation opened
-    // in two panes over the tab).
-    final appBar = context.canPop() ? AppBar(toolbarHeight: 44) : null;
+    // The open thread can sit in a different navigator from the previous tab.
+    final appBar = widget.selectedId != null || context.canPop()
+        ? AppBar(
+            leading: routeBackButton(context, '/beskeder'),
+            toolbarHeight: 44,
+          )
+        : null;
     if (!messagesTwoPane(context)) {
       return Scaffold(
         appBar: appBar,
@@ -431,6 +438,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
             ? widget.selectedInitial
             : _items.where((c) => c.id == id).firstOrNull,
         findMessageId: widget.findMessageId,
+        afterSend: widget.afterSend,
         pollInterval: widget.threadPollInterval,
         embedded: true,
       ),
