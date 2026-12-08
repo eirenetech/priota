@@ -65,3 +65,37 @@ handling i et opslags "…"-menu eller en knap i editoren.
 **Færdig når:** man kan skifte mellem alle skins i appen uden genstart,
 Klassisk ser ud som før, alle tests består, og skærmbillederne viser
 feed, grupper, beskeder og indstillinger i hvert skin.
+
+## Status (8. december 2026, morgen)
+
+**Bygget i nat:**
+
+- Skin-systemet (`lib/theme/`): Klassisk, Futuristisk glas, Tegneserie med
+  papirklip, plus Nordlys og Blommeklip fra kataloget. Skift sker med det
+  samme uden genstart; valget gemmes på enheden.
+- Studio-layoutet i glas og papir: logo, sidemenu med gruppegenveje og ulæste
+  tal (også på sider, der åbnes oven på fanerne), topbar med søgning og
+  Ctrl+K/⌘K, klokke og kontomenu; på telefon brand-bar og faner i bunden.
+- Feed med sideoverskrift, fremhævet begivenhed med skinnets illustration og
+  højre kolonne (kalender, fællesskaber at udforske); opslag, kommentarer og
+  editor på paneler; grupper, beskeder i to kolonner fra 720 px med papir-
+  og glasbobler, notifikationer, begivenheder, indstillinger, gruppe-admin og
+  login i skins.
+- Indstillinger → Udseende → Skin med forhåndsvisninger og skinkatalog.
+- Modulsystemet (`lib/modules/`) og eksperimentel oplæsning (Indstillinger →
+  Moduler): "Læs op" i opslags- og kommentarmenuen via `spd-say`/`espeak-ng`
+  på Linux og `say` på macOS. Diktering er planlagt i `moduler.md`.
+- Skærmbilleder i alle skins: [docs/preview/](../preview/README.md).
+- 870 tests består; analysen er ren; macOS, iOS og Android bygger.
+
+**Tilbage:**
+
+- Gruppens undersider (medlemmer, dokumenter, medier, begivenheder,
+  undergrupper, emojis) har skinnets farver, men ikke paneler.
+- Nogle sider har farver men ikke overskrift og paneler endnu:
+  `/beskeder/send`, gruppechat, begivenhedsformular og -tilmelding,
+  anmeldelsesformularen og onboardingens egne kort.
+- Prototypens fælles gruppeside ("Mine grupper / Udforsk" som chips,
+  fastgør, "Senest åbnet") er ikke bygget; Thetas to sider er restylet.
+- "Gemte opslag" fra prototypens sidemenu: Priota har ingen sådan side endnu.
+- Oplæsning er kun afprøvet med `say` på macOS; på Linux kun af tests.
