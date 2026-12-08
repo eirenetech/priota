@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/home_shell.dart';
+import 'package:priota/app/studio/studio_shell.dart' show StudioPageFrame;
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/auth/routes.dart';
 import 'package:priota/features/auth/session.dart' show safeRedirect;
@@ -95,22 +96,30 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
         ),
       ],
     ),
-    ...authRoutes,
-    ...onboardingRoutes,
-    ...invitationsRoutes,
-    ...feedRoutes,
-    ...postsRoutes,
-    // Group admin before groups: '/grupper/:slug/admin/…' is more specific.
-    ...groupAdminRoutes,
-    ...groupsRoutes,
-    ...messagesRoutes,
-    ...eventsRoutes,
-    ...notificationsRoutes,
-    ...settingsRoutes,
-    ...modulesRoutes,
-    ...profileRoutes,
-    ...searchRoutes,
-    ...reportsRoutes,
-    ...infoRoutes,
+    // Every other page is pushed over the tabs. In the glass and paper skins
+    // it keeps the side menu beside it (StudioPageFrame); in Klassisk the
+    // frame is the page alone.
+    ShellRoute(
+      builder: (context, state, child) => StudioPageFrame(child: child),
+      routes: [
+        ...authRoutes,
+        ...onboardingRoutes,
+        ...invitationsRoutes,
+        ...feedRoutes,
+        ...postsRoutes,
+        // Group admin before groups: '/grupper/:slug/admin/…' is more specific.
+        ...groupAdminRoutes,
+        ...groupsRoutes,
+        ...messagesRoutes,
+        ...eventsRoutes,
+        ...notificationsRoutes,
+        ...settingsRoutes,
+        ...modulesRoutes,
+        ...profileRoutes,
+        ...searchRoutes,
+        ...reportsRoutes,
+        ...infoRoutes,
+      ],
+    ),
   ],
 );

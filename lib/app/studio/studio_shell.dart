@@ -89,34 +89,7 @@ class _StudioShellState extends State<StudioShell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final badges = AppScope.of(context).me?.badges;
-    final header = CSiteHeaderMessages.of(context);
-    final dms = badges?.unreadConversationCount ?? 0;
-    final dmDot = badges?.hasUnseenDmActivity ?? false;
-    final notes = badges?.unreadNotificationCount ?? 0;
-    final tabs = [
-      _Dest(
-        FeedMessages.of(context).title,
-        Icons.home_outlined,
-        Icons.home_rounded,
-      ),
-      _Dest(header.groups, Icons.groups_outlined, Icons.groups_rounded),
-      _Dest(
-        header.messages,
-        Icons.chat_bubble_outline,
-        Icons.chat_bubble_rounded,
-        count: dms,
-        dot: dmDot,
-        unread: header.messagesUnread(dms),
-      ),
-      _Dest(
-        header.notifications,
-        Icons.notifications_none,
-        Icons.notifications_rounded,
-        count: notes,
-        unread: header.notificationsUnread(notes),
-      ),
-    ];
+    final tabs = _studioTabs(context);
 
     // The tabs' own app bars leave search and the account to the shell; the
     // shell's bars carry the status bar's inset.
@@ -424,6 +397,113 @@ class _SearchField extends StatelessWidget {
         label: CommonMessages.of(context).search,
         child: SkinControlSurface(child: field),
       ),
+    );
+  }
+}
+
+/// The four tabs with their unread counts (side menu and bottom tabs).
+List<_Dest> _studioTabs(BuildContext context) {
+  final badges = AppScope.of(context).me?.badges;
+  final header = CSiteHeaderMessages.of(context);
+  final dms = badges?.unreadConversationCount ?? 0;
+  final dmDot = badges?.hasUnseenDmActivity ?? false;
+  final notes = badges?.unreadNotificationCount ?? 0;
+  return [
+    _Dest(
+      FeedMessages.of(context).title,
+      Icons.home_outlined,
+      Icons.home_rounded,
+    ),
+    _Dest(header.groups, Icons.groups_outlined, Icons.groups_rounded),
+    _Dest(
+      header.messages,
+      Icons.chat_bubble_outline,
+      Icons.chat_bubble_rounded,
+      count: dms,
+      dot: dmDot,
+      unread: header.messagesUnread(dms),
+    ),
+    _Dest(
+      header.notifications,
+      Icons.notifications_none,
+      Icons.notifications_rounded,
+      count: notes,
+      unread: header.notificationsUnread(notes),
+    ),
+  ];
+}
+
+/// The group shortcuts, read once per client and shared by the shell and the
+/// pages pushed over it.
+final _studioGroupsCache = Expando<Future<StudioGroups>>();
+
+/// A page pushed over the tabs (a post, a conversation, a group, settings…)
+/// keeps the side menu in the glass and paper skins from [kRailBreakpoint],
+/// as every page of the prototype does. Klassisk, narrow windows and the
+/// signed-out pages get the page alone.
+class StudioPageFrame extends StatefulWidget {
+  const StudioPageFrame({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<StudioPageFrame> createState() => _StudioPageFrameState();
+}
+
+class _StudioPageFrameState extends State<StudioPageFrame> {
+  StudioGroups? _groups;
+  bool _failed = false;
+  bool _asked = false;
+
+  void _load() {
+    if (_asked) return;
+    _asked = true;
+    final api = AppScope.api(context);
+    (_studioGroupsCache[api] ??= api.fetchStudioGroups()).then(
+      (g) {
+        if (mounted) setState(() => _groups = g);
+      },
+      onError: (Object _) {
+        _studioGroupsCache[api] = null;
+        if (mounted) setState(() => _failed = true);
+      },
+    );
+  }
+
+  static const _tabPaths = [
+    '/feed',
+    '/grupper',
+    '/beskeder',
+    '/notifikationer',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = AppScope.of(context);
+    if (context.skin.isClassic || auth.status != AuthStatus.loggedIn) {
+      return widget.child;
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        if (width < kRailBreakpoint) return widget.child;
+        final expanded = width >= kStudioSidebarBreakpoint;
+        if (expanded) _load();
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _SideMenu(
+              expanded: expanded,
+              tabs: _studioTabs(context),
+              currentIndex: -1,
+              onSelect: (i) => context.go(_tabPaths[i]),
+              groups: _groups,
+              groupsLoading: _groups == null && !_failed,
+            ),
+            Expanded(child: widget.child),
+          ],
+        );
+      },
     );
   }
 }

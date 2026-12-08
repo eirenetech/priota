@@ -65,9 +65,11 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String? usable(String? u) => (u == null || u.isEmpty) ? null : u;
+    // An empty URL is no picture: show the initial.
     final url = size > 48
-        ? (avatar?.large ?? avatar?.medium)
-        : (avatar?.medium ?? avatar?.small);
+        ? (usable(avatar?.large) ?? usable(avatar?.medium))
+        : (usable(avatar?.medium) ?? usable(avatar?.small));
     final trimmed = (name ?? '').trim();
     final initial = trimmed.isEmpty ? '?' : trimmed[0].toUpperCase();
     final face = ClipOval(
