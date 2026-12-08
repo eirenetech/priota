@@ -23,6 +23,7 @@ import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/format.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// The orders of the explore list; `nearest` is "Nærmest" (`GET /groups/near`).
 const exploreSorts = ['recommended', 'largest', 'newest', 'nearest'];
@@ -135,9 +136,11 @@ class _GroupsScreenState extends State<GroupsScreen> {
   @override
   Widget build(BuildContext context) {
     final m = GroupsMessages.of(context);
+    // The studio skins show the title as the page heading.
+    final studio = !context.skin.isClassic;
     return Scaffold(
       appBar: AppBar(
-        title: Text(m.exploreGroups),
+        title: studio ? null : Text(m.exploreGroups),
         actions: [
           TextButton(
             onPressed: () => context.push('/grupper/mine'),
@@ -155,7 +158,15 @@ class _GroupsScreenState extends State<GroupsScreen> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(16 + side, 8, 16 + side, 4),
-                child: _controls(context),
+                child: studio
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SkinPageHeading(m.exploreGroups),
+                          _controls(context),
+                        ],
+                      )
+                    : _controls(context),
               ),
               Expanded(
                 child: KeyedSubtree(
@@ -380,7 +391,11 @@ class _GroupGridState extends State<GroupGrid> {
     return LayoutBuilder(
       builder: (context, c) {
         final width = c.maxWidth;
-        final columns = width >= 1100
+        // The studio skins' cards are rows (the prototype's group list):
+        // two columns at most.
+        final columns = !context.skin.isClassic
+            ? (width >= 1000 ? 2 : 1)
+            : width >= 1100
             ? 3
             : width >= 640
             ? 2

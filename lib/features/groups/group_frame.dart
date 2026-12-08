@@ -33,6 +33,8 @@ import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// The group's pages, in upstream's order. [path] is the segment after
 /// `/grupper/{slug}`, and the key `hiddenTabs` uses.
@@ -371,11 +373,9 @@ class _GroupHeaderState extends State<GroupHeader> {
       );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (g.canModerate)
-          Align(
+    final studio = !context.skin.isClassic;
+    final admin = g.canModerate
+        ? Align(
             alignment: AlignmentDirectional.centerEnd,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -394,54 +394,87 @@ class _GroupHeaderState extends State<GroupHeader> {
                 ),
               ),
             ),
+          )
+        : null;
+    final info = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            g.name,
+            style: studio
+                ? skinSectionStyle(
+                    context,
+                    size: 28,
+                  ).copyWith(letterSpacing: -1)
+                : theme.textTheme.headlineSmall,
           ),
-        cover,
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(g.name, style: theme.textTheme.headlineSmall),
-              if (nearest != null)
-                InkWell(
-                  onTap: () => context.push('/grupper/${nearest.slug}'),
-                  child: Text(
-                    cg.subGroupOf(path),
-                    style: muted?.copyWith(
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 4),
-              Text(
-                [
-                  privacyLabel(context, g.privacyLevel),
-                  memberCountLabel(context, g.memberCount),
-                  if (g.isFollowing) follow.youFollow,
-                ].join(' · '),
-                style: muted,
+          if (nearest != null)
+            InkWell(
+              onTap: () => context.push('/grupper/${nearest.slug}'),
+              child: Text(
+                cg.subGroupOf(path),
+                style: muted?.copyWith(decoration: TextDecoration.underline),
               ),
-              if (suspended != null) ...[
-                const SizedBox(height: 8),
-                _Banner(
-                  text:
-                      '${SuspensionMessages.of(context).suspendedUntil(shortDateTime(context, suspended))} '
-                      '${SuspensionMessages.of(context).canStillRead}',
-                ),
-              ],
-              const SizedBox(height: 12),
-              _buttons(context),
-              if (_needsVerification) ...[
-                const SizedBox(height: 8),
-                _verificationBanner(context),
-              ],
-              if (g.canReadContent && (_faces?.isNotEmpty ?? false)) ...[
-                const SizedBox(height: 12),
-                _facepile(context),
-              ],
-            ],
+            ),
+          const SizedBox(height: 4),
+          Text(
+            [
+              privacyLabel(context, g.privacyLevel),
+              memberCountLabel(context, g.memberCount),
+              if (g.isFollowing) follow.youFollow,
+            ].join(' · '),
+            style: muted,
           ),
-        ),
+          if (suspended != null) ...[
+            const SizedBox(height: 8),
+            _Banner(
+              text:
+                  '${SuspensionMessages.of(context).suspendedUntil(shortDateTime(context, suspended))} '
+                  '${SuspensionMessages.of(context).canStillRead}',
+            ),
+          ],
+          const SizedBox(height: 12),
+          _buttons(context),
+          if (_needsVerification) ...[
+            const SizedBox(height: 8),
+            _verificationBanner(context),
+          ],
+          if (g.canReadContent && (_faces?.isNotEmpty ?? false)) ...[
+            const SizedBox(height: 12),
+            _facepile(context),
+          ],
+        ],
+      ),
+    );
+    if (studio) {
+      // The studio skins: cover and details on one panel, the tabs under
+      // it, no divider.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ?admin,
+          Padding(
+            padding: skinListInset(context).copyWith(top: 8, bottom: 12),
+            child: SkinPanel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [cover, info, const SizedBox(height: 16)],
+              ),
+            ),
+          ),
+          _tabsRow(context),
+          const SizedBox(height: 8),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ?admin,
+        cover,
+        info,
         const SizedBox(height: 8),
         _tabsRow(context),
         const Divider(height: 1),
