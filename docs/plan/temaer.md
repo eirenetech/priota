@@ -99,3 +99,7 @@ feed, grupper, beskeder og indstillinger i hvert skin.
   fastgør, "Senest åbnet") er ikke bygget; Thetas to sider er restylet.
 - "Gemte opslag" fra prototypens sidemenu: Priota har ingen sådan side endnu.
 - Oplæsning er kun afprøvet med `say` på macOS; på Linux kun af tests.
+- Klassisk har samme funktioner som de andre skins i Material-form ("Nyt
+  opslag", kalenderen og fællesskaber i højre kolonne, Begivenheder i
+  railen, ⌘K/Ctrl+K, Udseende i kontomenuen). Mangler: beskeder i to ruder
+  på brede skærme.

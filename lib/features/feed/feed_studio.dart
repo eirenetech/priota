@@ -1,7 +1,8 @@
 // The feed's pieces in the studio skins (Futuristisk, Tegneserie; the
 // prototype's Design/lib/feed.dart): the featured event, the "Nyt opslag"
 // button, and the right column's "På kalenderen" and "Fællesskaber at
-// udforske". Klassisk shows none of them.
+// udforske". Klassisk has "Nyt opslag" in its app bar ([startNewPost]) and
+// the right column as plain cards in wide windows, but no featured event.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -245,17 +246,18 @@ class FeedFeaturedEvent extends StatelessWidget {
 
 /// "Nyt opslag": asks which group (of those the reader may post in) and
 /// opens its composer.
+Future<void> startNewPost(BuildContext context) async {
+  final slug = await showDialog<String>(
+    context: context,
+    builder: (_) => const _ChooseGroupDialog(),
+  );
+  if (slug == null || !context.mounted) return;
+  context.push('/grupper/${Uri.encodeComponent(slug)}/skriv');
+}
+
+/// The studio skins' "Nyt opslag" button ([startNewPost]).
 class FeedNewPostButton extends StatelessWidget {
   const FeedNewPostButton({super.key});
-
-  Future<void> _start(BuildContext context) async {
-    final slug = await showDialog<String>(
-      context: context,
-      builder: (_) => const _ChooseGroupDialog(),
-    );
-    if (slug == null || !context.mounted) return;
-    context.push('/grupper/${Uri.encodeComponent(slug)}/skriv');
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -263,12 +265,12 @@ class FeedNewPostButton extends StatelessWidget {
     if (MediaQuery.sizeOf(context).width < 365) {
       return IconButton.filled(
         tooltip: m.newPost,
-        onPressed: () => _start(context),
+        onPressed: () => startNewPost(context),
         icon: const Icon(Icons.add),
       );
     }
     return SkinActionButton(
-      onPressed: () => _start(context),
+      onPressed: () => startNewPost(context),
       label: m.newPost,
       icon: Icons.add,
     );
@@ -353,8 +355,9 @@ class _ChooseGroupDialogState extends State<_ChooseGroupDialog> {
   }
 }
 
-/// The studio skins' right column: the coming events and a few groups to
-/// explore, as panels; [below] follows them (the tip and feedback cards).
+/// The feed's right column: the coming events and a few groups to explore,
+/// as panels (cards in Klassisk); [below] follows them (the tip and feedback
+/// cards).
 class FeedStudioColumn extends StatelessWidget {
   const FeedStudioColumn({
     super.key,
@@ -379,6 +382,7 @@ class FeedStudioColumn extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SkinPanel(
+          classic: ClassicPanel.card,
           paperColor: builtInPaper ? const Color(0xffffe8a7) : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -394,7 +398,7 @@ class FeedStudioColumn extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(17, 0, 17, 8),
                   child: Text(
                     EventsMessages.of(context).noUpcomingHeading,
-                    style: skinMutedStyle(context),
+                    style: _muted(context),
                   ),
                 )
               else
@@ -413,6 +417,7 @@ class FeedStudioColumn extends StatelessWidget {
         if (groups == null || groups.isNotEmpty) ...[
           const SizedBox(height: 16),
           SkinPanel(
+            classic: ClassicPanel.card,
             paperColor: builtInPaper ? const Color(0xffdce9d5) : null,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -444,12 +449,12 @@ class FeedStudioColumn extends StatelessWidget {
                       ),
                       subtitle: Text(
                         memberCountLabel(context, g.memberCount),
-                        style: skinMutedStyle(context, size: 12),
+                        style: _muted(context, size: 12),
                       ),
                       trailing: Icon(
                         Icons.chevron_right,
                         size: 19,
-                        color: context.skinPalette.muted,
+                        color: _muted(context).color,
                       ),
                       onTap: () => openGroup(context, g.slug, title: g.name),
                     ),
@@ -507,17 +512,28 @@ class FeedEventTile extends StatelessWidget {
         [?when, ?place].join('\n'),
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
-        style: skinMutedStyle(context, size: 12),
+        style: _muted(context, size: 12),
       ),
       trailing: Icon(
         Icons.chevron_right,
         size: 19,
-        color: context.skinPalette.muted,
+        color: _muted(context).color,
       ),
       onTap: () => context.push('/begivenheder/${event.id}'),
     );
   }
 }
+
+/// Quiet secondary text: the skin's, or the Material theme's in Klassisk
+/// (whose skin palette is light only).
+TextStyle _muted(BuildContext context, {double size = 13}) =>
+    context.skin.isClassic
+    ? TextStyle(
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        fontSize: size,
+        height: 1.35,
+      )
+    : skinMutedStyle(context, size: size);
 
 class _PanelHeading extends StatelessWidget {
   const _PanelHeading(this.label, this.icon);
@@ -526,10 +542,30 @@ class _PanelHeading extends StatelessWidget {
   final IconData icon;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(17, 17, 16, 11),
-    child: SkinSectionTitle(label, icon: icon),
-  );
+  Widget build(BuildContext context) {
+    final Widget title;
+    if (context.skin.isClassic) {
+      final theme = Theme.of(context);
+      title = Row(
+        children: [
+          Icon(icon, size: 18, color: theme.colorScheme.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(label, style: theme.textTheme.titleSmall),
+            ),
+          ),
+        ],
+      );
+    } else {
+      title = SkinSectionTitle(label, icon: icon);
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(17, 17, 16, 11),
+      child: title,
+    );
+  }
 }
 
 class _PanelLink extends StatelessWidget {

@@ -105,11 +105,36 @@ void main() {
         }
         expect(find.byType(PostCardView), findsWidgets);
         if (skin.isClassic) {
-          // Klassisk asks for nothing new and shows no studio pieces.
-          expect(paths, isNot(contains('/events')));
+          // Klassisk has no featured event or section heading; a phone asks
+          // for nothing new, a wide window shows the right column as cards.
+          final wide = size.width >= kFeedAsideBreakpoint;
           expect(find.byType(FeedFeaturedEvent), findsNothing);
           expect(find.text('Fra dine grupper'), findsNothing);
-          expect(find.byType(SkinPanel), findsNothing);
+          expect(find.byTooltip('Nyt opslag'), findsOneWidget);
+          expect(paths.contains('/events'), wide);
+          expect(
+            find.text('På kalenderen'),
+            wide ? findsOneWidget : findsNothing,
+          );
+          expect(
+            find.text('Fællesskaber at udforske'),
+            wide ? findsOneWidget : findsNothing,
+          );
+          if (wide) {
+            // The first event too: there is no featured card above.
+            expect(find.text('Åbent værksted'), findsOneWidget);
+            expect(find.byType(SkinDateChip), findsNWidgets(3));
+            expect(find.text('Bogklubben'), findsOneWidget);
+            expect(
+              find.ancestor(
+                of: find.text('På kalenderen'),
+                matching: find.byType(Card),
+              ),
+              findsOneWidget,
+            );
+          } else {
+            expect(find.byType(SkinPanel), findsNothing);
+          }
         } else {
           expect(paths, contains('/events'));
           // Every post on its own panel, no dividers between them.
@@ -209,6 +234,35 @@ void main() {
     await settle(tester);
     expect(find.text('Hvilken gruppe vil du skrive i?'), findsOneWidget);
     expect(find.text('Kun læsning'), findsNothing);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Naboerne'),
+      ),
+    );
+    await settle(tester);
+    expect(pushed, contains('/grupper/naboer/skriv'));
+  });
+
+  testWidgets('Klassisk\'s "Nyt opslag" is in the app bar', (tester) async {
+    final pushed = <String>[];
+    await pumpSkinned(
+      tester,
+      const FeedScreen(),
+      skin: Skins.classic,
+      client: fakeApi([], (req, path) {
+        if (path == '/feed') return feedPage([entry(1)]);
+        if (path == '/groups' && req.url.queryParameters['member'] == 'me') {
+          return list([groupJson(status: 'active', can: groupCan(post: true))]);
+        }
+        return null;
+      }),
+      pushed: pushed,
+    );
+    await settle(tester);
+    await tester.tap(find.byTooltip('Nyt opslag'));
+    await settle(tester);
+    expect(find.text('Hvilken gruppe vil du skrive i?'), findsOneWidget);
     await tester.tap(
       find.descendant(
         of: find.byType(AlertDialog),

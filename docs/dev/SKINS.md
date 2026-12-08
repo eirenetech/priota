@@ -14,9 +14,16 @@ screenshots of the area you work on before you start.
 
 ## Rules
 
-1. **Klassisk must not change.** Every skin-specific look is behind
-   `context.skin` (`isClassic`, `isGlass`, `isPaper`). Run the existing tests
-   before and after: they render Klassisk.
+1. **Klassisk keeps its look; features are in every skin.** Klassisk stays
+   plain Material 3: every skin-specific look is behind `context.skin`
+   (`isClassic`, `isGlass`, `isPaper`). What a reader can *do* is the same in
+   all skins: if a studio skin gets a feature (a button, a shortcut, a
+   column), give Klassisk the same feature in Material form. Today Klassisk
+   has "Nyt opslag" in the feed's app bar, the calendar and groups to explore
+   as cards from 1100 px, Begivenheder under the rail's tabs, ⌘K / Ctrl+K for
+   search and Udseende in the account sheet. Its rail has no group
+   shortcuts, and messages push over the inbox instead of two panes (planned).
+   Run the existing tests before and after: they render Klassisk.
 2. **Use the building blocks in `lib/theme/skin_widgets.dart`**, don't paint
    glass or paper yourself:
    - `SkinPanel(child:, padding:, classic: ClassicPanel.none|card)`: a raised

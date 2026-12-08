@@ -259,18 +259,28 @@ void main() {
     expect(find.byIcon(Icons.search), findsOneWidget);
     expect(theta.calls('/groups'), isEmpty);
 
-    // Ctrl+K is the studio's.
+    // Ctrl+K opens search in Klassisk too.
     await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await tester.pumpAndSettle();
+    expect(find.text('pushed:/soeg'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
     expect(find.textContaining('pushed:'), findsNothing);
 
-    // The account menu is the bottom sheet.
+    // Begivenheder waits under the rail's tabs.
+    await tester.tap(find.text('Begivenheder'));
+    await tester.pumpAndSettle();
+    expect(find.text('pushed:/begivenheder'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+
+    // The account menu is the bottom sheet, with Udseende as in the skins.
     await tester.tap(find.byType(AccountMenuButton));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
-    expect(find.text('Udseende'), findsNothing);
+    expect(find.text('Udseende'), findsOneWidget);
     expect(find.text('Log ud'), findsOneWidget);
     Navigator.of(tester.element(find.byType(BottomSheet))).pop();
     await tester.pumpAndSettle();
@@ -291,6 +301,27 @@ void main() {
     expect(find.text('tab-feed 1'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  for (final width in [900.0, 1280.0]) {
+    testWidgets('Klassisk\'s rail at $width px has Begivenheder', (
+      tester,
+    ) async {
+      final theta = StudioTheta();
+      final router = _router();
+      addTearDown(router.dispose);
+      await pumpStudioApp(
+        tester,
+        auth: theta.auth(),
+        skins: skinsFor(Skins.classic),
+        router: router,
+        size: Size(width, 800),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.text('Begivenheder'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('high contrast: solid bars, still no overflow', (tester) async {
     final theta = StudioTheta();

@@ -63,8 +63,8 @@ class ProfileButton extends StatelessWidget {
 }
 
 /// The signed-in user's avatar; opens their name, the account's pages and
-/// "Log ud": a bottom sheet in Klassisk, a menu under the avatar in the
-/// glass and paper skins (which also lists Udseende, where skins are chosen).
+/// "Log ud" (and Udseende, where skins are chosen): a bottom sheet in
+/// Klassisk, a menu under the avatar in the glass and paper skins.
 class AccountMenuButton extends StatelessWidget {
   const AccountMenuButton({super.key, this.size = 30});
 
@@ -89,12 +89,11 @@ class AccountMenuButton extends StatelessWidget {
         m.settings,
         () => context.push('/indstillinger'),
       ),
-      if (!skin.isClassic)
-        (
-          Icons.palette_outlined,
-          SettingsMessages.of(context).appearanceHeading,
-          () => context.push('/indstillinger/udseende'),
-        ),
+      (
+        Icons.palette_outlined,
+        SettingsMessages.of(context).appearanceHeading,
+        () => context.push('/indstillinger/udseende'),
+      ),
       (Icons.event_outlined, m.events, () => context.push('/begivenheder')),
       (
         Icons.feedback_outlined,
@@ -111,30 +110,35 @@ class AccountMenuButton extends StatelessWidget {
         icon: UserAvatar(avatar: me?.avatar, name: me?.name, size: size),
         onPressed: () => showModalBottomSheet<void>(
           context: context,
+          // Seven entries are taller than the sheet's usual 9/16 of a short
+          // window: let it grow, and scroll when even that is too little.
+          isScrollControlled: true,
           builder: (sheet) => SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(
-                  leading: UserAvatar(
-                    avatar: me?.avatar,
-                    name: me?.name,
-                    size: 44,
-                  ),
-                  title: Text(me?.name ?? ''),
-                  subtitle: Text(me?.email ?? ''),
-                ),
-                const Divider(),
-                for (final (icon, label, action) in entries)
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   ListTile(
-                    leading: Icon(icon),
-                    title: Text(label),
-                    onTap: () {
-                      Navigator.pop(sheet);
-                      action();
-                    },
+                    leading: UserAvatar(
+                      avatar: me?.avatar,
+                      name: me?.name,
+                      size: 44,
+                    ),
+                    title: Text(me?.name ?? ''),
+                    subtitle: Text(me?.email ?? ''),
                   ),
-              ],
+                  const Divider(),
+                  for (final (icon, label, action) in entries)
+                    ListTile(
+                      leading: Icon(icon),
+                      title: Text(label),
+                      onTap: () {
+                        Navigator.pop(sheet);
+                        action();
+                      },
+                    ),
+                ],
+              ),
             ),
           ),
         ),

@@ -86,6 +86,13 @@ class _FeedScreenState extends State<FeedScreen> {
       appBar: AppBar(
         title: studio ? null : Text(m.title),
         actions: [
+          // The studio skins have "Nyt opslag" beside their heading.
+          if (!showNews && !studio)
+            IconButton(
+              tooltip: SkinsFeedMessages.of(context).newPost,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => startNewPost(context),
+            ),
           if (!showNews && !studio)
             PopupMenuButton<String>(
               tooltip: g.sortPostsBy(sortLabel),
@@ -189,7 +196,8 @@ class _GroupsFeedState extends State<GroupsFeed> {
 
   final _scroll = ScrollController();
 
-  // The studio skins' featured event and right column (not in Klassisk).
+  // The studio skins' featured event and the right column (Klassisk reads
+  // them only for its right column, in wide windows).
   bool _studioRequested = false;
   List<GroupEventItem>? _events;
   List<Group>? _suggested;
@@ -200,10 +208,13 @@ class _GroupsFeedState extends State<GroupsFeed> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Skins can be switched while the feed is open.
-    if (!_studioRequested && !context.skin.isClassic) {
-      _studioRequested = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _loadStudio());
-    }
+    if (!context.skin.isClassic) _requestStudio();
+  }
+
+  void _requestStudio() {
+    if (_studioRequested) return;
+    _studioRequested = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadStudio());
   }
 
   Future<void> _loadStudio() async {
@@ -497,15 +508,22 @@ class _GroupsFeedState extends State<GroupsFeed> {
       builder: (context, c) {
         if (studio) return _studioLayout(context, c, withPill);
         if (c.maxWidth < kFeedAsideBreakpoint) return withPill;
+        _requestStudio();
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(child: withPill),
-            const SizedBox(
+            SizedBox(
               width: 320,
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(0, 8, 16, 16),
-                child: FeedAside(),
+                padding: const EdgeInsets.fromLTRB(0, 8, 16, 16),
+                // Klassisk has no featured event: the column starts with
+                // the first one.
+                child: FeedStudioColumn(
+                  events: _events?.take(3).toList(),
+                  groups: _suggested,
+                  below: const FeedAside(),
+                ),
               ),
             ),
           ],

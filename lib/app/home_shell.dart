@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,7 +18,7 @@ const _extendedRailBreakpoint = 1100.0;
 /// windows (desktop, tablets); in the glass and paper skins the studio shell
 /// (lib/app/studio/studio_shell.dart) instead. Each tab keeps its state while another is
 /// shown, and the unread badges come from `GET /me`, refreshed every minute,
-/// on resume and on tab change.
+/// on resume and on tab change. ⌘K / Ctrl+K opens search in every skin.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, required this.shell, this.onTabSelected});
 
@@ -75,6 +76,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     _refreshBadges();
   }
 
+  void _search() => context.push('/soeg');
+
   @override
   Widget build(BuildContext context) {
     // The GlobalKey moves the tabs (and their state) between the layouts
@@ -90,6 +93,17 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       );
     }
 
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true): _search,
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): _search,
+      },
+      child: Focus(autofocus: true, child: _classic(body)),
+    );
+  }
+
+  /// Klassisk's own layout: the bottom bar, or the rail in wide windows.
+  Widget _classic(Widget body) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kRailBreakpoint;
@@ -176,6 +190,14 @@ class _ClassicTabRail extends StatelessWidget {
       labelType: extended
           ? NavigationRailLabelType.none
           : NavigationRailLabelType.all,
+      // Begivenheder is no tab, but as close at hand as in the studio
+      // skins' side menu.
+      trailing: _RailLink(
+        icon: Icons.event_outlined,
+        label: CSiteHeaderMessages.of(context).events,
+        extended: extended,
+        onTap: () => context.push('/begivenheder'),
+      ),
       destinations: [
         for (final tab in _classicTabs(context))
           NavigationRailDestination(
@@ -186,6 +208,98 @@ class _ClassicTabRail extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A link under the rail's tabs, drawn like one of them.
+class _RailLink extends StatelessWidget {
+  const _RailLink({
+    required this.icon,
+    required this.label,
+    required this.extended,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool extended;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    // The rail's own label style (Material 3: labelMedium, like its tabs).
+    final text = theme.textTheme.labelMedium?.copyWith(
+      color: theme.colorScheme.onSurface,
+    );
+    final Widget content;
+    if (extended) {
+      // The extended rail's width, so the icon and label line up with the
+      // tabs' above.
+      content = SizedBox(
+        width: 256,
+        height: 56,
+        child: Row(
+          children: [
+            const SizedBox(width: 28),
+            Icon(icon, color: color),
+            const SizedBox(width: 28),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text,
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      content = SizedBox(
+        width: 80,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: text,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: extended ? 224 : 56,
+            child: const Divider(height: 17),
+          ),
+          Semantics(
+            button: true,
+            label: label,
+            excludeSemantics: true,
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: onTap,
+              child: content,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 List<({String label, Widget icon, Widget selected})> _classicTabs(
