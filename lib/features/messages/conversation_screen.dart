@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/upload.dart';
@@ -522,7 +523,16 @@ class _ConversationScreenState extends State<ConversationScreen>
 
   PreferredSizeWidget _appBar(Conversation? c) {
     final td = DmsMessages.of(context);
-    if (c == null) return AppBar(title: Text(td.conversationTitle));
+    final leading = widget.embedded
+        ? null
+        : routeBackButton(context, '/beskeder');
+    if (c == null) {
+      return AppBar(
+        leading: leading,
+        automaticallyImplyLeading: !widget.embedded,
+        title: Text(td.conversationTitle),
+      );
+    }
     final title = conversationTitle(c, td);
     final tp = titleParticipants(c);
     final allLeft = tp.allLeft && (c.name?.trim().isEmpty ?? true);
@@ -535,6 +545,7 @@ class _ConversationScreenState extends State<ConversationScreen>
         : null;
     final items = _menuItems(c);
     return AppBar(
+      leading: leading,
       automaticallyImplyLeading: !widget.embedded,
       primary: !widget.embedded,
       titleSpacing: widget.embedded ? 16 : 0,

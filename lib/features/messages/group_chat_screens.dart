@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/theta_api.dart';
@@ -38,6 +39,7 @@ class _GroupChatsScreenState extends State<GroupChatsScreen> {
     final api = AppScope.api(context);
     return Scaffold(
       appBar: AppBar(
+        leading: routeBackButton(context, '/beskeder'),
         title: Text(ta.groupChat),
         actions: [
           DesktopRefreshButton(onPressed: () => key.currentState?.refresh()),
@@ -174,7 +176,10 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
       body = EmptyView(text: app.groupHasNoChat, icon: Icons.forum_outlined);
     }
     return Scaffold(
-      appBar: AppBar(title: Text(_group?.name ?? ta.groupChat)),
+      appBar: AppBar(
+        leading: routeBackButton(context, '/beskeder'),
+        title: Text(_group?.name ?? ta.groupChat),
+      ),
       body: body,
     );
   }

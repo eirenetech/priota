@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/upload.dart';
@@ -236,6 +237,7 @@ class GroupFrameState extends State<GroupFrame> {
     }
     return Scaffold(
       appBar: AppBar(
+        leading: routeBackButton(context, '/grupper'),
         title: Text(
           g?.name ?? '',
           maxLines: 1,

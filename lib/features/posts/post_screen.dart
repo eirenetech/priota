@@ -258,6 +258,7 @@ class _PostScreenState extends State<PostScreen> {
     final g = GroupsMessages.of(context);
     return Scaffold(
       appBar: AppBar(
+        leading: routeBackButton(context, '/feed'),
         title: Text(post?.group.name ?? _group?.name ?? ''),
         actions: [
           if (isDesktop)

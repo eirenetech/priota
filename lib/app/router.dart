@@ -25,6 +25,7 @@ import 'package:priota/features/reports/routes.dart';
 import 'package:priota/features/search/routes.dart';
 import 'package:priota/features/settings/routes.dart';
 import 'package:priota/modules/routes.dart';
+import 'package:priota/theme/skin.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -96,11 +97,14 @@ GoRouter buildRouter(AuthController auth) => GoRouter(
         ),
       ],
     ),
-    // Every other page is pushed over the tabs. In the glass and paper skins
-    // it keeps the side menu beside it (StudioPageFrame); in Klassisk the
-    // frame is the page alone.
+    // Detail pages are pushed over the tabs and keep the desktop navigation.
     ShellRoute(
-      builder: (context, state, child) => StudioPageFrame(child: child),
+      builder: (context, state, child) {
+        if (AppScope.of(context).status != AuthStatus.loggedIn) return child;
+        return context.skin.isClassic
+            ? ClassicDetailFrame(child: child)
+            : StudioPageFrame(child: child);
+      },
       routes: [
         ...authRoutes,
         ...onboardingRoutes,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:priota/app/nav.dart';
 import 'package:priota/core/api/models.dart';
 import 'package:priota/features/messages/conversation_info_screen.dart';
 import 'package:priota/features/messages/conversation_screen.dart';
@@ -60,7 +61,7 @@ final List<RouteBase> messagesRoutes = [
         key: state.pageKey,
         child: id == null
             ? Scaffold(
-                appBar: AppBar(),
+                appBar: AppBar(leading: routeBackButton(context, '/beskeder')),
                 body: EmptyView(text: DmsMessages.of(context).notFound),
               )
             : ConversationScreen(

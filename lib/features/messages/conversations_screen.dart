@@ -328,9 +328,13 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       t.heading,
       action: Row(mainAxisSize: MainAxisSize.min, children: _actions(context)),
     );
-    // A back arrow only where this page was pushed (a conversation opened
-    // in two panes over the tab).
-    final appBar = context.canPop() ? AppBar(toolbarHeight: 44) : null;
+    // The open thread can sit in a different navigator from the previous tab.
+    final appBar = widget.selectedId != null || context.canPop()
+        ? AppBar(
+            leading: routeBackButton(context, '/beskeder'),
+            toolbarHeight: 44,
+          )
+        : null;
     if (!messagesTwoPane(context)) {
       return Scaffold(
         appBar: appBar,
