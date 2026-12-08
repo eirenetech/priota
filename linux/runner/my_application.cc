@@ -51,6 +51,9 @@ static void my_application_activate(GApplication* application) {
   } else {
     gtk_window_set_title(window, "Priota");
   }
+  // The icon install.sh puts in the hicolor theme (X11 window icon; Wayland
+  // finds it through the .desktop file and the application id).
+  gtk_window_set_icon_name(window, "priota");
 
   gtk_window_set_default_size(window, 1100, 800);
   GdkGeometry min_size = {};

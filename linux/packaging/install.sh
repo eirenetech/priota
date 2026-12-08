@@ -3,7 +3,7 @@
 #   ~/.local/share/priota/          the app (the whole Flutter bundle)
 #   ~/.local/bin/priota             a link to start it
 #   ~/.local/share/applications/    the menu entry
-#   ~/.local/share/icons/           the icon
+#   ~/.local/share/icons/hicolor/   the icon, 16 to 512 px and scalable
 # Run it from the unpacked release folder: ./install.sh
 # Remove again with: ./install.sh --uninstall
 set -euo pipefail
@@ -13,10 +13,11 @@ data="${XDG_DATA_HOME:-$HOME/.local/share}"
 bin="$HOME/.local/bin"
 app_dir="$data/priota"
 desktop="$data/applications/com.eirenetech.priota.desktop"
-icon="$data/icons/hicolor/256x256/apps/priota.png"
+icons="$data/icons/hicolor"
 
 if [[ "${1:-}" == "--uninstall" ]]; then
-  rm -rf "$app_dir" "$bin/priota" "$desktop" "$icon"
+  rm -rf "$app_dir" "$bin/priota" "$desktop"
+  rm -f "$icons"/*/apps/priota.png "$icons"/scalable/apps/priota.svg
   echo "Priota er fjernet."
   exit 0
 fi
@@ -37,11 +38,16 @@ if ! ldconfig -p 2>/dev/null | grep -q libsecret-1; then
 fi
 
 rm -rf "$app_dir"
-mkdir -p "$app_dir" "$bin" "$(dirname "$desktop")" "$(dirname "$icon")"
+mkdir -p "$app_dir" "$bin" "$(dirname "$desktop")" "$icons"
 cp -R "$here/bundle/." "$app_dir/"
 ln -sf "$app_dir/priota" "$bin/priota"
 sed "s|^Exec=.*|Exec=$app_dir/priota|" "$here/com.eirenetech.priota.desktop" > "$desktop"
-cp "$here/priota.png" "$icon"
+if [[ -d "$here/icons/hicolor" ]]; then
+  cp -R "$here/icons/hicolor/." "$icons/"
+else
+  mkdir -p "$icons/256x256/apps"
+  cp "$here/priota.png" "$icons/256x256/apps/priota.png"
+fi
 command -v update-desktop-database >/dev/null && update-desktop-database "$data/applications" || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q "$data/icons/hicolor" || true
 

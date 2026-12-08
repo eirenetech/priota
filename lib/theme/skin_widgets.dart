@@ -221,7 +221,8 @@ class PriotaBrand extends StatelessWidget {
     final p = skin.palette;
     final colors = switch (skin.material) {
       SkinMaterial.paper => const [Color(0xffffe193), Color(0xfffb795d)],
-      SkinMaterial.glass => const [Color(0xffead3ff), Color(0xffae80f2)],
+      // The app icon's gradient (tool/brand/make_icons.py).
+      SkinMaterial.glass => const [Color(0xffe4c8ff), Color(0xff7c4ddb)],
       SkinMaterial.plain => [
         Theme.of(context).colorScheme.primaryContainer,
         Theme.of(context).colorScheme.primary,

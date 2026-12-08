@@ -50,7 +50,7 @@ jobs:
           name="priota-${GITHUB_REF_NAME//\//-}-linux-x64"
           mkdir -p "dist/$name"
           cp -R build/linux/x64/release/bundle "dist/$name/bundle"
-          cp linux/packaging/install.sh linux/packaging/priota.png linux/packaging/com.eirenetech.priota.desktop "dist/$name/"
+          cp -R linux/packaging/install.sh linux/packaging/priota.png linux/packaging/icons linux/packaging/com.eirenetech.priota.desktop "dist/$name/"
           tar -czf "dist/$name.tar.gz" -C dist "$name"
           echo "PKG=dist/$name.tar.gz" >> "$GITHUB_ENV"
       # The account's artifact storage is shared and can run full; the build

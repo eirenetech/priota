@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/priota-logo-dark.png">
+  <img src="docs/brand/priota-logo.png" alt="Priota" width="320">
+</picture>
+
 # Priota
 
 En Flutter-klient til [Theta](https://app.theta.dk) til iOS, Android, macOS
