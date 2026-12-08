@@ -7,6 +7,7 @@ import 'package:priota/core/api/models.dart';
 import 'package:priota/core/util/format.dart';
 import 'package:priota/ui/rich_content.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 const kQuickEmojis = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
 
@@ -101,6 +102,24 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final studio = skinChipStyle(context, selected: selected);
+    if (studio != null) {
+      return Material(
+        color: studio.color,
+        shape: studio.shape,
+        child: InkWell(
+          customBorder: studio.shape,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: studio.ink, fontWeight: FontWeight.w700),
+              child: child,
+            ),
+          ),
+        ),
+      );
+    }
     return Material(
       color: selected
           ? scheme.primaryContainer
@@ -205,14 +224,14 @@ class _ImageGrid extends StatelessWidget {
       final ratio = (a.width != null && a.height != null && a.height! > 0)
           ? (a.width! / a.height!).clamp(0.6, 2.0)
           : 4 / 3;
-      return ClipRRect(
-        borderRadius: radius,
+      return SkinPhotoFrame(
+        classicRadius: radius,
         child: AspectRatio(aspectRatio: ratio, child: tile(a)),
       );
     }
     final shown = images.take(4).toList();
-    return ClipRRect(
-      borderRadius: radius,
+    return SkinPhotoFrame(
+      classicRadius: radius,
       child: GridView.count(
         crossAxisCount: 2,
         mainAxisSpacing: 2,

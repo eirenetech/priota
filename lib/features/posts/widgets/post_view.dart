@@ -21,6 +21,8 @@ import 'package:priota/l10n/theta/connected_apps.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/post_parts.dart' show EventBox;
 import 'package:priota/ui/rich_content.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// The "Skjult" chip; a tap explains who sees hidden content and why
 /// (Theta's `HiddenChip`).
@@ -168,7 +170,12 @@ class PostView extends StatelessWidget {
           _header(context, muted),
           if (showTitle) ...[
             const SizedBox(height: 10),
-            Text(title, style: theme.textTheme.titleMedium),
+            Text(
+              title,
+              style: context.skin.isClassic
+                  ? theme.textTheme.titleMedium
+                  : skinSectionStyle(context, size: 22),
+            ),
           ],
           const SizedBox(height: 8),
           BodyBlocksView(
@@ -266,6 +273,7 @@ class PostView extends StatelessWidget {
           author: post.author,
           anonymous: post.isAnonymous,
           app: app,
+          size: context.skin.isClassic ? 36 : 43,
         ),
         const SizedBox(width: 10),
         Expanded(

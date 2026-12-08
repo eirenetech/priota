@@ -25,6 +25,8 @@ import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/post_card.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// From this width the info column stands beside the posts.
 const double kGroupSidebarBreakpoint = 1100;
@@ -259,18 +261,14 @@ class _GroupFeedState extends State<GroupFeed> {
     );
   }
 
-  Widget _postTile(BuildContext context, PostCard post) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      PostCardView(
-        post: post,
-        showGroup: false,
-        onTap: () => openPost(context, post.id, initial: post),
-        onReact: (emoji, mine) => _react(post, emoji, mine),
-        onMore: () => _more(post),
-      ),
-      const Divider(height: 1),
-    ],
+  Widget _postTile(BuildContext context, PostCard post) => SkinListItem(
+    child: PostCardView(
+      post: post,
+      showGroup: false,
+      onTap: () => openPost(context, post.id, initial: post),
+      onReact: (emoji, mine) => _react(post, emoji, mine),
+      onMore: () => _more(post),
+    ),
   );
 
   Widget _top(BuildContext context) {
@@ -280,8 +278,11 @@ class _GroupFeedState extends State<GroupFeed> {
     final sortLabel = _sort == 'recent_comments'
         ? m.sortRecentComments
         : m.sortNewest;
+    final studio = !context.skin.isClassic;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      padding: studio
+          ? skinListInset(context).copyWith(top: 4, bottom: 12)
+          : const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -308,40 +309,61 @@ class _GroupFeedState extends State<GroupFeed> {
               ],
             ),
           if (canPost)
-            Card(
+            SkinCard(
               margin: const EdgeInsets.symmetric(vertical: 6),
+              skinMargin: const EdgeInsets.symmetric(vertical: 7),
               child: ListTile(
                 leading: const Icon(Icons.edit_outlined),
                 title: Text(m.writePostTitle),
                 onTap: () => context.push('/grupper/${g.slug}/skriv'),
               ),
             ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: PopupMenuButton<String>(
-              tooltip: m.sortPostsBy(sortLabel),
-              initialValue: _sort,
-              onSelected: _setSort,
-              itemBuilder: (_) => [
-                PopupMenuItem(value: 'newest', child: Text(m.sortNewest)),
-                PopupMenuItem(
-                  value: 'recent_comments',
-                  child: Text(m.sortRecentComments),
-                ),
-              ],
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.sort, size: 18),
-                    const SizedBox(width: 6),
-                    Text(sortLabel),
+          if (studio)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: SkinSortButton<String>(
+                  value: _sort,
+                  tooltip: m.sortPostsBy(sortLabel),
+                  icon: _sort == 'recent_comments'
+                      ? Icons.forum_outlined
+                      : Icons.schedule,
+                  items: [
+                    ('newest', m.sortNewest),
+                    ('recent_comments', m.sortRecentComments),
                   ],
+                  onSelected: _setSort,
+                ),
+              ),
+            )
+          else
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: PopupMenuButton<String>(
+                tooltip: m.sortPostsBy(sortLabel),
+                initialValue: _sort,
+                onSelected: _setSort,
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: 'newest', child: Text(m.sortNewest)),
+                  PopupMenuItem(
+                    value: 'recent_comments',
+                    child: Text(m.sortRecentComments),
+                  ),
+                ],
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.sort, size: 18),
+                      const SizedBox(width: 6),
+                      Text(sortLabel),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -367,7 +389,9 @@ class _GroupFeedState extends State<GroupFeed> {
       );
     }
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: context.skin.isClassic
+          ? const EdgeInsets.all(16)
+          : skinListInset(context).copyWith(bottom: 16),
       child: GroupWelcomeCard(group: g),
     );
   }
@@ -409,8 +433,9 @@ class GroupWelcomeCard extends StatelessWidget {
     } else {
       body = Text(g.welcomeGreeting!);
     }
-    return Card(
+    return SkinCard(
       margin: EdgeInsets.zero,
+      skinMargin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

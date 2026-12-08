@@ -8,7 +8,9 @@ import 'package:priota/features/groups/models.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/c_group.dart';
 import 'package:priota/l10n/theta/format.dart';
+import 'package:priota/theme/skin_widgets.dart';
 import 'package:priota/ui/net_image.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// `1234` -> `1.234` in the UI language's number format.
 String formatCount(BuildContext context, num n) =>
@@ -146,6 +148,47 @@ class GroupSquare extends StatelessWidget {
   }
 }
 
+/// The studio skins' group tile (the prototype's `GroupGlyph`): the square
+/// picture or the initials on a rounded tile, with an ink outline on paper.
+class GroupGlyph extends StatelessWidget {
+  const GroupGlyph({super.key, required this.group, this.size = 42});
+
+  final Group group;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = group;
+    final url = g.coverSquareUrl ?? g.coverImageUrl;
+    final radius = BorderRadius.circular(size * .28);
+    final tile = ClipRRect(
+      borderRadius: radius,
+      child: SizedBox.square(
+        dimension: size,
+        child: url == null
+            ? GroupInitial(
+                id: g.id,
+                name: g.name,
+                size: size,
+                fontSize: size / 2.6,
+              )
+            : NetImage(url, width: size, height: size),
+      ),
+    );
+    if (!context.skin.isPaper) return ExcludeSemantics(child: tile);
+    return ExcludeSemantics(
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: context.skinPalette.line, width: 1.4),
+        ),
+        child: tile,
+      ),
+    );
+  }
+}
+
 /// The 3:1 cover, or initials.
 class GroupCover extends StatelessWidget {
   const GroupCover({super.key, required this.group});
@@ -179,6 +222,27 @@ class GroupListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = group;
+    if (!context.skin.isClassic) {
+      // The prototype's group row: a glyph tile, the name, the count.
+      return ListTile(
+        leading: GroupGlyph(group: g),
+        contentPadding: const EdgeInsets.fromLTRB(13, 3, 10, 3),
+        title: Text(
+          g.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: skinSectionStyle(context, size: 16),
+        ),
+        subtitle: Text(
+          subtitle ?? memberCountLabel(context, g.memberCount),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: skinMutedStyle(context),
+        ),
+        trailing: trailing,
+        onTap: onTap ?? () => openGroup(context, g.slug, title: g.name),
+      );
+    }
     return ListTile(
       leading: GroupSquare(
         id: g.id,
@@ -217,6 +281,9 @@ class GroupCardView extends StatelessWidget {
     );
     final description = groupDescriptionText(g);
     final path = ancestorPath(g);
+    if (!context.skin.isClassic) {
+      return _studio(context, description, path);
+    }
     return Card(
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
@@ -288,6 +355,97 @@ class GroupCardView extends StatelessWidget {
   }
 }
 
+extension on GroupCardView {
+  /// The studio skins' card: a panel with the glyph tile, like the
+  /// prototype's group rows, and the same lines as the Klassisk card.
+  Widget _studio(BuildContext context, String description, String path) {
+    final g = group;
+    final m = CGroupMessages.of(context);
+    final muted = skinMutedStyle(context);
+    return SkinPanel(
+      child: InkWell(
+        onTap: () => openGroup(context, g.slug, title: g.name),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(13, 12, 10, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GroupGlyph(group: g),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (path.isNotEmpty)
+                      Semantics(
+                        label: m.subGroupOf(path),
+                        excludeSemantics: true,
+                        child: Text(
+                          path,
+                          style: muted,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            g.name,
+                            style: skinSectionStyle(context, size: 16),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (g.isDirectMember)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 6),
+                            child: Chip(
+                              label: Text(m.member),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${memberCountLabel(context, g.memberCount)} · '
+                      '${privacyLabel(context, g.privacyLevel)}',
+                      style: muted,
+                    ),
+                    if (extraLine != null) Text(extraLine!, style: muted),
+                    if (description.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: context.skinPalette.ink,
+                          fontSize: 13,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 10, left: 4),
+                child: Icon(
+                  Icons.chevron_right,
+                  size: 19,
+                  color: context.skinPalette.muted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A titled section card, as on the group sidebar and the Om page.
 class SectionCard extends StatelessWidget {
   const SectionCard({super.key, this.title, required this.children});
@@ -296,15 +454,21 @@ class SectionCard extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => SkinCard(
     margin: const EdgeInsets.symmetric(vertical: 6),
+    skinMargin: const EdgeInsets.symmetric(vertical: 7),
     child: Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (title != null) ...[
-            Text(title!, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              title!,
+              style: context.skin.isClassic
+                  ? Theme.of(context).textTheme.titleMedium
+                  : skinSectionStyle(context, size: 16),
+            ),
             const SizedBox(height: 8),
           ],
           ...children,

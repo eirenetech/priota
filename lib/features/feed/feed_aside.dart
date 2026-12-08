@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:priota/l10n/theta/c_feed.dart';
 import 'package:priota/l10n/theta/tips.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// Upstream `tipOfTheDay`: the day number in Copenhagen, modulo [count].
 /// (Copenhagen is UTC+1 or +2; the date there is taken from UTC+1, which
@@ -41,12 +43,15 @@ class _FeedAsideState extends State<FeedAside> {
   Widget build(BuildContext context) {
     final m = CFeedMessages.of(context);
     final theme = Theme.of(context);
+    final heading = context.skin.isClassic
+        ? theme.textTheme.titleSmall
+        : skinSectionStyle(context, size: 16);
     final tips = tipsList(context);
     final i = (_index ?? tipOfTheDay(tips.length)) % tips.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
+        SkinCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -54,7 +59,7 @@ class _FeedAsideState extends State<FeedAside> {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(m.tipsChip, style: theme.textTheme.titleSmall),
+                  child: Text(m.tipsChip, style: heading),
                 ),
                 const SizedBox(height: 8),
                 Text(tips[i]),
@@ -70,13 +75,13 @@ class _FeedAsideState extends State<FeedAside> {
             ),
           ),
         ),
-        Card(
+        SkinCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(m.feedbackHeading, style: theme.textTheme.titleSmall),
+                Text(m.feedbackHeading, style: heading),
                 const SizedBox(height: 4),
                 Text(m.feedbackBody),
                 const SizedBox(height: 8),

@@ -11,6 +11,8 @@ import 'package:priota/l10n/app/posts.dart';
 import 'package:priota/l10n/theta/c_comments.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 /// Replies of one top-level comment, loaded on demand.
 class _Branch {
@@ -331,7 +333,9 @@ class CommentThreadState extends State<CommentThread> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
               cc.commentsHeading(post.replyCount),
-              style: Theme.of(context).textTheme.titleSmall,
+              style: context.skin.isClassic
+                  ? Theme.of(context).textTheme.titleSmall
+                  : skinSectionStyle(context, size: 16),
             ),
           ),
         ),

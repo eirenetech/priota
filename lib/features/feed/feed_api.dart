@@ -4,6 +4,10 @@
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
+import 'package:priota/features/groups/events_list_api.dart';
+
+export 'package:priota/features/groups/events_list_api.dart'
+    show GroupEventItem;
 
 DateTime? _date(Object? v) =>
     v is String ? DateTime.tryParse(v)?.toLocal() : null;
@@ -226,5 +230,28 @@ extension FeedApi on ApiClient {
       query: {'sources': sourceIds.join(','), 'limit': 20, 'cursor': cursor},
     );
     return Paged.fromResponse(res, NewsItem.fromJson);
+  }
+}
+
+/// What the studio skins show around the feed (Design/lib/feed.dart): the
+/// featured event, "På kalenderen" and "Fællesskaber at udforske".
+extension FeedSkinApi on ApiClient {
+  /// `GET /events` (upcoming is the default, as in the events area's list):
+  /// the next [limit] events in the reader's groups and open ones.
+  Future<List<GroupEventItem>> fetchUpcomingEvents({int limit = 4}) async {
+    final res = await get('/events', query: {'limit': limit});
+    return Paged.fromResponse(res, GroupEventItem.fromJson).items;
+  }
+
+  /// `GET /groups?sort=recommended`: a few groups the reader is not in.
+  Future<List<Group>> fetchSuggestedGroups({int count = 3}) async {
+    final res = await get(
+      '/groups',
+      query: {'sort': 'recommended', 'limit': 10},
+    );
+    return Paged.fromResponse(
+      res,
+      Group.fromJson,
+    ).items.where((g) => g.membershipStatus == null).take(count).toList();
   }
 }

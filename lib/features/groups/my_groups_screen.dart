@@ -21,6 +21,8 @@ import 'package:priota/l10n/theta/c_side_menu.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/theme/skin_widgets.dart';
+import 'package:priota/ui/skin_parts.dart';
 
 class MyGroupsScreen extends StatefulWidget {
   const MyGroupsScreen({super.key});
@@ -102,9 +104,11 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
     final m = GroupsMessages.of(context);
     final side = CSideMenuMessages.of(context);
     final groups = _groups;
+    // The studio skins show the title as the page heading.
+    final studio = !context.skin.isClassic;
     return Scaffold(
       appBar: AppBar(
-        title: Text(m.myGroups),
+        title: studio ? null : Text(m.myGroups),
         actions: [
           if (groups != null && groups.length > 1)
             TextButton(
@@ -156,16 +160,28 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: padding,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: () => context.go('/grupper'),
-                    child: Text(m.exploreGroups),
+              if (!context.skin.isClassic)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: SkinPageHeading(
+                    m.myGroups,
+                    action: TextButton(
+                      onPressed: () => context.go('/grupper'),
+                      child: Text(m.exploreGroups),
+                    ),
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => context.go('/grupper'),
+                      child: Text(m.exploreGroups),
+                    ),
                   ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: TextField(
@@ -180,7 +196,8 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
               if (shown.isEmpty)
                 EmptyView(text: m.noGroupNamed(_query.trim()))
               else
-                for (final g in shown) _row(g),
+                for (final g in shown)
+                  SkinListItem(divider: false, gap: 9, child: _row(g)),
             ],
           ),
         );
@@ -232,8 +249,9 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
             onReorderItem: _move,
             itemBuilder: (context, i) {
               final g = groups[i];
-              return GroupListTile(
-                key: ValueKey(g.id),
+              final studio = !context.skin.isClassic;
+              final tile = GroupListTile(
+                key: studio ? null : ValueKey(g.id),
                 group: g,
                 onTap: () {},
                 trailing: ReorderableDragStartListener(
@@ -247,6 +265,13 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
                     ),
                   ),
                 ),
+              );
+              if (!studio) return tile;
+              return SkinListItem(
+                key: ValueKey(g.id),
+                divider: false,
+                gap: 9,
+                child: tile,
               );
             },
           ),
