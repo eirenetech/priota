@@ -332,14 +332,16 @@ class _TopBar extends StatelessWidget {
                   icon: const Icon(Icons.search),
                 ),
               ] else ...[
-                Flexible(
-                  flex: 5,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 380),
-                    child: _SearchField(onTap: onSearch),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 380),
+                      child: _SearchField(onTap: onSearch),
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 12),
                 IconButton(
                   tooltip: notifications.semanticLabel,
                   onPressed: onNotifications,

@@ -306,7 +306,12 @@ class SkinPreview extends StatelessWidget {
                             children: [
                               Row(
                                 children: [
-                                  const Flexible(child: PriotaBrand(size: 34)),
+                                  const Expanded(
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: PriotaBrand(size: 34),
+                                    ),
+                                  ),
                                   const SizedBox(width: 8),
                                   Icon(Icons.notifications_none, color: p.ink),
                                 ],

@@ -59,7 +59,7 @@ class StudioAppMessages {
     backToCatalog: 'Til kataloget',
     catalogEmpty: 'Der er endnu ingen skins i kataloget.',
     installing: 'Henter …',
-    installedReady: 'Hentet og klar til brug.',
+    installedReady: 'Klar til brug.',
   );
 
   static const en = StudioAppMessages._(
@@ -72,7 +72,7 @@ class StudioAppMessages {
     backToCatalog: 'Back to the catalogue',
     catalogEmpty: 'There are no skins in the catalogue yet.',
     installing: 'Getting …',
-    installedReady: 'Installed and ready to use.',
+    installedReady: 'Ready to use.',
   );
 
   static const kl = da;
