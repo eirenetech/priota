@@ -2,7 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/app/links.dart';
-import 'package:priota/core/util/desktop.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 import 'package:priota/l10n/app/settings.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 
@@ -20,13 +21,11 @@ class InfoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: barTitle(context, Text(title))),
       body: LayoutBuilder(
         builder: (context, constraints) => ListView(
-          padding:
-              readablePadding(constraints.maxWidth, vertical: 16) +
-              const EdgeInsets.symmetric(horizontal: 16),
-          children: children,
+          padding: listPadding(context, constraints.maxWidth),
+          children: [SkinPageHeading(title), ...children],
         ),
       ),
     );
@@ -42,7 +41,7 @@ class InfoBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return PanelCard(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
         padding: const EdgeInsets.all(20),

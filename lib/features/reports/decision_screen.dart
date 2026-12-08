@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:priota/app/links.dart';
 import 'package:priota/app/nav.dart';
 import 'package:priota/core/auth/auth_controller.dart';
-import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/reports/models.dart';
 import 'package:priota/features/reports/reports_api.dart';
 import 'package:priota/features/reports/widgets.dart';
@@ -11,6 +10,8 @@ import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/decisions.dart';
 import 'package:priota/l10n/theta/illegal_report.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// `/afgoerelser/{id}`: why your content was removed (DecisionClient.tsx
 /// upstream). Everything comes off the `postRejected` notification [id].
@@ -50,24 +51,23 @@ class _DecisionScreenState extends State<DecisionScreen> {
         final heading = d == null ? t.title : _heading(t, d);
         return Scaffold(
           appBar: AppBar(
-            title: Text(heading),
+            title: barTitle(context, Text(heading)),
             leading: BackButton(
               onPressed: () => leaveTaskPage(context, '/notifikationer'),
             ),
           ),
           body: LayoutBuilder(
             builder: (context, constraints) => ListView(
-              padding:
-                  readablePadding(constraints.maxWidth, vertical: 16) +
-                  const EdgeInsets.symmetric(horizontal: 16),
+              padding: listPadding(context, constraints.maxWidth),
               children: [
+                SkinPageHeading(heading),
                 if (!done)
                   Semantics(
                     label: t.loadingDecision,
                     child: const LoadingView(),
                   )
                 else if (d == null)
-                  Card(
+                  PanelCard(
                     child: ListTile(
                       title: Text(t.notFound),
                       subtitle: Text(t.notFoundHint),
@@ -114,7 +114,7 @@ class _DecisionCard extends StatelessWidget {
         .format(n.createdAt);
     final contextHref = d.contextHref;
 
-    return Card(
+    return PanelCard(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

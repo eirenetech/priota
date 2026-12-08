@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:priota/features/info/widgets.dart';
+import 'package:priota/features/settings/panels.dart';
 import 'package:priota/l10n/theta/get_the_app.dart';
 import 'package:priota/l10n/theta/invitations.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
@@ -72,7 +73,7 @@ class GetTheAppScreen extends StatelessWidget {
             ),
           ),
         for (final way in rest)
-          Card(
+          PanelCard(
             margin: const EdgeInsets.only(bottom: 12),
             child: ExpansionTile(
               title: Text(_title(way, t)),
