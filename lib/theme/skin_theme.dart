@@ -118,10 +118,14 @@ ThemeData skinTheme(
       selectedIconTheme: IconThemeData(color: paper ? p.accent : p.accent),
       unselectedIconTheme: IconThemeData(color: p.muted),
       selectedLabelTextStyle: TextStyle(
+        fontFamily: skin.font,
         color: paper ? p.accent : p.ink,
         fontWeight: FontWeight.w700,
       ),
-      unselectedLabelTextStyle: TextStyle(color: p.muted),
+      unselectedLabelTextStyle: TextStyle(
+        fontFamily: skin.font,
+        color: p.muted,
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: p.rail.withValues(alpha: paper ? 1 : .92),
@@ -185,8 +189,8 @@ ThemeData skinTheme(
         borderRadius: BorderRadius.circular(paper ? 6 : 14),
         borderSide: BorderSide(color: p.accent, width: 1.6),
       ),
-      hintStyle: TextStyle(color: p.muted),
-      labelStyle: TextStyle(color: p.muted),
+      hintStyle: TextStyle(fontFamily: skin.font, color: p.muted),
+      labelStyle: TextStyle(fontFamily: skin.font, color: p.muted),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
