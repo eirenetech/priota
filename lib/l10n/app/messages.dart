@@ -48,6 +48,18 @@ class MessagesAppMessages {
     'Enter sends · Shift+Enter for a new line',
   );
 
+  String get loadingSentMessage => _t(
+    'Beskeden er sendt. Åbner samtalen…',
+    'Message sent. Opening the conversation…',
+    'Oqariartuut nassiunneqarpoq. Oqaloqatigiinneq aaneqarpoq…',
+  );
+
+  String get sentThreadUnavailable => _t(
+    'Beskeden er sendt, men samtalen kunne ikke hentes endnu.',
+    'Message sent, but the conversation could not be loaded yet.',
+    'Oqariartuut nassiunneqarpoq. Oqaloqatigiinneq aaneqarsinnaanngilaq.',
+  );
+
   /// The thread's ⋮ on a message: copy its words.
   String get copyText => _t('Kopiér tekst', 'Copy text');
 

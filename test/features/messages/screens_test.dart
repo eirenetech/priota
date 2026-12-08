@@ -455,6 +455,87 @@ void main() {
       await unmount(tester);
     });
 
+    for (final isGroup in [false, true]) {
+      testWidgets(
+        'recovers delayed reads after sending to a ${isGroup ? 'group' : 'private chat'}',
+        (tester) async {
+          var threadReads = 0;
+          var visible = false;
+          final conversation = conversationJson(
+            9,
+            isGroup: isGroup,
+            lastMessage: {...lastMessageJson('Min første besked'), 'id': 42},
+          );
+          final fake = FakeTheta({
+            'GET /users/2': (_) => envelope(user(2, 'Anna Andersen')),
+            'GET /users/3': (_) => envelope(user(3, 'Bo Berg')),
+            'GET /users/2/messaging': (_) =>
+                envelope(messaging(request: false)),
+            'GET /users/3/messaging': (_) =>
+                envelope(messaging(request: false)),
+            'GET /conversations/with': (_) => envelope(<String, dynamic>{}),
+            'POST /conversations': (_) =>
+                jsonResponse(envelope(conversation), 201),
+            'GET /conversations/9': (_) =>
+                errorResponse(404, 'notFound', 'Samtalen findes ikke'),
+            'GET /conversations/9/messages': (_) {
+              if (++threadReads == 1) {
+                return errorResponse(404, 'notFound', 'Samtalen findes ikke');
+              }
+              return messagesPage([
+                if (visible)
+                  messageJson(42, text: 'Min første besked', isMine: true),
+              ]);
+            },
+            'POST /conversations/9/read': (_) => envelope({'unreadCount': 0}),
+          });
+          await pumpAt(
+            tester,
+            fake,
+            '/beskeder/ny?${isGroup ? 'til-ids=2,3' : 'til-id=2'}',
+          );
+          await tester.enterText(
+            find.byType(TextField).last,
+            'Min første besked',
+          );
+          await tester.pump();
+          await tester.tap(find.byTooltip('Send'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
+
+          expect(
+            find.text('Beskeden er sendt. Åbner samtalen…'),
+            findsOneWidget,
+          );
+          expect(find.text('Min første besked'), findsOneWidget);
+          expect(find.text('Samtalen findes ikke'), findsNothing);
+          if (isGroup) {
+            await tester.pumpAndSettle();
+            expect(
+              find.text(
+                'Beskeden er sendt, men samtalen kunne ikke hentes endnu.',
+              ),
+              findsOneWidget,
+            );
+            visible = true;
+            await tester.pump(const Duration(seconds: 3));
+          } else {
+            await tester.pump(const Duration(milliseconds: 250));
+            expect(threadReads, 2);
+            expect(
+              find.text('Beskeden er sendt. Åbner samtalen…'),
+              findsOneWidget,
+            );
+            visible = true;
+          }
+          await tester.pumpAndSettle();
+          expect(find.text('Min første besked'), findsOneWidget);
+          expect(fake.calls('POST', '/conversations'), hasLength(1));
+          await unmount(tester);
+        },
+      );
+    }
+
     testWidgets('?til-id= with an existing 1:1 goes straight there', (
       tester,
     ) async {

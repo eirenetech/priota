@@ -43,20 +43,25 @@ class ThreadController extends ChangeNotifier {
     required this.conversationId,
     this.limit = 50,
     this.fallbackPoll = const Duration(seconds: 3),
+    this.recoverInitialRead = false,
   });
 
   static const _aroundBefore = 20;
   static const _maxCatchUpPages = 20;
+  static const _sentVisibilityGrace = Duration(seconds: 10);
 
   final ApiClient api;
   final int conversationId;
   final int limit;
   final Duration fallbackPoll;
+  final bool recoverInitialRead;
 
   final _segments = <_Segment>[];
+  final _recentlySent = <int, ({Message message, DateTime expires})>{};
   List<Message> _messages = const [];
   int _sweep = 0;
   bool _disposed = false;
+  bool _pollingEnabled = false;
   Timer? _timer;
   int? _pollAfterMs;
 
@@ -65,6 +70,16 @@ class ThreadController extends ChangeNotifier {
   bool loadingNewer = false;
   Object? error;
   Object? olderError;
+
+  bool get canRetryRead {
+    final failure = error;
+    return failure == null ||
+        failure is ApiException &&
+            (failure.isNetwork ||
+                failure.status == 404 ||
+                failure.code == 'notFound' ||
+                failure.status >= 500);
+  }
 
   /// Read around a message that is not among the newest.
   bool away = false;
@@ -91,17 +106,19 @@ class ThreadController extends ChangeNotifier {
 
   /// Polls at the server's pace until [stop] or dispose.
   void start() {
-    _timer?.cancel();
+    _pollingEnabled = true;
     _schedule();
   }
 
   void stop() {
+    _pollingEnabled = false;
     _timer?.cancel();
     _timer = null;
   }
 
   void _schedule() {
-    if (_disposed) return;
+    if (_disposed || !_pollingEnabled) return;
+    _timer?.cancel();
     _timer = Timer(pollInterval, () async {
       await poll();
       _schedule();
@@ -121,6 +138,13 @@ class ThreadController extends ChangeNotifier {
       for (final m in s.items) {
         byId[m.id] = m;
       }
+    }
+    final now = DateTime.now();
+    _recentlySent.removeWhere(
+      (id, sent) => byId.containsKey(id) || !now.isBefore(sent.expires),
+    );
+    for (final sent in _recentlySent.values) {
+      byId[sent.message.id] = sent.message;
     }
     _messages = byId.values.toList()..sort((a, b) => a.id.compareTo(b.id));
     _noticeSystem();
@@ -273,7 +297,11 @@ class ThreadController extends ChangeNotifier {
   /// One poll: the newest stretch again, anything after it, and one older
   /// stretch in turn (so an edit or deletion further up shows too).
   Future<void> poll() async {
-    if (_polling || loading || _segments.isEmpty || _disposed) return;
+    if (_polling || loading || _disposed) return;
+    if (_segments.isEmpty) {
+      if (recoverInitialRead && canRetryRead) await load();
+      return;
+    }
     _polling = true;
     try {
       var changed = await _refresh(_segments.length - 1);
@@ -284,7 +312,9 @@ class ThreadController extends ChangeNotifier {
         _sweep = index + 1;
         if (await _refresh(index)) changed = true;
       }
-      if (changed) _publish();
+      final recovered = error != null;
+      error = null;
+      if (changed || recovered || _recentlySent.isNotEmpty) _publish();
     } on ApiException {
       // Try again on the next tick.
     } finally {
@@ -359,20 +389,23 @@ class ThreadController extends ChangeNotifier {
     await load();
   }
 
-  /// A message just sent: shown at once; the next poll reads it anyway.
+  /// Uses the send response until the message appears in a thread read.
   void addSent(Message m) {
-    if (_segments.isEmpty) {
-      _segments.add(_Segment(anchor: m.id - 1, items: [m]));
-    } else {
-      final tail = _segments.last;
-      tail.items = [...tail.items.where((x) => x.id != m.id), m];
-      tail.state = null;
-    }
+    _recentlySent[m.id] = (
+      message: m,
+      expires: DateTime.now().add(_sentVisibilityGrace),
+    );
+    if (_segments.isNotEmpty) _segments.last.state = null;
     _publish();
   }
 
   void _patch(int id, Message? Function(Message) change) {
-    var hit = false;
+    final sent = _recentlySent.remove(id);
+    final updated = sent == null ? null : change(sent.message);
+    if (sent != null && updated != null) {
+      _recentlySent[id] = (message: updated, expires: sent.expires);
+    }
+    var hit = sent != null;
     for (final s in _segments) {
       if (!s.items.any((m) => m.id == id)) continue;
       hit = true;

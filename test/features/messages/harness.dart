@@ -269,8 +269,10 @@ Future<GoRouter> pumpAt(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final auth = authFor(fake);
   final router = GoRouter(
     initialLocation: location,
+    refreshListenable: auth,
     routes: [
       GoRoute(
         path: '/beskeder',
@@ -294,7 +296,7 @@ Future<GoRouter> pumpAt(
   addTearDown(router.dispose);
   await tester.pumpWidget(
     AppScope(
-      auth: authFor(fake),
+      auth: auth,
       child: MaterialApp.router(
         routerConfig: router,
         locale: const Locale('da'),

@@ -7,6 +7,7 @@ import 'package:priota/features/messages/conversation_info_screen.dart';
 import 'package:priota/features/messages/conversation_screen.dart';
 import 'package:priota/features/messages/conversations_screen.dart';
 import 'package:priota/features/messages/group_chat_screens.dart';
+import 'package:priota/features/messages/models.dart';
 import 'package:priota/features/messages/new_conversation_screen.dart';
 import 'package:priota/features/messages/send_screen.dart';
 import 'package:priota/l10n/theta/dms.dart';
@@ -40,9 +41,13 @@ final List<RouteBase> messagesRoutes = [
     path: '/beskeder/:id',
     pageBuilder: (context, state) {
       final id = _id(state.pathParameters['id']);
-      final initial = state.extra is Conversation
-          ? state.extra as Conversation
-          : null;
+      final afterSend = switch (state.extra) {
+        ConversationAfterSend sent when sent.conversation.id == id => sent,
+        _ => null,
+      };
+      final initial =
+          afterSend?.conversation ??
+          (state.extra is Conversation ? state.extra as Conversation : null);
       final find = _id(state.uri.queryParameters['besked']);
       if (id != null && messagesTwoPane(context)) {
         // Two panes (studio skins, wide): the inbox with this conversation
@@ -53,6 +58,7 @@ final List<RouteBase> messagesRoutes = [
           child: ConversationsScreen(
             selectedId: id,
             selectedInitial: initial,
+            afterSend: afterSend,
             findMessageId: find,
           ),
         );
@@ -68,6 +74,7 @@ final List<RouteBase> messagesRoutes = [
                 key: ValueKey('$id:${state.uri.queryParameters['besked']}'),
                 conversationId: id,
                 initial: initial,
+                afterSend: afterSend,
                 findMessageId: find,
               ),
       );

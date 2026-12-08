@@ -217,12 +217,13 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
     final people = _recipients;
     if (people.isEmpty) throw ApiException(0, 'pickRecipient', t.pickRecipient);
     final postLink = _opslag != null ? '$kThetaUrl/opslag/$_opslag' : null;
+    final body = postLink != null
+        ? shareMessage(postLink, composed.text)
+        : composed.text;
     try {
       final c = await _api.startConversation(
         recipientUserIds: people.map((u) => u.id).toList(),
-        bodyMarkdown: postLink != null
-            ? shareMessage(postLink, composed.text)
-            : composed.text,
+        bodyMarkdown: body,
         idempotencyKey: const Uuid().v4(),
       );
       final group = _group;
@@ -233,7 +234,10 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
       }
       if (!mounted) return;
       unawaited(AppScope.read(context).refreshMe());
-      context.pushReplacement('/beskeder/${c.id}');
+      context.pushReplacement(
+        '/beskeder/${c.id}',
+        extra: ConversationAfterSend(c, body),
+      );
     } on ApiException catch (e) {
       throw ApiException(
         e.status,

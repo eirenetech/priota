@@ -45,6 +45,7 @@ class ConversationsScreen extends StatefulWidget {
     this.pollInterval = const Duration(seconds: 20),
     this.selectedId,
     this.selectedInitial,
+    this.afterSend,
     this.findMessageId,
     this.threadPollInterval,
   });
@@ -58,6 +59,8 @@ class ConversationsScreen extends StatefulWidget {
 
   /// Its inbox row, shown at once.
   final Conversation? selectedInitial;
+
+  final ConversationAfterSend? afterSend;
 
   /// `?besked=`: the message to open the conversation at.
   final int? findMessageId;
@@ -435,6 +438,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
             ? widget.selectedInitial
             : _items.where((c) => c.id == id).firstOrNull,
         findMessageId: widget.findMessageId,
+        afterSend: widget.afterSend,
         pollInterval: widget.threadPollInterval,
         embedded: true,
       ),
