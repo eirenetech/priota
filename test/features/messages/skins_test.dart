@@ -12,6 +12,7 @@ import 'package:priota/features/messages/conversations_screen.dart';
 import 'package:priota/features/messages/routes.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/l10n/l10n.dart';
+import 'package:priota/l10n/theta/dms.dart';
 import 'package:priota/theme/skin_theme.dart';
 import 'package:priota/theme/skin_widgets.dart';
 
@@ -61,6 +62,16 @@ FakeTheta _fake() => FakeTheta({
   ]),
   'GET /conversations/6/messages': (_) => _messages([
     messageJson(20, text: 'Tak for i går', author: user(3, 'Bo Berg')),
+  ]),
+  'GET /conversations/7': (_) => envelope(
+    conversationJson(7, others: [user(4, 'Carl Clausen')], isRequest: true),
+  ),
+  'GET /conversations/7/messages': (_) => _messages([
+    messageJson(
+      30,
+      text: 'Må jeg låne din trailer?',
+      author: user(4, 'Carl Clausen'),
+    ),
   ]),
   'POST /conversations/5/read': (_) => envelope({'unreadCount': 0}),
   'POST /conversations/6/read': (_) => envelope({'unreadCount': 0}),
@@ -151,6 +162,13 @@ void main() {
         expect(find.text('Kommer du med på søndag?'), findsNothing);
         expect(find.text('Tak for i går'), findsWidgets);
         expect(find.byType(ConversationsScreen), findsOneWidget);
+
+        // A request opens on the right too, with its answers.
+        await tester.tap(find.text('Carl Clausen'));
+        await tester.pumpAndSettle();
+        expect(router.state.uri.toString(), '/beskeder/7');
+        expect(find.text(DmsMessages.da.accept), findsOneWidget);
+        expect(find.text('Må jeg låne din trailer?'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await unmount(tester);
       });

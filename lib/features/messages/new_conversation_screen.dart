@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -371,17 +373,19 @@ class _NewConversationScreenState extends State<NewConversationScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.title)),
+      appBar: AppBar(title: barTitle(context, Text(t.title))),
       body: LayoutBuilder(
         builder: (context, constraints) => Column(
           children: [
             Expanded(
               child: ListView(
-                padding: readablePadding(
+                padding: listPadding(
+                  context,
                   constraints.maxWidth,
                   vertical: 12,
-                ).add(const EdgeInsets.symmetric(horizontal: 16)),
+                ),
                 children: [
+                  SkinPageHeading(t.title),
                   if (addable.isNotEmpty)
                     Align(
                       alignment: Alignment.centerRight,
@@ -507,7 +511,7 @@ class _StartWithLinkState extends State<_StartWithLink> {
   Widget build(BuildContext context) {
     final ti = DmInviteMessages.of(context);
     final theme = Theme.of(context);
-    return Card(
+    return PanelCard(
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(16),
