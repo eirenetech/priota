@@ -10,6 +10,8 @@ og Linux. Den taler direkte med Thetas JSON-API (`/api/v1`) og bruger ingen
 WebViews.
 Den er ikke udgivet af og ikke tilknyttet Os & Data.
 
+**Hjemmeside:** https://eirenetech.github.io/priota/ · **Hent:** [seneste udgivelse](https://github.com/eirenetech/priota/releases/latest)
+
 ## Kør
 
 ```sh
