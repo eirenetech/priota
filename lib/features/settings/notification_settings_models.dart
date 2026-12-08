@@ -1,6 +1,6 @@
 // Models for /indstillinger/notifikationer and /email-indstillinger/{token}
 // (`NotificationPreferences`, `GroupNotificationOverride`, `PushSubscription`,
-// `EmailPreferences` in docs/api/openapi.json), and the group-override rules
+// `EmailPreferences` in .upstream/theta/backend/openapi.json), and the group-override rules
 // ported from upstream's components/GroupNotificationSettings.tsx.
 
 import 'package:priota/core/api/models.dart';

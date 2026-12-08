@@ -25,7 +25,6 @@ Så kan den hvide løkke stadig ses ved 16 px.
 - `priota-mark.svg`: kun løkken, i violet.
 - `priota-logo.png` / `priota-logo-dark.png`: ikonet med navnet ved siden af,
   til lys og mørk baggrund.
-- `koncepter/`: de fire forslag, der blev valgt imellem (A blev valgt).
 
 ## Genskab alle ikoner
 

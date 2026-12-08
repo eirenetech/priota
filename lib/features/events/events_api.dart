@@ -5,7 +5,7 @@ import 'package:priota/features/events/models.dart';
 /// `one` or `following`: which dates of a series an edit or a cancel touches.
 typedef SeriesScope = String;
 
-/// The events area's calls (docs/api/openapi.json, "Begivenheder").
+/// The events area's calls (.upstream/theta/backend/openapi.json, "Begivenheder").
 extension EventsApi on ApiClient {
   /// `GET /events`: the list, a group's, the calendar's window or the past.
   Future<Paged<ThetaEvent>> events({

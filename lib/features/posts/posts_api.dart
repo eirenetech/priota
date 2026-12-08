@@ -55,7 +55,7 @@ class PollInput {
   };
 }
 
-/// The calls the posts area makes (docs/api/openapi.json).
+/// The calls the posts area makes (.upstream/theta/backend/openapi.json).
 extension PostsApi on ApiClient {
   // ---- Posts ----
 

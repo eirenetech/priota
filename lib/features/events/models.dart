@@ -1,5 +1,5 @@
 // The events area's models: `Event` and what hangs off it, parsed
-// defensively from docs/api/openapi.json. Every model keeps its JSON in `raw`.
+// defensively from .upstream/theta/backend/openapi.json. Every model keeps its JSON in `raw`.
 
 import 'package:priota/core/api/models.dart';
 

@@ -1,6 +1,6 @@
 // A small made-up Theta for the preview screenshots: the prototype's
 // people, groups, posts, events and conversations, shaped as
-// docs/api/openapi.json answers. Made-up names only.
+// .upstream/theta/backend/openapi.json answers. Made-up names only.
 
 import 'dart:convert';
 

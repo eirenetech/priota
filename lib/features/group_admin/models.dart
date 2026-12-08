@@ -1,4 +1,4 @@
-// Models for the group administration endpoints (docs/api/openapi.json).
+// Models for the group administration endpoints (.upstream/theta/backend/openapi.json).
 // Parsed defensively like lib/core/api/models.dart: a field the server
 // leaves out never breaks a page.
 

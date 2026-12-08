@@ -1,7 +1,7 @@
 # Status: events (Begivenheder)
 
 Ported from `next-app/app/begivenheder/**` and its components, against
-`docs/api/openapi.json`. Everything is tested against mocks only
+`.upstream/theta/backend/openapi.json`. Everything is tested against mocks only
 (`test/features/events/`, 45 tests); nothing has been tried against a real
 Theta server.
 

@@ -33,9 +33,12 @@ and describe the change you would want in `docs/dev/requests/<area>.md`.
 
 ## Reference: the upstream code
 
-A read-only checkout of Theta is at
-`/Users/nhatdang/source/ThetaMobile/.upstream/theta` (absolute path; it is
-not in git, so use the absolute path from a worktree too).
+A read-only checkout of Theta is at `.upstream/theta` in the main checkout
+(it is not in git; from a worktree, use the main checkout's path). Get it with
+
+```sh
+git clone --depth 1 https://github.com/osogdata/theta .upstream/theta
+```
 
 - A web page `/grupper/[slug]/om` is `next-app/app/grupper/[slug]/om/page.tsx`;
   its components are in `next-app/components/`, its data hooks in
@@ -47,8 +50,8 @@ not in git, so use the absolute path from a worktree too).
 
 ## The API
 
-- The contract is `docs/api/openapi.json`. Look things up with
-  `python3 tool/api/describe.py docs/api/openapi.json find <word>`,
+- The contract is `.upstream/theta/backend/openapi.json`. Look things up with
+  `python3 tool/api/describe.py .upstream/theta/backend/openapi.json find <word>`,
   `… e "GET /events/{id}"` (an endpoint) and `… c Event` (a schema).
 - Every response is `{data, page?, meta}`; errors are
   `{error: {code, message}}` and arrive as `ApiException` (`code` to switch

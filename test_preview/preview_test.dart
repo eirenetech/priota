@@ -1,6 +1,6 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 // Screenshots of Priota in every skin (build/preview/; tool/preview/publish.sh
-// picks a set for docs/preview/).
+// picks a set for docs/site/img/).
 //
 //   flutter test test_preview --update-goldens
 //

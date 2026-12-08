@@ -242,7 +242,6 @@ def android() -> None:
 
 def linux() -> None:
     d = ROOT / "linux/packaging"
-    write(d / "priota.png", render(svg_linux(256), 256))
     for px in (16, 24, 32, 48, 64, 128, 256, 512):
         write(d / f"icons/hicolor/{px}x{px}/apps/priota.png",
               render(svg_linux(px), px))

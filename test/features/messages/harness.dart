@@ -1,5 +1,5 @@
 // A fake Theta for the messages area's tests, with response bodies shaped
-// like docs/api/openapi.json, and a way to pump a screen inside the app's
+// like .upstream/theta/backend/openapi.json, and a way to pump a screen inside the app's
 // localizations, an AppScope and a router holding this area's routes.
 
 import 'dart:convert';

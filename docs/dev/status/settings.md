@@ -4,7 +4,7 @@ Owned folders: `lib/features/{settings,profile,search,notifications,reports,info
 `test/features/<same>/`, `lib/l10n/app/settings.dart`.
 
 Everything is tested only against `MockClient` fixtures shaped from
-`docs/api/openapi.json`. Nothing has been run against a real Theta server,
+`.upstream/theta/backend/openapi.json`. Nothing has been run against a real Theta server,
 MitID, a provider sign-in, a real upload or a real download.
 `flutter test test/features/{settings,profile,search,notifications,reports,info}`
 passes (128 tests), and `dart analyze lib test` is clean.

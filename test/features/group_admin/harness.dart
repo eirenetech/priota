@@ -1,5 +1,5 @@
 // Fixtures and a fake Theta for the group administration tests. Bodies are
-// shaped like docs/api/openapi.json.
+// shaped like .upstream/theta/backend/openapi.json.
 
 import 'dart:convert';
 

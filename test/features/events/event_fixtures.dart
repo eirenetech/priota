@@ -1,4 +1,4 @@
-// Response bodies for the events tests, shaped like docs/api/openapi.json.
+// Response bodies for the events tests, shaped like .upstream/theta/backend/openapi.json.
 // Avatar and cover URLs are empty or null so widget tests never touch the
 // network.
 

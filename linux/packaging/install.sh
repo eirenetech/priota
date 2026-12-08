@@ -42,12 +42,7 @@ mkdir -p "$app_dir" "$bin" "$(dirname "$desktop")" "$icons"
 cp -R "$here/bundle/." "$app_dir/"
 ln -sf "$app_dir/priota" "$bin/priota"
 sed "s|^Exec=.*|Exec=$app_dir/priota|" "$here/com.eirenetech.priota.desktop" > "$desktop"
-if [[ -d "$here/icons/hicolor" ]]; then
-  cp -R "$here/icons/hicolor/." "$icons/"
-else
-  mkdir -p "$icons/256x256/apps"
-  cp "$here/priota.png" "$icons/256x256/apps/priota.png"
-fi
+cp -R "$here/icons/hicolor/." "$icons/"
 command -v update-desktop-database >/dev/null && update-desktop-database "$data/applications" || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q "$data/icons/hicolor" || true
 

@@ -59,7 +59,7 @@ handling i et opslags "…"-menu eller en knap i editoren.
    - **C** beskeder, notifikationer, begivenheder, profil, søgning, indstillinger, login.
    - **D** modulsystem og oplæsning.
 3. Flet, ret, og lav skærmbilleder af nøglesider i alle skins (desktop og
-   mobil) som golden-tests i `docs/preview/`.
+   mobil) som golden-tests i `build/preview/` (`tool/preview/publish.sh`).
 4. Analyse, alle tests, byg macOS/iOS/Android, push og følg Linux-CI.
 
 **Færdig når:** man kan skifte mellem alle skins i appen uden genstart,
@@ -85,7 +85,7 @@ feed, grupper, beskeder og indstillinger i hvert skin.
 - Modulsystemet (`lib/modules/`) og eksperimentel oplæsning (Indstillinger →
   Moduler): "Læs op" i opslags- og kommentarmenuen via `spd-say`/`espeak-ng`
   på Linux og `say` på macOS. Diktering er planlagt i `moduler.md`.
-- Skærmbilleder i alle skins: [docs/preview/](../preview/README.md).
+- Skærmbilleder i alle skins: `tool/preview/publish.sh` (til `build/preview/`); et udvalg på promosiden i [docs/site/](../site/index.html).
 - 870 tests består; analysen er ren; macOS, iOS og Android bygger.
 
 **Tilbage:**

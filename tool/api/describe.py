@@ -1,7 +1,7 @@
-# Describe endpoints and schemas in docs/api/openapi.json.
-#   python3 tool/api/describe.py docs/api/openapi.json e "GET /feed" "POST /posts/{id}/comments"
-#   python3 tool/api/describe.py docs/api/openapi.json c PostCard Group
-#   python3 tool/api/describe.py docs/api/openapi.json find events   (list paths containing a word)
+# Describe endpoints and schemas in .upstream/theta/backend/openapi.json.
+#   python3 tool/api/describe.py .upstream/theta/backend/openapi.json e "GET /feed" "POST /posts/{id}/comments"
+#   python3 tool/api/describe.py .upstream/theta/backend/openapi.json c PostCard Group
+#   python3 tool/api/describe.py .upstream/theta/backend/openapi.json find events   (list paths containing a word)
 import json,sys
 d=json.load(open(sys.argv[1]));P=d['paths'];C=d['components']['schemas']
 SKIP={'ResponseMeta'}

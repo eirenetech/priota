@@ -1,5 +1,5 @@
 // Test helpers for the groups and feed areas: a MockClient router, JSON
-// shaped like docs/api/openapi.json, and a widget harness with AppScope.
+// shaped like .upstream/theta/backend/openapi.json, and a widget harness with AppScope.
 
 import 'dart:convert';
 

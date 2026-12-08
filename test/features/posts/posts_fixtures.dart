@@ -1,4 +1,4 @@
-// Fixtures for the posts area: JSON shaped like docs/api/openapi.json, and a
+// Fixtures for the posts area: JSON shaped like .upstream/theta/backend/openapi.json, and a
 // fake Theta that answers by "METHOD /path" and records every request.
 
 import 'dart:convert';

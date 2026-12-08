@@ -50,7 +50,7 @@ Mac. [.github/workflows/linux-release.yml](.github/workflows/linux-release.yml):
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-**Pakken** (`priota-v1.0.0-linux-x64.tar.gz`) indeholder appen, et ikon,
+**Pakken** (`priota-v1.0.0-linux-x64.tar.gz`) indeholder appen, ikoner, licens (`LICENSE`, `NOTICE`),
 en menu-genvej og `install.sh`. Brugeren installerer uden sudo:
 
 ```sh
@@ -101,7 +101,7 @@ Flere skins kan hentes fra et katalog
 (`--dart-define=PRIOTA_SKIN_CATALOG_URL=https://…/catalog.json`), se
 [docs/plan/temaer.md](docs/plan/temaer.md) og [docs/dev/SKINS.md](docs/dev/SKINS.md).
 
-Skærmbilleder af alle skins: [docs/preview/](docs/preview/README.md)
+Skærmbilleder af skins: promosiden i [docs/site/](docs/site/index.html); alle sider i alle skins laves med `tool/preview/publish.sh` (til `build/preview/`)
 (laves med `flutter test test_preview --update-goldens`).
 
 ## Moduler

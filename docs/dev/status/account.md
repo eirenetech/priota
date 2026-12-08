@@ -10,7 +10,7 @@ against the spec's shapes). Requests for core changes:
 
 **Verified only against mocks.** Nothing here has been run against a real
 Theta (no account on the server): the request and response shapes follow
-`docs/api/openapi.json`, and every call has a test of its path, method, body
+`.upstream/theta/backend/openapi.json`, and every call has a test of its path, method, body
 and parsing.
 
 ## Sign in

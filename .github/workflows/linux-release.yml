@@ -50,7 +50,7 @@ jobs:
           name="priota-${GITHUB_REF_NAME//\//-}-linux-x64"
           mkdir -p "dist/$name"
           cp -R build/linux/x64/release/bundle "dist/$name/bundle"
-          cp -R linux/packaging/install.sh linux/packaging/priota.png linux/packaging/icons linux/packaging/com.eirenetech.priota.desktop "dist/$name/"
+          cp -R linux/packaging/install.sh linux/packaging/icons linux/packaging/com.eirenetech.priota.desktop LICENSE NOTICE "dist/$name/"
           tar -czf "dist/$name.tar.gz" -C dist "$name"
           (cd dist && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
           echo "PKG=dist/$name.tar.gz" >> "$GITHUB_ENV"

@@ -6,7 +6,7 @@ Area owner files: `lib/features/messages/`, `test/features/messages/`,
 `lib/api/messages.ts` and the native app's `mobile/src/dm/` notes.
 
 Everything below is tested against a mock server only (`MockClient` with
-bodies shaped like `docs/api/openapi.json`); nothing has been tried against
+bodies shaped like `.upstream/theta/backend/openapi.json`); nothing has been tried against
 a real Theta login.
 
 | Web page | Status | Notes |

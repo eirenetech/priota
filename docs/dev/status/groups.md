@@ -3,7 +3,7 @@
 ✅ done · 🟡 partial (what is missing) · ⏭️ skipped (why)
 
 Everything below is tested against `MockClient` with JSON shaped like
-`docs/api/openapi.json` (`test/features/groups/`, `test/features/feed/`).
+`.upstream/theta/backend/openapi.json` (`test/features/groups/`, `test/features/feed/`).
 Nothing has been tried against a real Theta server.
 
 ## Feed
