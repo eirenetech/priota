@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priota</title>
+<meta name="claude:search" content="Præsentationsside for Priota, en uofficiel app til fællesskabsnetværket Theta, udgivet til Linux. Øverst kan man skifte mellem appens fem skins og se feedet på desktop og mobil skifte udseende. Siden viser funktioner, skins, moduler som oplæsning, og hvordan man henter og installerer version 1.0.0. En landingsside for et open source-program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm product launch for a community app, warm and plain
+   IDEA the app's own Udseende screen: the page wears the skin you pick
+   PICTURE the real app, desktop window and phone side by side, in the chosen skin
+   COLOUR white ground, Priota violet #7c4ddb, lavender #e4c8ff; the hero band takes the skin's own ground
+   TYPE Manrope 800 for titles, Manrope for text (the app's own font)
+   LAYOUT title and download across the top, skin chips, then the picture full width; phone: title, picture, download */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110d1b);--ink:light-dark(#1d1b20,#f1edf8);--muted:light-dark(#5c5766,#b7afc6);--line:light-dark(#e6e1ee,#2c2540);--soft:light-dark(#f5f1fb,#191326);--violet:light-dark(#6a3fd0,#c4a6ff);--violet-ink:light-dark(#ffffff,#1a1030);--lav:#e4c8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--violet)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:36px;height:36px}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px}
+.links a:hover{color:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--violet);color:var(--violet-ink)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn svg{width:20px;height:20px}
+.btn:focus-visible,.chip:focus-visible,.links a:focus-visible,.copy:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+/* hero: the band takes the skin's ground */
+.hero{--hb:#12101d;--hi:#faf4ff;--hm:#cdc0dd;--hc:#d0b4ff;background:var(--hb);color:var(--hi);transition:background-color .5s,color .5s}
+.hero[data-skin=klassisk]{--hb:#eef2f8;--hi:#1a1c1e;--hm:#43474e;--hc:#3d5a80}
+.hero[data-skin=futuristisk]{--hb:#12101d;--hi:#faf4ff;--hm:#cdc0dd;--hc:#d0b4ff}
+.hero[data-skin=tegneserie]{--hb:#f8efdc;--hi:#261d2a;--hm:#60515c;--hc:#a9362d}
+.hero[data-skin=nordlys]{--hb:#081927;--hi:#effcff;--hm:#a9c6cf;--hc:#88f1d3}
+.hero[data-skin=blommeklip]{--hb:#f0e8f8;--hi:#2a1b39;--hm:#5e4a6e;--hc:#754085}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--hm);margin-top:18px;max-width:60ch}
+.hero .note{display:inline-block;margin-top:18px;font-size:14px;color:var(--hm)}
+.get{display:grid;gap:12px;justify-items:start}
+.get .btn.main{background:var(--hc);color:var(--hb)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--hm)}
+.facts b{color:var(--hi);font-weight:700}
+.skins{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:clamp(28px,4vw,44px) 0 22px}
+.skins span{font-weight:700;margin-right:4px}
+.chip{min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--hi) 30%,transparent);background:transparent;color:inherit;font:600 15px Manrope,system-ui,sans-serif;display:inline-flex;align-items:center;gap:9px;cursor:pointer}
+.chip i{width:26px;height:26px;border-radius:50%;flex:none;border:1px solid color-mix(in srgb,var(--hi) 25%,transparent)}
+.chip[aria-checked=true]{background:var(--hi);color:var(--hb);border-color:var(--hi)}
+.shots{display:grid;grid-template-columns:minmax(0,1.44fr) minmax(0,.462fr);gap:clamp(14px,2vw,28px);align-items:end}
+.win{border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--hi) 18%,transparent);background:#0002;box-shadow:0 18px 40px -24px #0008}
+.win .bar{display:flex;gap:7px;padding:10px 12px;background:color-mix(in srgb,var(--hi) 8%,var(--hb))}
+.win .bar b{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--hi) 28%,transparent)}
+.win img{aspect-ratio:1440/1000;width:100%;object-fit:cover}
+.phone{border-radius:30px;padding:9px;background:#111;box-shadow:0 18px 40px -24px #0009}
+.phone img{aspect-ratio:390/844;width:100%;object-fit:cover;border-radius:22px}
+.cap{margin-top:14px;font-size:14px;color:var(--hm)}
+/* features */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.intro p{color:var(--muted);font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(20px,3vw,40px)}
+.feat svg{width:30px;height:30px;color:var(--violet);margin-bottom:12px}
+.feat p{color:var(--muted);margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.pair.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.pair.flip .txt{order:2}
+.pair .txt p{color:var(--muted);margin-top:14px;font-size:17px}
+.pair ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+.pair li{margin:4px 0}
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;justify-self:center}
+.duo .phone{background:#1d1b20}
+/* modules */
+.soft{background:var(--soft)}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mod{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.mod svg{width:64px;height:64px}
+.mod p{color:var(--muted);margin-top:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet);margin-top:12px}
+/* download */
+.dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.term{background:#15111f;color:#efe9fb;border-radius:14px;padding:18px 20px;position:relative;margin-top:22px}
+.term pre{margin:0;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;padding-right:70px}
+.term .c{color:#9d92b5}
+.copy{position:absolute;top:12px;right:12px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #fff3;background:#fff1;color:#fff;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+.req{color:var(--muted);margin-top:16px;font-size:15px}
+.plats{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plats div{display:flex;justify-content:space-between;gap:14px;padding:16px 20px;border-top:1px solid var(--line);align-items:center}
+.plats div:first-child{border-top:0}
+.plats b{font-weight:700}
+.plats span{font-size:14px;color:var(--muted);text-align:right}
+.plats .on span{color:var(--violet);font-weight:700}
+/* open */
+.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.open p{color:var(--muted);margin-top:8px}
+.end{background:#12101d;color:#faf4ff;text-align:left}
+.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.end .btn.main{background:#c4a6ff;color:#1a1030}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.feats,.open{grid-template-columns:repeat(2,minmax(0,1fr))}.mods{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .top,.intro,.pair,.pair.flip,.dl{grid-template-columns:minmax(0,1fr)}.pair.flip .txt{order:0}.links{display:none}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr);justify-items:center}.shots .win{display:none}.shots .phone{width:min(300px,82vw)}.feats,.open{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){.hero{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c8ff"/><stop offset="1" stop-color="#7c4ddb"/></linearGradient>
+    <radialGradient id="ph" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <symbol id="logo" viewBox="0 0 36 36"><rect width="36" height="36" rx="8.2" fill="url(#pg)"/><rect width="36" height="36" rx="8.2" fill="url(#ph)"/><path d="M18 19C16.1 25.8 8.6 25.5 8.6 20.2C8.6 16 13.1 13.7 18 17C19.9 10.2 27.4 10.5 27.4 15.8C27.4 20 22.9 22.3 18 19Z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Hovedmenu">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Priota</a>
+    <div class="links"><a href="#funktioner">Funktioner</a><a href="#skins">Skins</a><a href="#moduler">Moduler</a><a href="#hent">Hent</a></div>
+    <a class="btn main" href="https://github.com/vnasoft/priota/releases/tag/v1.0.0"><svg aria-hidden="true"><use href="#dl"/></svg>Hent til Linux</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top" data-skin="futuristisk">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Dine grupper, opslag og beskeder fra Theta, i en app der ser ud, som du vil</h1>
+        <p class="lead">Priota er en hurtig app til Linux for fællesskabsnetværket Theta. Følg dine grupper, skriv opslag, chat og tilmeld dig begivenheder. Vælg selv mellem fem udseender, og skift med det samme.</p>
+        <span class="note">Uofficiel app, ikke udgivet af eller tilknyttet Os &amp; Data.</span>
+      </div>
+      <div class="get">
+        <a class="btn main" href="https://github.com/vnasoft/priota/releases/tag/v1.0.0"><svg aria-hidden="true"><use href="#dl"/></svg>Hent Priota 1.0.0</a>
+        <div class="facts"><span><b>Linux</b> x86-64</span><span><b>15 MB</b></span><span>Installeres uden sudo</span><span>Open source, AGPL-3.0</span></div>
+      </div>
+    </div>
+
+    <div class="skins" role="radiogroup" aria-label="Vælg skin" id="skins-ctl">
+      <span>Prøv et skin:</span>
+    </div>
+
+    <div class="shots">
+      <div class="win"><div class="bar" aria-hidden="true"><b></b><b></b><b></b></div><img id="shot-d" src="img/futuristisk-feed-desktop.jpg" width="1440" height="1000" alt="Priotas feed på desktop i skinnet Futuristisk"></div>
+      <div class="phone"><img id="shot-m" src="img/futuristisk-feed-mobil.jpg" width="390" height="844" alt="Priotas feed på mobil i skinnet Futuristisk"></div>
+    </div>
+    <p class="cap" id="cap">Futuristisk: glasflader, sidemenu med dine grupper og en fremhævet begivenhed. Skærmbillederne er fra appen med eksempeldata.</p>
+  </div>
+</header>
+
+<section class="band" id="funktioner">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Alt det, du bruger i dit fællesskab</h2>
+      <p>Priota taler direkte med Thetas API og bruger ingen indlejrede websider. Den føles som et rigtigt skrivebordsprogram: hurtig, med tastaturgenveje og plads til to kolonner.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><h3>Feed og opslag</h3><p>Opslag fra dine grupper med reaktioner, billeder, dokumenter, kommentarer i tråde og fastgjorte opslag.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M15 14.3c2.6-.4 4.7.9 5.4 3.7"/></svg><h3>Grupper</h3><p>Find grupper på kort og liste, bliv medlem eller ansøg, og invitér andre. Administratorer styrer medlemmer, invitationer og statistik.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg><h3>Beskeder</h3><p>Samtaler, gruppechat og beskedanmodninger med vedhæftede filer. Søg i både navne og beskedtekst.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><h3>Begivenheder</h3><p>Opret begivenheder, tilmeld dig, find vej på kortet og læg dem i din kalender.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg><h3>Notifikationer</h3><p>Se hvad der sker, og bestem selv for hver gruppe, hvad du får besked om.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg><h3>Dansk, engelsk og grønlandsk</h3><p>Alle tekster følger Thetas egne, så appen taler samme sprog som fællesskabet.</p></div>
+    </div>
+
+    <div class="pair">
+      <div class="frame"><img src="img/tegneserie-gruppe-desktop.jpg" width="1440" height="1000" alt="En gruppeside i Priota i skinnet Tegneserie" loading="lazy"></div>
+      <div class="txt">
+        <h3>Gruppen i centrum</h3>
+        <p>Gruppesiden samler opslag, begivenheder, medlemmer og dokumenter. Dine grupper står i sidemenuen med ulæste tal, også når du har et opslag eller en samtale åben.</p>
+        <ul><li>Søg overalt med Ctrl+K</li><li>Opslag med billeder og dokumenter</li><li>Gruppechat for hele gruppen</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="skins">
+  <div class="wrap">
+    <div class="pair flip">
+      <div class="duo">
+        <div class="phone"><img src="img/tegneserie-udseende-mobil.jpg" width="390" height="844" alt="Udseende-indstillingen i skinnet Tegneserie" loading="lazy"></div>
+        <div class="phone"><img src="img/futuristisk-samtale-mobil.jpg" width="390" height="844" alt="En samtale i skinnet Futuristisk" loading="lazy"></div>
+      </div>
+      <div class="txt">
+        <h2>Ét fællesskab, dit udseende</h2>
+        <p>Under Indstillinger, Udseende vælger du skin, og appen skifter med det samme uden genstart.</p>
+        <ul>
+          <li><b>Klassisk</b> er rolig og velkendt.</li>
+          <li><b>Futuristisk</b> har glasflader og sidemenu.</li>
+          <li><b>Tegneserie</b> er lavet af papirklip og tape.</li>
+          <li><b>Nordlys</b> og <b>Blommeklip</b> hentes fra skinkataloget.</li>
+        </ul>
+        <p>Med høj kontrast får alle skins rolige, ensfarvede flader. Et nyt skin skal have tekst med en kontrast på mindst 4,5:1, ellers kommer det ikke ind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="moduler">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Moduler, du selv slår til</h2>
+      <p>Priota har et modulsystem til funktioner, ikke alle har brug for. De slås til under Indstillinger, Moduler.</p>
+    </div>
+    <div class="mods">
+      <div class="mod">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#e4c8ff"/><path d="M14 27h8l10-8v26l-10-8h-8z" fill="#7c4ddb"/><path d="M39 25c2.5 2 3.6 4.4 3.6 7s-1.1 5-3.6 7M44 20c4 3.2 6 7.2 6 12s-2 8.8-6 12" fill="none" stroke="#7c4ddb" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h3>Oplæsning</h3><p>"Læs op" i menuen på opslag og kommentarer. Bruger systemets stemme: spd-say eller espeak-ng på Linux.</p><span class="tag">Eksperimentel</span></div>
+      </div>
+      <div class="mod">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#e4c8ff"/><rect x="25" y="13" width="14" height="25" rx="7" fill="#7c4ddb"/><path d="M18 31c0 7.7 6.3 14 14 14s14-6.3 14-14M32 45v7M25 52h14" fill="none" stroke="#7c4ddb" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><h3>Diktering</h3><p>Skriv opslag, kommentarer og beskeder med stemmen, med en talegenkendelse, der kører på din egen maskine.</p><span class="tag">Planlagt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="hent">
+  <div class="wrap dl">
+    <div>
+      <h2>Hent Priota 1.0.0 til Linux</h2>
+      <p class="req">Hent <b>priota-v1.0.0-linux-x64.tar.gz</b> fra udgivelsen, pak den ud, og kør installationen. Priota lægger sig i programmenuen.</p>
+      <div class="term">
+        <button class="copy" type="button" id="copy">Kopiér</button>
+<pre id="cmds"><span class="c"># pak ud og installér (uden sudo)</span>
+tar xzf priota-v1.0.0-linux-x64.tar.gz
+cd priota-v1.0.0-linux-x64 &amp;&amp; ./install.sh
+
+<span class="c"># fjern den igen</span>
+./install.sh --uninstall</pre>
+      </div>
+      <p class="req">Kræver GTK 3, libsecret og GStreamer, som de fleste Linux-skriveborde har i forvejen. Dit login gemmes i systemets nøglering.</p>
+      <p style="margin-top:22px"><a class="btn main" href="https://github.com/vnasoft/priota/releases/tag/v1.0.0"><svg aria-hidden="true"><use href="#dl"/></svg>Gå til udgivelsen</a></p>
+    </div>
+    <div class="plats" aria-label="Platforme">
+      <div class="on"><b>Linux</b><span>Udgivet, 1.0.0</span></div>
+      <div><b>macOS</b><span>Bygger, ikke udgivet endnu</span></div>
+      <div><b>Android</b><span>Bygger, ikke udgivet endnu</span></div>
+      <div><b>iOS</b><span>Bygger, ikke udgivet endnu</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap open">
+    <div><h3>Open source</h3><p>Priota er fri software under AGPL-3.0. Kildekoden ligger på GitHub, og alle kan læse, rette og bygge den selv.</p></div>
+    <div><h3>Uofficiel</h3><p>Priota er en selvstændig app til Theta. Den er ikke udgivet af, godkendt af eller tilknyttet Os &amp; Data, som står bag Theta.</p></div>
+    <div><h3>Din konto, dine data</h3><p>Du logger ind med din egen Theta-konto. Priota taler kun med Thetas server og har ingen server af sin egen.</p></div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <h2>Klar til at prøve?</h2>
+    <a class="btn main" href="https://github.com/vnasoft/priota/releases/tag/v1.0.0"><svg aria-hidden="true"><use href="#dl"/></svg>Hent Priota til Linux</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Priota 1.0.0 · AGPL-3.0 · <a href="https://github.com/vnasoft/priota">Kildekode på GitHub</a></span>
+    <span>Theta er et varemærke tilhørende Os &amp; Data. Priota er ikke tilknyttet dem.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const skins = [
+    {id: 'klassisk', name: 'Klassisk', dot: 'linear-gradient(135deg,#f7f9fc 50%,#3d5a80 50%)', cap: 'Klassisk: rolig og velkendt, med Material-design og lyst eller mørkt tema.'},
+    {id: 'futuristisk', name: 'Futuristisk', dot: 'linear-gradient(135deg,#e4c8ff,#7c4ddb)', cap: 'Futuristisk: glasflader, sidemenu med dine grupper og en fremhævet begivenhed.'},
+    {id: 'tegneserie', name: 'Tegneserie', dot: 'linear-gradient(135deg,#ffe193,#fb795d)', cap: 'Tegneserie: papirklip, tape og iturevne kanter.'},
+    {id: 'nordlys', name: 'Nordlys', dot: 'linear-gradient(135deg,#103349,#88f1d3)', cap: 'Nordlys, fra skinkataloget: petrolblåt glas med mintgrønne lyskanter.'},
+    {id: 'blommeklip', name: 'Blommeklip', dot: 'linear-gradient(135deg,#e6b7f1,#754085)', cap: 'Blommeklip, fra skinkataloget: lavendelfarvet klippepapir med blommefarvet blæk.'}
+  ];
+  const hero = document.getElementById('top');
+  const ctl = document.getElementById('skins-ctl');
+  const d = document.getElementById('shot-d');
+  const m = document.getElementById('shot-m');
+  const cap = document.getElementById('cap');
+  const note = ' Skærmbillederne er fra appen med eksempeldata.';
+  ctl.insertAdjacentHTML('beforeend', skins.map(s =>
+    `<button class="chip" type="button" role="radio" id="skin-${s.id}" data-id="${s.id}" aria-checked="false" tabindex="-1"><i style="background:${s.dot}"></i>${s.name}</button>`).join(''));
+  const chips = [...ctl.querySelectorAll('.chip')];
+  // Warm the cache so a switch is instant.
+  for (const s of skins) for (const k of ['desktop', 'mobil']) { const i = new Image(); i.src = `img/${s.id}-feed-${k}.jpg`; }
+  const pick = (id, focus) => {
+    const s = skins.find(x => x.id === id) || skins[1];
+    hero.dataset.skin = s.id;
+    d.src = `img/${s.id}-feed-desktop.jpg`;
+    m.src = `img/${s.id}-feed-mobil.jpg`;
+    d.alt = `Priotas feed på desktop i skinnet ${s.name}`;
+    m.alt = `Priotas feed på mobil i skinnet ${s.name}`;
+    cap.textContent = s.cap + note;
+    for (const c of chips) {
+      const on = c.dataset.id === s.id;
+      c.setAttribute('aria-checked', String(on));
+      c.tabIndex = on ? 0 : -1;
+      if (on && focus) c.focus();
+    }
+    try { localStorage.setItem('priota-site-skin', s.id); } catch (e) {}
+  };
+  ctl.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) pick(c.dataset.id); });
+  ctl.addEventListener('keydown', e => {
+    const i = chips.findIndex(c => c.getAttribute('aria-checked') === 'true');
+    const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    pick(skins[(i + step + skins.length) % skins.length].id, true);
+  });
+  let saved = null;
+  try { saved = localStorage.getItem('priota-site-skin'); } catch (e) {}
+  pick(saved || 'futuristisk');
+
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    const text = document.getElementById('cmds').textContent.split('\n').filter(l => l && !l.startsWith('#')).join('\n');
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Kopieret'; }
+    catch (e) { copy.textContent = 'Markér og kopiér'; }
+    setTimeout(() => { copy.textContent = 'Kopiér'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
