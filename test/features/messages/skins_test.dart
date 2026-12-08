@@ -184,6 +184,14 @@ void main() {
         await unmount(tester);
       });
 
+      testWidgets('740: two narrow panes still lay out', (tester) async {
+        await _pump(tester, _fake(), skin, '/beskeder/5', width: 740);
+        expect(find.byType(ConversationsScreen), findsOneWidget);
+        expect(find.text('Kommer du med på søndag?'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await unmount(tester);
+      });
+
       testWidgets('400: one column, the conversation pushed', (tester) async {
         final router = await _pump(
           tester,
