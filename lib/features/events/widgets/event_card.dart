@@ -5,6 +5,7 @@ import 'package:priota/features/events/event_format.dart';
 import 'package:priota/features/events/models.dart';
 import 'package:priota/features/events/widgets/event_bits.dart';
 import 'package:priota/l10n/theta/c_events.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 /// One event in a list (`EventCard`): cover with its date and badges, when,
 /// title, place, who is coming, the discussion's size and its groups.
@@ -34,6 +35,10 @@ class EventCard extends StatelessWidget {
       counts.isEmpty ? t.noSignUpsYet : counts.join(' · '),
       if (e.postCount > 0) t.posts(e.postCount),
     ].join(' · ');
+
+    if (!context.skin.isClassic) {
+      return _SkinEventRow(event: e, line: countLine);
+    }
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -148,6 +153,110 @@ class EventCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// An event in the studio skins (the prototype's `EventTile`): its own
+/// panel with the date chip, the title, when and where, who is coming, and
+/// the cover as a small picture at the end.
+class _SkinEventRow extends StatelessWidget {
+  const _SkinEventRow({required this.event, required this.line});
+
+  final ThetaEvent event;
+  final String line;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = event;
+    final t = CEventsMessages.of(context);
+    final p = context.skinPalette;
+    final narrow = MediaQuery.sizeOf(context).width < 520;
+    final muted = TextStyle(color: p.muted, fontSize: 12.5, height: 1.35);
+    return SkinPanel(
+      fold: false,
+      child: InkWell(
+        onTap: () => context.push(eventPath(e.id), extra: e),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SkinDateChip(
+                day: '${e.startsAt.day}',
+                // JavaScript's month, 0-11, as upstream passes it.
+                month: t.monthShort(e.startsAt.month - 1),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        e.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: p.ink,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      eventWhen(context, e.startsAt, e.endsAt),
+                      style: muted,
+                    ),
+                    if (e.location != null && e.location!.isNotEmpty)
+                      Text(
+                        e.location!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: muted,
+                      ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        if (e.goingAvatars.isNotEmpty)
+                          AvatarRow(
+                            users: e.goingAvatars,
+                            max: EventCard.maxGoingAvatars,
+                            size: 20,
+                          ),
+                        Text(line, style: muted),
+                        if (e.isPubliclyVisible) const EventPublicBadge(),
+                        if (e.inviteOnly) const EventInviteOnlyBadge(),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              if (e.coverUrl != null && !narrow) ...[
+                const SizedBox(width: 12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(
+                    context.skin.isPaper ? 3 : 12,
+                  ),
+                  child: SizedBox(
+                    width: 120,
+                    child: EventCover(url: e.coverUrl, aspectRatio: 1.5),
+                  ),
+                ),
+              ],
+              Padding(
+                padding: const EdgeInsets.only(top: 14, left: 4),
+                child: Icon(Icons.chevron_right, size: 19, color: p.muted),
+              ),
+            ],
+          ),
         ),
       ),
     );

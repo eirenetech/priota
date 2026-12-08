@@ -13,6 +13,8 @@ import 'package:priota/core/api/models.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/events/routes.dart';
 import 'package:priota/l10n/l10n.dart';
+import 'package:priota/theme/skin.dart';
+import 'package:priota/theme/skin_theme.dart';
 
 const avatar = {'small': null, 'medium': null, 'large': null};
 
@@ -203,7 +205,12 @@ class FakeTheta {
 }
 
 /// A signed-in (or not) app with only the events routes, at [location].
-Widget eventsApp(FakeTheta fake, String location, {bool signedIn = true}) {
+Widget eventsApp(
+  FakeTheta fake,
+  String location, {
+  bool signedIn = true,
+  Skin? skin,
+}) {
   final auth = AuthController(api: fake.api());
   if (signedIn) {
     auth.me = Me.fromJson(meJson);
@@ -234,6 +241,17 @@ Widget eventsApp(FakeTheta fake, String location, {bool signedIn = true}) {
     auth: auth,
     child: MaterialApp.router(
       routerConfig: router,
+      theme: skin == null
+          ? null
+          : skinTheme(skin, brightness: Brightness.light),
+      darkTheme: skin == null
+          ? null
+          : skinTheme(skin, brightness: Brightness.dark),
+      themeMode: skin == null
+          ? ThemeMode.system
+          : skin.fixedBrightness == Brightness.dark
+          ? ThemeMode.dark
+          : ThemeMode.light,
       locale: const Locale('da'),
       supportedLocales: supportedLocales,
       localizationsDelegates: localizationsDelegates,

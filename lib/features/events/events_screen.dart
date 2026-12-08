@@ -11,6 +11,8 @@ import 'package:priota/features/events/widgets/event_card.dart';
 import 'package:priota/l10n/theta/events.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/states.dart';
+import 'package:priota/features/settings/panels.dart';
+import 'package:priota/theme/skin_widgets.dart';
 
 enum _Mode { list, calendar }
 
@@ -131,9 +133,10 @@ class _EventsScreenState extends State<EventsScreen> {
   Widget build(BuildContext context) {
     final t = EventsMessages.of(context);
     final signedIn = AppScope.of(context).me != null;
+    final studio = isStudio(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(t.heading),
+        title: barTitle(context, Text(t.heading)),
         actions: [
           DesktopRefreshButton(onPressed: _refresh),
           if (signedIn)
@@ -156,10 +159,12 @@ class _EventsScreenState extends State<EventsScreen> {
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding:
-                readablePadding(constraints.maxWidth, vertical: 12) +
-                const EdgeInsets.symmetric(horizontal: 12),
+            padding: studio
+                ? pagePadding(context, constraints.maxWidth)
+                : readablePadding(constraints.maxWidth, vertical: 12) +
+                      const EdgeInsets.symmetric(horizontal: 12),
             children: [
+              SkinPageHeading(t.heading),
               Text(t.intro, style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 12),
               Semantics(
@@ -194,19 +199,22 @@ class _EventsScreenState extends State<EventsScreen> {
   }
 
   List<Widget> _calendar() => [
-    CalendarView(
-      events: _calEvents,
-      year: _calYear,
-      month: _calMonth,
-      isLoading: _calLoading,
-      onMonthChange: (y, m) {
-        setState(() {
-          _calYear = y;
-          _calMonth = m;
-          _calEvents = const [];
-        });
-        _loadMonth();
-      },
+    PanelGroup(
+      padding: const EdgeInsets.all(12),
+      child: CalendarView(
+        events: _calEvents,
+        year: _calYear,
+        month: _calMonth,
+        isLoading: _calLoading,
+        onMonthChange: (y, m) {
+          setState(() {
+            _calYear = y;
+            _calMonth = m;
+            _calEvents = const [];
+          });
+          _loadMonth();
+        },
+      ),
     ),
     if (_calError != null) ErrorView(error: _calError!, onRetry: _loadMonth),
   ];
@@ -259,7 +267,8 @@ class _EventsScreenState extends State<EventsScreen> {
 
   /// Two columns once there is room for them, as the web's grid.
   Widget _grid(double width) {
-    final columns = width >= 640 ? 2 : 1;
+    // Studio skins: one column of panels, as the prototype's event list.
+    final columns = width >= 640 && context.skin.isClassic ? 2 : 1;
     final rows = <Widget>[];
     for (var i = 0; i < _events.length; i += columns) {
       rows.add(
