@@ -49,6 +49,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
   bool _loading = false;
   ApiException? _error;
   int _generation = 0;
+  bool _replacing = false;
 
   @override
   void initState() {
@@ -63,8 +64,9 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
       _hasMore = true;
       _loading = false;
       _error = null;
+      _replacing = true;
     });
-    await _loadMore(replace: true);
+    await _loadMore();
   }
 
   /// Replaces one item in place, e.g. after a reaction.
@@ -73,7 +75,7 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
     if (i >= 0) setState(() => items[i] = item);
   }
 
-  Future<void> _loadMore({bool replace = false}) async {
+  Future<void> _loadMore() async {
     if (_loading || !_hasMore) return;
     final gen = _generation;
     setState(() {
@@ -84,7 +86,10 @@ class PagedListViewState<T> extends State<PagedListView<T>> {
       final page = await widget.load(_cursor);
       if (!mounted || gen != _generation) return;
       setState(() {
-        if (replace) items.clear();
+        if (_replacing) {
+          items.clear();
+          _replacing = false;
+        }
         items.addAll(page.items);
         _cursor = page.nextCursor;
         _hasMore = page.hasMore && page.nextCursor != null;

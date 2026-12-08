@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:priota/app/nav.dart';
 import 'package:priota/app/studio/studio_shell.dart';
 import 'package:priota/l10n/theta/feed.dart';
 import 'package:priota/l10n/theta/c_site_header.dart';
@@ -20,10 +19,11 @@ const _extendedRailBreakpoint = 1100.0;
 /// shown, and the unread badges come from `GET /me`, refreshed every minute,
 /// on resume and on tab change.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.shell});
+  const HomeShell({super.key, required this.shell, this.onTabSelected});
 
   /// The tabs' navigators, kept by go_router (lib/app/router.dart).
   final StatefulNavigationShell shell;
+  final ValueChanged<int>? onTabSelected;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -71,6 +71,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   void _select(int i) {
     // Tapping the current tab again goes back to its root.
     widget.shell.goBranch(i, initialLocation: i == widget.shell.currentIndex);
+    widget.onTabSelected?.call(i);
     _refreshBadges();
   }
 
@@ -129,8 +130,13 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
 
 /// Keeps the main destinations available beside signed-in Classic pages.
 class ClassicDetailFrame extends StatelessWidget {
-  const ClassicDetailFrame({super.key, required this.child});
+  const ClassicDetailFrame({
+    super.key,
+    required this.onSelect,
+    required this.child,
+  });
 
+  final ValueChanged<int> onSelect;
   final Widget child;
 
   @override
@@ -139,7 +145,7 @@ class ClassicDetailFrame extends StatelessWidget {
       children: [
         if (constraints.maxWidth >= kRailBreakpoint) ...[
           _ClassicTabRail(
-            onSelect: (i) => context.go(homeTabPaths[i]),
+            onSelect: onSelect,
             extended: constraints.maxWidth >= _extendedRailBreakpoint,
           ),
           const VerticalDivider(width: 1),

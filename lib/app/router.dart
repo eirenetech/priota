@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/home_shell.dart';
+import 'package:priota/app/nav.dart' show homeTabPaths;
 import 'package:priota/app/studio/studio_shell.dart' show StudioPageFrame;
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/auth/routes.dart';
@@ -41,89 +42,112 @@ bool isPublicPath(String path) => publicPathPrefixes.any(
 ///
 /// The four tabs are the shell's branches; every other page is a top-level
 /// route pushed over the tabs, defined in its area's `routes.dart`.
-GoRouter buildRouter(AuthController auth) => GoRouter(
-  navigatorKey: rootNavigatorKey,
-  initialLocation: '/feed',
-  refreshListenable: auth,
-  redirect: (context, state) {
-    final loggedIn = auth.status == AuthStatus.loggedIn;
-    final path = state.uri.path;
-    if (!loggedIn) {
-      if (isPublicPath(path)) return null;
-      return Uri(
-        path: '/login',
-        queryParameters: path == '/' || path == '/feed'
-            ? null
-            : {'next': state.uri.toString()},
-      ).toString();
+GoRouter buildRouter(AuthController auth) {
+  final notificationReloads = ValueNotifier(0);
+
+  void onTabSelected(int index) {
+    if (homeTabPaths[index] == '/notifikationer') {
+      notificationReloads.value++;
     }
-    if (path == '/' || path == '/login' || path == '/login/log-ind') {
-      final q = state.uri.queryParameters;
-      return safeRedirect(q['next'] ?? q['redirect']);
-    }
-    return null;
-  },
-  routes: [
-    // The web's front page: signed in it is the feed.
-    GoRoute(path: '/', redirect: (context, state) => '/feed'),
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => HomeShell(shell: shell),
-      branches: [
-        StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/feed', builder: (c, s) => const FeedScreen()),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/grupper', builder: (c, s) => const GroupsScreen()),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/beskeder',
-              builder: (c, s) => const ConversationsScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/notifikationer',
-              builder: (c, s) => const NotificationsScreen(),
-            ),
-          ],
-        ),
-      ],
-    ),
-    // Detail pages are pushed over the tabs and keep the desktop navigation.
-    ShellRoute(
-      builder: (context, state, child) {
-        if (AppScope.of(context).status != AuthStatus.loggedIn) return child;
-        return context.skin.isClassic
-            ? ClassicDetailFrame(child: child)
-            : StudioPageFrame(child: child);
-      },
-      routes: [
-        ...authRoutes,
-        ...onboardingRoutes,
-        ...invitationsRoutes,
-        ...feedRoutes,
-        ...postsRoutes,
-        // Group admin before groups: '/grupper/:slug/admin/…' is more specific.
-        ...groupAdminRoutes,
-        ...groupsRoutes,
-        ...messagesRoutes,
-        ...eventsRoutes,
-        ...notificationsRoutes,
-        ...settingsRoutes,
-        ...modulesRoutes,
-        ...profileRoutes,
-        ...searchRoutes,
-        ...reportsRoutes,
-        ...infoRoutes,
-      ],
-    ),
-  ],
-);
+  }
+
+  return GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: '/feed',
+    refreshListenable: auth,
+    redirect: (context, state) {
+      final loggedIn = auth.status == AuthStatus.loggedIn;
+      final path = state.uri.path;
+      if (!loggedIn) {
+        if (isPublicPath(path)) return null;
+        return Uri(
+          path: '/login',
+          queryParameters: path == '/' || path == '/feed'
+              ? null
+              : {'next': state.uri.toString()},
+        ).toString();
+      }
+      if (path == '/' || path == '/login' || path == '/login/log-ind') {
+        final q = state.uri.queryParameters;
+        return safeRedirect(q['next'] ?? q['redirect']);
+      }
+      return null;
+    },
+    routes: [
+      // The web's front page: signed in it is the feed.
+      GoRoute(path: '/', redirect: (context, state) => '/feed'),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) =>
+            HomeShell(shell: shell, onTabSelected: onTabSelected),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/feed', builder: (c, s) => const FeedScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/grupper',
+                builder: (c, s) => const GroupsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/beskeder',
+                builder: (c, s) => const ConversationsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/notifikationer',
+                builder: (c, s) => ValueListenableBuilder<int>(
+                  valueListenable: notificationReloads,
+                  builder: (context, request, child) =>
+                      NotificationsScreen(reloadRequest: request),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      // Detail pages are pushed over the tabs and keep the desktop navigation.
+      ShellRoute(
+        builder: (context, state, child) {
+          if (AppScope.of(context).status != AuthStatus.loggedIn) return child;
+          void select(int index) {
+            context.go(homeTabPaths[index]);
+            onTabSelected(index);
+          }
+
+          return context.skin.isClassic
+              ? ClassicDetailFrame(onSelect: select, child: child)
+              : StudioPageFrame(onSelect: select, child: child);
+        },
+        routes: [
+          ...authRoutes,
+          ...onboardingRoutes,
+          ...invitationsRoutes,
+          ...feedRoutes,
+          ...postsRoutes,
+          // Group admin before groups: '/grupper/:slug/admin/…' is more specific.
+          ...groupAdminRoutes,
+          ...groupsRoutes,
+          ...messagesRoutes,
+          ...eventsRoutes,
+          ...notificationsRoutes,
+          ...settingsRoutes,
+          ...modulesRoutes,
+          ...profileRoutes,
+          ...searchRoutes,
+          ...reportsRoutes,
+          ...infoRoutes,
+        ],
+      ),
+    ],
+  );
+}

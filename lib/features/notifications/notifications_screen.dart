@@ -23,7 +23,10 @@ import 'package:priota/theme/skin_widgets.dart';
 /// own sentence per row, Alle / Ulæste, a ⋯ per row (mark read or unread,
 /// "Vis mig mindre som dette", delete) and "Marker alle som læst".
 class NotificationsScreen extends StatefulWidget {
-  const NotificationsScreen({super.key});
+  const NotificationsScreen({super.key, this.reloadRequest = 0});
+
+  /// Changes when the user selects Notifications in the main navigation.
+  final int reloadRequest;
 
   @override
   State<NotificationsScreen> createState() => _NotificationsScreenState();
@@ -47,6 +50,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   final _gone = <int>{};
 
   bool _isRead(AppNotification n) => _read[n.id] ?? n.isRead;
+
+  @override
+  void didUpdateWidget(NotificationsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.reloadRequest != oldWidget.reloadRequest) _refresh();
+  }
 
   Future<void> _refresh() async {
     await _list.currentState?.refresh();

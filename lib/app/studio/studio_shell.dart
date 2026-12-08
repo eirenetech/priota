@@ -439,8 +439,13 @@ final _studioGroupsCache = Expando<Future<StudioGroups>>();
 
 /// Keeps the Studio side menu beside a detail page from [kRailBreakpoint].
 class StudioPageFrame extends StatefulWidget {
-  const StudioPageFrame({super.key, required this.child});
+  const StudioPageFrame({
+    super.key,
+    required this.onSelect,
+    required this.child,
+  });
 
+  final ValueChanged<int> onSelect;
   final Widget child;
 
   @override
@@ -482,7 +487,7 @@ class _StudioPageFrameState extends State<StudioPageFrame> {
               expanded: expanded,
               tabs: _studioTabs(context),
               currentIndex: -1,
-              onSelect: (i) => context.go(homeTabPaths[i]),
+              onSelect: widget.onSelect,
               groups: _groups,
               groupsLoading: _groups == null && !_failed,
             ),

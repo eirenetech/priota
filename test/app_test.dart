@@ -10,6 +10,7 @@ import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
 import 'package:priota/l10n/theta/auth.dart';
+import 'package:priota/l10n/theta/c_site_header.dart';
 import 'package:priota/main.dart';
 import 'package:priota/theme/skin.dart';
 import 'package:priota/theme/skin_controller.dart';
@@ -285,6 +286,103 @@ void main() {
         skins.dispose();
       },
     );
+  }
+
+  for (final (width, skin) in [
+    (1200.0, Skins.classic),
+    (1200.0, Skins.futuristic),
+    (400.0, Skins.classic),
+  ]) {
+    testWidgets('the Notifications menu refreshes at $width px in ${skin.id}', (
+      tester,
+    ) async {
+      FlutterSecureStorage.setMockInitialValues({'theta_session_token': 'tok'});
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final requests = <http.Request>[];
+      final theta = fakeTheta([], notificationHref: '/opslag/42');
+      final client = MockClient((request) async {
+        if (!request.url.path.endsWith('/notifications')) {
+          final forwarded = http.Request(request.method, request.url)
+            ..headers.addAll(request.headers)
+            ..bodyBytes = request.bodyBytes;
+          return http.Response.fromStream(await theta.send(forwarded));
+        }
+        requests.add(request);
+        if (requests.length == 2) {
+          return jsonResponse({
+            'error': {'code': 'unavailable', 'message': 'Midlertidig fejl'},
+          }, 503);
+        }
+        return jsonResponse(
+          envelope([
+            {
+              'id': 1,
+              'text': 'Notifikation fra indlæsning ${requests.length}',
+              'href': '/opslag/42',
+            },
+          ]),
+        );
+      });
+      final auth = AuthController(api: ApiClient(httpClient: client));
+      final skins = SkinController();
+      await skins.select(skin);
+      await pumpApp(tester, auth, skins: skins);
+      await auth.bootstrap();
+      await tester.pumpAndSettle();
+
+      Finder menu(String label) => find.descendant(
+        of: skin.isClassic
+            ? (width > 720
+                  ? find.byType(NavigationRail)
+                  : find.byType(NavigationBar))
+            : find.byType(InkWell),
+        matching: find.text(label),
+      );
+
+      final notifications = menu('Notifikationer');
+      await tester.tap(notifications);
+      await tester.pumpAndSettle();
+      expect(requests, hasLength(1));
+      expect(find.text('Notifikation fra indlæsning 1'), findsOneWidget);
+
+      await tester.tap(
+        skin.isClassic
+            ? notifications
+            : find.byTooltip(CSiteHeaderMessages.da.notificationsUnread(3)),
+      );
+      await tester.pumpAndSettle();
+      expect(requests, hasLength(2));
+      expect(find.text('Midlertidig fejl'), findsOneWidget);
+      await tester.tap(find.text('Prøv igen'));
+      await tester.pumpAndSettle();
+      expect(requests, hasLength(3));
+      expect(find.text('Notifikation fra indlæsning 1'), findsNothing);
+      expect(find.text('Notifikation fra indlæsning 3'), findsOneWidget);
+
+      await tester.tap(find.text('Ulæste'));
+      await tester.pumpAndSettle();
+      await tester.tap(menu('Feed'));
+      await tester.pumpAndSettle();
+      await tester.tap(notifications);
+      await tester.pumpAndSettle();
+      expect(requests, hasLength(5));
+      expect(requests.last.url.queryParameters['unreadOnly'], 'true');
+      expect(requests.last.url.queryParameters['cursor'], isNull);
+
+      if (width > 720) {
+        await tester.tap(find.text('Notifikation fra indlæsning 5'));
+        await tester.pumpAndSettle();
+        await tester.tap(notifications);
+        await tester.pumpAndSettle();
+        expect(requests, hasLength(6));
+        expect(find.text('Notifikation fra indlæsning 6'), findsOneWidget);
+      }
+
+      await tester.pumpWidget(const SizedBox());
+      skins.dispose();
+    });
   }
 
   testWidgets('a token that cannot be saved still signs in, with a warning', (
