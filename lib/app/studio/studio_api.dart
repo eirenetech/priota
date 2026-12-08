@@ -28,9 +28,8 @@ class StudioGroups {
   /// `viewerMembership.isFavourite` (or a top-level `isFavourite`).
   static bool isFavourite(Group g) {
     final vm = g.raw['viewerMembership'];
-    if (vm is Map && vm['isFavourite'] is bool)
-      return vm['isFavourite'] as bool;
-    return g.raw['isFavourite'] == true;
+    final favourite = vm is Map ? vm['isFavourite'] : null;
+    return favourite is bool ? favourite : g.raw['isFavourite'] == true;
   }
 }
 

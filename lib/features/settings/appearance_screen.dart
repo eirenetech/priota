@@ -4,6 +4,7 @@ import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
 import 'package:priota/features/settings/settings_api.dart';
 import 'package:priota/features/settings/settings_frame.dart';
+import 'package:priota/features/settings/skin_picker.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/settings.dart';
@@ -12,8 +13,9 @@ import 'package:priota/ui/net_image.dart';
 const themeValues = ['light', 'dark', 'system'];
 const textSizes = ['small', 'normal', 'large', 'larger'];
 
-/// `/indstillinger/udseende`: theme, text size, bold text, high contrast and
-/// language (upstream `UdseendePage`).
+/// `/indstillinger/udseende`: Priota's skin (this device only, above the
+/// rest), then theme, text size, bold text, high contrast and language
+/// (upstream `UdseendePage`).
 ///
 /// Each choice is written to the account (`PATCH /me`), which every device
 /// adopts; a write that fails is put back and the card says so. Priota does
@@ -93,6 +95,8 @@ class _AppearanceScreenState extends State<AppearanceScreen> {
       section: SettingsSection.appearance,
       body: SettingsList(
         children: [
+          // Priota's skins, chosen on this device (lib/theme/).
+          const SkinPickerCard(),
           SettingsCard(
             heading: t.themeHeading,
             intro: t.themeIntro,

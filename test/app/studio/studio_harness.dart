@@ -2,7 +2,10 @@
 // the app's scopes and theme for a skin, at a window size.
 
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -174,6 +177,33 @@ Future<void> pumpStudioApp(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// The app's bundled skin catalog (assets/skins/catalog/), read from disk
+/// once and served at once: a real asset load would wait outside the
+/// widget test's fake clock.
+class CatalogBundle extends CachingAssetBundle {
+  static final _files = <String, String>{
+    for (final f in Directory('assets/skins/catalog').listSync())
+      if (f is File && f.path.endsWith('.json'))
+        'assets/skins/catalog/${f.uri.pathSegments.last}': f.readAsStringSync(),
+  };
+
+  @override
+  Future<ByteData> load(String key) {
+    final text = _files[key];
+    if (text == null) return Future.error(FlutterError('No asset $key'));
+    return SynchronousFuture(
+      ByteData.sublistView(Uint8List.fromList(utf8.encode(text))),
+    );
+  }
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) {
+    final text = _files[key];
+    if (text == null) return Future.error(FlutterError('No asset $key'));
+    return SynchronousFuture(text);
+  }
 }
 
 /// A skin controller showing [skin], without the bundled catalog loaded.
