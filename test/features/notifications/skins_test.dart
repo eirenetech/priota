@@ -63,7 +63,10 @@ void main() {
           size: Size(width, 900),
           skin: skin,
         );
-        expect(find.textContaining('kommenterede dit opslag'), findsNWidgets(2));
+        expect(
+          find.textContaining('kommenterede dit opslag'),
+          findsNWidgets(2),
+        );
         if (skin.isClassic) {
           expect(find.byType(SkinPanel), findsNothing);
           expect(find.byType(AppBar), findsOneWidget);
