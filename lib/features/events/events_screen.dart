@@ -6,8 +6,12 @@ import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
 import 'package:priota/features/events/events_api.dart';
 import 'package:priota/features/events/models.dart';
+import 'package:priota/features/events/nearby.dart';
 import 'package:priota/features/events/widgets/calendar_view.dart';
 import 'package:priota/features/events/widgets/event_card.dart';
+import 'package:priota/features/groups/locations.dart';
+import 'package:priota/l10n/app/events.dart';
+import 'package:priota/l10n/theta/c_group.dart';
 import 'package:priota/l10n/theta/events.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/states.dart';
@@ -16,8 +20,26 @@ import 'package:priota/theme/skin_widgets.dart';
 
 enum _Mode { list, calendar }
 
+/// The list's filters. [near] and [mine] are Priota's own, applied to the
+/// pages of `GET /events` here ([EventsPlace]); [attending] is the server's
+/// `?attending=me`; [all] is Theta's list as it comes.
+enum EventsScope { near, mine, attending, all }
+
+/// A filtered list reads pages until it has this many events to show…
+const _filteredPageTarget = 12;
+
+/// …or until it has read this many pages for one "Vis flere".
+const _filteredPageBudget = 5;
+
+/// The ids of the groups an event hangs off, its host among them.
+Set<int> eventGroupIds(ThetaEvent e) => {
+  for (final g in e.groups) g.id,
+  if (e.hostGroup != null) e.hostGroup!.id,
+};
+
 /// `/begivenheder`: every event the viewer may see, as a list (upcoming or
-/// past, cursor-paged) or a month calendar (the whole month, all pages).
+/// past, cursor-paged, "Nær dig" first) or a month calendar (the whole month,
+/// all pages).
 class EventsScreen extends StatefulWidget {
   const EventsScreen({super.key});
 
@@ -28,6 +50,11 @@ class EventsScreen extends StatefulWidget {
 class _EventsScreenState extends State<EventsScreen> {
   _Mode _mode = _Mode.list;
   bool _past = false;
+  EventsScope _scope = EventsScope.near;
+
+  /// The reader's area and groups; [EventsPlace.none] until read.
+  EventsPlace _place = EventsPlace.none;
+  bool _placeRead = false;
 
   // The list.
   final _events = <ThetaEvent>[];
@@ -57,7 +84,27 @@ class _EventsScreenState extends State<EventsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadList());
   }
 
-  Future<void> _loadList({bool more = false}) async {
+  bool get _signedIn => AppScope.read(context).me != null;
+
+  /// The filter in effect: signed out there is only Theta's list, and "Nær
+  /// dig" without an area shows the whole country (with a prompt).
+  EventsScope get _effectiveScope {
+    if (!_signedIn) return EventsScope.all;
+    if (_scope == EventsScope.near && !_place.hasOrigin) return EventsScope.all;
+    return _scope;
+  }
+
+  bool Function(ThetaEvent)? get _filter => switch (_effectiveScope) {
+    EventsScope.near => (e) => _place.isNear(
+      eventGroupIds(e),
+      e.point?.lat,
+      e.point?.lng,
+    ),
+    EventsScope.mine => (e) => _place.isMine(eventGroupIds(e)),
+    _ => null,
+  };
+
+  Future<void> _loadList({bool more = false, bool fresh = false}) async {
     final gen = more ? _generation : ++_generation;
     setState(() {
       if (more) {
@@ -68,16 +115,42 @@ class _EventsScreenState extends State<EventsScreen> {
       }
     });
     try {
-      final page = await _api.events(
-        past: _past,
-        cursor: more ? _cursor : null,
-      );
+      if (!more && (!_placeRead || fresh)) {
+        final me = AppScope.read(context).me;
+        final place = await loadEventsPlace(_api, me?.id, fresh: fresh);
+        if (!mounted || gen != _generation) return;
+        _place = place;
+        _placeRead = true;
+      }
+      final filter = _filter;
+      final attending = _effectiveScope == EventsScope.attending;
+      final found = <ThetaEvent>[];
+      String? cursor = more ? _cursor : null;
+      var hasMore = false;
+      var pages = 0;
+      do {
+        final page = await _api.events(
+          past: _past,
+          attending: attending,
+          cursor: cursor,
+          // Filtered here: read big pages.
+          limit: filter == null ? null : 100,
+        );
+        if (!mounted || gen != _generation) return;
+        pages++;
+        found.addAll(filter == null ? page.items : page.items.where(filter));
+        cursor = page.nextCursor;
+        hasMore = page.hasMore && cursor != null;
+      } while (filter != null &&
+          hasMore &&
+          found.length < _filteredPageTarget &&
+          pages < _filteredPageBudget);
       if (!mounted || gen != _generation) return;
       setState(() {
         if (!more) _events.clear();
-        _events.addAll(page.items);
-        _cursor = page.nextCursor;
-        _hasMore = page.hasMore && page.nextCursor != null;
+        _events.addAll(found);
+        _cursor = cursor;
+        _hasMore = hasMore;
         _loading = false;
         _loadingMore = false;
       });
@@ -127,7 +200,28 @@ class _EventsScreenState extends State<EventsScreen> {
     if (m == _Mode.calendar) _loadMonth();
   }
 
-  Future<void> _refresh() => _mode == _Mode.list ? _loadList() : _loadMonth();
+  Future<void> _refresh() =>
+      _mode == _Mode.list ? _loadList(fresh: true) : _loadMonth();
+
+  void _setScope(EventsScope s) {
+    if (s == _scope) return;
+    setState(() => _scope = s);
+    _loadList();
+  }
+
+  /// Opens the profile's editor for its area, and measures again after.
+  Future<void> _pickArea() async {
+    final me = AppScope.read(context).me;
+    if (me == null) return;
+    await context.push('/profil/${me.id}?rediger=1');
+    if (mounted) _loadList(fresh: true);
+  }
+
+  /// "ca. 25 km" from the reader's area, when both have a place.
+  String? _distance(ThetaEvent e) {
+    final km = _place.kmTo(e.point?.lat, e.point?.lng);
+    return km == null ? null : formatDistance(context, km * 1000, true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -222,7 +316,34 @@ class _EventsScreenState extends State<EventsScreen> {
   List<Widget> _list(BuildContext context, double width) {
     final t = EventsMessages.of(context);
     final tg = GroupsMessages.of(context);
+    final a = AppEventsMessages.of(context);
+    final scope = _effectiveScope;
     return [
+      if (_signedIn) ...[
+        _scopes(context),
+        const SizedBox(height: 8),
+        if (_placeRead && _scope == EventsScope.near)
+          if (_place.hasOrigin)
+            Text(
+              a.nearCaption(
+                kNearKm.round(),
+                locationLabel(context, _place.area!),
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
+            )
+          else
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(a.nearAreaPrompt),
+                TextButton(
+                  onPressed: _pickArea,
+                  child: Text(CGroupMessages.of(context).nearAreaPick),
+                ),
+              ],
+            ),
+        const SizedBox(height: 12),
+      ],
       Semantics(
         label: tg.showWhichEvents,
         child: SegmentedButton<bool>(
@@ -242,6 +363,19 @@ class _EventsScreenState extends State<EventsScreen> {
         const LoadingView()
       else if (_error != null)
         ErrorView(error: _error!, onRetry: _loadList)
+      else if (_events.isEmpty && scope != EventsScope.all)
+        EmptyView(
+          icon: Icons.calendar_today_outlined,
+          text: switch (scope) {
+            EventsScope.near => a.noneNear(kNearKm.round()),
+            EventsScope.mine => a.noneMine,
+            _ => a.noneAttending,
+          },
+          action: TextButton(
+            onPressed: () => _setScope(EventsScope.all),
+            child: Text(a.seeAll),
+          ),
+        )
       else if (_events.isEmpty)
         EmptyView(
           icon: Icons.calendar_today_outlined,
@@ -281,7 +415,10 @@ class _EventsScreenState extends State<EventsScreen> {
                 if (c > 0) const SizedBox(width: 12),
                 Expanded(
                   child: i + c < _events.length
-                      ? EventCard(event: _events[i + c])
+                      ? EventCard(
+                          event: _events[i + c],
+                          distance: _distance(_events[i + c]),
+                        )
                       : const SizedBox.shrink(),
                 ),
               ],
@@ -291,5 +428,28 @@ class _EventsScreenState extends State<EventsScreen> {
       );
     }
     return Column(children: rows);
+  }
+
+  /// Nær dig · Mine grupper · Jeg deltager · Hele landet.
+  Widget _scopes(BuildContext context) {
+    final a = AppEventsMessages.of(context);
+    final labels = {
+      EventsScope.near: a.scopeNear,
+      EventsScope.mine: a.scopeMine,
+      EventsScope.attending: a.scopeAttending,
+      EventsScope.all: a.scopeAll,
+    };
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final MapEntry(key: s, value: label) in labels.entries)
+          ChoiceChip(
+            label: Text(label),
+            selected: _scope == s,
+            onSelected: (_) => _setScope(s),
+          ),
+      ],
+    );
   }
 }

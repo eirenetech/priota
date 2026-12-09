@@ -17,6 +17,7 @@ import 'package:priota/core/api/models.dart';
 import 'package:priota/core/api/theta_api.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
+import 'package:priota/features/events/nearby.dart';
 import 'package:priota/features/feed/feed_api.dart';
 import 'package:priota/features/feed/feed_aside.dart';
 import 'package:priota/features/feed/feed_studio.dart';
@@ -221,7 +222,9 @@ class _GroupsFeedState extends State<GroupsFeed> {
     if (!mounted) return;
     final api = _api;
     try {
-      final events = await api.fetchUpcomingEvents();
+      // Near the reader first, not the next event anywhere in Denmark.
+      final place = await loadEventsPlace(api, AppScope.read(context).me?.id);
+      final events = await api.fetchFeedEvents(place);
       if (mounted) setState(() => _events = events);
     } on ApiException {
       if (mounted) setState(() => _events = const []);

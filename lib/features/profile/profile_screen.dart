@@ -7,6 +7,9 @@ import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/upload.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/util/desktop.dart';
+import 'package:priota/features/events/nearby.dart';
+import 'package:priota/features/groups/location_picker.dart';
+import 'package:priota/features/groups/locations.dart';
 import 'package:priota/features/profile/models.dart';
 import 'package:priota/features/profile/profile_api.dart';
 import 'package:priota/features/profile/profile_links.dart';
@@ -55,6 +58,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _lastName = TextEditingController();
   final _bio = TextEditingController();
   List<ProfileLinkDraft> _links = [];
+
+  /// The area being edited (`kommune:0630`), as the web's LocationPicker.
+  String? _baseLocation;
   bool _showLinkErrors = false;
   bool _saving = false;
   bool _uploading = false;
@@ -117,6 +123,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _lastName.text = p.lastName ?? '';
     _bio.text = p.bioText ?? '';
     _links = linkDrafts(p.links);
+    _baseLocation = p.baseLocation;
     _showLinkErrors = false;
   }
 
@@ -162,7 +169,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         // Only when edited.
         if (linksDiffer(p.links, list))
           'links': [for (final l in list) l.toJson()],
+        if (_baseLocation != p.baseLocation) 'baseLocation': _baseLocation,
       });
+      // "Nær dig" among the events measures from this area.
+      forgetEventsPlace(auth.api);
       if (!mounted) return;
       setState(() {
         _editing = false;
@@ -520,6 +530,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
             padding: const EdgeInsets.only(top: 6),
             child: Text(p.bioText!, style: theme.textTheme.bodyMedium),
           ),
+        if (tokenLabel(context, p.baseLocation) case final place?)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.place_outlined,
+                  size: 16,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    place,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         if (links.isNotEmpty)
           Semantics(
             label: tl.heading,
@@ -604,6 +637,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             hintText: t.bioPlaceholder,
             border: const OutlineInputBorder(),
           ),
+        ),
+        const SizedBox(height: 16),
+        Text(t.location, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 6),
+        LocationPicker(
+          value: _baseLocation,
+          onChanged: (v) => setState(() => _baseLocation = v),
         ),
         const SizedBox(height: 16),
         Text(tl.heading, style: Theme.of(context).textTheme.titleSmall),

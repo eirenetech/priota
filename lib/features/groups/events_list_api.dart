@@ -15,6 +15,10 @@ class GroupEventItem {
     this.coverUrl,
     this.going = 0,
     this.hasMoreDates = false,
+    this.lat,
+    this.lng,
+    this.groupIds = const {},
+    this.myRsvp,
   });
 
   factory GroupEventItem.fromJson(Json j) {
@@ -23,6 +27,11 @@ class GroupEventItem {
     String? str(Object? v) => v is String && v.isNotEmpty ? v : null;
     final rsvp = j['rsvpSummary'];
     final series = j['series'];
+    final point = j['point'];
+    double? deg(String k) =>
+        point is Json && point[k] is num ? (point[k] as num).toDouble() : null;
+    int? id(Object? g) =>
+        g is Json && g['id'] is num ? (g['id'] as num).toInt() : null;
     return GroupEventItem(
       raw: j,
       id: j['id'] is num ? (j['id'] as num).toInt() : 0,
@@ -36,6 +45,14 @@ class GroupEventItem {
           ? (rsvp['going'] as num).toInt()
           : 0,
       hasMoreDates: series is Json,
+      lat: deg('lat'),
+      lng: deg('lng'),
+      groupIds: {
+        for (final g in (j['groups'] is List ? j['groups'] as List : const []))
+          ?id(g),
+        ?id(j['hostGroup']),
+      },
+      myRsvp: str(j['myRsvp']),
     );
   }
 
@@ -49,6 +66,16 @@ class GroupEventItem {
   final String? coverUrl;
   final int going;
   final bool hasMoreDates;
+
+  /// The event's pin, when it has one.
+  final double? lat;
+  final double? lng;
+
+  /// The groups it hangs off, its host among them.
+  final Set<int> groupIds;
+
+  /// The reader's answer: `going`, `interested`, `not_going`, or null.
+  final String? myRsvp;
 }
 
 extension GroupEventsApi on ApiClient {

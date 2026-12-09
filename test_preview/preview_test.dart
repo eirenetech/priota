@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
+import 'package:priota/features/events/widgets/event_map.dart';
 import 'package:priota/main.dart';
 import 'package:priota/theme/skin.dart';
 import 'package:priota/theme/skin_controller.dart';
@@ -78,6 +79,7 @@ const pages = {
   'beskeder': '/beskeder',
   'samtale': '/beskeder/1',
   'notifikationer': '/notifikationer',
+  'begivenheder': '/begivenheder',
   'begivenhed': '/begivenheder/201',
   'udseende': '/indstillinger/udseende',
 };
@@ -98,6 +100,8 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   setUpAll(() async {
+    // No map tiles offline: the map draws its frame and the pin.
+    EventMap.showTiles = false;
     await loadFonts();
     await initializeDateFormatting('da');
     await initializeDateFormatting('en_GB');

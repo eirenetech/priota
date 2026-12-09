@@ -16,8 +16,6 @@ import 'package:priota/features/groups/groups_api.dart';
 import 'package:priota/features/groups/locations.dart';
 import 'package:priota/features/groups/models.dart';
 import 'package:priota/features/groups/widgets.dart';
-import 'package:priota/l10n/app/groups.dart';
-import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/c_group.dart';
 import 'package:priota/l10n/theta/common.dart';
 import 'package:priota/l10n/theta/format.dart';
@@ -27,25 +25,6 @@ import 'package:priota/theme/skin_widgets.dart';
 
 /// The orders of the explore list; `nearest` is "Nærmest" (`GET /groups/near`).
 const exploreSorts = ['recommended', 'largest', 'newest', 'nearest'];
-
-/// "1,2 km", "350 m", "ca. 12 km" (upstream `formatDistance`).
-String formatDistance(BuildContext context, double meters, bool approximate) {
-  final rounded = (meters / 50).round() * 50;
-  String text;
-  if (rounded < 1000) {
-    text = '$rounded m';
-  } else {
-    final tenths = (meters / 100).round() / 10;
-    final n = tenths >= 10
-        ? '${(meters / 1000).round()}'
-        : tenths.toStringAsFixed(1);
-    text =
-        '${appLocaleOf(context) == AppLocale.en ? n : n.replaceAll('.', ',')} km';
-  }
-  return approximate
-      ? '${GroupsExploreAppMessages.of(context).approx} $text'
-      : text;
-}
 
 class GroupsScreen extends StatefulWidget {
   const GroupsScreen({super.key});

@@ -10,9 +10,17 @@ import 'package:priota/theme/skin_widgets.dart';
 /// One event in a list (`EventCard`): cover with its date and badges, when,
 /// title, place, who is coming, the discussion's size and its groups.
 class EventCard extends StatelessWidget {
-  const EventCard({super.key, required this.event, this.moreDates = false});
+  const EventCard({
+    super.key,
+    required this.event,
+    this.moreDates = false,
+    this.distance,
+  });
 
   final ThetaEvent event;
+
+  /// How far it is from the reader's area ("ca. 25 km"), after the place.
+  final String? distance;
 
   /// A list that shows a series by its next date says how many follow.
   final bool moreDates;
@@ -36,8 +44,9 @@ class EventCard extends StatelessWidget {
       if (e.postCount > 0) t.posts(e.postCount),
     ].join(' · ');
 
+    final place = placeLine(e.location, distance);
     if (!context.skin.isClassic) {
-      return _SkinEventRow(event: e, line: countLine);
+      return _SkinEventRow(event: e, line: countLine, place: place);
     }
 
     return Card(
@@ -98,7 +107,7 @@ class EventCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (e.location != null && e.location!.isNotEmpty)
+                  if (place != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Row(
@@ -111,7 +120,7 @@ class EventCard extends StatelessWidget {
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
-                              e.location!,
+                              place,
                               style: theme.textTheme.bodySmall,
                             ),
                           ),
@@ -163,10 +172,15 @@ class EventCard extends StatelessWidget {
 /// panel with the date chip, the title, when and where, who is coming, and
 /// the cover as a small picture at the end.
 class _SkinEventRow extends StatelessWidget {
-  const _SkinEventRow({required this.event, required this.line});
+  const _SkinEventRow({
+    required this.event,
+    required this.line,
+    required this.place,
+  });
 
   final ThetaEvent event;
   final String line;
+  final String? place;
 
   @override
   Widget build(BuildContext context) {
@@ -212,9 +226,9 @@ class _SkinEventRow extends StatelessWidget {
                       eventWhen(context, e.startsAt, e.endsAt),
                       style: muted,
                     ),
-                    if (e.location != null && e.location!.isNotEmpty)
+                    if (place != null)
                       Text(
-                        e.location!,
+                        place!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: muted,
@@ -261,4 +275,14 @@ class _SkinEventRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "Byens værksted · ca. 25 km": the place and the distance, either alone,
+/// or null when there is neither.
+String? placeLine(String? location, String? distance) {
+  final parts = [
+    if (location != null && location.trim().isNotEmpty) location.trim(),
+    ?distance,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
 }

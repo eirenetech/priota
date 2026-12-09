@@ -167,6 +167,48 @@ void main() {
     }
   }
 
+  testWidgets('the featured event is near the reader, not across Denmark', (
+    tester,
+  ) async {
+    final log = <http.Request>[];
+    await pumpSkinned(
+      tester,
+      const FeedScreen(),
+      skin: Skins.futuristic,
+      size: const Size(1280, 900),
+      client: fakeApi(log, (req, path) {
+        if (path == '/feed') return feedPage([entry(1)]);
+        if (path == '/users/1') {
+          return ok({...userJson(1, 'Test'), 'baseLocation': 'kommune:0630'});
+        }
+        if (path == '/events') {
+          return list([
+            {
+              ...eventJson(41, 'Foredrag i København', '2026-12-10T16:00:00Z'),
+              'point': {'lat': 55.676, 'lng': 12.568},
+            },
+            {
+              ...eventJson(42, 'Loppemarked i Vejle', '2026-12-12T09:00:00Z'),
+              'point': {'lat': 55.71, 'lng': 9.53},
+            },
+          ]);
+        }
+        return null;
+      }),
+    );
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(
+      find.descendant(
+        of: find.byType(FeedFeaturedEvent),
+        matching: find.text('Loppemarked i Vejle'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Foredrag i København'), findsNothing);
+    expect(log.map(apiPath), contains('/users/1'));
+  });
+
   testWidgets('without upcoming events there is no featured card', (
     tester,
   ) async {

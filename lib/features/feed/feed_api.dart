@@ -4,6 +4,7 @@
 
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/api/models.dart';
+import 'package:priota/features/events/nearby.dart';
 import 'package:priota/features/groups/events_list_api.dart';
 
 export 'package:priota/features/groups/events_list_api.dart'
@@ -243,6 +244,18 @@ extension FeedSkinApi on ApiClient {
     return Paged.fromResponse(res, GroupEventItem.fromJson).items;
   }
 
+  /// The feed's events for the reader at [place] ([pickFeedEvents]), from
+  /// the next [scan] events in the whole country.
+  Future<List<GroupEventItem>> fetchFeedEvents(
+    EventsPlace place, {
+    int count = 4,
+    int scan = 50,
+  }) async => pickFeedEvents(
+    await fetchUpcomingEvents(limit: scan),
+    place,
+    count: count,
+  );
+
   /// `GET /groups?sort=recommended`: a few groups the reader is not in.
   Future<List<Group>> fetchSuggestedGroups({int count = 3}) async {
     final res = await get(
@@ -254,4 +267,29 @@ extension FeedSkinApi on ApiClient {
       Group.fromJson,
     ).items.where((g) => g.membershipStatus == null).take(count).toList();
   }
+}
+
+/// The feed's featured event and "På kalenderen", from [events] in date
+/// order: first what the reader goes to or might, then their groups', then
+/// what is pinned within [kNearKm] of their area, each in date order. Other
+/// events far away are left out; without an area there is nothing to measure,
+/// and they follow as Theta lists them.
+List<GroupEventItem> pickFeedEvents(
+  List<GroupEventItem> events,
+  EventsPlace place, {
+  int count = 4,
+}) {
+  int? rank(GroupEventItem e) {
+    if (e.myRsvp == 'going' || e.myRsvp == 'interested') return 0;
+    if (place.isMine(e.groupIds)) return 1;
+    final km = place.kmTo(e.lat, e.lng);
+    if (km != null && km <= kNearKm) return 2;
+    return place.hasOrigin ? null : 3;
+  }
+
+  final ranked = [
+    for (final (i, e) in events.indexed)
+      if (rank(e) case final r?) (rank: r, index: i, event: e),
+  ]..sort((a, b) => a.rank != b.rank ? a.rank - b.rank : a.index - b.index);
+  return [for (final r in ranked.take(count)) r.event];
 }

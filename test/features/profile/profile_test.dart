@@ -313,10 +313,57 @@ void main() {
       expect(body['firstName'], 'Testine');
       expect(body['lastName'], 'Testesen');
       expect(body.containsKey('links'), isFalse);
+      // The area is sent only when it was changed.
+      expect(body.containsKey('baseLocation'), isFalse);
       expect(find.text('Profilen er gemt.'), findsOneWidget);
       // Own profile: Indstillinger and Log ud under the card.
       expect(find.text('Indstillinger'), findsOneWidget);
       expect(find.text('Log ud'), findsOneWidget);
+    });
+
+    testWidgets('the area is chosen, saved and shown', (tester) async {
+      var area = 'kommune:0101';
+      final theta = FakeTheta((req, path) {
+        if (path == '/users/1') {
+          return ok({
+            ...profileJson(1, name: 'Test Testesen', own: true),
+            'baseLocation': area,
+          });
+        }
+        if (path == '/me' && req.method == 'PATCH') {
+          area = FakeTheta.body(req)['baseLocation'] as String;
+          return ok(meJson());
+        }
+        return null;
+      });
+      await pumpRoutes(
+        tester,
+        theta,
+        routes: profileRoutes,
+        location: '/profil/1?rediger=1',
+      );
+      expect(find.text('Placering'), findsOneWidget);
+      expect(find.text('Københavns Kommune'), findsOneWidget);
+      // Clear it, search, and choose another.
+      await tester.tap(find.byTooltip('Ryd'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Søg region, kommune eller postnummer…'),
+        'Vejle',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vejle Kommune'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Gem'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gem'));
+      await tester.pumpAndSettle();
+      expect(
+        FakeTheta.body(theta.last('/me', 'PATCH'))['baseLocation'],
+        'kommune:0630',
+      );
+      // The profile shows its area.
+      expect(find.text('Vejle Kommune'), findsOneWidget);
     });
 
     testWidgets('a 400 px window lays out, editor too', (tester) async {

@@ -8,6 +8,7 @@ import 'package:priota/core/api/api_client.dart';
 import 'package:priota/features/groups/explore_api.dart';
 import 'package:priota/features/groups/explore_map.dart';
 import 'package:priota/features/groups/groups_screen.dart';
+import 'package:priota/features/groups/locations.dart';
 
 import 'helpers.dart';
 

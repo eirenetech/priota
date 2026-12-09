@@ -295,12 +295,15 @@ Map<String, Object?> event(
   int days,
   int hour,
   String location,
-  Map<String, Object?> g,
-) => {
+  Map<String, Object?> g, {
+  (double, double)? at,
+  String? rsvp = 'going',
+}) => {
   'id': id,
   'title': title,
   'description': '$title i $location.',
   'location': location,
+  'point': at == null ? null : {'lat': at.$1, 'lng': at.$2},
   'startsAt': _at(days, hour),
   'endsAt': _at(days, hour + 3),
   'isPublic': true,
@@ -308,17 +311,64 @@ Map<String, Object?> event(
     groupSummary(g['id']! as int, g['slug']! as String, g['name']! as String),
   ],
   'rsvpSummary': {'goingCount': 14, 'interestedCount': 6, 'notGoingCount': 1},
-  'myRsvp': 'going',
+  'myRsvp': rsvp,
   'goingAvatars': [maja, jonas],
   'commentCount': 3,
   'postCount': 1,
   'can': {'rsvp': true, 'rsvpGoing': true},
 };
 
+/// A group Sofie is not in, far from Aarhus: "Nær dig" leaves its event out.
+final _farGroup = groupSummary(90, 'musik-kbh', 'Musik i København');
+
 final events = [
-  event(201, 'Åbent værksted', 2, 17, 'Byens værksted, Vestergade', groups[1]),
-  event(202, 'Søndagstur i skoven', 5, 10, 'Marselisborgskoven', groups[0]),
-  event(203, 'Fællesspisning', 7, 18, 'Folkestedet', groups[2]),
+  event(
+    201,
+    'Åbent værksted',
+    2,
+    17,
+    'Byens værksted, Vestergade',
+    groups[1],
+    at: (56.1567, 10.2049),
+  ),
+  event(
+    205,
+    'Koncert på havnen',
+    3,
+    19,
+    'Godsbanen, Aarhus',
+    _farGroup,
+    at: (56.1527, 10.1965),
+    rsvp: null,
+  ),
+  event(
+    204,
+    'Vinterkoncert i København',
+    4,
+    20,
+    'Koncerthuset, København',
+    _farGroup,
+    at: (55.6626, 12.5891),
+    rsvp: null,
+  ),
+  event(
+    202,
+    'Søndagstur i skoven',
+    5,
+    10,
+    'Marselisborgskoven',
+    groups[0],
+    at: (56.1295, 10.2134),
+  ),
+  event(
+    203,
+    'Fællesspisning',
+    7,
+    18,
+    'Folkestedet',
+    groups[2],
+    at: (56.1588, 10.2117),
+  ),
 ];
 
 Map<String, Object?> message(
@@ -547,6 +597,8 @@ MockClient demoTheta() => MockClient((req) async {
   final q = req.url.queryParameters;
   if (req.method != 'GET') return _json(<String, Object?>{});
   if (path == '/me') return _json(me);
+  // Sofie's profile: her area is Aarhus (events "Nær dig" measure from it).
+  if (path == '/users/1') return _json({...me, 'baseLocation': 'kommune:0751'});
   if (path == '/feed') {
     return _json([
       for (final p in posts) {'sortedAt': p['bumpedAt'], 'post': p},

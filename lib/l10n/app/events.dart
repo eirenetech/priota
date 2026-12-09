@@ -20,6 +20,16 @@ class AppEventsMessages {
     required this.removeAttachment,
     required this.moreActions,
     required this.dateOf,
+    required this.scopeNear,
+    required this.scopeMine,
+    required this.scopeAttending,
+    required this.scopeAll,
+    required this.nearCaption,
+    required this.nearAreaPrompt,
+    required this.noneNear,
+    required this.noneMine,
+    required this.noneAttending,
+    required this.seeAll,
   });
 
   /// The tile provider's credit under every map (OSM's licence asks for it).
@@ -55,6 +65,27 @@ class AppEventsMessages {
   /// A date field's accessible name with its value: "Dato: 4. dec. 2026".
   final String Function(String label, String value) dateOf;
 
+  /// The list's filters (Theta's `GET /events` has none for place; Priota
+  /// measures from the profile's area, lib/features/events/nearby.dart).
+  final String scopeNear;
+  final String scopeMine;
+  final String scopeAttending;
+  final String scopeAll;
+
+  /// Under the filters with "Nær dig": what it covers.
+  final String Function(int km, String area) nearCaption;
+
+  /// "Nær dig" without an area on the profile.
+  final String nearAreaPrompt;
+
+  /// The empty lists of each filter.
+  final String Function(int km) noneNear;
+  final String noneMine;
+  final String noneAttending;
+
+  /// Switches an empty filtered list to "Hele landet".
+  final String seeAll;
+
   static final da = AppEventsMessages._(
     mapAttribution: '© OpenStreetMap-bidragydere',
     pickDate: 'Vælg dato',
@@ -67,6 +98,19 @@ class AppEventsMessages {
     removeAttachment: 'Fjern vedhæftning',
     moreActions: 'Flere handlinger',
     dateOf: (label, value) => '$label: $value',
+    scopeNear: 'Nær dig',
+    scopeMine: 'Mine grupper',
+    scopeAttending: 'Jeg deltager',
+    scopeAll: 'Hele landet',
+    nearCaption: (km, area) =>
+        'Inden for $km km af $area, og alt i dine grupper.',
+    nearAreaPrompt:
+        'Vælg dit område på din profil for at se begivenheder nær dig. '
+        'Indtil da ser du hele landet.',
+    noneNear: (km) => 'Ingen begivenheder inden for $km km af dit område.',
+    noneMine: 'Ingen begivenheder i dine grupper.',
+    noneAttending: 'Du har ikke sagt ja eller måske til nogen begivenheder.',
+    seeAll: 'Se hele landet',
   );
 
   static final en = AppEventsMessages._(
@@ -81,6 +125,19 @@ class AppEventsMessages {
     removeAttachment: 'Remove attachment',
     moreActions: 'More actions',
     dateOf: (label, value) => '$label: $value',
+    scopeNear: 'Near you',
+    scopeMine: 'My groups',
+    scopeAttending: 'I\'m going',
+    scopeAll: 'All of Denmark',
+    nearCaption: (km, area) =>
+        'Within $km km of $area, and everything in your groups.',
+    nearAreaPrompt:
+        'Choose your area on your profile to see events near you. '
+        'Until then you see all of Denmark.',
+    noneNear: (km) => 'No events within $km km of your area.',
+    noneMine: 'No events in your groups.',
+    noneAttending: 'You haven\'t said going or maybe to any events.',
+    seeAll: 'See all of Denmark',
   );
 
   static final kl = da;
