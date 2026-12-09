@@ -173,7 +173,6 @@ class FeedFeaturedEvent extends StatelessWidget {
                     else
                       GlassSurface(
                         radius: 8,
-                        blur: 7,
                         tint: const Color(0x723b493d),
                         child: labelRow,
                       ),
@@ -239,7 +238,7 @@ class FeedFeaturedEvent extends StatelessWidget {
         borderRadius: BorderRadius.circular(23),
         boxShadow: const [BoxShadow(color: Color(0x497e43ba), blurRadius: 28)],
       ),
-      child: GlassSurface(radius: 23, blur: 8, child: poster),
+      child: GlassSurface(radius: 23, child: poster),
     );
   }
 }

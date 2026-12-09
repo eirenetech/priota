@@ -12,7 +12,7 @@ enum SkinMaterial {
   /// Klassisk: Material cards and colours, as Priota always looked.
   plain,
 
-  /// Translucent glass with a blurred backdrop and lit rims.
+  /// Translucent glass with lit rims and a softly lit backdrop.
   glass,
 
   /// Cut paper with torn edges, fibres, folds and tape.
