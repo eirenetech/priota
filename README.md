@@ -25,9 +25,10 @@ flutter test
 Flutter web virker ikke, fordi serveren kun sender login-tokenet til
 klienter, der ikke sender en `Origin`-header.
 
-## Test på macOS, udgiv til Linux
+## Test på macOS, udgiv til Linux og Android
 
-Priota **testes som macOS-app** og **udgives til Linux**.
+Priota **testes som macOS-app** og **udgives til Linux og Android**
+(Android-APK'en virker også på Sailfish OS med Android App Support).
 
 **Test på Mac:**
 
@@ -49,15 +50,15 @@ Mac. [.github/workflows/linux-release.yml](.github/workflows/linux-release.yml):
 
 ```sh
 # husk at hæve version i pubspec.yaml først
-git tag v1.0.3 && git push origin v1.0.3
+git tag v1.0.4 && git push origin v1.0.4
 ```
 
-**Pakken** (`priota-v1.0.3-linux-x64.tar.gz`) indeholder appen, ikoner, licens (`LICENSE`, `NOTICE`),
+**Pakken** (`priota-v1.0.4-linux-x64.tar.gz`) indeholder appen, ikoner, licens (`LICENSE`, `NOTICE`),
 en menu-genvej og `install.sh`. Brugeren installerer uden sudo:
 
 ```sh
-tar xzf priota-v1.0.3-linux-x64.tar.gz
-cd priota-v1.0.3-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
+tar xzf priota-v1.0.4-linux-x64.tar.gz
+cd priota-v1.0.4-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
 ```
 
 Den kræver GTK 3, libsecret (`libsecret-1-0`) og GStreamer (lydbeskeder og
@@ -72,6 +73,21 @@ sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev
   libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 flutter build linux --release   # → build/linux/x64/release/bundle/priota
 ```
+
+**Android-udgivelse:** APK'en bygges på Mac og lægges på den samme GitHub
+Release, når Linux-workflowet har lavet den:
+
+```sh
+flutter build apk --release     # → build/app/outputs/flutter-apk/app-release.apk
+```
+
+Release-bygget signeres med nøglen, som `android/key.properties` peger på.
+Filen og nøglen er aldrig i git. Uden den signeres med debug-nøglen, og så
+kan brugerne ikke opdatere oven på en rigtig udgivelse. Mist ikke nøglen.
+
+APK'en kræver Android 7 (API 24) og ingen Google-tjenester. Den virker på
+Sailfish OS med Android App Support (Android 13). Oplæsning findes ikke på
+Android.
 
 ## Desktop-tilpasninger
 
