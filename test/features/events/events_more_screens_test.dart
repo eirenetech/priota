@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:priota/features/events/widgets/event_card.dart';
 import 'package:priota/features/events/widgets/event_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -288,6 +289,45 @@ void main() {
     expect(find.text('Fællesspisning i gården'), findsWidgets);
   });
 
+  testWidgets('a phone: the events start in the top fifth of the screen', (
+    tester,
+  ) async {
+    await window(tester, const Size(390, 844));
+    final fake = FakeTheta({
+      // Vejle, so "Nær dig" has its caption.
+      'GET /users/1': (r) => jsonResponse(
+        envelope({...user(1, 'Test Testesen'), 'baseLocation': 'kommune:0630'}),
+      ),
+      'GET /events': (r) => jsonResponse(
+        envelope([
+          for (final id in [9, 10])
+            {
+              ...eventJson(id),
+              'point': {'lat': 55.70, 'lng': 9.53},
+            },
+        ], page: pageOf()),
+      ),
+    });
+    await tester.pumpWidget(eventsApp(fake, '/begivenheder'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Inden for 50 km'), findsOneWidget);
+    final top = tester.getTopLeft(find.byType(EventCard).first).dy;
+    expect(top, lessThan(844 * 0.2));
+    expect(find.byTooltip('Kalendervisning'), findsOneWidget);
+    expect(find.byTooltip('Opret begivenhed'), findsOneWidget);
+
+    // Tidligere sits at the end of the filter row, scrolled to.
+    await tester.ensureVisible(find.text('Tidligere'));
+    await tester.tap(find.text('Tidligere'));
+    await tester.pumpAndSettle();
+    expect(
+      fake.calls('GET', '/events').last.url.queryParameters['past'],
+      'true',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a narrow window: list, detail and form lay out', (tester) async {
     await window(tester, const Size(400, 900));
     final fake = FakeTheta({
@@ -306,7 +346,7 @@ void main() {
     });
     await tester.pumpWidget(eventsApp(fake, '/begivenheder'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Kalendervisning'));
+    await tester.tap(find.byTooltip('Kalendervisning'));
     await tester.pumpAndSettle();
     await tester.pumpWidget(eventsApp(fake, '/begivenheder/9'));
     await tester.pumpAndSettle();

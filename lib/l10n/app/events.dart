@@ -75,7 +75,7 @@ class AppEventsMessages {
   /// Under the filters with "Nær dig": what it covers.
   final String Function(int km, String area) nearCaption;
 
-  /// "Nær dig" without an area on the profile.
+  /// "Nær dig" without an area on the profile, beside "Vælg område".
   final String nearAreaPrompt;
 
   /// The empty lists of each filter.
@@ -104,9 +104,7 @@ class AppEventsMessages {
     scopeAll: 'Hele landet',
     nearCaption: (km, area) =>
         'Inden for $km km af $area, og alt i dine grupper.',
-    nearAreaPrompt:
-        'Vælg dit område på din profil for at se begivenheder nær dig. '
-        'Indtil da ser du hele landet.',
+    nearAreaPrompt: 'Du ser hele landet, indtil du vælger dit område.',
     noneNear: (km) => 'Ingen begivenheder inden for $km km af dit område.',
     noneMine: 'Ingen begivenheder i dine grupper.',
     noneAttending: 'Du har ikke sagt ja eller måske til nogen begivenheder.',
@@ -131,9 +129,7 @@ class AppEventsMessages {
     scopeAll: 'All of Denmark',
     nearCaption: (km, area) =>
         'Within $km km of $area, and everything in your groups.',
-    nearAreaPrompt:
-        'Choose your area on your profile to see events near you. '
-        'Until then you see all of Denmark.',
+    nearAreaPrompt: 'You see all of Denmark until you choose your area.',
     noneNear: (km) => 'No events within $km km of your area.',
     noneMine: 'No events in your groups.',
     noneAttending: 'You haven\'t said going or maybe to any events.',

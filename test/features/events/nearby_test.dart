@@ -257,7 +257,7 @@ void main() {
       await tester.pumpWidget(eventsApp(fake, '/begivenheder'));
       await tester.pumpAndSettle();
       expect(
-        find.textContaining('Vælg dit område på din profil'),
+        find.text('Du ser hele landet, indtil du vælger dit område.'),
         findsOneWidget,
       );
       expect(find.text('Foredrag i København'), findsOneWidget);

@@ -47,7 +47,12 @@ void main() {
           eventsApp(_fake(), '/begivenheder', skin: skin),
         );
         await tester.pumpAndSettle();
-        expect(find.byType(SkinPageHeading), findsOneWidget);
+        // A phone: the title in the app bar instead of the big heading.
+        expect(
+          find.byType(SkinPageHeading),
+          width < 600 ? findsNothing : findsOneWidget,
+        );
+        if (width < 600) expect(find.text('Begivenheder'), findsOneWidget);
         expect(find.byType(SkinDateChip), findsNWidgets(2));
         expect(find.text('Søndagstur i skoven'), findsOneWidget);
         expect(tester.takeException(), isNull);
