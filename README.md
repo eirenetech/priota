@@ -61,8 +61,10 @@ tar xzf priota-v1.0.4-linux-x64.tar.gz
 cd priota-v1.0.4-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
 ```
 
-Den kræver GTK 3, libsecret (`libsecret-1-0`) og GStreamer (lydbeskeder og
-lyd i opslag), som de fleste Linux-desktops har i forvejen. Login gemmes i systemets nøglering (GNOME Keyring eller
+Den kræver GTK 3, libsecret (`libsecret-1-0`) og GStreamer til lyd og video.
+På Ubuntu/Debian leverer `gstreamer1.0-plugins-good` og `gstreamer1.0-libav`
+understøttelse af MP4-video. Pakken `gstreamer1.0-plugins-bad` tilføjer
+understøttelse af HLS med MPEG-TS. Login gemmes i systemets nøglering (GNOME Keyring eller
 KWallet). Uden nøglering virker appen stadig, men man skal logge ind ved hver
 start, og appen siger det.
 

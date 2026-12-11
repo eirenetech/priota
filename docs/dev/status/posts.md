@@ -31,7 +31,7 @@ has been run against a real Theta server.
 | App cards: fields, badge, body, link, actions with confirm, result message | ✅ | |
 | Link previews (`GET /link-previews`, first non-mention link, `dismissedLinkPreviewUrl` honoured) | ✅ | Kinds drawn as one generic card. |
 | Images: grid + lightbox (arrows, keys, Escape, counter, alt text) | ✅ | No GIF pause, no comment side panel in the lightbox. |
-| Video: in-app player (`video_player`) off Linux; on Linux opens externally; processing/failed states; remove failed video / delete post | ✅ | HLS not preferred (MP4 `url` first). |
+| Video: in-app player on Linux (GStreamer), macOS, mobile and web; processing/failed states; remove failed video / delete post | ✅ | Tries MP4 first, then HLS if available. |
 | Audio (`audioplayers`): play/pause, seek, speed 1/1.5/2/0.5 | ✅ | No waveform. May need auth for private uploads (see requests). |
 | Pending post (`publishedAt == null`) status line | ✅ | |
 | `commentsLocked` (non-member on a public post) → join prompt | 🟡 | Shows the text and a link to the group; joining itself is the groups area's. |

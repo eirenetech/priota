@@ -8,6 +8,7 @@ import 'package:priota/core/util/format.dart';
 import 'package:priota/ui/rich_content.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/skin_parts.dart';
+import 'package:priota/ui/video_playback.dart';
 
 const kQuickEmojis = ['👍', '❤️', '😂', '😮', '😢', '🎉'];
 
@@ -173,7 +174,11 @@ class AttachmentsView extends StatelessWidget {
             subtitle: f.status == 'processing'
                 ? Text('${CAttachmentsMessages.of(context).processing}…')
                 : null,
-            onTap: f.url == null ? null : () => openLink(f.url!),
+            onTap: f.kind == 'video'
+                ? (f.status == 'ready' && (f.url != null || f.hlsUrl != null)
+                      ? () => playVideo(context, url: f.url, hlsUrl: f.hlsUrl)
+                      : null)
+                : (f.url == null ? null : () => openLink(f.url!)),
           ),
       ],
     );
@@ -253,7 +258,9 @@ class _ImageGrid extends StatelessWidget {
 
   void _openViewer(BuildContext context, Attachment a) {
     if (a.kind == 'video') {
-      if (a.url != null) openLink(a.url!);
+      if (a.status == 'ready') {
+        playVideo(context, url: a.url, hlsUrl: a.hlsUrl);
+      }
       return;
     }
     Navigator.of(context).push(
