@@ -11,9 +11,11 @@ import 'package:priota/modules/registry.dart';
 import 'package:priota/theme/skin_controller.dart';
 import 'package:priota/theme/skin_theme.dart';
 import 'package:priota/theme/surfaces.dart';
+import 'package:priota/ui/linux_video_player.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerLinuxVideoPlayer();
   await Future.wait([
     initializeDateFormatting('da'),
     initializeDateFormatting('en_GB'),
