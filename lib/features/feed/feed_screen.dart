@@ -29,6 +29,7 @@ import 'package:priota/l10n/app/feed.dart';
 import 'package:priota/l10n/app/skins_feed.dart';
 import 'package:priota/l10n/rich.dart';
 import 'package:priota/l10n/theta/feed.dart';
+import 'package:priota/features/settings/updates_screen.dart';
 import 'package:priota/l10n/theta/groups.dart';
 import 'package:priota/ui/dialogs.dart';
 import 'package:priota/ui/post_card.dart';
@@ -449,6 +450,7 @@ class _GroupsFeedState extends State<GroupsFeed> {
     final emptySlot =
         _slotSettled && _entries.isEmpty && !_hasMore && !_showWelcome;
     final top = <Widget>[
+      const UpdateNudge(),
       if (studio) ..._studioTop(context),
       if (_slotSettled)
         if (_showWelcome)

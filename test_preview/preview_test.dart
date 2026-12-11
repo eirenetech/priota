@@ -9,17 +9,21 @@
 // the real fonts (Roboto from the Flutter SDK for Klassisk, Manrope and
 // Bricolage for the skins) and the made-up Theta in demo_theta.dart.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
+import 'package:priota/core/update/update_controller.dart';
 import 'package:priota/features/events/widgets/event_map.dart';
 import 'package:priota/main.dart';
 import 'package:priota/theme/skin.dart';
@@ -82,7 +86,35 @@ const pages = {
   'begivenheder': '/begivenheder',
   'begivenhed': '/begivenheder/201',
   'udseende': '/indstillinger/udseende',
+  // With a newer Priota on GitHub (see _updates): the settings page and the
+  // feed's card.
+  'opdateringer': '/indstillinger/opdateringer',
+  'opdatering-feed': '/feed',
 };
+
+/// An update check that finds 1.0.99 for the update pages; none elsewhere.
+UpdateController? _updates(String page) => page.startsWith('opdater')
+    ? UpdateController(
+        platform: TargetPlatform.android,
+        currentVersion: kAppVersion,
+        client: () => MockClient(
+          (_) async => http.Response(
+            jsonEncode({
+              'tag_name': 'v1.0.99',
+              'html_url':
+                  'https://github.com/eirenetech/priota/releases/tag/v1.0.99',
+              'assets': [
+                {
+                  'name': 'priota-v1.0.99-android.apk',
+                  'browser_download_url': 'https://github.com/eirenetech/priota/releases/download/v1.0.99/priota-v1.0.99-android.apk',
+                },
+              ],
+            }),
+            200,
+          ),
+        ),
+      )
+    : null;
 
 const skins = [
   'klassisk',
@@ -131,14 +163,21 @@ void main() {
             final locale = LocaleController(auth);
             final skinsController = SkinController(bundle: rootBundle);
             // Assets load outside the test's fake clock, or they never arrive.
+            final updates = _updates(page.key);
             await tester.runAsync(() async {
               await locale.load();
               await skinsController.load();
+              await updates?.load();
             });
             expect(skinsController.skin.id, skinId);
 
             await tester.pumpWidget(
-              PriotaApp(auth: auth, locale: locale, skins: skinsController),
+              PriotaApp(
+                auth: auth,
+                locale: locale,
+                skins: skinsController,
+                updates: updates,
+              ),
             );
             await auth.bootstrap();
             await _settle(tester);

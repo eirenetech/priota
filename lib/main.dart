@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:priota/app/router.dart';
 import 'package:priota/core/auth/auth_controller.dart';
+import 'package:priota/core/update/update_controller.dart';
 import 'package:priota/core/locale_controller.dart';
 import 'package:priota/l10n/l10n.dart';
 import 'package:priota/l10n/theta/common.dart';
@@ -24,7 +27,18 @@ Future<void> main() async {
   // Optional modules (read-aloud now, dictation later): docs/plan/moduler.md.
   final modules = ModuleRegistry.standard();
   await Future.wait([locale.load(), skins.load(), modules.load()]);
-  runApp(PriotaApp(auth: auth, locale: locale, skins: skins, modules: modules));
+  // Whether there is a newer Priota (Linux and Android, unless switched off).
+  final updates = UpdateController();
+  runApp(
+    PriotaApp(
+      auth: auth,
+      locale: locale,
+      skins: skins,
+      modules: modules,
+      updates: updates,
+    ),
+  );
+  unawaited(updates.load());
   await auth.bootstrap();
 }
 
@@ -35,6 +49,7 @@ class PriotaApp extends StatefulWidget {
     required this.locale,
     this.skins,
     this.modules,
+    this.updates,
   });
 
   final AuthController auth;
@@ -46,6 +61,9 @@ class PriotaApp extends StatefulWidget {
   /// The optional modules; none when null (tests).
   final ModuleRegistry? modules;
 
+  /// The update check; none when null (tests).
+  final UpdateController? updates;
+
   @override
   State<PriotaApp> createState() => _PriotaAppState();
 }
@@ -55,6 +73,8 @@ class _PriotaAppState extends State<PriotaApp> {
   late final SkinController _skins = widget.skins ?? SkinController();
   late final ModuleRegistry _modules =
       widget.modules ?? ModuleRegistry(const []);
+  late final UpdateController _updates =
+      widget.updates ?? UpdateController.none();
 
   @override
   void dispose() {
@@ -70,85 +90,88 @@ class _PriotaAppState extends State<PriotaApp> {
         controller: widget.locale,
         child: ModuleScope(
           registry: _modules,
-          child: SkinScope(
-            controller: _skins,
-            child: ListenableBuilder(
-              listenable: Listenable.merge([
-                widget.auth,
-                widget.locale,
-                _skins,
-              ]),
-              builder: (context, _) {
-                final me = widget.auth.me;
-                final highContrast = me?.highContrast ?? false;
-                final skin = _skins.skin;
-                return MaterialApp.router(
-                  title: 'Priota',
-                  debugShowCheckedModeBanner: false,
-                  routerConfig: _router,
-                  // A skin switch is instant (as in the design prototype):
-                  // animating between Klassisk's and a skin's component themes
-                  // mixes text styles that cannot be interpolated.
-                  themeAnimationDuration: Duration.zero,
-                  locale: widget.locale.locale.locale,
-                  supportedLocales: supportedLocales,
-                  localizationsDelegates: localizationsDelegates,
-                  // The appearance the account chose (Indstillinger → Udseende),
-                  // shared with the web and Theta's app through `GET/PATCH /me`.
-                  // Glass skins are dark and paper skins light; Klassisk follows
-                  // the account.
-                  themeMode: switch (skin.fixedBrightness) {
-                    Brightness.dark => ThemeMode.dark,
-                    Brightness.light => ThemeMode.light,
-                    null => switch (me?.theme) {
-                      'light' => ThemeMode.light,
-                      'dark' => ThemeMode.dark,
-                      _ => ThemeMode.system,
+          child: UpdateScope(
+            controller: _updates,
+            child: SkinScope(
+              controller: _skins,
+              child: ListenableBuilder(
+                listenable: Listenable.merge([
+                  widget.auth,
+                  widget.locale,
+                  _skins,
+                ]),
+                builder: (context, _) {
+                  final me = widget.auth.me;
+                  final highContrast = me?.highContrast ?? false;
+                  final skin = _skins.skin;
+                  return MaterialApp.router(
+                    title: 'Priota',
+                    debugShowCheckedModeBanner: false,
+                    routerConfig: _router,
+                    // A skin switch is instant (as in the design prototype):
+                    // animating between Klassisk's and a skin's component themes
+                    // mixes text styles that cannot be interpolated.
+                    themeAnimationDuration: Duration.zero,
+                    locale: widget.locale.locale.locale,
+                    supportedLocales: supportedLocales,
+                    localizationsDelegates: localizationsDelegates,
+                    // The appearance the account chose (Indstillinger → Udseende),
+                    // shared with the web and Theta's app through `GET/PATCH /me`.
+                    // Glass skins are dark and paper skins light; Klassisk follows
+                    // the account.
+                    themeMode: switch (skin.fixedBrightness) {
+                      Brightness.dark => ThemeMode.dark,
+                      Brightness.light => ThemeMode.light,
+                      null => switch (me?.theme) {
+                        'light' => ThemeMode.light,
+                        'dark' => ThemeMode.dark,
+                        _ => ThemeMode.system,
+                      },
                     },
-                  },
-                  theme: skinTheme(
-                    skin,
-                    brightness: Brightness.light,
-                    highContrast: highContrast,
-                  ),
-                  darkTheme: skinTheme(
-                    skin,
-                    brightness: Brightness.dark,
-                    highContrast: highContrast,
-                  ),
-                  builder: (context, child) {
-                    final page = switch (widget.auth.status) {
-                      AuthStatus.loading => const Scaffold(
-                        body: Center(child: CircularProgressIndicator()),
-                      ),
-                      AuthStatus.offline => _Offline(
-                        onRetry: widget.auth.bootstrap,
-                      ),
-                      _ => child!,
-                    };
-                    final mq = MediaQuery.of(context);
-                    return MediaQuery(
-                      data: mq.copyWith(
-                        // TEXT_PERCENT in next-app/lib/appearance.ts.
-                        textScaler: _TextScaler(
-                          mq.textScaler,
-                          switch (me?.textSize) {
-                            'small' => 0.9,
-                            'large' => 1.15,
-                            'larger' => 1.3,
-                            _ => 1.0,
-                          },
+                    theme: skinTheme(
+                      skin,
+                      brightness: Brightness.light,
+                      highContrast: highContrast,
+                    ),
+                    darkTheme: skinTheme(
+                      skin,
+                      brightness: Brightness.dark,
+                      highContrast: highContrast,
+                    ),
+                    builder: (context, child) {
+                      final page = switch (widget.auth.status) {
+                        AuthStatus.loading => const Scaffold(
+                          body: Center(child: CircularProgressIndicator()),
                         ),
-                        boldText: mq.boldText || (me?.boldText ?? false),
-                        highContrast: mq.highContrast || highContrast,
-                      ),
-                      // Glass and paper skins draw their desk behind
-                      // everything (pages also carry their own, see skinTheme).
-                      child: skin.isClassic ? page : SkinDesk(child: page),
-                    );
-                  },
-                );
-              },
+                        AuthStatus.offline => _Offline(
+                          onRetry: widget.auth.bootstrap,
+                        ),
+                        _ => child!,
+                      };
+                      final mq = MediaQuery.of(context);
+                      return MediaQuery(
+                        data: mq.copyWith(
+                          // TEXT_PERCENT in next-app/lib/appearance.ts.
+                          textScaler: _TextScaler(
+                            mq.textScaler,
+                            switch (me?.textSize) {
+                              'small' => 0.9,
+                              'large' => 1.15,
+                              'larger' => 1.3,
+                              _ => 1.0,
+                            },
+                          ),
+                          boldText: mq.boldText || (me?.boldText ?? false),
+                          highContrast: mq.highContrast || highContrast,
+                        ),
+                        // Glass and paper skins draw their desk behind
+                        // everything (pages also carry their own, see skinTheme).
+                        child: skin.isClassic ? page : SkinDesk(child: page),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ),
         ),

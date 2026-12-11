@@ -8,6 +8,7 @@ import 'package:priota/features/settings/experimental_screen.dart';
 import 'package:priota/features/settings/notification_settings_screen.dart';
 import 'package:priota/features/settings/privacy_screen.dart';
 import 'package:priota/features/settings/settings_index_screen.dart';
+import 'package:priota/features/settings/updates_screen.dart';
 import 'package:priota/features/settings/verification_screen.dart';
 
 /// The `settings` area's pages, at the web's paths (see docs/plan/sideoversigt.md).
@@ -44,6 +45,11 @@ final List<RouteBase> settingsRoutes = [
   GoRoute(
     path: '/indstillinger/eksperimentelt',
     builder: (c, s) => const ExperimentalScreen(),
+  ),
+  // Priota's own: its update check.
+  GoRoute(
+    path: '/indstillinger/opdateringer',
+    builder: (c, s) => const UpdatesScreen(),
   ),
   // Public: the link in every e-mail, signed in or not.
   GoRoute(
