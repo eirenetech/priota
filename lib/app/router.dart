@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:priota/app/home_shell.dart';
 import 'package:priota/app/nav.dart' show homeTabPaths;
+import 'package:priota/app/shell_back.dart';
 import 'package:priota/app/studio/studio_shell.dart' show StudioPageFrame;
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/features/auth/routes.dart';
@@ -117,6 +118,7 @@ GoRouter buildRouter(AuthController auth) {
       ),
       // Detail pages are pushed over the tabs and keep the desktop navigation.
       ShellRoute(
+        observers: [ShellBackObserver()],
         builder: (context, state, child) {
           if (AppScope.of(context).status != AuthStatus.loggedIn) return child;
           void select(int index) {

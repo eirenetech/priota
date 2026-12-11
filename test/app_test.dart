@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:priota/core/api/api_client.dart';
 import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/locale_controller.dart';
+import 'package:priota/features/settings/appearance_screen.dart';
 import 'package:priota/l10n/theta/auth.dart';
 import 'package:priota/l10n/theta/c_site_header.dart';
 import 'package:priota/main.dart';
@@ -383,6 +385,60 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       skins.dispose();
     });
+  }
+
+  // A page opened over the tabs is the first in the detail shell's own
+  // navigator; it still gets a back arrow, also after a skin change.
+  for (final (width, from, to, systemBack) in [
+    (400.0, Skins.classic, Skins.futuristic, false),
+    (400.0, Skins.futuristic, Skins.classic, false),
+    (1200.0, Skins.classic, Skins.futuristic, false),
+    (400.0, Skins.futuristic, Skins.classic, true),
+  ]) {
+    testWidgets(
+      'Udseende has Back at ${width.toInt()} px, ${from.id} → ${to.id}'
+      '${systemBack ? ' (system back)' : ''}',
+      (tester) async {
+        FlutterSecureStorage.setMockInitialValues({
+          'theta_session_token': 'tok',
+        });
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final auth = AuthController(api: ApiClient(httpClient: fakeTheta([])));
+        final skins = SkinController();
+        await skins.select(from);
+        await pumpApp(tester, auth, skins: skins);
+        await auth.bootstrap();
+        await tester.pumpAndSettle();
+        GoRouter router() =>
+            GoRouter.of(tester.element(find.byType(Scaffold).first));
+        expect(router().state.uri, Uri.parse('/feed'));
+
+        // As the account menu's "Udseende" does.
+        router().push('/indstillinger/udseende');
+        await tester.pumpAndSettle();
+        expect(find.byType(AppearanceScreen), findsOneWidget);
+        expect(find.byType(BackButton), findsOneWidget);
+
+        await skins.select(to);
+        await tester.pumpAndSettle();
+        expect(find.byType(BackButton), findsOneWidget);
+
+        if (systemBack) {
+          await tester.binding.handlePopRoute();
+        } else {
+          await tester.tap(find.byType(BackButton));
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(AppearanceScreen), findsNothing);
+        expect(router().state.uri, Uri.parse('/feed'));
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(const SizedBox());
+        skins.dispose();
+      },
+    );
   }
 
   testWidgets('a token that cannot be saved still signs in, with a warning', (
