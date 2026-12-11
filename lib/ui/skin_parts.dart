@@ -285,7 +285,6 @@ class SkinActionButton extends StatelessWidget {
     }
     return GlassSurface(
       radius: 13,
-      blur: featured ? 8 : 10,
       tint: skin.builtIn
           ? const Color(0x487e55bc)
           : p.accent.withValues(alpha: .20),

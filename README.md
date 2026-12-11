@@ -108,7 +108,7 @@ Valget gemmes på enheden og skifter med det samme.
 | Skin | Udtryk |
 |---|---|
 | **Klassisk** | Priota som altid: rolige Material-flader, lyst eller mørkt efter kontoens valg |
-| **Futuristisk glas** | Mørk violet, glasflader med sløring og lysende kanter, Manrope |
+| **Futuristisk glas** | Mørk violet, gennemsigtige glasflader og lysende kanter, Manrope |
 | **Tegneserie med papirklip** | Smørgult papir, flossede kanter, tape og varme farver, Bricolage Grotesque |
 | Nordlys · Blommeklip | Katalog-skins (glas og papir i andre farver), følger med appen |
 

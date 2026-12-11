@@ -1,7 +1,7 @@
 // Glass and paper, ported from the design prototype (Design/lib/surfaces.dart).
 
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
+import 'dart:ui' as ui show Image, ImageShader, PictureRecorder;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +26,8 @@ class SkinDesk extends StatelessWidget {
 
 class _DeskBackdrop extends CustomPainter {
   const _DeskBackdrop(this.design);
+
+  static final _glassDesks = Expando<Map<bool, ui.Image>>();
 
   final Skin design;
 
@@ -56,6 +58,32 @@ class _DeskBackdrop extends CustomPainter {
       return;
     }
 
+    // The glass lights are soft, so a small image can serve every window
+    // size in the same orientation. Share it across routes using the skin.
+    final portrait = size.height > size.width;
+    final images = _glassDesks[design] ??= {};
+    final image = images.putIfAbsent(portrait, () {
+      final artSize = portrait ? const Size(480, 640) : const Size(640, 480);
+      final recorder = ui.PictureRecorder();
+      _paintGlassDesk(Canvas(recorder), artSize);
+      final picture = recorder.endRecording();
+      final image = picture.toImageSync(
+        artSize.width.toInt(),
+        artSize.height.toInt(),
+      );
+      picture.dispose();
+      return image;
+    });
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      area,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  void _paintGlassDesk(Canvas canvas, Size size) {
+    final area = Offset.zero & size;
     canvas.drawRect(
       area,
       Paint()
@@ -151,44 +179,40 @@ class GlassSurface extends StatelessWidget {
     required this.child,
     this.radius = 20,
     this.tint = const Color(0x821f1737),
-    this.blur = 13,
     this.rim = true,
   });
 
   final Widget child;
   final double radius;
   final Color tint;
-  final double blur;
   final bool rim;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-      child: CustomPaint(
-        foregroundPainter: rim ? _GlassRim(radius) : null,
-        child: ColoredBox(
-          color: tint,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0x24ecdfff),
-                  Color(0x07aac7ff),
-                  Color(0x1870a7f3),
-                ],
-                stops: [0, .54, 1],
-              ),
-            ),
-            child: child,
+  Widget build(BuildContext context) {
+    // The desk already has soft lights. Tint them directly so every panel
+    // can scroll without sampling and blurring the pixels behind it.
+    final glass = CustomPaint(
+      foregroundPainter: rim ? _GlassRim(radius) : null,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.alphaBlend(const Color(0x24ecdfff), tint),
+              Color.alphaBlend(const Color(0x07aac7ff), tint),
+              Color.alphaBlend(const Color(0x1870a7f3), tint),
+            ],
+            stops: const [0, .54, 1],
           ),
         ),
+        child: child,
       ),
-    ),
-  );
+    );
+    return radius == 0
+        ? glass
+        : ClipRRect(borderRadius: BorderRadius.circular(radius), child: glass);
+  }
 }
 
 class _GlassRim extends CustomPainter {
@@ -278,20 +302,7 @@ class _PaperLayers extends CustomPainter {
         ).createShader(area),
     );
 
-    canvas.save();
-    canvas.clipPath(edge);
-    final fleck = Paint()..color = const Color(0x1c835033);
-    for (var y = 3.0; y < size.height; y += 7) {
-      for (var x = 3.0; x < size.width; x += 8) {
-        final drift = (x * 3 + y * 13) % 7;
-        canvas.drawCircle(
-          Offset(x + drift, y + drift * .45),
-          drift < 2 ? .52 : .28,
-          fleck,
-        );
-      }
-    }
-    canvas.restore();
+    canvas.drawPath(edge, _paperGrain);
 
     canvas.drawPath(
       edge,
@@ -307,6 +318,39 @@ class _PaperLayers extends CustomPainter {
       color != oldDelegate.color ||
       backing != oldDelegate.backing ||
       layers != oldDelegate.layers;
+}
+
+/// A repeat of the fleck pattern, shared by every paper panel. Rasterize the
+/// small tile at 2× so the fine dots keep their edges on high-DPI displays.
+final Paint _paperGrain = _buildPaperGrain();
+
+Paint _buildPaperGrain() {
+  const width = 56;
+  const height = 7;
+  const scale = 2;
+  const y = 3.0;
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)..scale(scale.toDouble());
+  final fleck = Paint()..color = const Color(0x1c835033);
+  for (var x = 3.0; x < width; x += 8) {
+    final drift = (x * 3 + y * 13) % 7;
+    canvas.drawCircle(
+      Offset(x + drift, y + drift * .45),
+      drift < 2 ? .52 : .28,
+      fleck,
+    );
+  }
+  final picture = recorder.endRecording();
+  final image = picture.toImageSync(width * scale, height * scale);
+  picture.dispose();
+  return Paint()
+    ..shader = ui.ImageShader(
+      image,
+      TileMode.repeated,
+      TileMode.repeated,
+      Matrix4.diagonal3Values(1 / scale, 1 / scale, 1).storage,
+      filterQuality: FilterQuality.low,
+    );
 }
 
 class _PaperFold extends CustomPainter {

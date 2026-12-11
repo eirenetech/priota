@@ -51,7 +51,7 @@ ThemeData skinTheme(
     brightness: b,
     fontFamily: skin.font,
     // Each page paints the skin's desk itself (see _DeskTransitions), so the
-    // scaffold stays see-through and glass has something to blur.
+    // scaffold stays see-through and glass picks up the desk's colours.
     scaffoldBackgroundColor: Colors.transparent,
     canvasColor: p.surface,
     colorScheme: ColorScheme.fromSeed(
@@ -305,7 +305,7 @@ ThemeData skinTheme(
 }
 
 /// Wraps a page transition so the page carries the skin's desk: pages are
-/// opaque while they slide, and glass panels have lights to blur.
+/// opaque while they slide, and glass panels pick up the desk's colours.
 class _DeskTransitions extends PageTransitionsBuilder {
   const _DeskTransitions(this.inner);
 

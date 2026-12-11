@@ -169,6 +169,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(GlassSurface), findsOneWidget);
+    expect(find.byType(BackdropFilter), findsNothing);
     await tester.pumpWidget(
       app(Skins.cartoon, const SkinPanel(child: Text('x'))),
     );

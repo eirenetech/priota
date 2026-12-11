@@ -122,7 +122,6 @@ class SkinControlSurface extends StatelessWidget {
     }
     return GlassSurface(
       radius: 11,
-      blur: 7,
       tint: const Color(0x48212a4b),
       child: Material(type: MaterialType.transparency, child: child),
     );
