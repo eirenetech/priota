@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// This build's version. Kept equal to pubspec.yaml's by a test
 /// (test/core/update_test.dart): raise both together.
-const String kAppVersion = '1.0.5';
+const String kAppVersion = '1.0.6';
 
 /// The newest release, as GitHub's API names it.
 const String kLatestReleaseApi =

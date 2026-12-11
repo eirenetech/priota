@@ -50,15 +50,15 @@ Mac. [.github/workflows/linux-release.yml](.github/workflows/linux-release.yml):
 
 ```sh
 # husk at hæve version i pubspec.yaml først
-git tag v1.0.5 && git push origin v1.0.5
+git tag v1.0.6 && git push origin v1.0.6
 ```
 
-**Pakken** (`priota-v1.0.5-linux-x64.tar.gz`) indeholder appen, ikoner, licens (`LICENSE`, `NOTICE`),
+**Pakken** (`priota-v1.0.6-linux-x64.tar.gz`) indeholder appen, ikoner, licens (`LICENSE`, `NOTICE`),
 en menu-genvej og `install.sh`. Brugeren installerer uden sudo:
 
 ```sh
-tar xzf priota-v1.0.5-linux-x64.tar.gz
-cd priota-v1.0.5-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
+tar xzf priota-v1.0.6-linux-x64.tar.gz
+cd priota-v1.0.6-linux-x64 && ./install.sh      # ./install.sh --uninstall fjerner den
 ```
 
 Den kræver GTK 3, libsecret (`libsecret-1-0`) og GStreamer (lydbeskeder og
