@@ -132,8 +132,8 @@ Text(m.matchCount(n, query));          // a function message
   Also check a 400 px wide window.
 - Accessibility: every icon button has a `tooltip`; images have alt text
   when the API gives one.
-- Platforms: `video_player` has no Linux implementation: on Linux open a
-  video with `openLink(url)` instead. On desktop use `file_picker` rather
+- Platforms: use `playVideo` from `lib/ui/video_playback.dart` for video
+  attachments. On Linux it uses GStreamer. On desktop use `file_picker` rather
   than `image_picker`'s camera. No push notifications (polling is fine).
 
 ## Tests and checks

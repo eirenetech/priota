@@ -1,15 +1,9 @@
-import 'dart:io' show Platform;
-
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:video_player/video_player.dart';
 
-import 'package:priota/core/auth/auth_controller.dart';
 import 'package:priota/core/config.dart';
 import 'package:priota/features/posts/models.dart';
-import 'package:priota/l10n/app/posts.dart';
 import 'package:priota/l10n/theta/c_attachments.dart';
 import 'package:priota/l10n/theta/c_audio.dart';
 import 'package:priota/l10n/theta/c_image.dart';
@@ -17,26 +11,7 @@ import 'package:priota/l10n/theta/c_video.dart';
 import 'package:priota/ui/net_image.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 import 'package:priota/ui/skin_parts.dart';
-
-/// `video_player` has no Linux implementation: there a video opens outside
-/// the app.
-bool get canPlayVideoInApp => kIsWeb || !Platform.isLinux;
-
-/// Plays [a]: in the app where `video_player` works, else externally.
-Future<void> playVideo(BuildContext context, PostAttachment a) async {
-  final url = a.url ?? a.hlsUrl;
-  if (url == null) return;
-  if (!canPlayVideoInApp) {
-    await openLink(url);
-    return;
-  }
-  await Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      fullscreenDialog: true,
-      builder: (_) => _VideoPage(attachment: a),
-    ),
-  );
-}
+import 'package:priota/ui/video_playback.dart';
 
 /// Images and videos of a post or comment, in a grid; a tap opens the
 /// lightbox. Audio and files are [AttachedFiles].
@@ -82,9 +57,13 @@ class MediaGrid extends StatelessWidget {
       final a = shown[i];
       return Semantics(
         button: true,
-        label: a.altText ?? m.showImage(i + 1, shown.length),
+        label: a.isVideo
+            ? m.playVideo(i + 1, shown.length)
+            : a.altText ?? m.showImage(i + 1, shown.length),
         child: GestureDetector(
-          onTap: () => openLightbox(context, shown, i),
+          onTap: a.isVideo && shown.length == 1
+              ? () => playVideo(context, url: a.url, hlsUrl: a.hlsUrl)
+              : () => openLightbox(context, shown, i),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -426,7 +405,8 @@ class _LightboxState extends State<_Lightbox> {
                   if (a.isVideo) {
                     return Center(
                       child: GestureDetector(
-                        onTap: () => playVideo(context, a),
+                        onTap: () =>
+                            playVideo(context, url: a.url, hlsUrl: a.hlsUrl),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -492,92 +472,6 @@ class _LightboxState extends State<_Lightbox> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _VideoPage extends StatefulWidget {
-  const _VideoPage({required this.attachment});
-
-  final PostAttachment attachment;
-
-  @override
-  State<_VideoPage> createState() => _VideoPageState();
-}
-
-class _VideoPageState extends State<_VideoPage> {
-  VideoPlayerController? _controller;
-  bool _failed = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_controller != null) return;
-    final url = resolveUrl(widget.attachment.url ?? widget.attachment.hlsUrl)!;
-    final c = VideoPlayerController.networkUrl(
-      Uri.parse(url),
-      httpHeaders: isThetaUrl(url)
-          ? AppScope.api(context).imageHeaders
-          : const {},
-    );
-    _controller = c;
-    c
-        .initialize()
-        .then((_) {
-          if (mounted) setState(() {});
-          c.play();
-        })
-        .catchError((Object _) {
-          if (mounted) setState(() => _failed = true);
-        });
-    c.addListener(() {
-      if (mounted) setState(() {});
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final m = CVideoMessages.of(context);
-    final c = _controller!;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        actions: [
-          IconButton(
-            tooltip: PostsAppMessages.of(context).openExternally,
-            icon: const Icon(Icons.open_in_new),
-            onPressed: () =>
-                openLink(widget.attachment.url ?? widget.attachment.hlsUrl!),
-          ),
-        ],
-      ),
-      body: Center(
-        child: _failed
-            ? Text(m.cantPlay, style: const TextStyle(color: Colors.white))
-            : !c.value.isInitialized
-            ? const CircularProgressIndicator()
-            : GestureDetector(
-                onTap: () => c.value.isPlaying ? c.pause() : c.play(),
-                child: AspectRatio(
-                  aspectRatio: c.value.aspectRatio,
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      VideoPlayer(c),
-                      VideoProgressIndicator(c, allowScrubbing: true),
-                    ],
-                  ),
-                ),
-              ),
       ),
     );
   }

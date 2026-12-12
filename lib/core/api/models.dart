@@ -212,6 +212,7 @@ class Attachment {
     this.thumb,
     this.display,
     this.posterUrl,
+    this.hlsUrl,
     required this.filename,
     this.width,
     this.height,
@@ -228,6 +229,7 @@ class Attachment {
       thumb: _str(r['grid']) ?? _str(r['thumb']),
       display: _str(r['display']),
       posterUrl: _str(j['posterUrl']),
+      hlsUrl: _str(j['hlsUrl']),
       filename: _str(j['filename']) ?? 'fil',
       width: j['width'] is num ? _int(j['width']) : null,
       height: j['height'] is num ? _int(j['height']) : null,
@@ -242,6 +244,7 @@ class Attachment {
   final String? thumb;
   final String? display;
   final String? posterUrl;
+  final String? hlsUrl;
   final String filename;
   final int? width;
   final int? height;
