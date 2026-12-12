@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
@@ -10,6 +11,8 @@ import 'package:priota/l10n/app/posts.dart';
 import 'package:priota/l10n/theta/c_audio.dart';
 import 'package:priota/l10n/theta/c_video.dart';
 import 'package:priota/l10n/theta/common.dart';
+import 'package:priota/ui/gstreamer_help.dart';
+import 'package:priota/ui/linux_video_player.dart';
 import 'package:priota/ui/rich_content.dart' show openLink;
 
 Future<void> playVideo(
@@ -55,6 +58,10 @@ class _VideoPageState extends State<_VideoPage> {
   bool _loading = true;
   bool _closing = false;
 
+  /// Set when GStreamer (Linux) lacked a plugin for a source: the missing
+  /// plugins' names, possibly none. The page then says what to install.
+  List<String>? _missing;
+
   @override
   void initState() {
     super.initState();
@@ -72,7 +79,16 @@ class _VideoPageState extends State<_VideoPage> {
       _controller = controller;
       try {
         await controller.initialize().timeout(const Duration(seconds: 15));
-      } catch (_) {
+      } catch (e) {
+        if (isMissingGStreamer(e)) {
+          final details = (e as PlatformException).details;
+          _missing = {
+            ...?_missing,
+            if (details is List)
+              for (final d in details)
+                if (d is String) d,
+          }.toList();
+        }
         if (!mounted || _closing) return;
         _controller = null;
         unawaited(controller.dispose());
@@ -93,8 +109,16 @@ class _VideoPageState extends State<_VideoPage> {
     setState(() {
       _controller = null;
       _loading = true;
+      _missing = null;
     });
     _load();
+  }
+
+  /// After installing plugins: GStreamer looks for them, then a new try.
+  Future<void> _retryAfterInstall() async {
+    setState(() => _loading = true);
+    await rescanGStreamer();
+    if (mounted) _retry();
   }
 
   @override
@@ -128,6 +152,13 @@ class _VideoPageState extends State<_VideoPage> {
         body: Center(
           child: _loading
               ? const CircularProgressIndicator()
+              : controller == null && _missing != null
+              ? GStreamerHelp(
+                  missing: _missing!,
+                  onRetry: _retryAfterInstall,
+                  onOpenElsewhere: () =>
+                      openLink(widget.sources.keys.first.toString()),
+                )
               : controller == null
               ? _failure(context)
               : ValueListenableBuilder(

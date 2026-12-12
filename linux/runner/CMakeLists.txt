@@ -24,7 +24,7 @@ add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
 target_link_libraries(${BINARY_NAME} PRIVATE flutter)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
 pkg_check_modules(GSTREAMER REQUIRED IMPORTED_TARGET
-  gstreamer-app-1.0 gstreamer-video-1.0)
+  gstreamer-app-1.0 gstreamer-video-1.0 gstreamer-pbutils-1.0)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GSTREAMER)
 
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")

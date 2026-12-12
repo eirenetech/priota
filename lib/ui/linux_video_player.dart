@@ -11,6 +11,32 @@ void registerLinuxVideoPlayer() {
   }
 }
 
+/// The error code when GStreamer lacks a plugin for a video: its
+/// `details` are the missing plugins' names, as GStreamer describes them.
+const kMissingPluginsCode = 'missingPlugins';
+
+/// The error code when GStreamer itself (or its base plugins) is missing.
+const kGStreamerMissingCode = 'gstreamerMissing';
+
+/// Whether [error] means GStreamer needs more installed.
+bool isMissingGStreamer(Object? error) =>
+    error is PlatformException &&
+    (error.code == kMissingPluginsCode || error.code == kGStreamerMissingCode);
+
+/// Makes GStreamer look for its plugins again, after the reader installed
+/// some. Does nothing off Linux.
+Future<void> rescanGStreamer() async {
+  if (kIsWeb || !Platform.isLinux) return;
+  try {
+    await const MethodChannel('priota/linux_video')
+        .invokeMethod<void>('rescan');
+  } on PlatformException {
+    // An older runner: a restart finds them.
+  } on MissingPluginException {
+    // Not the app's runner (tests).
+  }
+}
+
 class _LinuxVideoPlayer extends VideoPlayerPlatform {
   static const _channel = MethodChannel('priota/linux_video');
 
@@ -82,6 +108,17 @@ class _LinuxVideoPlayer extends VideoPlayerPlatform {
           if (status == null) return const <VideoEvent>[];
           if (status['failed'] == true) {
             failed = true;
+            final missing = [
+              for (final m in (status['missing'] as List?) ?? const [])
+                if (m is String) m,
+            ];
+            if (status['missingPlugin'] == true || missing.isNotEmpty) {
+              throw PlatformException(
+                code: kMissingPluginsCode,
+                message: 'GStreamer lacks a plugin for the video.',
+                details: missing,
+              );
+            }
             throw PlatformException(
               code: 'videoUnavailable',
               message: 'GStreamer could not play the video.',

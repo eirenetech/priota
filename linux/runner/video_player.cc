@@ -1,11 +1,14 @@
 #include "video_player.h"
 
 #include <gst/app/gstappsink.h>
+#include <gst/pbutils/pbutils.h>
 #include <gst/video/video.h>
 
 #include <cstring>
 #include <map>
 #include <memory>
+#include <string>
+#include <vector>
 
 namespace {
 
@@ -84,6 +87,10 @@ struct Player {
   guint bus_watch = 0;
   bool registered = false;
   bool failed = false;
+  // GStreamer lacked an element for this video (a demuxer or a decoder):
+  // the app then says what to install instead of only "cannot play".
+  bool missing_plugin = false;
+  std::vector<std::string> missing;
   bool ended = false;
   bool buffering = false;
   bool playing = false;
@@ -133,8 +140,33 @@ struct Player {
   static gboolean on_message(GstBus*, GstMessage* message, gpointer data) {
     auto* self = static_cast<Player*>(data);
     switch (GST_MESSAGE_TYPE(message)) {
-      case GST_MESSAGE_ERROR:
+      case GST_MESSAGE_ERROR: {
+        GError* error = nullptr;
+        gst_message_parse_error(message, &error, nullptr);
+        if (error &&
+            (g_error_matches(error, GST_CORE_ERROR,
+                             GST_CORE_ERROR_MISSING_PLUGIN) ||
+             g_error_matches(error, GST_STREAM_ERROR,
+                             GST_STREAM_ERROR_CODEC_NOT_FOUND))) {
+          self->missing_plugin = true;
+        }
+        g_clear_error(&error);
         self->failed = true;
+        break;
+      }
+      case GST_MESSAGE_ELEMENT:
+        if (gst_is_missing_plugin_message(message)) {
+          self->missing_plugin = true;
+          gchar* description =
+              gst_missing_plugin_message_get_description(message);
+          if (description) {
+            std::string text(description);
+            bool known = false;
+            for (const auto& m : self->missing) known = known || m == text;
+            if (!known) self->missing.push_back(text);
+            g_free(description);
+          }
+        }
         break;
       case GST_MESSAGE_EOS:
         if (self->looping) {
@@ -161,6 +193,8 @@ struct Player {
 
   bool open(const char* uri) {
     if (!gst_init_check(nullptr, nullptr, nullptr)) return false;
+    // For the names of missing plugins (see on_message).
+    gst_pb_utils_init();
     // The stream-aware bin supports adaptive HLS as well as direct files.
     pipeline = gst_element_factory_make("playbin3", nullptr);
     GstElement* sink = gst_element_factory_make("appsink", nullptr);
@@ -213,6 +247,13 @@ struct Player {
         result, "duration",
         fl_value_new_int(duration > 0 ? duration / GST_MSECOND : 0));
     fl_value_set_string_take(result, "failed", fl_value_new_bool(failed));
+    fl_value_set_string_take(result, "missingPlugin",
+                             fl_value_new_bool(missing_plugin));
+    FlValue* names = fl_value_new_list();
+    for (const auto& m : missing) {
+      fl_value_append_take(names, fl_value_new_string(m.c_str()));
+    }
+    fl_value_set_string_take(result, "missing", names);
     fl_value_set_string_take(result, "ended", fl_value_new_bool(ended));
     fl_value_set_string_take(result, "buffering", fl_value_new_bool(buffering));
     return result;
@@ -236,12 +277,19 @@ FlMethodResponse* handle_call(VideoPlayers* videos, FlMethodCall* call) {
     videos->players.clear();
     return FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
   }
+  if (std::strcmp(method, "rescan") == 0) {
+    // After the reader installed plugins: look for them again, so "Prøv
+    // igen" works without restarting the app.
+    if (gst_init_check(nullptr, nullptr, nullptr)) gst_update_registry();
+    return FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+  }
   if (std::strcmp(method, "create") == 0) {
     auto player = std::make_unique<Player>(videos->registrar);
     const char* uri = fl_value_get_string(args);
     if (!player->open(uri)) {
+      // No playbin3 or appsink: GStreamer's base plugins are missing.
       return FL_METHOD_RESPONSE(fl_method_error_response_new(
-          "videoUnavailable", "GStreamer could not open the video.", nullptr));
+          "gstreamerMissing", "GStreamer could not open the video.", nullptr));
     }
     const int64_t id = fl_texture_get_id(FL_TEXTURE(player->texture));
     videos->players.emplace(id, std::move(player));
