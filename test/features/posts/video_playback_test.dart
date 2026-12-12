@@ -274,6 +274,22 @@ void main() {
           null,
         ),
       );
+      // On Linux "Prøv igen" asks the runner to rescan GStreamer's plugins.
+      const linuxVideo = MethodChannel('priota/linux_video');
+      final rescans = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        linuxVideo,
+        (call) async {
+          rescans.add(call.method);
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          linuxVideo,
+          null,
+        ),
+      );
 
       await openVideo(tester);
       missing(1, ['H.264 (High Profile) decoder']);
@@ -309,6 +325,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(video.sources, hasLength(3));
+      expect(rescans, Platform.isLinux ? ['rescan'] : isEmpty);
       video.players[3]!.add(initialized);
       await tester.pump();
       expect(find.byType(VideoPlayer), findsOneWidget);
