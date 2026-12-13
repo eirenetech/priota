@@ -3,6 +3,11 @@ name: Linux release
 # Priota is tested on macOS and released for Linux. Linux cannot be built on a
 # Mac, so GitHub builds it: every push gets a downloadable package under the
 # run's Artifacts, and a version tag (v0.2.0, …) publishes a GitHub Release.
+#
+# Hardening: actions are pinned to a commit (the comment names the version),
+# checkouts keep no token, and only the job that publishes may write. Values
+# from GitHub go to scripts through env, never as ${{ }} inside run. zizmor
+# checks all of this on every run.
 on:
   push:
     branches: [main]
@@ -10,12 +15,28 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Audit the workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pipx run zizmor==1.33.1 --format=github .github/workflows
+
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
           # The version we develop and test with locally.
@@ -26,23 +47,26 @@ jobs:
       - run: flutter test
 
   linux:
-    needs: test
+    needs: [zizmor, test]
     runs-on: ubuntu-latest
     permissions:
       contents: write # to publish the release on a tag
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Build dependencies (GTK, libsecret for the login keyring, GStreamer for audio)
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev \
             libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
           # The version we develop and test with locally.
           flutter-version: 3.50.2
-          cache: true
+          # No cache in the job that publishes: what it ships is built fresh.
+          cache: false
       - run: flutter pub get
       - run: flutter build linux --release
       - name: Package
@@ -56,19 +80,24 @@ jobs:
           echo "PKG=dist/$name.tar.gz" >> "$GITHUB_ENV"
       # The account's artifact storage is shared and can run full; the build
       # itself is the check, so a full quota must not fail the run.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         continue-on-error: true
         with:
           name: priota-linux-x64
           path: ${{ env.PKG }}
           retention-days: 3
+      # Notes from docs/release/<tag>.md, then GitHub's change list. A rerun
+      # finds the release and replaces only its files.
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            ${{ env.PKG }}
-            ${{ env.PKG }}.sha256
-          # Notes from docs/release/<tag>.md, then GitHub's change list.
-          body_path: docs/release/${{ github.ref_name }}.md
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$PKG" "$PKG.sha256" --clobber
+          else
+            gh release create "$tag" "$PKG" "$PKG.sha256" --verify-tag \
+              --title "$tag" --notes-file "docs/release/$tag.md" --generate-notes
+          fi
